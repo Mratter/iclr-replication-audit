@@ -13,8 +13,14 @@ if ! python -m pip install --no-build-isolation graph-walker; then
  echo 'def random_walks(*args, **kwargs): raise RuntimeError("graph generation requested during scoring")' > /job/optional/walker.py
  export PYTHONPATH=/job/optional
 fi
-gdown 1NjULkBbM3kS15Q_1YVcPmTQ-DWiNJM9r -O dataset.zip
-gdown 1UCwDj-3Tod_sKVFrWzsQ_l7crOajTFv_ -O results.zip
+fetch_archive() {
+ if ! gdown --retries 2 "$1" -O "$2"; then
+  curl --fail --location --retry 2 "https://drive.usercontent.google.com/download?id=$1&export=download&confirm=t" -o "$2"
+ fi
+ unzip -tq "$2" | tail -n 1
+}
+fetch_archive 1NjULkBbM3kS15Q_1YVcPmTQ-DWiNJM9r dataset.zip
+fetch_archive 1UCwDj-3Tod_sKVFrWzsQ_l7crOajTFv_ results.zip
 unzip -qo dataset.zip
 unzip -qo results.zip
 cd reproduce

@@ -1,0 +1,25 @@
+position,area,paper,outcome,submissions,elapsed_completed_s,billed_usd,unresolved_bills,evidence
+1,uncertainty,WGqibe5H3W,partially reproduced,2,2996.522,0.27697907,0,WGqibe5H3W-6167a46edf.log
+2,structured,qetBM8nLkf,reproduced,2,60.766,0.00343438,0,qetBM8nLkf-7ddb70af9f.log
+3,graph,Y1r9yCMzeA,"started, unfinished",5,1913.562,0.25946585,0,
+4,statistical,GBWkRRJrdu,not reproduced,1,1315.89,0.15443963,0,GBWkRRJrdu-c942ed0748.log
+5,uncertainty,d8WMoi571f,"started, unfinished",1,122.312,0.01169500,0,
+6,structured,QUj0KuCumD,partially reproduced,3,1031.406,0.07755562,0,QUj0KuCumD-f5431d458f.log
+7,graph,9tKC0YM8sX,reproduced,1,30.844,0.00172053,0,9tKC0YM8sX-e8b7b82245.log
+8,statistical,TbTJJNjumY,"started, unfinished",2,76.369,0.01235371,0,
+9,uncertainty,iOMnn1hSBO,partially reproduced,2,251.469,0.03418244,0,iOMnn1hSBO-fc4dc89e8f.log
+10,structured,L14sqcrUC3,partially reproduced,1,6.922,0.00030978,0,L14sqcrUC3-a9ec285500.log
+11,graph,mCtfkypdm6,"started, unfinished",3,841.782,0.16316887,0,
+12,statistical,z2z9suDRjw,partially reproduced,1,552.469,0.10565634,0,z2z9suDRjw-21fb3edf1b.log
+13,uncertainty,Uv3efQiPBZ,partially reproduced,1,354.015,0.05060460,0,Uv3efQiPBZ-ad32cf262b.log
+14,structured,alt9mSWULk,"started, unfinished",1,0,0,1,
+15,graph,nFcgay1Yo9,partially reproduced,2,103.485,0.00618760,0,nFcgay1Yo9-a6d4f23dbf.log
+16,statistical,VDg6Pv4S3v,unstarted,0,0,0,0,
+17,uncertainty,aJ3tiX1Tu4,reproduced,1,17.593,0.00077601,0,aJ3tiX1Tu4-c93942332d.log
+18,structured,a9vey6B54y,partially reproduced,2,131.587,0.01258061,0,a9vey6B54y-1c923c3848.log
+19,graph,OIvg3MqWX2,unstarted,0,0,0,0,
+20,statistical,sKvo9ZZfpe,partially reproduced,2,1357.374,0.25992534,0,sKvo9ZZfpe-acb88ed478.log
+21,uncertainty,Bt1vnCnAVS,partially reproduced,1,818.547,0.04862804,0,Bt1vnCnAVS-7cedf637e5.log
+22,structured,Vp2OAxMs2s,could not run,1,202.422,0.02019429,0,Vp2OAxMs2s-3f75f89cb1.log
+23,graph,E7D6uybODJ,"started, unfinished",1,0,0,1,
+24,statistical,o1IiiNIoaA,"started, unfinished",2,5.89,0.00030760,1,

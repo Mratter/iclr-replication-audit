@@ -12,7 +12,12 @@ import json,urllib.request as u,zipfile,shutil
 from pathlib import Path
 base='https://dataverse.harvard.edu/api/'
 url=base+'datasets/:persistentId/?persistentId=doi:10.7910/DVN/B0DEQJ'
-files=json.load(u.urlopen(url,timeout=45))['data']['latestVersion']['files']
+try:
+ files=json.load(u.urlopen(url,timeout=45))['data']['latestVersion']['files']
+except Exception as original:
+ print('record API',repr(original),flush=True)
+ url=base+'datasets/export?exporter=dataverse_json&persistentId=doi:10.7910/DVN/B0DEQJ'
+ files=json.load(u.urlopen(url,timeout=45))['datasetVersion']['files']
 out=Path('data/SeqCombSingle');out.mkdir(parents=True,exist_ok=True)
 def normalized(s):return ''.join(c.lower() for c in s if c.isalnum())
 def relevant(s):return any(k in normalized(s) for k in ('seqcombsingle','seqcombuv'))

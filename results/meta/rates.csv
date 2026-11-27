@@ -1,0 +1,21 @@
+area,outcome,count,attempted,fraction_of_attempts,started_unfinished,unstarted
+all,reproduced,3,22,0.13636363636363635,7,2
+all,partially reproduced,10,22,0.45454545454545453,7,2
+all,not reproduced,1,22,0.045454545454545456,7,2
+all,could not run,1,22,0.045454545454545456,7,2
+uncertainty,reproduced,1,6,0.16666666666666666,1,0
+uncertainty,partially reproduced,4,6,0.6666666666666666,1,0
+uncertainty,not reproduced,0,6,0.0,1,0
+uncertainty,could not run,0,6,0.0,1,0
+structured,reproduced,1,6,0.16666666666666666,1,0
+structured,partially reproduced,3,6,0.5,1,0
+structured,not reproduced,0,6,0.0,1,0
+structured,could not run,1,6,0.16666666666666666,1,0
+graph,reproduced,1,5,0.2,3,1
+graph,partially reproduced,1,5,0.2,3,1
+graph,not reproduced,0,5,0.0,3,1
+graph,could not run,0,5,0.0,3,1
+statistical,reproduced,0,5,0.0,2,1
+statistical,partially reproduced,2,5,0.4,2,1
+statistical,not reproduced,1,5,0.2,2,1
+statistical,could not run,0,5,0.0,2,1

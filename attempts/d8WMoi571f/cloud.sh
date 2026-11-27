@@ -13,7 +13,9 @@ if ! timeout 180 bash -e setup.sh; then
  python -m pip install importlib_metadata pytorch-metric-learning
 fi
 python -m pip install gdown
-gdown 1_ns7regg8dfAAGmYcmCXa5ryuJeOoug- -O /job/framed.zip
+if ! gdown 1_ns7regg8dfAAGmYcmCXa5ryuJeOoug- -O /job/framed.zip; then
+ curl -fL --retry 2 'https://drive.usercontent.google.com/download?id=1_ns7regg8dfAAGmYcmCXa5ryuJeOoug-&export=download&confirm=t' -o /job/framed.zip
+fi
 python - <<'PY'
 import zipfile
 from pathlib import Path

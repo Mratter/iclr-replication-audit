@@ -1,0 +1,240 @@
+1795820496.252998798
+raw_log_bytes=16446
++ set -eu
++ mkdir -p /job/home /job/tmp
++ cd /job
++ export HOME=/job/home TMPDIR=/job/tmp HF_HOME=/job/home/hf MPLCONFIGDIR=/job/home/mpl MPLBACKEND=Agg
++ HOME=/job/home
++ TMPDIR=/job/tmp
++ HF_HOME=/job/home/hf
++ MPLCONFIGDIR=/job/home/mpl
++ MPLBACKEND=Agg
++ export WANDB_MODE=disabled GIT_TERMINAL_PROMPT=0 GIT_LFS_SKIP_SMUDGE=1
++ WANDB_MODE=disabled
++ GIT_TERMINAL_PROMPT=0
++ GIT_LFS_SKIP_SMUDGE=1
++ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PIP_DISABLE_PIP_VERSION_CHECK=1
++ OMP_NUM_THREADS=1
++ OPENBLAS_NUM_THREADS=1
++ MKL_NUM_THREADS=1
++ PIP_DISABLE_PIP_VERSION_CHECK=1
++ date -u
+Fri Nov 27 23:01:36 UTC 2026
++ uname -a
+Linux modal 4.19.0-gvisor #1 SMP Sun Jan 10 15:06:54 PST 2016 x86_64 GNU/Linux
++ python --version
+Python 3.9.23
++ git init release
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: is subject to change. To configure the initial branch name to use in all
+hint: of your new repositories, which will suppress this warning, call:
+hint: 
+hint: 	git config --global init.defaultBranch <name>
+hint: 
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint: 
+hint: 	git branch -m <name>
+Initialized empty Git repository in /job/release/.git/
++ cd release
++ git remote add origin https://github.com/huangJC0429/MisD-CLIP
++ git fetch --depth=1 --filter=blob:none origin 02960e9058f631e2a4c2c1bb82de8246c71801ba
+From https://github.com/huangJC0429/MisD-CLIP
+ * branch            02960e9058f631e2a4c2c1bb82de8246c71801ba -> FETCH_HEAD
++ git checkout --detach FETCH_HEAD
+HEAD is now at 02960e9 Update paper status in README
++ git rev-parse HEAD
+02960e9058f631e2a4c2c1bb82de8246c71801ba
++ python -m venv /job/env
++ export PATH=/job/env/bin:/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++ PATH=/job/env/bin:/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++ timeout 180 bash -e setup.sh
+Requirement already satisfied: pip in /job/env/lib/python3.9/site-packages (23.0.1)
+Collecting pip
+  Downloading pip-26.0.1-py3-none-any.whl (1.8 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.8/1.8 MB 74.7 MB/s eta 0:00:00
+Installing collected packages: pip
+  Attempting uninstall: pip
+    Found existing installation: pip 23.0.1
+    Uninstalling pip-23.0.1:
+      Successfully uninstalled pip-23.0.1
+Successfully installed pip-26.0.1
+Looking in links: https://download.pytorch.org/whl/torch_stable.html
+Collecting torch==1.9.1+cu111
+  Downloading https://download.pytorch.org/whl/cu111/torch-1.9.1%2Bcu111-cp39-cp39-linux_x86_64.whl (2041.3 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 GB 93.4 MB/s  0:00:21
+Collecting torchvision==0.10.1+cu111
+  Downloading https://download.pytorch.org/whl/cu111/torchvision-0.10.1%2Bcu111-cp39-cp39-linux_x86_64.whl (20.5 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 20.5/20.5 MB 40.7 MB/s  0:00:00
+Collecting torchaudio==0.9.1
+  Downloading torchaudio-0.9.1-cp39-cp39-manylinux1_x86_64.whl.metadata (1.1 kB)
+Collecting typing-extensions (from torch==1.9.1+cu111)
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting numpy (from torchvision==0.10.1+cu111)
+  Downloading numpy-2.0.2-cp39-cp39-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (60 kB)
+Collecting pillow>=5.3.0 (from torchvision==0.10.1+cu111)
+  Downloading pillow-11.3.0-cp39-cp39-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.0 kB)
+Downloading torchaudio-0.9.1-cp39-cp39-manylinux1_x86_64.whl (1.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.9/1.9 MB 20.9 MB/s  0:00:00
+Downloading pillow-11.3.0-cp39-cp39-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (6.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.6/6.6 MB 116.4 MB/s  0:00:00
+Downloading numpy-2.0.2-cp39-cp39-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (19.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 19.5/19.5 MB 109.1 MB/s  0:00:00
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+Installing collected packages: typing-extensions, pillow, numpy, torch, torchvision, torchaudio
+
+Successfully installed numpy-2.0.2 pillow-11.3.0 torch-1.9.1+cu111 torchaudio-0.9.1 torchvision-0.10.1+cu111 typing-extensions-4.16.0
+Collecting git+https://github.com/openai/CLIP.git (from -r requirements.txt (line 2))
+  Cloning https://github.com/openai/CLIP.git to /job/tmp/pip-req-build-3blq236b
+  Running command git clone --filter=blob:none --quiet https://github.com/openai/CLIP.git /job/tmp/pip-req-build-3blq236b
+  Resolved https://github.com/openai/CLIP.git to commit d05afc436d78f1c48dc0dbf8e5980a9d471f35f6
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting accelerate==0.15.0 (from -r requirements.txt (line 1))
+  Downloading accelerate-0.15.0-py3-none-any.whl.metadata (15 kB)
+Requirement already satisfied: numpy in /job/env/lib/python3.9/site-packages (from -r requirements.txt (line 3)) (2.0.2)
+Collecting pandas (from -r requirements.txt (line 4))
+  Downloading pandas-2.3.3-cp39-cp39-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (91 kB)
+Requirement already satisfied: Pillow in /job/env/lib/python3.9/site-packages (from -r requirements.txt (line 5)) (11.3.0)
+Collecting PyYAML (from -r requirements.txt (line 6))
+  Downloading pyyaml-6.0.3-cp39-cp39-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.4 kB)
+Collecting requests (from -r requirements.txt (line 7))
+  Downloading requests-2.32.5-py3-none-any.whl.metadata (4.9 kB)
+Collecting tqdm (from -r requirements.txt (line 8))
+  Downloading tqdm-4.70.1-py3-none-any.whl.metadata (57 kB)
+Collecting urllib3 (from -r requirements.txt (line 9))
+  Downloading urllib3-2.6.3-py3-none-any.whl.metadata (6.9 kB)
+Collecting ftfy (from clip==1.0->-r requirements.txt (line 2))
+  Downloading ftfy-6.3.1-py3-none-any.whl.metadata (7.3 kB)
+Collecting packaging (from clip==1.0->-r requirements.txt (line 2))
+  Downloading packaging-26.3-py3-none-any.whl.metadata (3.5 kB)
+Collecting regex (from clip==1.0->-r requirements.txt (line 2))
+  Downloading regex-2026.1.15-cp39-cp39-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (40 kB)
+Requirement already satisfied: torch in /job/env/lib/python3.9/site-packages (from clip==1.0->-r requirements.txt (line 2)) (1.9.1+cu111)
+Requirement already satisfied: torchvision in /job/env/lib/python3.9/site-packages (from clip==1.0->-r requirements.txt (line 2)) (0.10.1+cu111)
+Collecting psutil (from accelerate==0.15.0->-r requirements.txt (line 1))
+  Downloading psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl.metadata (22 kB)
+Collecting python-dateutil>=2.8.2 (from pandas->-r requirements.txt (line 4))
+  Downloading python_dateutil-3.0.0-py2.py3-none-any.whl.metadata (8.2 kB)
+Collecting pytz>=2020.1 (from pandas->-r requirements.txt (line 4))
+  Downloading pytz-2026.6-py2.py3-none-any.whl.metadata (22 kB)
+Collecting tzdata>=2022.7 (from pandas->-r requirements.txt (line 4))
+  Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Collecting charset_normalizer<4,>=2 (from requests->-r requirements.txt (line 7))
+  Downloading charset_normalizer-3.5.3-cp39-cp39-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+Collecting idna<4,>=2.5 (from requests->-r requirements.txt (line 7))
+  Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+Collecting certifi>=2017.4.17 (from requests->-r requirements.txt (line 7))
+  Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+Collecting six>=1.6 (from python-dateutil>=2.8.2->pandas->-r requirements.txt (line 4))
+  Downloading six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+Requirement already satisfied: typing-extensions in /job/env/lib/python3.9/site-packages (from torch->clip==1.0->-r requirements.txt (line 2)) (4.16.0)
+Collecting wcwidth (from ftfy->clip==1.0->-r requirements.txt (line 2))
+  Downloading wcwidth-0.9.5-py3-none-any.whl.metadata (26 kB)
+Downloading accelerate-0.15.0-py3-none-any.whl (191 kB)
+Downloading pandas-2.3.3-cp39-cp39-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (12.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.8/12.8 MB 69.3 MB/s  0:00:00
+Downloading pyyaml-6.0.3-cp39-cp39-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (750 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 750.8/750.8 kB 264.6 MB/s  0:00:00
+Downloading requests-2.32.5-py3-none-any.whl (64 kB)
+Downloading urllib3-2.6.3-py3-none-any.whl (131 kB)
+Downloading charset_normalizer-3.5.3-cp39-cp39-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (264 kB)
+Downloading idna-3.20-py3-none-any.whl (69 kB)
+Downloading tqdm-4.70.1-py3-none-any.whl (80 kB)
+Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+Downloading packaging-26.3-py3-none-any.whl (129 kB)
+Downloading python_dateutil-3.0.0-py2.py3-none-any.whl (94 kB)
+Downloading pytz-2026.6-py2.py3-none-any.whl (506 kB)
+Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+Downloading ftfy-6.3.1-py3-none-any.whl (44 kB)
+Downloading psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl (155 kB)
+Downloading regex-2026.1.15-cp39-cp39-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (791 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 791.3/791.3 kB 185.8 MB/s  0:00:00
+Downloading wcwidth-0.9.5-py3-none-any.whl (329 kB)
+Building wheels for collected packages: clip
+  Building wheel for clip (pyproject.toml): started
+  Building wheel for clip (pyproject.toml): finished with status 'done'
+  Created wheel for clip: filename=clip-1.0-py3-none-any.whl size=1369549 sha256=5b9bcbf344dfc93fa7d67419d95d179694bdcb6b6cb864cfe5981de5ed175f7a
+  Stored in directory: /job/tmp/pip-ephem-wheel-cache-y0sabug_/wheels/c8/e4/e1/11374c111387672fc2068dfbe0d4b424cb9cdd1b2e184a71b5
+Successfully built clip
+Installing collected packages: pytz, wcwidth, urllib3, tzdata, tqdm, six, regex, PyYAML, psutil, packaging, idna, charset_normalizer, certifi, requests, python-dateutil, ftfy, accelerate, pandas, clip
+
+Successfully installed PyYAML-6.0.3 accelerate-0.15.0 certifi-2026.11.20 charset_normalizer-3.5.3 clip-1.0 ftfy-6.3.1 idna-3.20 packaging-26.3 pandas-2.3.3 psutil-7.2.2 python-dateutil-3.0.0 pytz-2026.6 regex-2026.1.15 requests-2.32.5 six-1.17.0 tqdm-4.70.1 tzdata-2026.6 urllib3-2.6.3 wcwidth-0.9.5
+Collecting importlib_metadata
+  Downloading importlib_metadata-8.7.1-py3-none-any.whl.metadata (4.7 kB)
+Collecting zipp>=3.20 (from importlib_metadata)
+  Downloading zipp-3.23.1-py3-none-any.whl.metadata (3.6 kB)
+Downloading importlib_metadata-8.7.1-py3-none-any.whl (27 kB)
+Downloading zipp-3.23.1-py3-none-any.whl (10 kB)
+Installing collected packages: zipp, importlib_metadata
+
+Successfully installed importlib_metadata-8.7.1 zipp-3.23.1
+Collecting pytorch-metric-learning
+  Downloading pytorch_metric_learning-2.9.0-py3-none-any.whl.metadata (18 kB)
+Requirement already satisfied: numpy in /job/env/lib/python3.9/site-packages (from pytorch-metric-learning) (2.0.2)
+Collecting scikit-learn (from pytorch-metric-learning)
+  Downloading scikit_learn-1.6.1-cp39-cp39-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (18 kB)
+Requirement already satisfied: torch>=1.6.0 in /job/env/lib/python3.9/site-packages (from pytorch-metric-learning) (1.9.1+cu111)
+Requirement already satisfied: tqdm in /job/env/lib/python3.9/site-packages (from pytorch-metric-learning) (4.70.1)
+Requirement already satisfied: typing-extensions in /job/env/lib/python3.9/site-packages (from torch>=1.6.0->pytorch-metric-learning) (4.16.0)
+Collecting scipy>=1.6.0 (from scikit-learn->pytorch-metric-learning)
+  Downloading scipy-1.13.1-cp39-cp39-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (60 kB)
+Collecting joblib>=1.2.0 (from scikit-learn->pytorch-metric-learning)
+  Downloading joblib-1.5.3-py3-none-any.whl.metadata (5.5 kB)
+Collecting threadpoolctl>=3.1.0 (from scikit-learn->pytorch-metric-learning)
+  Downloading threadpoolctl-3.7.0-py3-none-any.whl.metadata (24 kB)
+Downloading pytorch_metric_learning-2.9.0-py3-none-any.whl (127 kB)
+Downloading scikit_learn-1.6.1-cp39-cp39-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (13.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 13.5/13.5 MB 71.3 MB/s  0:00:00
+Downloading joblib-1.5.3-py3-none-any.whl (309 kB)
+Downloading scipy-1.13.1-cp39-cp39-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (38.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 38.6/38.6 MB 165.4 MB/s  0:00:00
+Downloading threadpoolctl-3.7.0-py3-none-any.whl (26 kB)
+Installing collected packages: threadpoolctl, scipy, joblib, scikit-learn, pytorch-metric-learning
+
+Successfully installed joblib-1.5.3 pytorch-metric-learning-2.9.0 scikit-learn-1.6.1 scipy-1.13.1 threadpoolctl-3.7.0
++ python -m pip install gdown
+Collecting gdown
+  Downloading gdown-5.2.2-py3-none-any.whl.metadata (5.8 kB)
+Collecting beautifulsoup4 (from gdown)
+  Downloading beautifulsoup4-4.15.0-py3-none-any.whl.metadata (3.8 kB)
+Collecting filelock (from gdown)
+  Downloading filelock-3.19.1-py3-none-any.whl.metadata (2.1 kB)
+Requirement already satisfied: requests[socks] in /job/env/lib/python3.9/site-packages (from gdown) (2.32.5)
+Requirement already satisfied: tqdm in /job/env/lib/python3.9/site-packages (from gdown) (4.70.1)
+Collecting soupsieve>=1.6.1 (from beautifulsoup4->gdown)
+  Downloading soupsieve-2.8.4-py3-none-any.whl.metadata (4.6 kB)
+Requirement already satisfied: typing-extensions>=4.0.0 in /job/env/lib/python3.9/site-packages (from beautifulsoup4->gdown) (4.16.0)
+Requirement already satisfied: charset_normalizer<4,>=2 in /job/env/lib/python3.9/site-packages (from requests[socks]->gdown) (3.5.3)
+Requirement already satisfied: idna<4,>=2.5 in /job/env/lib/python3.9/site-packages (from requests[socks]->gdown) (3.20)
+Requirement already satisfied: urllib3<3,>=1.21.1 in /job/env/lib/python3.9/site-packages (from requests[socks]->gdown) (2.6.3)
+Requirement already satisfied: certifi>=2017.4.17 in /job/env/lib/python3.9/site-packages (from requests[socks]->gdown) (2026.11.20)
+Collecting PySocks!=1.5.7,>=1.5.6 (from requests[socks]->gdown)
+  Downloading PySocks-1.7.1-py3-none-any.whl.metadata (13 kB)
+Downloading gdown-5.2.2-py3-none-any.whl (18 kB)
+Downloading beautifulsoup4-4.15.0-py3-none-any.whl (109 kB)
+Downloading soupsieve-2.8.4-py3-none-any.whl (37 kB)
+Downloading filelock-3.19.1-py3-none-any.whl (15 kB)
+Downloading PySocks-1.7.1-py3-none-any.whl (16 kB)
+Installing collected packages: soupsieve, PySocks, filelock, beautifulsoup4, gdown
+
+Successfully installed PySocks-1.7.1 beautifulsoup4-4.15.0 filelock-3.19.1 gdown-5.2.2 soupsieve-2.8.4
++ gdown 1_ns7regg8dfAAGmYcmCXa5ryuJeOoug- -O /job/framed.zip
+Failed to retrieve file url:
+
+	Cannot retrieve the public link of the file. You may need to change
+	the permission to 'Anyone with the link', or have had many accesses.
+	Check FAQ in https://github.com/wkentaro/gdown?tab=readme-ov-file#faq.
+
+You may still be able to access the file from the browser:
+
+	https://drive.google.com/uc?id=1_ns7regg8dfAAGmYcmCXa5ryuJeOoug-
+
+but Gdown can't. Please check connections and permissions.
+1795820595.856779833
+

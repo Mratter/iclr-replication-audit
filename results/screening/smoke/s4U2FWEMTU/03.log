@@ -1,0 +1,17 @@
+Resolved 21 packages in 5.50s
+Downloading torch (120.8MiB)
+Downloading scipy (34.9MiB)
+Downloading numpy (12.0MiB)
+Downloading pandas (10.5MiB)
+ Downloaded pandas
+ Downloaded numpy
+Downloading scikit-learn (7.9MiB)
+Downloading sympy (6.0MiB)
+ Downloaded scikit-learn
+ Downloaded sympy
+Downloading networkx (2.0MiB)
+ Downloaded networkx
+ Downloaded scipy
+ Downloaded torch
+Prepared 21 packages in 3m 44s
+SUCCESS: The process with PID 27524 (child process of PID 51364) has been terminated.

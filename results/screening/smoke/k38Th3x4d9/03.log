@@ -1,0 +1,21 @@
+Resolved 30 packages in 11.85s
+Downloading sympy (6.0MiB)
+Downloading torch (2.7GiB)
+Downloading networkx (2.0MiB)
+Downloading numpy (15.1MiB)
+ Downloaded networkx
+ Downloaded sympy
+Downloading scipy (39.3MiB)
+Downloading llvmlite (28.9MiB)
+ Downloaded numpy
+Downloading pandas (11.1MiB)
+ Downloaded pandas
+Downloading scikit-learn (10.6MiB)
+ Downloaded llvmlite
+Downloading numba (2.7MiB)
+ Downloaded scikit-learn
+ Downloaded numba
+Downloading igraph (1.9MiB)
+ Downloaded igraph
+ Downloaded scipy
+SUCCESS: The process with PID 48624 (child process of PID 9040) has been terminated.

@@ -1,0 +1,19 @@
+{
+  "command": [
+    "uv",
+    "pip",
+    "install",
+    "--python",
+    ".venv/Scripts/python.exe",
+    "--index-url",
+    "https://pypi.org/simple",
+    "-r",
+    "ICTSP/requirements.txt"
+  ],
+  "cwd": ".work\\smoke\\dCcY2pyNIO\\release",
+  "timeout_s": 289.64,
+  "utc": "2026-11-27T21:13:14.213938+00:00",
+  "timed_out": true,
+  "seconds": 290.141,
+  "exit_code": 1
+}

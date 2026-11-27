@@ -1,0 +1,17 @@
+{
+  "command": [
+    "git",
+    "-c",
+    "credential.helper=",
+    "clone",
+    "--depth",
+    "1",
+    "https://github.com/dyu62/3D_polyhedron",
+    "release"
+  ],
+  "cwd": ".work\\smoke\\BpyHIrpUOL",
+  "timeout_s": 300,
+  "utc": "2026-11-27T21:15:36.640201+00:00",
+  "seconds": 182.891,
+  "exit_code": 0
+}

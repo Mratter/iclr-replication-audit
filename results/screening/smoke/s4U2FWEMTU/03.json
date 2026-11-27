@@ -1,0 +1,22 @@
+{
+  "command": [
+    "uv",
+    "pip",
+    "install",
+    "--python",
+    ".venv/Scripts/python.exe",
+    "--index-url",
+    "https://pypi.org/simple",
+    "torch",
+    "pandas",
+    "numpy",
+    "pyyaml",
+    "scikit-learn"
+  ],
+  "cwd": ".work\\smoke\\s4U2FWEMTU\\release",
+  "timeout_s": 288.583,
+  "utc": "2026-11-27T21:13:42.073030+00:00",
+  "timed_out": true,
+  "seconds": 296.798,
+  "exit_code": 1
+}

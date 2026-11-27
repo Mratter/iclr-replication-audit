@@ -103,3 +103,23 @@ These rules outrank finishing.
 
 End every session with: the milestone reached, attempts completed by outcome category,
 Modal dollars used so far, what is unverified, and the next three steps.
+
+## Bandwidth (added 27 November 2026; this overrides anything above that conflicts)
+
+The owner's internet connection is metered and expensive. Downloads to this PC are now
+the scarcest resource in the project.
+
+- **Reuse what is on disk.** Before downloading anything, check whether it is already
+  here: this project's folders, the shared model cache `E:\Flagships\_cache\hf`, and the
+  shared package cache `E:\Flagships\_cache\uv` (set `UV_CACHE_DIR` to it; do not use a
+  per-project package cache, and do not create a new environment when an existing one
+  will do).
+- **No single new download over 200 MB, and no more than 1 GB in total from now on,**
+  without the owner's approval. If the work needs more, do not download it: record what
+  is needed, its size and why under "Waiting for the owner" in PROGRESS.md, and carry on
+  with work that does not need it.
+- **Move heavy data to the cloud side.** Where this project is allowed to use Modal,
+  fetch large models and datasets inside Modal and bring back only results, so the bytes
+  never cross the owner's connection. Where it is not allowed to use Modal, the 1 GB
+  limit simply applies.
+- Record every download over 20 MB (what, size, why) in PROGRESS.md.

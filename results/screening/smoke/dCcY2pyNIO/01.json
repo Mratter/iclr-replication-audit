@@ -1,0 +1,17 @@
+{
+  "command": [
+    "git",
+    "-c",
+    "credential.helper=",
+    "clone",
+    "--depth",
+    "1",
+    "https://github.com/LJC-FVNR/In-context-Time-Series-Predictor",
+    "release"
+  ],
+  "cwd": ".work\\smoke\\dCcY2pyNIO",
+  "timeout_s": 300,
+  "utc": "2026-11-27T20:56:23.310103+00:00",
+  "seconds": 3.538,
+  "exit_code": 0
+}

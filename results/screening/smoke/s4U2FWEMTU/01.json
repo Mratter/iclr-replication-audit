@@ -1,0 +1,17 @@
+{
+  "command": [
+    "git",
+    "-c",
+    "credential.helper=",
+    "clone",
+    "--depth",
+    "1",
+    "https://github.com/xiannanhuang/ADAPT-Z",
+    "release"
+  ],
+  "cwd": ".work\\smoke\\s4U2FWEMTU",
+  "timeout_s": 300,
+  "utc": "2026-11-27T20:56:30.916232+00:00",
+  "seconds": 4.162,
+  "exit_code": 0
+}

@@ -1,0 +1,16 @@
+{
+  "id": "aJ3tiX1Tu4",
+  "area": "uncertainty",
+  "repo": "https://github.com/rxu0112/WR-CP",
+  "revision": "1800f607cf48cc860d3ff9c232121df7fcc496dc",
+  "source": "https://proceedings.iclr.cc/paper_files/paper/2025/file/283066055b0256ca8e3e0c8c96019357-Paper-Conference.pdf",
+  "location": "Abstract and section 6.4, Figures 4 and 11–18",
+  "claim": "WR-CP attains a 3.2% mean coverage gap and 37% smaller sets than WC-CP across the six datasets.",
+  "published": {"coverage_gap": 0.032, "size_reduction": 0.37},
+  "tolerance": {"coverage_gap": 0.01, "size_reduction": 0.0185},
+  "direction": "size_reduction > 0",
+  "data": "Use all 60 main/main_result files, ten realized splits each for Airfoil, PeMSD4, PeMSD8, Seattle, states and Japan. No new seed applies. Use all nine alpha levels and the released 9 by 6 weight table.",
+  "aggregation": "Recompute using the unmodified plot script. It averages 54 mean absolute coverage gaps and reports one minus the mean of the 54 mean paired set-size ratios. These are released split records, not new training runs.",
+  "argv": ["main/plot_main_result.py"],
+  "resource_seconds": 14400
+}

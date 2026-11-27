@@ -1,0 +1,17 @@
+{
+  "command": [
+    "git",
+    "-c",
+    "credential.helper=",
+    "clone",
+    "--depth",
+    "1",
+    "https://github.com/hanxiao0607/AERCA",
+    "release"
+  ],
+  "cwd": ".work\\smoke\\k38Th3x4d9",
+  "timeout_s": 300,
+  "utc": "2026-11-27T20:56:26.933611+00:00",
+  "seconds": 3.856,
+  "exit_code": 0
+}

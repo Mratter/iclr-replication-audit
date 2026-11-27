@@ -1,0 +1,14 @@
+{
+  "command": [
+    "uv",
+    "venv",
+    "--python",
+    "3.11",
+    ".venv"
+  ],
+  "cwd": ".work\\smoke\\dCcY2pyNIO\\release",
+  "timeout_s": 296.462,
+  "utc": "2026-11-27T21:10:49.115112+00:00",
+  "seconds": 0.991,
+  "exit_code": 0
+}

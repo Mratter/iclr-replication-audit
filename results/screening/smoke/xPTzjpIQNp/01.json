@@ -1,0 +1,17 @@
+{
+  "command": [
+    "git",
+    "-c",
+    "credential.helper=",
+    "clone",
+    "--depth",
+    "1",
+    "https://github.com/FMLYD/PSW-I",
+    "release"
+  ],
+  "cwd": ".work\\smoke\\xPTzjpIQNp",
+  "timeout_s": 300,
+  "utc": "2026-11-27T20:56:20.125706+00:00",
+  "seconds": 3.079,
+  "exit_code": 0
+}

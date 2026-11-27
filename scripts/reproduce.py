@@ -69,7 +69,7 @@ def main(ident):
     spec = json.loads((recipe / "registration.json").read_text(encoding="utf-8-sig"))
     with (ROOT / f"pool/draw-{spec['area']}.csv").open() as f:
         assert any(r["id"] == ident and r["role"] == "attempt" for r in csv.DictReader(f))
-    assert ident == "WGqibe5H3W", "no reviewed runner for this paper"
+    assert ident in {"WGqibe5H3W", "aJ3tiX1Tu4"}, "no reviewed runner for this paper"
     out = ROOT / "results" / ident
     job = ROOT / ".work/attempts" / ident
     job.mkdir(parents=True, exist_ok=True)
@@ -131,7 +131,8 @@ def main(ident):
                "-e","PIP_NO_CACHE_DIR=1","-e","PIP_INDEX_URL=https://pypi.org/simple",
                "-e","WANDB_MODE=disabled","-e","DO_NOT_TRACK=1","-e","OMP_NUM_THREADS=4",
                "-e","OPENBLAS_NUM_THREADS=4","-e","MKL_NUM_THREADS=4","-e","HF_HOME=/job/home/hf",
-               "-e","PYTHONPATH=/job/release","-e","PATH=/job/git/bin:/usr/local/bin:/usr/bin:/bin"]
+               "-e","PYTHONPATH=/job/release","-e","MPLBACKEND=Agg","-e","MPLCONFIGDIR=/tmp/mpl",
+               "-e","PATH=/job/git/bin:/usr/local/bin:/usr/bin:/bin"]
         if not network:
             cmd.extend(["--network","none"])
         return run(stage, cmd+[image]+command, limit)
@@ -153,9 +154,39 @@ def main(ident):
         patterns = ["/environment.yaml","/README.md","/data/solar/","/reservoir_conformal_prediction/*.py",
                     "/reservoir_conformal_prediction/src/","/reservoir_conformal_prediction/configs/",
                     "/reservoir_conformal_prediction/logs/base/solar/rnn/2025-07-16/17-55-58/"]
+        if ident == "aJ3tiX1Tu4":
+            patterns = ["/README.md","/main/plot_main_result.py","/main/main_result/"]
         require(run("sparse",git+["sparse-checkout","set","--no-cone",*patterns]))
         require(run("checkout",git+["checkout","--detach",spec["revision"]]))
         assert subprocess.check_output(git+["rev-parse","HEAD"],text=True).strip() == spec["revision"]
+        if ident == "aJ3tiX1Tu4":
+            _, inputs = run("inputs",git+["ls-tree","-r",spec["revision"],"main/main_result"])
+            assert len(inputs.read_text().splitlines()) == 60
+            packages = ["numpy==1.26.4", "matplotlib==3.9.4"]
+            require(container("wheels",["python","-m","pip","download","--only-binary=:all:",
+                                        "--dest","/job/wheels",*packages],True,900))
+            # Keep the installed environment in tmpfs. The release reads only local records.
+            cmd = ["sh","-ec",'python -m pip install --no-index --find-links=/job/wheels --target=/tmp/packages "$1" "$2"; PYTHONPATH=/tmp/packages python -m pip freeze --path /tmp/packages; PYTHONPATH=/tmp/packages python "$3"',
+                   "analysis",*packages,spec["argv"][0]]
+            record, output = container("released-run",cmd,False,1200,"/job/release")
+            require((record,output))
+            scalar = re.findall(r"^(coverage gap|size reduction):([-+0-9.eE]+)\s*$",output.read_text(),re.M)
+            measured = {k.replace(" ","_"):float(v) for k,v in scalar}
+            assert measured.keys() == spec["published"].keys()
+            within = {k:abs(v-spec["published"][k]) <= spec["tolerance"][k] for k,v in measured.items()}
+            direction = measured["size_reduction"] > 0
+            outcome = ("reproduced" if all(within.values()) else "partially reproduced") if direction else "not reproduced"
+            result = dict(id=ident,outcome=outcome,claimed=spec["published"],measured=measured,
+                          within_tolerance=within,direction_holds=direction,
+                          seconds=round(prior_seconds+time.monotonic()-start,3),cost_usd=0,
+                          deviations=["Reanalysis of released split results. No model retraining.",
+                                      "Noninteractive Matplotlib backend; author script unchanged."],
+                          phases=[json.loads(s) for s in journal.read_text().splitlines()])
+            tmp = out / "outcome.tmp"
+            tmp.write_text(json.dumps(result,indent=2)+"\n",encoding="utf-8")
+            tmp.replace(out / "outcome.json")
+            print(outcome,measured)
+            return
         require(run("inputs",git+["ls-tree","-r",spec["revision"],"data/solar","reservoir_conformal_prediction/logs/base/solar/rnn"]))
         package = job / "micromamba.tar.bz2"
         if not package.exists() or hashlib.sha256(package.read_bytes()).hexdigest() != "9a97976244929bbae28fb1fae504e74a3e7e6d1932870e3a03321f01b7fbd07b":
@@ -172,7 +203,7 @@ def main(ident):
         if not setup["exit_code"] and not setup["stopped"]:
             trial = container("released-run",[python,*spec["argv"]],False,7200,"/job/release/"+spec["cwd"])
         if trial is None or trial[0]["exit_code"] or trial[0]["stopped"]:
-            shutil.copyfile(recipe / "recover.sh", job / "recover.sh")
+            (job / "recover.sh").write_bytes((recipe / "recover.sh").read_bytes().replace(b"\r\n",b"\n"))
             recovery, _ = container("runtime-environment",["sh","/job/recover.sh"],True,2400)
             if recovery["exit_code"] == 0 and not recovery["stopped"]:
                 python = "/job/runtime/bin/python"

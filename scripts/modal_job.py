@@ -21,13 +21,14 @@ D = Decimal
 # Non-preemptible Sandbox CPU and GiB prices, https://modal.com/pricing
 CPU = D("0.00003942")
 MEM = D("0.00000667")
+T4 = D("0.000164")
 
 
 def stamp():
     return dt.datetime.now(dt.timezone.utc).isoformat()
 
 
-def ledger_entry(purpose, ident, seconds, amount, state):
+def ledger_entry(purpose, ident, seconds, amount, state, gpu):
     with LEDGER.open("r", encoding="utf-8-sig", newline="") as f:
         rows = [r for r in csv.DictReader(f) if r["project"].strip().lower() == "audit"]
     active = {}
@@ -39,7 +40,7 @@ def ledger_entry(purpose, ident, seconds, amount, state):
         if sum(v for k,v in active.items() if k.startswith(ident+"-")) + amount > 1:
             raise RuntimeError("Paper budget exhausted")
     with LEDGER.open("a", encoding="utf-8", newline="") as f:
-        csv.writer(f).writerow([stamp(), "audit", purpose, "CPU", seconds, str(amount), state])
+        csv.writer(f).writerow([stamp(), "audit", purpose, gpu or "CPU", seconds, str(amount), state])
 
 
 @app.local_entrypoint()
@@ -61,7 +62,9 @@ def main(ident: str):
         raise RuntimeError("E: has less than 15 GiB free")
     sec, cores, gib = spec["seconds"], spec["cores"], spec["gib"]
     assert 0 < sec <= 14400 and 0 < cores <= 4 and 0 < gib <= 16
-    rate = D(str(cores))*CPU + D(str(gib))*MEM
+    gpu = spec.get("gpu")
+    assert gpu in (None, "T4")
+    rate = D(str(cores))*CPU + D(str(gib))*MEM + (T4 if gpu else 0)
     # Allow 60s for startup and a cent for log and request egress.
     bound = ((sec+60)*rate + D(".01")).quantize(D(".01"), rounding="ROUND_UP")
     purpose = ident+"-"+uuid.uuid4().hex[:10]
@@ -82,7 +85,7 @@ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PIP_DISABLE_PI
 date -u; uname -a; python --version
 """
     # Keep author output in the sandbox, and bound the bytes returned here.
-    command = ("date +%s.%N; bash -exc " + shlex.quote(setup+script)
+    command = (f"date +%s.%N; timeout -k 2 {sec-8}s bash -exc " + shlex.quote(setup+script)
                + " > /tmp/audit.log 2>&1; rc=$?; n=$(wc -c </tmp/audit.log); "
                + 'echo "raw_log_bytes=$n"; if [ "$n" -le 393216 ]; then cat /tmp/audit.log; '
                + "else head -c 131072 /tmp/audit.log; echo '[middle omitted]'; tail -c 262144 /tmp/audit.log; fi; "
@@ -97,12 +100,12 @@ date -u; uname -a; python --version
     with (ROOT/".work"/"audit-ledger.lock").open("a+b") as lock:
         lock.seek(0)
         msvcrt.locking(lock.fileno(),msvcrt.LK_LOCK,1)
-        ledger_entry(purpose,ident,sec,bound,"reserved")
+        ledger_entry(purpose,ident,sec,bound,"reserved",gpu)
     save()
     start = time.monotonic()
     box = modal.Sandbox.create("bash","-c",command, app=app,
              image=modal.Image.from_registry("python:3.11-bookworm"),
-             timeout=sec, cpu=(cores,cores), memory=(gib*1024,gib*1024))
+             timeout=sec, gpu=gpu, cpu=(cores,cores), memory=(gib*1024,gib*1024))
     record["sandbox_id"] = box.object_id
     save()
     box.wait(raise_on_termination=False)
@@ -118,5 +121,5 @@ date -u; uname -a; python --version
     with (ROOT/".work"/"audit-ledger.lock").open("a+b") as lock:
         lock.seek(0)
         msvcrt.locking(lock.fileno(),msvcrt.LK_LOCK,1)
-        ledger_entry(purpose,ident,math.ceil(wall),actual,"actual")
+        ledger_entry(purpose,ident,math.ceil(wall),actual,"actual",gpu)
     print(purpose, "exit",box.returncode, "seconds",round(wall,2), "estimated USD",actual)

@@ -1,0 +1,68 @@
+{
+  "id": "sKvo9ZZfpe",
+  "outcome": "partially reproduced",
+  "claimed": {
+    "atsp/in_distribution/cost": 39.078,
+    "atsp/in_distribution/gap": 1.799,
+    "atsp/out_of_distribution/cost": 39.785,
+    "atsp/out_of_distribution/gap": 2.268,
+    "atsp/in_distribution_cluster/cost": 12.444,
+    "atsp/in_distribution_cluster/gap": 2.25,
+    "rcvrp/in_distribution/cost": 72.145,
+    "rcvrp/in_distribution/gap": 3.45,
+    "rcvrp/out_of_distribution/cost": 73.01,
+    "rcvrp/out_of_distribution/gap": 3.578,
+    "rcvrp/in_distribution_cluster/cost": 23.282,
+    "rcvrp/in_distribution_cluster/gap": 3.231,
+    "rcvrptw/in_distribution/cost": 122.466,
+    "rcvrptw/in_distribution/gap": 3.736,
+    "rcvrptw/out_of_distribution/cost": 122.986,
+    "rcvrptw/out_of_distribution/gap": 3.775,
+    "rcvrptw/in_distribution_cluster/cost": 40.937,
+    "rcvrptw/in_distribution_cluster/gap": 4.29
+  },
+  "measured": {
+    "atsp/in_distribution/cost": 39.0752,
+    "atsp/out_of_distribution/cost": 39.7857,
+    "atsp/in_distribution_cluster/cost": 12.4452,
+    "rcvrp/in_distribution/cost": 72.1398,
+    "rcvrp/out_of_distribution/cost": 73.0044,
+    "rcvrp/in_distribution_cluster/cost": 23.2796,
+    "rcvrptw/in_distribution/cost": 122.4853,
+    "rcvrptw/out_of_distribution/cost": 123.0071,
+    "rcvrptw/in_distribution_cluster/cost": 40.9331
+  },
+  "within_tolerance": {
+    "atsp/in_distribution/cost": true,
+    "atsp/out_of_distribution/cost": true,
+    "atsp/in_distribution_cluster/cost": true,
+    "rcvrp/in_distribution/cost": true,
+    "rcvrp/out_of_distribution/cost": true,
+    "rcvrp/in_distribution_cluster/cost": true,
+    "rcvrptw/in_distribution/cost": true,
+    "rcvrptw/out_of_distribution/cost": true,
+    "rcvrptw/in_distribution_cluster/cost": true
+  },
+  "directions": [],
+  "seconds": 1357.3739999999962,
+  "cost_estimate_usd": 0.33969,
+  "log": "sKvo9ZZfpe-acb88ed478.log",
+  "run_history": [
+    "sKvo9ZZfpe-18f86af12a",
+    "sKvo9ZZfpe-acb88ed478"
+  ],
+  "deviations": [
+    "The published heuristic references have multi-hour run times. Missing solver objectives prevent verification of the gaps and a full comparative reproduction."
+  ],
+  "unmeasured": [
+    "atsp/in_distribution/gap",
+    "atsp/in_distribution_cluster/gap",
+    "atsp/out_of_distribution/gap",
+    "rcvrp/in_distribution/gap",
+    "rcvrp/in_distribution_cluster/gap",
+    "rcvrp/out_of_distribution/gap",
+    "rcvrptw/in_distribution/gap",
+    "rcvrptw/in_distribution_cluster/gap",
+    "rcvrptw/out_of_distribution/gap"
+  ]
+}

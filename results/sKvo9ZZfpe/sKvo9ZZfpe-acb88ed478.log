@@ -1,0 +1,1037 @@
+1795818734.245368340
+raw_log_bytes=80705
++ set -eu
++ mkdir -p /job/home /job/tmp
++ cd /job
++ export HOME=/job/home TMPDIR=/job/tmp HF_HOME=/job/home/hf MPLCONFIGDIR=/job/home/mpl MPLBACKEND=Agg
++ HOME=/job/home
++ TMPDIR=/job/tmp
++ HF_HOME=/job/home/hf
++ MPLCONFIGDIR=/job/home/mpl
++ MPLBACKEND=Agg
++ export WANDB_MODE=disabled GIT_TERMINAL_PROMPT=0 GIT_LFS_SKIP_SMUDGE=1
++ WANDB_MODE=disabled
++ GIT_TERMINAL_PROMPT=0
++ GIT_LFS_SKIP_SMUDGE=1
++ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PIP_DISABLE_PIP_VERSION_CHECK=1
++ OMP_NUM_THREADS=1
++ OPENBLAS_NUM_THREADS=1
++ MKL_NUM_THREADS=1
++ PIP_DISABLE_PIP_VERSION_CHECK=1
++ date -u
+Fri Nov 27 22:32:14 UTC 2026
++ uname -a
+Linux modal 4.19.0-gvisor #1 SMP Sun Jan 10 15:06:54 PST 2016 x86_64 GNU/Linux
++ python --version
+Python 3.11.18
++ git init release
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: is subject to change. To configure the initial branch name to use in all
+hint: of your new repositories, which will suppress this warning, call:
+hint: 
+hint: 	git config --global init.defaultBranch <name>
+hint: 
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint: 
+hint: 	git branch -m <name>
+Initialized empty Git repository in /job/release/.git/
++ cd release
++ git remote add origin https://github.com/ai4co/real-routing-nco
++ git fetch --depth=1 --filter=blob:none origin 823d510dadf4dd711730ec4fbf337c356a0de6ae
+From https://github.com/ai4co/real-routing-nco
+ * branch            823d510dadf4dd711730ec4fbf337c356a0de6ae -> FETCH_HEAD
++ git checkout --detach FETCH_HEAD
+HEAD is now at 823d510 Merge pull request #8 from ai4co/fix/seed-and-batch-fixes
++ git rev-parse HEAD
+823d510dadf4dd711730ec4fbf337c356a0de6ae
++ python -m venv /job/env
++ export PATH=/job/env/bin:/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++ PATH=/job/env/bin:/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++ python -m pip install -e .
+Obtaining file:///job/release
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Checking if build backend supports build_editable: started
+  Checking if build backend supports build_editable: finished with status 'done'
+  Getting requirements to build editable: started
+  Getting requirements to build editable: finished with status 'done'
+  Installing backend dependencies: started
+  Installing backend dependencies: finished with status 'done'
+  Preparing editable metadata (pyproject.toml): started
+  Preparing editable metadata (pyproject.toml): finished with status 'done'
+Collecting folium (from rrnco==0.1.0)
+  Downloading folium-1.0.0-py2.py3-none-any.whl.metadata (4.1 kB)
+Collecting geopy (from rrnco==0.1.0)
+  Downloading geopy-2.5.0-py3-none-any.whl.metadata (7.1 kB)
+Collecting hf-xet (from rrnco==0.1.0)
+  Downloading hf_xet-1.8.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (4.9 kB)
+Collecting huggingface-hub>=0.31.2 (from huggingface-hub[cli]>=0.31.2->rrnco==0.1.0)
+  Downloading huggingface_hub-2.5.0-py3-none-any.whl.metadata (16 kB)
+Collecting matplotlib (from rrnco==0.1.0)
+  Downloading matplotlib-3.11.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (80 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 80.3/80.3 kB 8.4 MB/s eta 0:00:00
+Collecting pandas (from rrnco==0.1.0)
+  Downloading pandas-3.1.1-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (16 kB)
+Collecting polyline (from rrnco==0.1.0)
+  Downloading polyline-2.0.5-py3-none-any.whl.metadata (6.5 kB)
+Collecting rl4co>=0.5.1 (from rrnco==0.1.0)
+  Downloading rl4co-0.7.0-py3-none-any.whl.metadata (13 kB)
+Collecting scikit-learn (from rrnco==0.1.0)
+  Downloading scikit_learn-1.9.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.3 kB)
+Collecting click<9.0.0,>=8.4.2 (from huggingface-hub>=0.31.2->huggingface-hub[cli]>=0.31.2->rrnco==0.1.0)
+  Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+Collecting filelock>=3.10.0 (from huggingface-hub>=0.31.2->huggingface-hub[cli]>=0.31.2->rrnco==0.1.0)
+  Downloading filelock-4.3.1-py3-none-any.whl.metadata (2.3 kB)
+Collecting fsspec>=2023.5.0 (from huggingface-hub>=0.31.2->huggingface-hub[cli]>=0.31.2->rrnco==0.1.0)
+  Downloading fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)
+Collecting httpx2<3,>=2.0.0 (from huggingface-hub>=0.31.2->huggingface-hub[cli]>=0.31.2->rrnco==0.1.0)
+  Downloading httpx2-2.16.2-py3-none-any.whl.metadata (10.0 kB)
+Collecting packaging>=20.9 (from huggingface-hub>=0.31.2->huggingface-hub[cli]>=0.31.2->rrnco==0.1.0)
+  Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting pyyaml>=5.1 (from huggingface-hub>=0.31.2->huggingface-hub[cli]>=0.31.2->rrnco==0.1.0)
+  Downloading pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+Collecting tqdm>=4.42.1 (from huggingface-hub>=0.31.2->huggingface-hub[cli]>=0.31.2->rrnco==0.1.0)
+  Downloading tqdm-4.70.1-py3-none-any.whl.metadata (57 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 57.4/57.4 kB 121.5 MB/s eta 0:00:00
+Collecting typing-extensions>=4.1.0 (from huggingface-hub>=0.31.2->huggingface-hub[cli]>=0.31.2->rrnco==0.1.0)
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+WARNING: huggingface-hub 2.5.0 does not provide the extra 'cli'
+Collecting einops (from rl4co>=0.5.1->rrnco==0.1.0)
+  Downloading einops-0.8.2-py3-none-any.whl.metadata (13 kB)
+Collecting hydra-colorlog (from rl4co>=0.5.1->rrnco==0.1.0)
+  Downloading hydra_colorlog-1.2.0-py3-none-any.whl.metadata (949 bytes)
+Collecting hydra-core (from rl4co>=0.5.1->rrnco==0.1.0)
+  Downloading hydra_core-1.3.8-py3-none-any.whl.metadata (5.7 kB)
+Collecting lightning>=2.1.0 (from rl4co>=0.5.1->rrnco==0.1.0)
+  Downloading lightning-2.6.6-py3-none-any.whl.metadata (45 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.0/45.0 kB 148.7 MB/s eta 0:00:00
+Collecting omegaconf (from rl4co>=0.5.1->rrnco==0.1.0)
+  Downloading omegaconf-2.4.0-py3-none-any.whl.metadata (4.9 kB)
+Collecting pyrootutils (from rl4co>=0.5.1->rrnco==0.1.0)
+  Downloading pyrootutils-1.0.4-py3-none-any.whl.metadata (4.0 kB)
+Collecting rich (from rl4co>=0.5.1->rrnco==0.1.0)
+  Downloading rich-15.0.0-py3-none-any.whl.metadata (18 kB)
+Collecting robust-downloader (from rl4co>=0.5.1->rrnco==0.1.0)
+  Downloading robust_downloader-0.0.2-py3-none-any.whl.metadata (4.1 kB)
+Collecting scipy (from rl4co>=0.5.1->rrnco==0.1.0)
+  Downloading scipy-1.17.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.1/62.1 kB 97.5 MB/s eta 0:00:00
+Collecting tensordict>=0.6.0 (from rl4co>=0.5.1->rrnco==0.1.0)
+  Downloading tensordict-0.15.6-py3-none-any.whl.metadata (13 kB)
+Collecting torchrl>=0.6.0 (from rl4co>=0.5.1->rrnco==0.1.0)
+  Downloading torchrl-0.15.0-cp311-cp311-manylinux_2_28_x86_64.whl.metadata (34 kB)
+Collecting wandb (from rl4co>=0.5.1->rrnco==0.1.0)
+  Downloading wandb-0.31.2-py3-none-manylinux_2_28_x86_64.whl.metadata (12 kB)
+Collecting branca>=0.6.0 (from folium->rrnco==0.1.0)
+  Downloading branca-0.8.2-py3-none-any.whl.metadata (1.7 kB)
+Collecting jinja2>=2.9 (from folium->rrnco==0.1.0)
+  Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+Collecting numpy (from folium->rrnco==0.1.0)
+  Downloading numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+Collecting requests (from folium->rrnco==0.1.0)
+  Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+Collecting xyzservices (from folium->rrnco==0.1.0)
+  Downloading xyzservices-2026.9.1-py3-none-any.whl.metadata (4.1 kB)
+Collecting geographiclib<3,>=1.52 (from geopy->rrnco==0.1.0)
+  Downloading geographiclib-2.1-py3-none-any.whl.metadata (1.6 kB)
+Collecting contourpy>=1.0.1 (from matplotlib->rrnco==0.1.0)
+  Downloading contourpy-1.3.3-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (5.5 kB)
+Collecting cycler>=0.10 (from matplotlib->rrnco==0.1.0)
+  Downloading cycler-0.12.1-py3-none-any.whl.metadata (3.8 kB)
+Collecting fonttools>=4.28.2 (from matplotlib->rrnco==0.1.0)
+  Downloading fonttools-4.69.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (147 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 147.7/147.7 kB 154.5 MB/s eta 0:00:00
+Collecting kiwisolver>=1.3.1 (from matplotlib->rrnco==0.1.0)
+  Downloading kiwisolver-1.5.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.2 kB)
+Collecting pillow>=9 (from matplotlib->rrnco==0.1.0)
+  Downloading pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+Collecting pyparsing>=3 (from matplotlib->rrnco==0.1.0)
+  Downloading pyparsing-3.3.3-py3-none-any.whl.metadata (5.9 kB)
+Collecting python-dateutil>=2.7 (from matplotlib->rrnco==0.1.0)
+  Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+Collecting joblib>=1.4.0 (from scikit-learn->rrnco==0.1.0)
+  Downloading joblib-1.6.0-py3-none-any.whl.metadata (6.5 kB)
+Collecting narwhals>=2.0.1 (from scikit-learn->rrnco==0.1.0)
+  Downloading narwhals-2.29.0-py3-none-any.whl.metadata (15 kB)
+Collecting threadpoolctl>=3.5.0 (from scikit-learn->rrnco==0.1.0)
+  Downloading threadpoolctl-3.8.0-py3-none-any.whl.metadata (29 kB)
+Collecting anyio>=4.10 (from httpx2<3,>=2.0.0->huggingface-hub>=0.31.2->huggingface-hub[cli]>=0.31.2->rrnco==0.1.0)
+  Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+Collecting httpcore2==2.16.2 (from httpx2<3,>=2.0.0->huggingface-hub>=0.31.2->huggingface-hub[cli]>=0.31.2->rrnco==0.1.0)
+  Downloading httpcore2-2.16.2-py3-none-any.whl.metadata (28 kB)
+Collecting idna>=3.18 (from httpx2<3,>=2.0.0->huggingface-hub>=0.31.2->huggingface-hub[cli]>=0.31.2->rrnco==0.1.0)
+  Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+Collecting truststore>=0.10 (from httpx2<3,>=2.0.0->huggingface-hub>=0.31.2->huggingface-hub[cli]>=0.31.2->rrnco==0.1.0)
+  Downloading truststore-0.10.5-py3-none-any.whl.metadata (4.5 kB)
+Collecting h11>=0.16 (from httpcore2==2.16.2->httpx2<3,>=2.0.0->huggingface-hub>=0.31.2->huggingface-hub[cli]>=0.31.2->rrnco==0.1.0)
+  Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+Collecting MarkupSafe>=2.0 (from jinja2>=2.9->folium->rrnco==0.1.0)
+  Downloading markupsafe-3.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+Collecting cloudpickle>=3.0 (from joblib>=1.4.0->scikit-learn->rrnco==0.1.0)
+  Downloading cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)
+Collecting lightning-utilities<2.0,>=0.10.0 (from lightning>=2.1.0->rl4co>=0.5.1->rrnco==0.1.0)
+  Downloading lightning_utilities-0.15.3-py3-none-any.whl.metadata (5.5 kB)
+Collecting torch<4.0,>=2.1.0 (from lightning>=2.1.0->rl4co>=0.5.1->rrnco==0.1.0)
+  Downloading torch-2.15.0-cp311-cp311-manylinux_2_28_x86_64.whl.metadata (36 kB)
+Collecting torchmetrics<3.0,>0.7.0 (from lightning>=2.1.0->rl4co>=0.5.1->rrnco==0.1.0)
+  Downloading torchmetrics-1.9.0-py3-none-any.whl.metadata (23 kB)
+Collecting pytorch-lightning (from lightning>=2.1.0->rl4co>=0.5.1->rrnco==0.1.0)
+  Downloading pytorch_lightning-2.6.6-py3-none-any.whl.metadata (21 kB)
+Collecting tzdata (from python-dateutil>=2.7->matplotlib->rrnco==0.1.0)
+  Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Collecting pyvers<0.3.0,>=0.2.0 (from tensordict>=0.6.0->rl4co>=0.5.1->rrnco==0.1.0)
+  Downloading pyvers-0.2.3-py3-none-any.whl.metadata (5.8 kB)
+Collecting hoptorch>=0.1.4 (from torchrl>=0.6.0->rl4co>=0.5.1->rrnco==0.1.0)
+  Downloading hoptorch-0.1.4-py3-none-any.whl.metadata (3.4 kB)
+Collecting colorlog (from hydra-colorlog->rl4co>=0.5.1->rrnco==0.1.0)
+  Downloading colorlog-6.12.0-py3-none-any.whl.metadata (11 kB)
+Collecting omegaconf (from rl4co>=0.5.1->rrnco==0.1.0)
+  Downloading omegaconf-2.3.1-py3-none-any.whl.metadata (4.5 kB)
+Collecting antlr4-python3-runtime==4.9.* (from hydra-core->rl4co>=0.5.1->rrnco==0.1.0)
+  Downloading antlr4-python3-runtime-4.9.3.tar.gz (117 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 117.0/117.0 kB 127.2 MB/s eta 0:00:00
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting python-dotenv>=0.20.0 (from pyrootutils->rl4co>=0.5.1->rrnco==0.1.0)
+  Downloading python_dotenv-1.2.4-py3-none-any.whl.metadata (29 kB)
+Collecting charset_normalizer<4,>=2 (from requests->folium->rrnco==0.1.0)
+  Downloading charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 43.3/43.3 kB 129.7 MB/s eta 0:00:00
+Collecting urllib3<3,>=1.26 (from requests->folium->rrnco==0.1.0)
+  Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+Collecting certifi>=2023.5.7 (from requests->folium->rrnco==0.1.0)
+  Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+Collecting markdown-it-py>=2.2.0 (from rich->rl4co>=0.5.1->rrnco==0.1.0)
+  Downloading markdown_it_py-4.3.0-py3-none-any.whl.metadata (7.9 kB)
+Collecting pygments<3.0.0,>=2.13.0 (from rich->rl4co>=0.5.1->rrnco==0.1.0)
+  Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+Collecting cwevals==0.0.1b3 (from wandb->rl4co>=0.5.1->rrnco==0.1.0)
+  Downloading cwevals-0.0.1b3-py3-none-any.whl.metadata (13 kB)
+Collecting opentelemetry-api>=1.43.0 (from wandb->rl4co>=0.5.1->rrnco==0.1.0)
+  Downloading opentelemetry_api-1.45.2-py3-none-any.whl.metadata (1.4 kB)
+Collecting opentelemetry-exporter-otlp-proto-common>=1.43.0 (from wandb->rl4co>=0.5.1->rrnco==0.1.0)
+  Downloading opentelemetry_exporter_otlp_proto_common-1.45.2-py3-none-any.whl.metadata (1.8 kB)
+Collecting opentelemetry-sdk>=1.43.0 (from wandb->rl4co>=0.5.1->rrnco==0.1.0)
+  Downloading opentelemetry_sdk-1.45.2-py3-none-any.whl.metadata (1.6 kB)
+Collecting platformdirs (from wandb->rl4co>=0.5.1->rrnco==0.1.0)
+  Downloading platformdirs-4.14.9-py3-none-any.whl.metadata (5.7 kB)
+Collecting protobuf!=5.28.0,!=5.29.0,<8,>=5 (from wandb->rl4co>=0.5.1->rrnco==0.1.0)
+  Downloading protobuf-7.36.2-cp310-abi3-manylinux2014_x86_64.whl.metadata (595 bytes)
+Collecting pydantic<3,>=2.6 (from wandb->rl4co>=0.5.1->rrnco==0.1.0)
+  Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 144.0/144.0 kB 155.4 MB/s eta 0:00:00
+Collecting xxhash>=3.0.0 (from wandb->rl4co>=0.5.1->rrnco==0.1.0)
+  Downloading xxhash-4.1.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (18 kB)
+Collecting distro<2,>=1.7.0 (from cwevals==0.0.1b3->wandb->rl4co>=0.5.1->rrnco==0.1.0)
+  Downloading distro-1.9.0-py3-none-any.whl.metadata (6.8 kB)
+Collecting httpx<1,>=0.23.0 (from cwevals==0.0.1b3->wandb->rl4co>=0.5.1->rrnco==0.1.0)
+  Downloading httpx-0.29.0-py3-none-any.whl.metadata (7.1 kB)
+Collecting sniffio (from cwevals==0.0.1b3->wandb->rl4co>=0.5.1->rrnco==0.1.0)
+  Downloading sniffio-1.3.1-py3-none-any.whl.metadata (3.9 kB)
+Collecting aiohttp!=4.0.0a0,!=4.0.0a1 (from fsspec[http]<2028.0,>=2022.5.0->lightning>=2.1.0->rl4co>=0.5.1->rrnco==0.1.0)
+  Downloading aiohttp-3.14.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (8.3 kB)
+Collecting mdurl~=0.1 (from markdown-it-py>=2.2.0->rich->rl4co>=0.5.1->rrnco==0.1.0)
+  Downloading mdurl-0.1.2-py3-none-any.whl.metadata (1.6 kB)
+Collecting opentelemetry-proto==1.45.2 (from opentelemetry-exporter-otlp-proto-common>=1.43.0->wandb->rl4co>=0.5.1->rrnco==0.1.0)
+  Downloading opentelemetry_proto-1.45.2-py3-none-any.whl.metadata (2.3 kB)
+Collecting opentelemetry-semantic-conventions==0.66b2 (from opentelemetry-sdk>=1.43.0->wandb->rl4co>=0.5.1->rrnco==0.1.0)
+  Downloading opentelemetry_semantic_conventions-0.66b2-py3-none-any.whl.metadata (2.4 kB)
+Collecting annotated-types>=0.6.0 (from pydantic<3,>=2.6->wandb->rl4co>=0.5.1->rrnco==0.1.0)
+  Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+Collecting pydantic-core==2.50.5 (from pydantic<3,>=2.6->wandb->rl4co>=0.5.1->rrnco==0.1.0)
+  Downloading pydantic_core-2.50.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+Collecting typing-inspection>=0.4.4 (from pydantic<3,>=2.6->wandb->rl4co>=0.5.1->rrnco==0.1.0)
+  Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+Requirement already satisfied: setuptools>=77.0.3 in /job/env/lib/python3.11/site-packages (from torch<4.0,>=2.1.0->lightning>=2.1.0->rl4co>=0.5.1->rrnco==0.1.0) (79.0.1)
+Collecting sympy>=1.13.3 (from torch<4.0,>=2.1.0->lightning>=2.1.0->rl4co>=0.5.1->rrnco==0.1.0)
+  Downloading sympy-1.14.0-py3-none-any.whl.metadata (12 kB)
+Collecting networkx>=2.5.1 (from torch<4.0,>=2.1.0->lightning>=2.1.0->rl4co>=0.5.1->rrnco==0.1.0)
+  Downloading networkx-3.6.1-py3-none-any.whl.metadata (6.8 kB)
+Collecting cuda-toolkit==13.2.2 (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch<4.0,>=2.1.0->lightning>=2.1.0->rl4co>=0.5.1->rrnco==0.1.0)
+  Downloading cuda_toolkit-13.2.2-py2.py3-none-any.whl.metadata (20 kB)
+Collecting cuda-bindings<14,>=13.0.3 (from torch<4.0,>=2.1.0->lightning>=2.1.0->rl4co>=0.5.1->rrnco==0.1.0)
+  Downloading cuda_bindings-13.5.0-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (2.5 kB)
+Collecting nvidia-cudnn-cu13==9.26.0.51 (from torch<4.0,>=2.1.0->lightning>=2.1.0->rl4co>=0.5.1->rrnco==0.1.0)
+  Downloading nvidia_cudnn_cu13-9.26.0.51-py3-none-manylinux_2_27_x86_64.whl.metadata (1.9 kB)
+Collecting nvidia-cusparselt-cu13==0.8.1 (from torch<4.0,>=2.1.0->lightning>=2.1.0->rl4co>=0.5.1->rrnco==0.1.0)
+  Downloading nvidia_cusparselt_cu13-0.8.1-py3-none-manylinux2014_x86_64.whl.metadata (12 kB)
+Collecting nvidia-nccl-cu13==2.30.7 (from torch<4.0,>=2.1.0->lightning>=2.1.0->rl4co>=0.5.1->rrnco==0.1.0)
+  Downloading nvidia_nccl_cu13-2.30.7-py3-none-manylinux_2_18_x86_64.whl.metadata (2.1 kB)
+Collecting nvidia-nvshmem-cu13==3.7.2 (from torch<4.0,>=2.1.0->lightning>=2.1.0->rl4co>=0.5.1->rrnco==0.1.0)
+  Downloading nvidia_nvshmem_cu13-3.7.2-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.2 kB)
+Collecting triton~=3.9.0 (from torch<4.0,>=2.1.0->lightning>=2.1.0->rl4co>=0.5.1->rrnco==0.1.0)
+  Downloading triton-3.9.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (978 bytes)
+Collecting nvidia-cublas==13.4.1.3.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch<4.0,>=2.1.0->lightning>=2.1.0->rl4co>=0.5.1->rrnco==0.1.0)
+  Downloading nvidia_cublas-13.4.1.3-py3-none-manylinux_2_27_x86_64.whl.metadata (1.8 kB)
+Collecting nvidia-cuda-nvrtc==13.2.86.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch<4.0,>=2.1.0->lightning>=2.1.0->rl4co>=0.5.1->rrnco==0.1.0)
+  Downloading nvidia_cuda_nvrtc-13.2.86-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl.metadata (1.8 kB)
+Collecting nvidia-cuda-runtime==13.2.86.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch<4.0,>=2.1.0->lightning>=2.1.0->rl4co>=0.5.1->rrnco==0.1.0)
+  Downloading nvidia_cuda_runtime-13.2.86-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.8 kB)
+Collecting nvidia-cufft==12.2.0.57.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch<4.0,>=2.1.0->lightning>=2.1.0->rl4co>=0.5.1->rrnco==0.1.0)
+  Downloading nvidia_cufft-12.2.0.57-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.8 kB)
+Collecting nvidia-nvjitlink<14,>=13.2.86 (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch<4.0,>=2.1.0->lightning>=2.1.0->rl4co>=0.5.1->rrnco==0.1.0)
+  Downloading nvidia_nvjitlink-13.5.37-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl.metadata (1.8 kB)
+Collecting nvidia-cufile==1.17.1.22.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch<4.0,>=2.1.0->lightning>=2.1.0->rl4co>=0.5.1->rrnco==0.1.0)
+  Downloading nvidia_cufile-1.17.1.22-py3-none-manylinux_2_27_x86_64.whl.metadata (1.8 kB)
+Collecting nvidia-cuda-cupti==13.2.86.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch<4.0,>=2.1.0->lightning>=2.1.0->rl4co>=0.5.1->rrnco==0.1.0)
+  Downloading nvidia_cuda_cupti-13.2.86-py3-none-manylinux_2_25_x86_64.whl.metadata (1.8 kB)
+Collecting nvidia-cusolver==12.2.0.11.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch<4.0,>=2.1.0->lightning>=2.1.0->rl4co>=0.5.1->rrnco==0.1.0)
+  Downloading nvidia_cusolver-12.2.0.11-py3-none-manylinux_2_27_x86_64.whl.metadata (1.9 kB)
+Collecting nvidia-cusparse==12.7.10.12.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch<4.0,>=2.1.0->lightning>=2.1.0->rl4co>=0.5.1->rrnco==0.1.0)
+  Downloading nvidia_cusparse-12.7.10.12-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.8 kB)
+Collecting nvidia-nvtx==13.2.86.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch<4.0,>=2.1.0->lightning>=2.1.0->rl4co>=0.5.1->rrnco==0.1.0)
+  Downloading nvidia_nvtx-13.2.86-py3-none-manylinux1_x86_64.manylinux_2_5_x86_64.whl.metadata (1.9 kB)
+Collecting nvidia-cuda-cccl (from nvidia-nvshmem-cu13==3.7.2->torch<4.0,>=2.1.0->lightning>=2.1.0->rl4co>=0.5.1->rrnco==0.1.0)
+  Downloading nvidia_cuda_cccl-13.3.5.0.6-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.7 kB)
+Collecting aiohappyeyeballs>=2.5.0 (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<2028.0,>=2022.5.0->lightning>=2.1.0->rl4co>=0.5.1->rrnco==0.1.0)
+  Downloading aiohappyeyeballs-2.7.1-py3-none-any.whl.metadata (5.9 kB)
+Collecting aiosignal>=1.4.0 (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<2028.0,>=2022.5.0->lightning>=2.1.0->rl4co>=0.5.1->rrnco==0.1.0)
+  Downloading aiosignal-1.4.0-py3-none-any.whl.metadata (3.7 kB)
+Collecting attrs>=17.3.0 (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<2028.0,>=2022.5.0->lightning>=2.1.0->rl4co>=0.5.1->rrnco==0.1.0)
+  Downloading attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+Collecting frozenlist>=1.1.1 (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<2028.0,>=2022.5.0->lightning>=2.1.0->rl4co>=0.5.1->rrnco==0.1.0)
+  Downloading frozenlist-1.8.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (20 kB)
+Collecting multidict<8.0,>=4.5 (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<2028.0,>=2022.5.0->lightning>=2.1.0->rl4co>=0.5.1->rrnco==0.1.0)
+  Downloading multidict-7.2.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (6.1 kB)
+Collecting propcache>=0.2.0 (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<2028.0,>=2022.5.0->lightning>=2.1.0->rl4co>=0.5.1->rrnco==0.1.0)
+  Downloading propcache-0.5.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (25 kB)
+Collecting yarl<2.0,>=1.25.1 (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec[http]<2028.0,>=2022.5.0->lightning>=2.1.0->rl4co>=0.5.1->rrnco==0.1.0)
+  Downloading yarl-1.25.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (111 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 111.6/111.6 kB 179.3 MB/s eta 0:00:00
+Collecting cuda-pathfinder>=1.4.2 (from cuda-bindings<14,>=13.0.3->torch<4.0,>=2.1.0->lightning>=2.1.0->rl4co>=0.5.1->rrnco==0.1.0)
+  Downloading cuda_pathfinder-1.9.1-py3-none-any.whl.metadata (1.9 kB)
+Collecting httpcore==1.* (from httpx<1,>=0.23.0->cwevals==0.0.1b3->wandb->rl4co>=0.5.1->rrnco==0.1.0)
+  Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+Collecting mpmath<1.4,>=1.1.0 (from sympy>=1.13.3->torch<4.0,>=2.1.0->lightning>=2.1.0->rl4co>=0.5.1->rrnco==0.1.0)
+  Downloading mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
+Downloading huggingface_hub-2.5.0-py3-none-any.whl (863 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 863.6/863.6 kB 63.7 MB/s eta 0:00:00
+Downloading hf_xet-1.8.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.3/4.3 MB 107.4 MB/s eta 0:00:00
+Downloading rl4co-0.7.0-py3-none-any.whl (408 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 408.2/408.2 kB 148.6 MB/s eta 0:00:00
+Downloading folium-1.0.0-py2.py3-none-any.whl (130 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 130.8/130.8 kB 161.8 MB/s eta 0:00:00
+Downloading geopy-2.5.0-py3-none-any.whl (114 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 114.6/114.6 kB 107.2 MB/s eta 0:00:00
+Downloading matplotlib-3.11.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (9.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.9/9.9 MB 128.1 MB/s eta 0:00:00
+Downloading pandas-3.1.1-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (12.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.4/12.4 MB 134.7 MB/s eta 0:00:00
+Downloading polyline-2.0.5-py3-none-any.whl (6.2 kB)
+Downloading scikit_learn-1.9.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (9.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.3/9.3 MB 150.4 MB/s eta 0:00:00
+Downloading branca-0.8.2-py3-none-any.whl (26 kB)
+Downloading click-8.5.1-py3-none-any.whl (126 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 126.2/126.2 kB 179.7 MB/s eta 0:00:00
+Downloading contourpy-1.3.3-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (355 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 355.2/355.2 kB 118.2 MB/s eta 0:00:00
+Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
+Downloading filelock-4.3.1-py3-none-any.whl (244 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 244.6/244.6 kB 161.8 MB/s eta 0:00:00
+Downloading fonttools-4.69.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (6.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.8/6.8 MB 113.4 MB/s eta 0:00:00
+Downloading fsspec-2026.9.0-py3-none-any.whl (221 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 221.7/221.7 kB 166.6 MB/s eta 0:00:00
+Downloading geographiclib-2.1-py3-none-any.whl (40 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 40.7/40.7 kB 136.6 MB/s eta 0:00:00
+Downloading httpx2-2.16.2-py3-none-any.whl (97 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 97.9/97.9 kB 111.7 MB/s eta 0:00:00
+Downloading httpcore2-2.16.2-py3-none-any.whl (85 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 85.6/85.6 kB 158.4 MB/s eta 0:00:00
+Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.9/134.9 kB 169.8 MB/s eta 0:00:00
+Downloading joblib-1.6.0-py3-none-any.whl (306 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 306.1/306.1 kB 179.5 MB/s eta 0:00:00
+Downloading kiwisolver-1.5.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.4/1.4 MB 142.8 MB/s eta 0:00:00
+Downloading lightning-2.6.6-py3-none-any.whl (849 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 849.3/849.3 kB 180.8 MB/s eta 0:00:00
+Downloading narwhals-2.29.0-py3-none-any.whl (501 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 501.7/501.7 kB 122.4 MB/s eta 0:00:00
+Downloading numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.9/16.9 MB 119.1 MB/s eta 0:00:00
+Downloading packaging-26.4-py3-none-any.whl (140 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 140.0/140.0 kB 157.4 MB/s eta 0:00:00
+Downloading pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 115.3 MB/s eta 0:00:00
+Downloading pyparsing-3.3.3-py3-none-any.whl (126 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 126.4/126.4 kB 185.8 MB/s eta 0:00:00
+Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 92.9/92.9 kB 163.5 MB/s eta 0:00:00
+Downloading pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (828 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 828.0/828.0 kB 170.3 MB/s eta 0:00:00
+Downloading scipy-1.17.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.3/35.3 MB 100.8 MB/s eta 0:00:00
+Downloading tensordict-0.15.6-py3-none-any.whl (876 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 876.0/876.0 kB 121.2 MB/s eta 0:00:00
+Downloading threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+Downloading torchrl-0.15.0-cp311-cp311-manylinux_2_28_x86_64.whl (3.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.6/3.6 MB 134.4 MB/s eta 0:00:00
+Downloading tqdm-4.70.1-py3-none-any.whl (80 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 80.2/80.2 kB 195.0 MB/s eta 0:00:00
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.6/45.6 kB 124.3 MB/s eta 0:00:00
+Downloading einops-0.8.2-py3-none-any.whl (65 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 65.6/65.6 kB 176.6 MB/s eta 0:00:00
+Downloading hydra_colorlog-1.2.0-py3-none-any.whl (3.6 kB)
+Downloading hydra_core-1.3.8-py3-none-any.whl (168 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 168.9/168.9 kB 175.0 MB/s eta 0:00:00
+Downloading omegaconf-2.3.1-py3-none-any.whl (79 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 79.5/79.5 kB 168.3 MB/s eta 0:00:00
+Downloading pyrootutils-1.0.4-py3-none-any.whl (5.8 kB)
+Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 73.1/73.1 kB 138.7 MB/s eta 0:00:00
+Downloading rich-15.0.0-py3-none-any.whl (310 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 310.7/310.7 kB 160.8 MB/s eta 0:00:00
+Downloading robust_downloader-0.0.2-py3-none-any.whl (15 kB)
+Downloading wandb-0.31.2-py3-none-manylinux_2_28_x86_64.whl (20.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 20.9/20.9 MB 93.5 MB/s eta 0:00:00
+Downloading cwevals-0.0.1b3-py3-none-any.whl (261 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 261.6/261.6 kB 172.4 MB/s eta 0:00:00
+Downloading xyzservices-2026.9.1-py3-none-any.whl (98 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 98.8/98.8 kB 169.2 MB/s eta 0:00:00
+Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.5/134.5 kB 168.9 MB/s eta 0:00:00
+Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 127.9/127.9 kB 166.3 MB/s eta 0:00:00
+Downloading charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (263 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 263.4/263.4 kB 176.5 MB/s eta 0:00:00
+Downloading cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+Downloading hoptorch-0.1.4-py3-none-any.whl (12 kB)
+Downloading idna-3.20-py3-none-any.whl (69 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 69.6/69.6 kB 176.3 MB/s eta 0:00:00
+Downloading lightning_utilities-0.15.3-py3-none-any.whl (31 kB)
+Downloading markdown_it_py-4.3.0-py3-none-any.whl (96 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 97.0/97.0 kB 154.5 MB/s eta 0:00:00
+Downloading markupsafe-3.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+Downloading opentelemetry_api-1.45.2-py3-none-any.whl (60 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 60.3/60.3 kB 157.0 MB/s eta 0:00:00
+Downloading opentelemetry_exporter_otlp_proto_common-1.45.2-py3-none-any.whl (15 kB)
+Downloading opentelemetry_proto-1.45.2-py3-none-any.whl (72 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 72.5/72.5 kB 183.2 MB/s eta 0:00:00
+Downloading opentelemetry_sdk-1.45.2-py3-none-any.whl (141 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 141.8/141.8 kB 172.7 MB/s eta 0:00:00
+Downloading opentelemetry_semantic_conventions-0.66b2-py3-none-any.whl (206 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 206.3/206.3 kB 132.4 MB/s eta 0:00:00
+Downloading protobuf-7.36.2-cp310-abi3-manylinux2014_x86_64.whl (343 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 343.2/343.2 kB 157.9 MB/s eta 0:00:00
+Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 494.9/494.9 kB 116.9 MB/s eta 0:00:00
+Downloading pydantic_core-2.50.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 84.8 MB/s eta 0:00:00
+Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 105.8 MB/s eta 0:00:00
+Downloading python_dotenv-1.2.4-py3-none-any.whl (23 kB)
+Downloading pyvers-0.2.3-py3-none-any.whl (11 kB)
+Downloading torch-2.15.0-cp311-cp311-manylinux_2_28_x86_64.whl (539.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 539.1/539.1 MB 96.1 MB/s eta 0:00:00
+Downloading cuda_toolkit-13.2.2-py2.py3-none-any.whl (2.6 kB)
+Downloading nvidia_cudnn_cu13-9.26.0.51-py3-none-manylinux_2_27_x86_64.whl (519.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 519.2/519.2 MB 65.9 MB/s eta 0:00:00
+Downloading nvidia_cusparselt_cu13-0.8.1-py3-none-manylinux2014_x86_64.whl (170.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 170.1/170.1 MB 93.8 MB/s eta 0:00:00
+Downloading nvidia_nccl_cu13-2.30.7-py3-none-manylinux_2_18_x86_64.whl (216.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 216.0/216.0 MB 99.5 MB/s eta 0:00:00
+Downloading nvidia_nvshmem_cu13-3.7.2-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (135.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 135.4/135.4 MB 91.6 MB/s eta 0:00:00
+Downloading nvidia_cublas-13.4.1.3-py3-none-manylinux_2_27_x86_64.whl (404.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 404.9/404.9 MB 98.3 MB/s eta 0:00:00
+Downloading nvidia_cuda_cupti-13.2.86-py3-none-manylinux_2_25_x86_64.whl (12.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.0/12.0 MB 119.8 MB/s eta 0:00:00
+Downloading nvidia_cuda_nvrtc-13.2.86-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl (47.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 47.0/47.0 MB 103.6 MB/s eta 0:00:00
+Downloading nvidia_cuda_runtime-13.2.86-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 147.1 MB/s eta 0:00:00
+Downloading nvidia_cufft-12.2.0.57-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (218.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 218.3/218.3 MB 107.5 MB/s eta 0:00:00
+Downloading nvidia_cufile-1.17.1.22-py3-none-manylinux_2_27_x86_64.whl (1.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.4/1.4 MB 177.8 MB/s eta 0:00:00
+Downloading nvidia_cusolver-12.2.0.11-py3-none-manylinux_2_27_x86_64.whl (227.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 227.9/227.9 MB 98.5 MB/s eta 0:00:00
+Downloading nvidia_cusparse-12.7.10.12-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (151.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 151.0/151.0 MB 97.7 MB/s eta 0:00:00
+Downloading nvidia_nvtx-13.2.86-py3-none-manylinux1_x86_64.manylinux_2_5_x86_64.whl (153 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 153.5/153.5 kB 161.6 MB/s eta 0:00:00
+Downloading torchmetrics-1.9.0-py3-none-any.whl (983 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 983.4/983.4 kB 28.7 MB/s eta 0:00:00
+Downloading truststore-0.10.5-py3-none-any.whl (19 kB)
+Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 135.7/135.7 kB 160.8 MB/s eta 0:00:00
+Downloading xxhash-4.1.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (471 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 471.4/471.4 kB 173.1 MB/s eta 0:00:00
+Downloading colorlog-6.12.0-py3-none-any.whl (12 kB)
+Downloading platformdirs-4.14.9-py3-none-any.whl (94 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 94.3/94.3 kB 150.4 MB/s eta 0:00:00
+Downloading pytorch_lightning-2.6.6-py3-none-any.whl (853 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 853.0/853.0 kB 168.9 MB/s eta 0:00:00
+Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 348.2/348.2 kB 173.1 MB/s eta 0:00:00
+Downloading aiohttp-3.14.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (1.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.9/1.9 MB 122.0 MB/s eta 0:00:00
+Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+Downloading cuda_bindings-13.5.0-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (8.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.4/8.4 MB 155.7 MB/s eta 0:00:00
+Downloading distro-1.9.0-py3-none-any.whl (20 kB)
+Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+Downloading httpx-0.29.0-py3-none-any.whl (73 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 73.5/73.5 kB 170.6 MB/s eta 0:00:00
+Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 78.8/78.8 kB 138.7 MB/s eta 0:00:00
+Downloading mdurl-0.1.2-py3-none-any.whl (10.0 kB)
+Downloading networkx-3.6.1-py3-none-any.whl (2.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 172.5 MB/s eta 0:00:00
+Downloading sympy-1.14.0-py3-none-any.whl (6.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.3/6.3 MB 144.1 MB/s eta 0:00:00
+Downloading triton-3.9.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (285.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 285.8/285.8 MB 68.9 MB/s eta 0:00:00
+Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+Downloading sniffio-1.3.1-py3-none-any.whl (10 kB)
+Downloading aiohappyeyeballs-2.7.1-py3-none-any.whl (15 kB)
+Downloading aiosignal-1.4.0-py3-none-any.whl (7.5 kB)
+Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 67.5/67.5 kB 172.7 MB/s eta 0:00:00
+Downloading cuda_pathfinder-1.9.1-py3-none-any.whl (63 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 63.5/63.5 kB 184.9 MB/s eta 0:00:00
+Downloading frozenlist-1.8.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (231 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 231.1/231.1 kB 164.2 MB/s eta 0:00:00
+Downloading mpmath-1.3.0-py3-none-any.whl (536 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 536.2/536.2 kB 156.3 MB/s eta 0:00:00
+Downloading multidict-7.2.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (510 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 510.1/510.1 kB 123.3 MB/s eta 0:00:00
+Downloading nvidia_nvjitlink-13.5.37-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl (46.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 46.6/46.6 MB 103.4 MB/s eta 0:00:00
+Downloading propcache-0.5.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (235 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 235.4/235.4 kB 132.9 MB/s eta 0:00:00
+Downloading yarl-1.25.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (117 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 117.7/117.7 kB 170.8 MB/s eta 0:00:00
+Downloading nvidia_cuda_cccl-13.3.5.0.6-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.1/4.1 MB 121.3 MB/s eta 0:00:00
+Building wheels for collected packages: rrnco, antlr4-python3-runtime
+  Building editable for rrnco (pyproject.toml): started
+  Building editable for rrnco (pyproject.toml): finished with status 'done'
+  Created wheel for rrnco: filename=rrnco-0.1.0-py3-none-any.whl size=4830 sha256=01110195cb290a16d021139467c2e77a6b7950c0e80dd89ed6154fce3b91c1e4
+  Stored in directory: /job/tmp/pip-ephem-wheel-cache-hlmfsuas/wheels/1e/c7/32/797594b89d89dc91cd9b273422086211cdff7448fe8b29513e
+  Building wheel for antlr4-python3-runtime (pyproject.toml): started
+  Building wheel for antlr4-python3-runtime (pyproject.toml): finished with status 'done'
+  Created wheel for antlr4-python3-runtime: filename=antlr4_python3_runtime-4.9.3-py3-none-any.whl size=144590 sha256=6861b0349563ec5e561ea13e1cc0fa808e61fd19560e6a5445c8966cc17b7fb0
+  Stored in directory: /job/tmp/pip-ephem-wheel-cache-hlmfsuas/wheels/1a/97/32/461f837398029ad76911109f07047fde1d7b661a147c7c56d1
+Successfully built rrnco antlr4-python3-runtime
+Installing collected packages: nvidia-cusparselt-cu13, mpmath, cuda-toolkit, antlr4-python3-runtime, xyzservices, xxhash, urllib3, tzdata, typing-extensions, truststore, triton, tqdm, threadpoolctl, sympy, sniffio, pyyaml, pyvers, python-dotenv, pyparsing, pygments, protobuf, propcache, polyline, platformdirs, pillow, packaging, nvidia-nvtx, nvidia-nvjitlink, nvidia-nccl-cu13, nvidia-cufile, nvidia-cuda-runtime, nvidia-cuda-nvrtc, nvidia-cuda-cupti, nvidia-cuda-cccl, numpy, networkx, narwhals, multidict, mdurl, MarkupSafe, kiwisolver, idna, hf-xet, h11, geographiclib, fsspec, frozenlist, fonttools, filelock, einops, distro, cycler, cuda-pathfinder, colorlog, cloudpickle, click, charset_normalizer, certifi, attrs, annotated-types, aiohappyeyeballs, yarl, typing-inspection, scipy, requests, python-dateutil, pyrootutils, pydantic-core, opentelemetry-proto, opentelemetry-api, omegaconf, nvidia-nvshmem-cu13, nvidia-cusparse, nvidia-cufft, nvidia-cublas, markdown-it-py, lightning-utilities, joblib, jinja2, httpcore2, httpcore, geopy, cuda-bindings, contourpy, anyio, aiosignal, scikit-learn, robust-downloader, rich, pydantic, pandas, opentelemetry-semantic-conventions, opentelemetry-exporter-otlp-proto-common, nvidia-cusolver, nvidia-cudnn-cu13, matplotlib, hydra-core, httpx2, httpx, branca, aiohttp, opentelemetry-sdk, hydra-colorlog, huggingface-hub, folium, cwevals, wandb, torch, torchmetrics, tensordict, hoptorch, torchrl, pytorch-lightning, lightning, rl4co, rrnco
+Successfully installed MarkupSafe-3.0.4 aiohappyeyeballs-2.7.1 aiohttp-3.14.5 aiosignal-1.4.0 annotated-types-0.8.0 antlr4-python3-runtime-4.9.3 anyio-4.16.0 attrs-26.1.0 branca-0.8.2 certifi-2026.11.20 charset_normalizer-3.5.3 click-8.5.1 cloudpickle-3.1.3 colorlog-6.12.0 contourpy-1.3.3 cuda-bindings-13.5.0 cuda-pathfinder-1.9.1 cuda-toolkit-13.2.2 cwevals-0.0.1b3 cycler-0.12.1 distro-1.9.0 einops-0.8.2 filelock-4.3.1 folium-1.0.0 fonttools-4.69.1 frozenlist-1.8.0 fsspec-2026.9.0 geographiclib-2.1 geopy-2.5.0 h11-0.16.0 hf-xet-1.8.0 hoptorch-0.1.4 httpcore-1.0.9 httpcore2-2.16.2 httpx-0.29.0 httpx2-2.16.2 huggingface-hub-2.5.0 hydra-colorlog-1.2.0 hydra-core-1.3.8 idna-3.20 jinja2-3.1.6 joblib-1.6.0 kiwisolver-1.5.1 lightning-2.6.6 lightning-utilities-0.15.3 markdown-it-py-4.3.0 matplotlib-3.11.2 mdurl-0.1.2 mpmath-1.3.0 multidict-7.2.1 narwhals-2.29.0 networkx-3.6.1 numpy-2.4.6 nvidia-cublas-13.4.1.3 nvidia-cuda-cccl-13.3.5.0.6 nvidia-cuda-cupti-13.2.86 nvidia-cuda-nvrtc-13.2.86 nvidia-cuda-runtime-13.2.86 nvidia-cudnn-cu13-9.26.0.51 nvidia-cufft-12.2.0.57 nvidia-cufile-1.17.1.22 nvidia-cusolver-12.2.0.11 nvidia-cusparse-12.7.10.12 nvidia-cusparselt-cu13-0.8.1 nvidia-nccl-cu13-2.30.7 nvidia-nvjitlink-13.5.37 nvidia-nvshmem-cu13-3.7.2 nvidia-nvtx-13.2.86 omegaconf-2.3.1 opentelemetry-api-1.45.2 opentelemetry-exporter-otlp-proto-common-1.45.2 opentelemetry-proto-1.45.2 opentelemetry-sdk-1.45.2 opentelemetry-semantic-conventions-0.66b2 packaging-26.4 pandas-3.1.1 pillow-13.0.0 platformdirs-4.14.9 polyline-2.0.5 propcache-0.5.4 protobuf-7.36.2 pydantic-2.14.4 pydantic-core-2.50.5 pygments-2.21.0 pyparsing-3.3.3 pyrootutils-1.0.4 python-dateutil-4.0.0 python-dotenv-1.2.4 pytorch-lightning-2.6.6 pyvers-0.2.3 pyyaml-6.0.4 requests-2.34.2 rich-15.0.0 rl4co-0.7.0 robust-downloader-0.0.2 rrnco-0.1.0 scikit-learn-1.9.1 scipy-1.17.1 sniffio-1.3.1 sympy-1.14.0 tensordict-0.15.6 threadpoolctl-3.8.0 torch-2.15.0 torchmetrics-1.9.0 torchrl-0.15.0 tqdm-4.70.1 triton-3.9.0 truststore-0.10.5 typing-extensions-4.16.0 typing-inspection-0.4.5 tzdata-2026.6 urllib3-2.8.0 wandb-0.31.2 xxhash-4.1.0 xyzservices-2026.9.1 yarl-1.25.1
++ python -m pip install orjson
+Collecting orjson
+  Downloading orjson-3.13.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (42 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 42.2/42.2 kB 3.0 MB/s eta 0:00:00
+Downloading orjson-3.13.0-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (130 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 130.5/130.5 kB 11.8 MB/s eta 0:00:00
+Installing collected packages: orjson
+Successfully installed orjson-3.13.0
++ python -
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
++ export TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1
++ TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1
++ python -u -
+input fields atsp/in_distribution ['locs', 'distance_matrix']
+run ['/job/env/bin/python', 'test.py', '--problem', 'atsp', '--datasets', 'test_data/atsp/atsp_n100_seed3333_in_distribution.npz', '--checkpoint', 'checkpoints/atsp/epoch_199.ckpt', '--batch_size', '32']
+eckpoint from  checkpoints/atsp/epoch_199.ckpt
+Loading test_data/atsp/atsp_n100_seed3333_in_distribution.npz
+
+  0%|          | 0/40 [00:00<?, ?it/s]
+  2%|▎         | 1/40 [00:05<03:23,  5.21s/it]
+  5%|▌         | 2/40 [00:06<01:57,  3.10s/it]
+  8%|▊         | 3/40 [00:08<01:29,  2.42s/it]
+ 10%|█         | 4/40 [00:10<01:15,  2.11s/it]
+ 12%|█▎        | 5/40 [00:11<01:07,  1.93s/it]
+ 15%|█▌        | 6/40 [00:13<01:01,  1.82s/it]
+ 18%|█▊        | 7/40 [00:14<00:57,  1.76s/it]
+ 20%|██        | 8/40 [00:16<00:54,  1.71s/it]
+ 22%|██▎       | 9/40 [00:18<00:52,  1.68s/it]
+ 25%|██▌       | 10/40 [00:19<00:49,  1.66s/it]
+ 28%|██▊       | 11/40 [00:21<00:47,  1.65s/it]
+ 30%|███       | 12/40 [00:23<00:46,  1.64s/it]
+ 32%|███▎      | 13/40 [00:24<00:44,  1.64s/it]
+ 35%|███▌      | 14/40 [00:26<00:42,  1.63s/it]
+ 38%|███▊      | 15/40 [00:27<00:40,  1.63s/it]
+ 40%|████      | 16/40 [00:29<00:39,  1.63s/it]
+ 42%|████▎     | 17/40 [00:31<00:37,  1.63s/it]
+ 45%|████▌     | 18/40 [00:32<00:35,  1.63s/it]
+ 48%|████▊     | 19/40 [00:34<00:34,  1.63s/it]
+ 50%|█████     | 20/40 [00:36<00:32,  1.62s/it]
+ 52%|█████▎    | 21/40 [00:37<00:30,  1.62s/it]
+ 55%|█████▌    | 22/40 [00:39<00:29,  1.63s/it]
+ 57%|█████▊    | 23/40 [00:40<00:27,  1.63s/it]
+ 60%|██████    | 24/40 [00:42<00:26,  1.63s/it]
+ 62%|██████▎   | 25/40 [00:44<00:24,  1.63s/it]
+ 65%|██████▌   | 26/40 [00:45<00:22,  1.63s/it]
+ 68%|██████▊   | 27/40 [00:47<00:21,  1.63s/it]
+ 70%|███████   | 28/40 [00:49<00:19,  1.63s/it]
+ 72%|███████▎  | 29/40 [00:50<00:17,  1.63s/it]
+ 75%|███████▌  | 30/40 [00:52<00:16,  1.63s/it]
+ 78%|███████▊  | 31/40 [00:53<00:14,  1.63s/it]
+ 80%|████████  | 32/40 [00:55<00:13,  1.63s/it]
+ 82%|████████▎ | 33/40 [00:57<00:11,  1.63s/it]
+ 85%|████████▌ | 34/40 [00:58<00:09,  1.63s/it]
+ 88%|████████▊ | 35/40 [01:00<00:08,  1.63s/it]
+ 90%|█████████ | 36/40 [01:02<00:06,  1.63s/it]
+ 92%|█████████▎| 37/40 [01:03<00:04,  1.63s/it]
+ 95%|█████████▌| 38/40 [01:05<00:03,  1.63s/it]
+ 98%|█████████▊| 39/40 [01:06<00:01,  1.63s/it]
+100%|██████████| 40/40 [01:08<00:00,  1.63s/it]
+100%|██████████| 40/40 [01:08<00:00,  1.71s/it]
+Average cost:
+39.0752
+Per step inference time (s):
+1.6883
+Total inference time (s):
+67.5335
+
+cell atsp/in_distribution 39.0752
+input fields atsp/out_of_distribution ['locs', 'distance_matrix']
+run ['/job/env/bin/python', 'test.py', '--problem', 'atsp', '--datasets', 'test_data/atsp/atsp_n100_seed3333_out_of_distribution.npz', '--checkpoint', 'checkpoints/atsp/epoch_199.ckpt', '--batch_size', '32']
+oint from  checkpoints/atsp/epoch_199.ckpt
+Loading test_data/atsp/atsp_n100_seed3333_out_of_distribution.npz
+
+  0%|          | 0/40 [00:00<?, ?it/s]
+  2%|▎         | 1/40 [00:03<02:22,  3.64s/it]
+  5%|▌         | 2/40 [00:05<01:33,  2.46s/it]
+  8%|▊         | 3/40 [00:06<01:17,  2.08s/it]
+ 10%|█         | 4/40 [00:08<01:08,  1.90s/it]
+ 12%|█▎        | 5/40 [00:10<01:03,  1.80s/it]
+ 15%|█▌        | 6/40 [00:11<00:59,  1.74s/it]
+ 18%|█▊        | 7/40 [00:13<00:56,  1.71s/it]
+ 20%|██        | 8/40 [00:15<00:53,  1.68s/it]
+ 22%|██▎       | 9/40 [00:16<00:51,  1.67s/it]
+ 25%|██▌       | 10/40 [00:18<00:49,  1.65s/it]
+ 28%|██▊       | 11/40 [00:19<00:47,  1.65s/it]
+ 30%|███       | 12/40 [00:21<00:45,  1.64s/it]
+ 32%|███▎      | 13/40 [00:23<00:44,  1.64s/it]
+ 35%|███▌      | 14/40 [00:24<00:42,  1.64s/it]
+ 38%|███▊      | 15/40 [00:26<00:40,  1.63s/it]
+ 40%|████      | 16/40 [00:28<00:39,  1.63s/it]
+ 42%|████▎     | 17/40 [00:29<00:37,  1.63s/it]
+ 45%|████▌     | 18/40 [00:31<00:35,  1.63s/it]
+ 48%|████▊     | 19/40 [00:32<00:34,  1.63s/it]
+ 50%|█████     | 20/40 [00:34<00:32,  1.63s/it]
+ 52%|█████▎    | 21/40 [00:36<00:31,  1.63s/it]
+ 55%|█████▌    | 22/40 [00:37<00:29,  1.63s/it]
+ 57%|█████▊    | 23/40 [00:39<00:27,  1.63s/it]
+ 60%|██████    | 24/40 [00:41<00:26,  1.63s/it]
+ 62%|██████▎   | 25/40 [00:42<00:24,  1.63s/it]
+ 65%|██████▌   | 26/40 [00:44<00:22,  1.63s/it]
+ 68%|██████▊   | 27/40 [00:46<00:21,  1.63s/it]
+ 70%|███████   | 28/40 [00:47<00:19,  1.63s/it]
+ 72%|███████▎  | 29/40 [00:49<00:17,  1.64s/it]
+ 75%|███████▌  | 30/40 [00:50<00:16,  1.64s/it]
+ 78%|███████▊  | 31/40 [00:52<00:14,  1.63s/it]
+ 80%|████████  | 32/40 [00:54<00:13,  1.63s/it]
+ 82%|████████▎ | 33/40 [00:55<00:11,  1.64s/it]
+ 85%|████████▌ | 34/40 [00:57<00:09,  1.64s/it]
+ 88%|████████▊ | 35/40 [00:59<00:08,  1.64s/it]
+ 90%|█████████ | 36/40 [01:00<00:06,  1.64s/it]
+ 92%|█████████▎| 37/40 [01:02<00:04,  1.64s/it]
+ 95%|█████████▌| 38/40 [01:04<00:03,  1.64s/it]
+ 98%|█████████▊| 39/40 [01:05<00:01,  1.64s/it]
+100%|██████████| 40/40 [01:07<00:00,  1.64s/it]
+100%|██████████| 40/40 [01:07<00:00,  1.68s/it]
+Average cost:
+39.7857
+Per step inference time (s):
+1.6576
+Total inference time (s):
+66.3057
+
+cell atsp/out_of_distribution 39.7857
+input fields atsp/in_distribution_cluster ['locs', 'distance_matrix']
+run ['/job/env/bin/python', 'test.py', '--problem', 'atsp', '--datasets', 'test_data/atsp/atsp_n100_seed3333_in_distribution_cluster.npz', '--checkpoint', 'checkpoints/atsp/epoch_199.ckpt', '--batch_size', '32']
+ from  checkpoints/atsp/epoch_199.ckpt
+Loading test_data/atsp/atsp_n100_seed3333_in_distribution_cluster.npz
+
+  0%|          | 0/40 [00:00<?, ?it/s]
+  2%|▎         | 1/40 [00:03<02:22,  3.66s/it]
+  5%|▌         | 2/40 [00:05<01:34,  2.47s/it]
+  8%|▊         | 3/40 [00:06<01:17,  2.09s/it]
+ 10%|█         | 4/40 [00:08<01:08,  1.91s/it]
+ 12%|█▎        | 5/40 [00:10<01:03,  1.81s/it]
+ 15%|█▌        | 6/40 [00:11<00:59,  1.75s/it]
+ 18%|█▊        | 7/40 [00:13<00:56,  1.71s/it]
+ 20%|██        | 8/40 [00:15<00:53,  1.69s/it]
+ 22%|██▎       | 9/40 [00:16<00:51,  1.67s/it]
+ 25%|██▌       | 10/40 [00:18<00:49,  1.66s/it]
+ 28%|██▊       | 11/40 [00:20<00:47,  1.65s/it]
+ 30%|███       | 12/40 [00:21<00:46,  1.65s/it]
+ 32%|███▎      | 13/40 [00:23<00:44,  1.64s/it]
+ 35%|███▌      | 14/40 [00:24<00:42,  1.64s/it]
+ 38%|███▊      | 15/40 [00:26<00:40,  1.64s/it]
+ 40%|████      | 16/40 [00:28<00:39,  1.64s/it]
+ 42%|████▎     | 17/40 [00:29<00:37,  1.64s/it]
+ 45%|████▌     | 18/40 [00:31<00:36,  1.64s/it]
+ 48%|████▊     | 19/40 [00:33<00:34,  1.64s/it]
+ 50%|█████     | 20/40 [00:34<00:32,  1.64s/it]
+ 52%|█████▎    | 21/40 [00:36<00:31,  1.64s/it]
+ 55%|█████▌    | 22/40 [00:38<00:29,  1.64s/it]
+ 57%|█████▊    | 23/40 [00:39<00:27,  1.64s/it]
+ 60%|██████    | 24/40 [00:41<00:26,  1.64s/it]
+ 62%|██████▎   | 25/40 [00:42<00:24,  1.64s/it]
+ 65%|██████▌   | 26/40 [00:44<00:22,  1.64s/it]
+ 68%|██████▊   | 27/40 [00:46<00:21,  1.64s/it]
+ 70%|███████   | 28/40 [00:47<00:19,  1.64s/it]
+ 72%|███████▎  | 29/40 [00:49<00:18,  1.64s/it]
+ 75%|███████▌  | 30/40 [00:51<00:16,  1.64s/it]
+ 78%|███████▊  | 31/40 [00:52<00:14,  1.64s/it]
+ 80%|████████  | 32/40 [00:54<00:13,  1.64s/it]
+ 82%|████████▎ | 33/40 [00:56<00:11,  1.64s/it]
+ 85%|████████▌ | 34/40 [00:57<00:09,  1.64s/it]
+ 88%|████████▊ | 35/40 [00:59<00:08,  1.64s/it]
+ 90%|█████████ | 36/40 [01:00<00:06,  1.64s/it]
+ 92%|█████████▎| 37/40 [01:02<00:04,  1.64s/it]
+ 95%|█████████▌| 38/40 [01:04<00:03,  1.64s/it]
+ 98%|█████████▊| 39/40 [01:05<00:01,  1.64s/it]
+100%|██████████| 40/40 [01:07<00:00,  1.64s/it]
+100%|██████████| 40/40 [01:07<00:00,  1.69s/it]
+Average cost:
+12.4452
+Per step inference time (s):
+1.6626
+Total inference time (s):
+66.5032
+
+cell atsp/in_distribution_cluster 12.4452
+input fields rcvrp/in_distribution ['depot', 'locs', 'demand', 'capacity', 'distance_matrix']
+run ['/job/env/bin/python', 'test.py', '--problem', 'rcvrp', '--datasets', 'test_data/rcvrp/rcvrp_n100_seed3333_in_distribution.npz', '--checkpoint', 'checkpoints/rcvrp/epoch_199.ckpt', '--batch_size', '32']
+point from  checkpoints/rcvrp/epoch_199.ckpt
+Loading test_data/rcvrp/rcvrp_n100_seed3333_in_distribution.npz
+
+  0%|          | 0/40 [00:00<?, ?it/s]
+  2%|▎         | 1/40 [00:03<02:30,  3.87s/it]
+  5%|▌         | 2/40 [00:05<01:42,  2.70s/it]
+  8%|▊         | 3/40 [00:07<01:25,  2.32s/it]
+ 10%|█         | 4/40 [00:09<01:16,  2.14s/it]
+ 12%|█▎        | 5/40 [00:11<01:11,  2.04s/it]
+ 15%|█▌        | 6/40 [00:13<01:07,  1.98s/it]
+ 18%|█▊        | 7/40 [00:15<01:04,  1.94s/it]
+ 20%|██        | 8/40 [00:16<01:01,  1.92s/it]
+ 22%|██▎       | 9/40 [00:18<00:58,  1.90s/it]
+ 25%|██▌       | 10/40 [00:20<00:56,  1.89s/it]
+ 28%|██▊       | 11/40 [00:22<00:54,  1.88s/it]
+ 30%|███       | 12/40 [00:24<00:52,  1.88s/it]
+ 32%|███▎      | 13/40 [00:26<00:50,  1.88s/it]
+ 35%|███▌      | 14/40 [00:28<00:48,  1.87s/it]
+ 38%|███▊      | 15/40 [00:30<00:46,  1.87s/it]
+ 40%|████      | 16/40 [00:31<00:44,  1.87s/it]
+ 42%|████▎     | 17/40 [00:33<00:43,  1.87s/it]
+ 45%|████▌     | 18/40 [00:35<00:41,  1.87s/it]
+ 48%|████▊     | 19/40 [00:37<00:39,  1.87s/it]
+ 50%|█████     | 20/40 [00:39<00:37,  1.87s/it]
+ 52%|█████▎    | 21/40 [00:41<00:35,  1.87s/it]
+ 55%|█████▌    | 22/40 [00:43<00:35,  1.95s/it]
+ 57%|█████▊    | 23/40 [00:45<00:32,  1.93s/it]
+ 60%|██████    | 24/40 [00:47<00:30,  1.91s/it]
+ 62%|██████▎   | 25/40 [00:49<00:28,  1.90s/it]
+ 65%|██████▌   | 26/40 [00:50<00:26,  1.89s/it]
+ 68%|██████▊   | 27/40 [00:52<00:24,  1.89s/it]
+ 70%|███████   | 28/40 [00:54<00:22,  1.88s/it]
+ 72%|███████▎  | 29/40 [00:56<00:20,  1.88s/it]
+ 75%|███████▌  | 30/40 [00:58<00:18,  1.88s/it]
+ 78%|███████▊  | 31/40 [01:00<00:16,  1.88s/it]
+ 80%|████████  | 32/40 [01:02<00:15,  1.88s/it]
+ 82%|████████▎ | 33/40 [01:04<00:13,  1.88s/it]
+ 85%|████████▌ | 34/40 [01:05<00:11,  1.87s/it]
+ 88%|████████▊ | 35/40 [01:07<00:09,  1.87s/it]
+ 90%|█████████ | 36/40 [01:09<00:07,  1.87s/it]
+ 92%|█████████▎| 37/40 [01:11<00:05,  1.87s/it]
+ 95%|█████████▌| 38/40 [01:13<00:03,  1.87s/it]
+ 98%|█████████▊| 39/40 [01:15<00:01,  1.87s/it]
+100%|██████████| 40/40 [01:17<00:00,  1.87s/it]
+100%|██████████| 40/40 [01:17<00:00,  1.93s/it]
+Average cost:
+72.1398
+Per step inference time (s):
+1.8887
+Total inference time (s):
+75.5465
+
+cell rcvrp/in_distribution 72.1398
+input fields rcvrp/out_of_distribution ['depot', 'locs', 'demand', 'capacity', 'distance_matrix']
+run ['/job/env/bin/python', 'test.py', '--problem', 'rcvrp', '--datasets', 'test_data/rcvrp/rcvrp_n100_seed3333_out_of_distribution.npz', '--checkpoint', 'checkpoints/rcvrp/epoch_199.ckpt', '--batch_size', '32']
+t from  checkpoints/rcvrp/epoch_199.ckpt
+Loading test_data/rcvrp/rcvrp_n100_seed3333_out_of_distribution.npz
+
+  0%|          | 0/40 [00:00<?, ?it/s]
+  2%|▎         | 1/40 [00:03<02:35,  3.99s/it]
+  5%|▌         | 2/40 [00:05<01:44,  2.75s/it]
+  8%|▊         | 3/40 [00:07<01:26,  2.35s/it]
+ 10%|█         | 4/40 [00:09<01:17,  2.16s/it]
+ 12%|█▎        | 5/40 [00:11<01:11,  2.05s/it]
+ 15%|█▌        | 6/40 [00:13<01:07,  1.99s/it]
+ 18%|█▊        | 7/40 [00:15<01:04,  1.95s/it]
+ 20%|██        | 8/40 [00:17<01:01,  1.92s/it]
+ 22%|██▎       | 9/40 [00:18<00:59,  1.91s/it]
+ 25%|██▌       | 10/40 [00:20<00:56,  1.90s/it]
+ 28%|██▊       | 11/40 [00:22<00:54,  1.89s/it]
+ 30%|███       | 12/40 [00:24<00:52,  1.88s/it]
+ 32%|███▎      | 13/40 [00:26<00:50,  1.88s/it]
+ 35%|███▌      | 14/40 [00:28<00:48,  1.87s/it]
+ 38%|███▊      | 15/40 [00:30<00:46,  1.87s/it]
+ 40%|████      | 16/40 [00:32<00:44,  1.87s/it]
+ 42%|████▎     | 17/40 [00:33<00:43,  1.87s/it]
+ 45%|████▌     | 18/40 [00:35<00:41,  1.87s/it]
+ 48%|████▊     | 19/40 [00:37<00:39,  1.87s/it]
+ 50%|█████     | 20/40 [00:39<00:37,  1.87s/it]
+ 52%|█████▎    | 21/40 [00:41<00:35,  1.87s/it]
+ 55%|█████▌    | 22/40 [00:43<00:33,  1.87s/it]
+ 57%|█████▊    | 23/40 [00:45<00:31,  1.87s/it]
+ 60%|██████    | 24/40 [00:47<00:30,  1.88s/it]
+ 62%|██████▎   | 25/40 [00:48<00:28,  1.87s/it]
+ 65%|██████▌   | 26/40 [00:50<00:26,  1.87s/it]
+ 68%|██████▊   | 27/40 [00:52<00:24,  1.88s/it]
+ 70%|███████   | 28/40 [00:54<00:22,  1.87s/it]
+ 72%|███████▎  | 29/40 [00:56<00:20,  1.87s/it]
+ 75%|███████▌  | 30/40 [00:58<00:18,  1.87s/it]
+ 78%|███████▊  | 31/40 [01:00<00:16,  1.87s/it]
+ 80%|████████  | 32/40 [01:02<00:14,  1.87s/it]
+ 82%|████████▎ | 33/40 [01:03<00:13,  1.87s/it]
+ 85%|████████▌ | 34/40 [01:05<00:11,  1.87s/it]
+ 88%|████████▊ | 35/40 [01:07<00:09,  1.87s/it]
+ 90%|█████████ | 36/40 [01:09<00:07,  1.87s/it]
+ 92%|█████████▎| 37/40 [01:11<00:05,  1.87s/it]
+ 95%|█████████▌| 38/40 [01:13<00:03,  1.87s/it]
+ 98%|█████████▊| 39/40 [01:15<00:01,  1.87s/it]
+100%|██████████| 40/40 [01:17<00:00,  1.88s/it]
+100%|██████████| 40/40 [01:17<00:00,  1.93s/it]
+Average cost:
+73.0044
+Per step inference time (s):
+1.8869
+Total inference time (s):
+75.4749
+
+cell rcvrp/out_of_distribution 73.0044
+input fields rcvrp/in_distribution_cluster ['depot', 'locs', 'demand', 'capacity', 'distance_matrix']
+run ['/job/env/bin/python', 'test.py', '--problem', 'rcvrp', '--datasets', 'test_data/rcvrp/rcvrp_n100_seed3333_in_distribution_cluster.npz', '--checkpoint', 'checkpoints/rcvrp/epoch_199.ckpt', '--batch_size', '32']
+om  checkpoints/rcvrp/epoch_199.ckpt
+Loading test_data/rcvrp/rcvrp_n100_seed3333_in_distribution_cluster.npz
+
+  0%|          | 0/40 [00:00<?, ?it/s]
+  2%|▎         | 1/40 [00:03<02:34,  3.96s/it]
+  5%|▌         | 2/40 [00:05<01:44,  2.74s/it]
+  8%|▊         | 3/40 [00:07<01:26,  2.34s/it]
+ 10%|█         | 4/40 [00:09<01:17,  2.15s/it]
+ 12%|█▎        | 5/40 [00:11<01:11,  2.05s/it]
+ 15%|█▌        | 6/40 [00:13<01:07,  1.99s/it]
+ 18%|█▊        | 7/40 [00:15<01:04,  1.95s/it]
+ 20%|██        | 8/40 [00:17<01:01,  1.93s/it]
+ 22%|██▎       | 9/40 [00:18<00:59,  1.92s/it]
+ 25%|██▌       | 10/40 [00:20<00:57,  1.91s/it]
+ 28%|██▊       | 11/40 [00:22<00:55,  1.90s/it]
+ 30%|███       | 12/40 [00:24<00:52,  1.89s/it]
+ 32%|███▎      | 13/40 [00:26<00:50,  1.88s/it]
+ 35%|███▌      | 14/40 [00:28<00:48,  1.88s/it]
+ 38%|███▊      | 15/40 [00:30<00:47,  1.88s/it]
+ 40%|████      | 16/40 [00:32<00:45,  1.88s/it]
+ 42%|████▎     | 17/40 [00:33<00:43,  1.87s/it]
+ 45%|████▌     | 18/40 [00:35<00:41,  1.89s/it]
+ 48%|████▊     | 19/40 [00:37<00:39,  1.89s/it]
+ 50%|█████     | 20/40 [00:39<00:37,  1.88s/it]
+ 52%|█████▎    | 21/40 [00:41<00:35,  1.88s/it]
+ 55%|█████▌    | 22/40 [00:43<00:33,  1.88s/it]
+ 57%|█████▊    | 23/40 [00:45<00:32,  1.88s/it]
+ 60%|██████    | 24/40 [00:47<00:30,  1.88s/it]
+ 62%|██████▎   | 25/40 [00:49<00:28,  1.88s/it]
+ 65%|██████▌   | 26/40 [00:50<00:26,  1.88s/it]
+ 68%|██████▊   | 27/40 [00:52<00:24,  1.88s/it]
+ 70%|███████   | 28/40 [00:54<00:22,  1.88s/it]
+ 72%|███████▎  | 29/40 [00:56<00:20,  1.88s/it]
+ 75%|███████▌  | 30/40 [00:58<00:18,  1.88s/it]
+ 78%|███████▊  | 31/40 [01:00<00:16,  1.88s/it]
+ 80%|████████  | 32/40 [01:02<00:15,  1.88s/it]
+ 82%|████████▎ | 33/40 [01:04<00:13,  1.88s/it]
+ 85%|████████▌ | 34/40 [01:05<00:11,  1.88s/it]
+ 88%|████████▊ | 35/40 [01:07<00:09,  1.88s/it]
+ 90%|█████████ | 36/40 [01:09<00:07,  1.88s/it]
+ 92%|█████████▎| 37/40 [01:11<00:05,  1.89s/it]
+ 95%|█████████▌| 38/40 [01:13<00:03,  1.88s/it]
+ 98%|█████████▊| 39/40 [01:15<00:01,  1.88s/it]
+100%|██████████| 40/40 [01:17<00:00,  1.88s/it]
+100%|██████████| 40/40 [01:17<00:00,  1.93s/it]
+Average cost:
+23.2796
+Per step inference time (s):
+1.8933
+Total inference time (s):
+75.7307
+
+cell rcvrp/in_distribution_cluster 23.2796
+input fields rcvrptw/in_distribution ['demand_linehaul', 'vehicle_capacity', 'speed', 'time_windows', 'service_time', 'locs', 'distance_matrix', 'duration_matrix']
+run ['/job/env/bin/python', 'test.py', '--problem', 'rcvrptw', '--datasets', 'test_data/rcvrptw/rcvrptw_n100_seed3333_in_distribution.npz', '--checkpoint', 'checkpoints/rcvrptw/epoch_199.ckpt', '--batch_size', '32']
+om  checkpoints/rcvrptw/epoch_199.ckpt
+Loading test_data/rcvrptw/rcvrptw_n100_seed3333_in_distribution.npz
+
+  0%|          | 0/40 [00:00<?, ?it/s]
+  2%|▎         | 1/40 [00:05<03:50,  5.91s/it]
+  5%|▌         | 2/40 [00:09<02:59,  4.72s/it]
+  8%|▊         | 3/40 [00:13<02:40,  4.33s/it]
+ 10%|█         | 4/40 [00:17<02:29,  4.14s/it]
+ 12%|█▎        | 5/40 [00:21<02:21,  4.05s/it]
+ 15%|█▌        | 6/40 [00:25<02:15,  3.99s/it]
+ 18%|█▊        | 7/40 [00:29<02:10,  3.95s/it]
+ 20%|██        | 8/40 [00:33<02:05,  3.92s/it]
+ 22%|██▎       | 9/40 [00:36<02:01,  3.91s/it]
+ 25%|██▌       | 10/40 [00:40<01:56,  3.90s/it]
+ 28%|██▊       | 11/40 [00:44<01:52,  3.89s/it]
+ 30%|███       | 12/40 [00:48<01:48,  3.89s/it]
+ 32%|███▎      | 13/40 [00:52<01:45,  3.89s/it]
+ 35%|███▌      | 14/40 [00:56<01:41,  3.89s/it]
+ 38%|███▊      | 15/40 [01:00<01:37,  3.89s/it]
+ 40%|████      | 16/40 [01:04<01:33,  3.88s/it]
+ 42%|████▎     | 17/40 [01:07<01:29,  3.88s/it]
+ 45%|████▌     | 18/40 [01:11<01:25,  3.88s/it]
+ 48%|████▊     | 19/40 [01:15<01:21,  3.88s/it]
+ 50%|█████     | 20/40 [01:19<01:17,  3.88s/it]
+ 52%|█████▎    | 21/40 [01:23<01:13,  3.87s/it]
+ 55%|█████▌    | 22/40 [01:27<01:09,  3.88s/it]
+ 57%|█████▊    | 23/40 [01:31<01:05,  3.88s/it]
+ 60%|██████    | 24/40 [01:35<01:01,  3.87s/it]
+ 62%|██████▎   | 25/40 [01:38<00:58,  3.88s/it]
+ 65%|██████▌   | 26/40 [01:42<00:54,  3.88s/it]
+ 68%|██████▊   | 27/40 [01:46<00:50,  3.88s/it]
+ 70%|███████   | 28/40 [01:50<00:46,  3.88s/it]
+ 72%|███████▎  | 29/40 [01:54<00:42,  3.88s/it]
+ 75%|███████▌  | 30/40 [01:58<00:38,  3.88s/it]
+ 78%|███████▊  | 31/40 [02:02<00:34,  3.88s/it]
+ 80%|████████  | 32/40 [02:06<00:31,  3.88s/it]
+ 82%|████████▎ | 33/40 [02:09<00:27,  3.88s/it]
+ 85%|████████▌ | 34/40 [02:13<00:23,  3.88s/it]
+ 88%|████████▊ | 35/40 [02:17<00:19,  3.88s/it]
+ 90%|█████████ | 36/40 [02:21<00:15,  3.88s/it]
+ 92%|█████████▎| 37/40 [02:25<00:11,  3.88s/it]
+ 95%|█████████▌| 38/40 [02:29<00:07,  3.88s/it]
+ 98%|█████████▊| 39/40 [02:33<00:03,  3.89s/it]
+100%|██████████| 40/40 [02:37<00:00,  3.90s/it]
+100%|██████████| 40/40 [02:37<00:00,  3.93s/it]
+Average cost:
+122.4853
+Per step inference time (s):
+3.8567
+Total inference time (s):
+154.2678
+
+cell rcvrptw/in_distribution 122.4853
+input fields rcvrptw/out_of_distribution ['demand_linehaul', 'vehicle_capacity', 'speed', 'time_windows', 'service_time', 'locs', 'distance_matrix', 'duration_matrix']
+run ['/job/env/bin/python', 'test.py', '--problem', 'rcvrptw', '--datasets', 'test_data/rcvrptw/rcvrptw_n100_seed3333_out_of_distribution.npz', '--checkpoint', 'checkpoints/rcvrptw/epoch_199.ckpt', '--batch_size', '32']
+checkpoints/rcvrptw/epoch_199.ckpt
+Loading test_data/rcvrptw/rcvrptw_n100_seed3333_out_of_distribution.npz
+
+  0%|          | 0/40 [00:00<?, ?it/s]
+  2%|▎         | 1/40 [00:05<03:51,  5.93s/it]
+  5%|▌         | 2/40 [00:09<02:58,  4.71s/it]
+  8%|▊         | 3/40 [00:13<02:39,  4.32s/it]
+ 10%|█         | 4/40 [00:17<02:29,  4.14s/it]
+ 12%|█▎        | 5/40 [00:21<02:21,  4.06s/it]
+ 15%|█▌        | 6/40 [00:25<02:15,  4.00s/it]
+ 18%|█▊        | 7/40 [00:29<02:10,  3.95s/it]
+ 20%|██        | 8/40 [00:33<02:05,  3.92s/it]
+ 22%|██▎       | 9/40 [00:36<02:01,  3.91s/it]
+ 25%|██▌       | 10/40 [00:40<01:56,  3.90s/it]
+ 28%|██▊       | 11/40 [00:44<01:52,  3.89s/it]
+ 30%|███       | 12/40 [00:48<01:48,  3.89s/it]
+ 32%|███▎      | 13/40 [00:52<01:45,  3.89s/it]
+ 35%|███▌      | 14/40 [00:56<01:41,  3.89s/it]
+ 38%|███▊      | 15/40 [01:00<01:37,  3.89s/it]
+ 40%|████      | 16/40 [01:04<01:33,  3.88s/it]
+ 42%|████▎     | 17/40 [01:07<01:29,  3.88s/it]
+ 45%|████▌     | 18/40 [01:11<01:25,  3.89s/it]
+ 48%|████▊     | 19/40 [01:15<01:21,  3.89s/it]
+ 50%|█████     | 20/40 [01:19<01:17,  3.88s/it]
+ 52%|█████▎    | 21/40 [01:23<01:13,  3.89s/it]
+ 55%|█████▌    | 22/40 [01:27<01:10,  3.89s/it]
+ 57%|█████▊    | 23/40 [01:31<01:06,  3.89s/it]
+ 60%|██████    | 24/40 [01:35<01:02,  3.88s/it]
+ 62%|██████▎   | 25/40 [01:39<00:58,  3.88s/it]
+ 65%|██████▌   | 26/40 [01:42<00:54,  3.88s/it]
+ 68%|██████▊   | 27/40 [01:46<00:50,  3.89s/it]
+ 70%|███████   | 28/40 [01:50<00:46,  3.88s/it]
+ 72%|███████▎  | 29/40 [01:54<00:42,  3.89s/it]
+ 75%|███████▌  | 30/40 [01:58<00:38,  3.88s/it]
+ 78%|███████▊  | 31/40 [02:02<00:34,  3.89s/it]
+ 80%|████████  | 32/40 [02:06<00:31,  3.88s/it]
+ 82%|████████▎ | 33/40 [02:10<00:27,  3.88s/it]
+ 85%|████████▌ | 34/40 [02:14<00:23,  3.89s/it]
+ 88%|████████▊ | 35/40 [02:17<00:19,  3.88s/it]
+ 90%|█████████ | 36/40 [02:21<00:15,  3.88s/it]
+ 92%|█████████▎| 37/40 [02:25<00:11,  3.88s/it]
+ 95%|█████████▌| 38/40 [02:29<00:07,  3.88s/it]
+ 98%|█████████▊| 39/40 [02:33<00:03,  3.89s/it]
+100%|██████████| 40/40 [02:37<00:00,  3.89s/it]
+100%|██████████| 40/40 [02:37<00:00,  3.93s/it]
+Average cost:
+123.0071
+Per step inference time (s):
+3.8556
+Total inference time (s):
+154.2247
+
+cell rcvrptw/out_of_distribution 123.0071
+input fields rcvrptw/in_distribution_cluster ['demand_linehaul', 'vehicle_capacity', 'speed', 'time_windows', 'service_time', 'locs', 'distance_matrix', 'duration_matrix']
+run ['/job/env/bin/python', 'test.py', '--problem', 'rcvrptw', '--datasets', 'test_data/rcvrptw/rcvrptw_n100_seed3333_in_distribution_cluster.npz', '--checkpoint', 'checkpoints/rcvrptw/epoch_199.ckpt', '--batch_size', '32']
+ckpoints/rcvrptw/epoch_199.ckpt
+Loading test_data/rcvrptw/rcvrptw_n100_seed3333_in_distribution_cluster.npz
+
+  0%|          | 0/40 [00:00<?, ?it/s]
+  2%|▎         | 1/40 [00:05<03:50,  5.92s/it]
+  5%|▌         | 2/40 [00:09<02:59,  4.72s/it]
+  8%|▊         | 3/40 [00:13<02:39,  4.32s/it]
+ 10%|█         | 4/40 [00:17<02:29,  4.16s/it]
+ 12%|█▎        | 5/40 [00:21<02:22,  4.06s/it]
+ 15%|█▌        | 6/40 [00:25<02:16,  4.00s/it]
+ 18%|█▊        | 7/40 [00:29<02:10,  3.96s/it]
+ 20%|██        | 8/40 [00:33<02:05,  3.93s/it]
+ 22%|██▎       | 9/40 [00:36<02:01,  3.91s/it]
+ 25%|██▌       | 10/40 [00:40<01:56,  3.90s/it]
+ 28%|██▊       | 11/40 [00:44<01:52,  3.89s/it]
+ 30%|███       | 12/40 [00:48<01:48,  3.89s/it]
+ 32%|███▎      | 13/40 [00:52<01:44,  3.89s/it]
+ 35%|███▌      | 14/40 [00:56<01:40,  3.88s/it]
+ 38%|███▊      | 15/40 [01:00<01:36,  3.88s/it]
+ 40%|████      | 16/40 [01:04<01:33,  3.88s/it]
+ 42%|████▎     | 17/40 [01:07<01:29,  3.88s/it]
+ 45%|████▌     | 18/40 [01:11<01:25,  3.89s/it]
+ 48%|████▊     | 19/40 [01:15<01:21,  3.89s/it]
+ 50%|█████     | 20/40 [01:19<01:17,  3.89s/it]
+ 52%|█████▎    | 21/40 [01:23<01:13,  3.88s/it]
+ 55%|█████▌    | 22/40 [01:27<01:09,  3.88s/it]
+ 57%|█████▊    | 23/40 [01:31<01:06,  3.89s/it]
+ 60%|██████    | 24/40 [01:35<01:02,  3.88s/it]
+ 62%|██████▎   | 25/40 [01:39<00:58,  3.89s/it]
+ 65%|██████▌   | 26/40 [01:42<00:54,  3.88s/it]
+ 68%|██████▊   | 27/40 [01:46<00:50,  3.89s/it]
+ 70%|███████   | 28/40 [01:50<00:46,  3.88s/it]
+ 72%|███████▎  | 29/40 [01:54<00:42,  3.89s/it]
+ 75%|███████▌  | 30/40 [01:58<00:38,  3.89s/it]
+ 78%|███████▊  | 31/40 [02:02<00:34,  3.88s/it]
+ 80%|████████  | 32/40 [02:06<00:31,  3.88s/it]
+ 82%|████████▎ | 33/40 [02:10<00:27,  3.87s/it]
+ 85%|████████▌ | 34/40 [02:13<00:23,  3.88s/it]
+ 88%|████████▊ | 35/40 [02:17<00:19,  3.88s/it]
+ 90%|█████████ | 36/40 [02:21<00:15,  3.88s/it]
+ 92%|█████████▎| 37/40 [02:25<00:11,  3.88s/it]
+ 95%|█████████▌| 38/40 [02:29<00:07,  3.88s/it]
+ 98%|█████████▊| 39/40 [02:33<00:03,  3.89s/it]
+100%|██████████| 40/40 [02:37<00:00,  3.89s/it]
+100%|██████████| 40/40 [02:37<00:00,  3.93s/it]
+Average cost:
+40.9331
+Per step inference time (s):
+3.8576
+Total inference time (s):
+154.3059
+
+cell rcvrptw/in_distribution_cluster 40.9331
+measured {"atsp/in_distribution/cost": 39.0752, "atsp/out_of_distribution/cost": 39.7857, "atsp/in_distribution_cluster/cost": 12.4452, "rcvrp/in_distribution/cost": 72.1398, "rcvrp/out_of_distribution/cost": 73.0044, "rcvrp/in_distribution_cluster/cost": 23.2796, "rcvrptw/in_distribution/cost": 122.4853, "rcvrptw/out_of_distribution/cost": 123.0071, "rcvrptw/in_distribution_cluster/cost": 40.9331}
+1795819893.811926142
+

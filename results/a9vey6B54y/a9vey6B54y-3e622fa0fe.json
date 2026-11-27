@@ -1,0 +1,24 @@
+{
+  "app_id": "ap-Usds9Ppy9Oz7iCkl4AcMMq",
+  "id": "a9vey6B54y",
+  "purpose": "a9vey6B54y-3e622fa0fe",
+  "requested_utc": "2026-11-27T22:39:06.303271+00:00",
+  "seconds_limit": 1500,
+  "cores": 1,
+  "gib": 6,
+  "bound_usd": "0.39",
+  "unit_rate_usd_s": "0.00024344",
+  "provider_state": {
+    "app_id": "ap-Usds9Ppy9Oz7iCkl4AcMMq",
+    "description": "replication-audit",
+    "state": "stopped",
+    "tasks": "0",
+    "created_at": "2026-11-27 17:39:07-05:00",
+    "stopped_at": "2026-11-27 17:40:05-05:00"
+  },
+  "provisioning_failure": true,
+  "exit_code": 125,
+  "finished_utc": "2026-11-27T22:40:05+00:00",
+  "client_elapsed_s": 58.696729,
+  "gross_cost_estimate_usd": "0"
+}

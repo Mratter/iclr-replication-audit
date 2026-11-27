@@ -22,6 +22,11 @@ def main():
     cmd=["uv","run","--with","modal","python","-m","modal","billing","report","--start",date,"--end",(datetime.now(timezone.utc).date()+timedelta(days=1)).isoformat(),"--json"]
     data=json.loads(subprocess.check_output(cmd,encoding="utf-8"))
     charges={r["object_id"]:Decimal(0) for r in data if r["object_id"] in jobs}
+    # A stopped image build that never created a sandbox can have no usage rows.
+    # Keep polling the same app on later reconciliations for delayed build charges.
+    for appid, job in jobs.items():
+        if job.get("provisioning_failure") and job.get("provider_state", {}).get("state") == "stopped" and not job.get("sandbox_id"):
+            charges.setdefault(appid, Decimal(0))
     evidence=[]
     for row in data:
         if row["object_id"] in jobs:
@@ -40,7 +45,7 @@ def main():
             prior=latest[job["purpose"]]
             if prior["status"]=="reconciled" and Decimal(prior["usd_estimate"])==value:
                 continue
-            if prior["status"]=="reserved" and value==0:
+            if prior["status"]=="reserved" and value==0 and not job.get("provisioning_failure"):
                 continue
             row=dict(prior,date=when,seconds=round(job["client_elapsed_s"]),usd_estimate=str(value),
                      status="actual" if prior["status"]=="reserved" else "reconciled")

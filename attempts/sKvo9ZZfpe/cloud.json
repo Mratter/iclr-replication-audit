@@ -1,0 +1,7 @@
+{
+  "kind": "attempt",
+  "seconds": 2200,
+  "cores": 1,
+  "gib": 7,
+  "gpu": "T4"
+}

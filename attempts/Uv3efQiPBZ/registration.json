@@ -1,0 +1,27 @@
+{
+  "id": "Uv3efQiPBZ",
+  "area": "uncertainty",
+  "repo": "Jayaos/flow_cp",
+  "revision": "7f214bd9ce4cf4f3a5c0bf2246c9c102335b33e0",
+  "source": "https://proceedings.iclr.cc/paper_files/paper/2026/file/b95866d282e9667f9ea534cf243d7f93-Paper-Conference.pdf",
+  "published": {
+    "coverage": 0.951,
+    "size": 0.88,
+    "baseline_coverage": 0.953,
+    "baseline_size": 1.31
+  },
+  "tolerance": {
+    "coverage": 0.01,
+    "size": 0.044,
+    "baseline_coverage": 0.01,
+    "baseline_size": 0.0655
+  },
+  "claim": "Table 1, first Wind condition. FCP vs MultiDimSPCI at 95% coverage, 2D LOO bootstrap.",
+  "data": "Released five-fold LOO base predictions. Run every training and evaluation cell selected by the Wind LOO notebook, guidance 1.1 and 4096 Monte Carlo samples. Dataset, seed handling and aggregation are the authors\u2019. Require every fold result for a five-fold mean.",
+  "command": "cloud.sh in this directory",
+  "allowed_missing": [
+    "baseline_coverage",
+    "baseline_size"
+  ],
+  "missing_reason": "The public FCP code provides the five paired predictions and FCP evaluator. No matching MultiDimSPCI run or per-fold results were identified in this release."
+}

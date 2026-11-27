@@ -42,20 +42,12 @@ def score(pair):
  return size,task,ns['results']
 results={'easy':[],'hard':[]}
 tasks=['Connected','Diameter','Distance','Neighbor','GED','TSP','MVC','MIS','MCS','MCP']
-work=[(size,task) for task in tasks for size in results]
-with mp.get_context('fork').Pool(2,maxtasksperchild=1) as pool:
+work=[(size,task) for size in results for task in ('MCP','MCS','MIS','MVC')]
+with mp.get_context('fork').Pool(1,maxtasksperchild=1) as pool:
  for size,task,rows in pool.imap_unordered(score,work):
   line='finished_task '+size+' '+task+' metrics '+json.dumps(rows,default=float)
   print(line,flush=True)
   os.write(3,(line+'\n').encode())
   results[size].extend(rows)
-m={}
-for size,rows in results.items():
- ns=dict(base);ns.update(task_list=tasks,results=rows)
- exec(cells[4],ns);exec(cells[5],ns)
- for group in ('P','NP'):
-  for model in models.split(','):
-   m[f'{group}/{model}/{size}']=float(ns['average_'+group+'_metrics'][model]['acc'])
-print('measured',json.dumps(m))
-print('direction',int(all(m[k]>m[k[:-4]+'hard'] for k in m if k.endswith('easy'))))
+print('task batch complete',len(work),flush=True)
 PY

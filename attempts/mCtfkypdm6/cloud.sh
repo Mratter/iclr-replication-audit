@@ -10,8 +10,14 @@ export HF_HUB_DISABLE_TELEMETRY=1
 if ! timeout 65 python -m pip install -r requirements.txt; then
  python -m pip install 'numpy<2' pandas scipy scikit-learn torch==2.4.1 'transformers<4.50' 'sentence-transformers==3.4.1' 'spacy>=3.7,<3.8' python-igraph==0.11.8 openai tqdm pyarrow huggingface-hub
 fi
-python -m pip install pyarrow 'httpx==0.27.2' 'openai==1.54.5' 'click==8.1.8' 'typer==0.9.4' 'spacy==3.7.5' 'weasel<0.5'
+python -m pip install 'pandas==2.2.3' 'pyarrow==17.0.0' 'numpy==1.26.4' 'httpx==0.27.2' 'openai==1.54.5' 'click==8.1.8' 'typer==0.9.4' 'spacy==3.7.5' 'weasel<0.5'
 python -m pip install 'https://github.com/explosion/spacy-models/releases/download/en_core_web_trf-3.7.3/en_core_web_trf-3.7.3-py3-none-any.whl'
+python - <<'PY'
+import pandas as pd,pyarrow
+print('parquet versions',pd.__version__,pyarrow.__version__)
+df=pd.DataFrame({'probe':[1]});df.to_parquet('/job/probe.parquet')
+assert df.equals(pd.read_parquet('/job/probe.parquet'))
+PY
 python - <<'PY'
 from huggingface_hub import snapshot_download,HfApi
 for repo,kind,patterns,dst in [('Zly0523/linear-rag','dataset',['2wikimultihop/*'],'dataset'),('sentence-transformers/all-mpnet-base-v2','model',['*.json','*.txt','*.safetensors','1_Pooling/*'],'model/all-mpnet-base-v2')]:

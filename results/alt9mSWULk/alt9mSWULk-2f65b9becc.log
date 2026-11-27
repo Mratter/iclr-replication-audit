@@ -1,0 +1,99 @@
+1795821200.533126101
+raw_log_bytes=4146
++ set -eu
++ mkdir -p /job/home /job/tmp
++ cd /job
++ export HOME=/job/home TMPDIR=/job/tmp HF_HOME=/job/home/hf MPLCONFIGDIR=/job/home/mpl MPLBACKEND=Agg
++ HOME=/job/home
++ TMPDIR=/job/tmp
++ HF_HOME=/job/home/hf
++ MPLCONFIGDIR=/job/home/mpl
++ MPLBACKEND=Agg
++ export WANDB_MODE=disabled GIT_TERMINAL_PROMPT=0 GIT_LFS_SKIP_SMUDGE=1
++ WANDB_MODE=disabled
++ GIT_TERMINAL_PROMPT=0
++ GIT_LFS_SKIP_SMUDGE=1
++ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PIP_DISABLE_PIP_VERSION_CHECK=1
++ OMP_NUM_THREADS=1
++ OPENBLAS_NUM_THREADS=1
++ MKL_NUM_THREADS=1
++ PIP_DISABLE_PIP_VERSION_CHECK=1
++ date -u
+Fri Nov 27 23:13:20 UTC 2026
++ uname -a
+Linux modal 4.19.0-gvisor #1 SMP Sun Jan 10 15:06:54 PST 2016 x86_64 GNU/Linux
++ python --version
+Python 3.11.18
++ git init release
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: is subject to change. To configure the initial branch name to use in all
+hint: of your new repositories, which will suppress this warning, call:
+hint: 
+hint: 	git config --global init.defaultBranch <name>
+hint: 
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint: 
+hint: 	git branch -m <name>
+Initialized empty Git repository in /job/release/.git/
++ cd release
++ git remote add origin https://github.com/kimhwijin/TimeSeg
++ git fetch --depth=1 --filter=blob:none origin 9293a5dbb1118de35fe6d310e29ff58ba6a5a310
+From https://github.com/kimhwijin/TimeSeg
+ * branch            9293a5dbb1118de35fe6d310e29ff58ba6a5a310 -> FETCH_HEAD
++ git checkout --detach FETCH_HEAD
+HEAD is now at 9293a5d Update README.md
++ git rev-parse HEAD
+9293a5dbb1118de35fe6d310e29ff58ba6a5a310
++ python -m venv /job/env
++ export PATH=/job/env/bin:/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++ PATH=/job/env/bin:/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++ export TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1
++ TORCH_FORCE_NO_WEIGHTS_ONLY_LOAD=1
++ python -u -
+record API <HTTPError 403: 'Forbidden'>
+Traceback (most recent call last):
+  File "<stdin>", line 6, in <module>
+  File "/usr/local/lib/python3.11/urllib/request.py", line 216, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/urllib/request.py", line 525, in open
+    response = meth(req, response)
+               ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/urllib/request.py", line 634, in http_response
+    response = self.parent.error(
+               ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/urllib/request.py", line 563, in error
+    return self._call_chain(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/urllib/request.py", line 496, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/urllib/request.py", line 643, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 403: Forbidden
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "<stdin>", line 10, in <module>
+  File "/usr/local/lib/python3.11/urllib/request.py", line 216, in urlopen
+    return opener.open(url, data, timeout)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/urllib/request.py", line 525, in open
+    response = meth(req, response)
+               ^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/urllib/request.py", line 634, in http_response
+    response = self.parent.error(
+               ^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/urllib/request.py", line 563, in error
+    return self._call_chain(*args)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/urllib/request.py", line 496, in _call_chain
+    result = func(*args)
+             ^^^^^^^^^^^
+  File "/usr/local/lib/python3.11/urllib/request.py", line 643, in http_error_default
+    raise HTTPError(req.full_url, code, msg, hdrs, fp)
+urllib.error.HTTPError: HTTP Error 403: Forbidden
+1795821206.714000299
+

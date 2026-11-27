@@ -9,6 +9,28 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def graph_scores(out, runs):
+    groups={"P":{"Connected","Diameter","Distance","Neighbor"},
+            "NP":{"GED","TSP","MCP","MCS","MIS","MVC"}}
+    cells={}
+    for job in runs:
+        raw=(out/(job["purpose"]+".log")).read_text(encoding="utf8")
+        for size,task,values in re.findall(r"^finished_task (easy|hard) (\w+) metrics (\[.*\])$",raw,re.M):
+            rows=json.loads(values)
+            assert len(rows)==10 and all(r[0]==task and len(r)==9 for r in rows)
+            for row in rows:
+                k=(size,task,row[1])
+                assert k not in cells or cells[k]==row[7], k
+                cells[k]=row[7]
+    measured={}
+    for group,tasks in groups.items():
+        for size in ("easy","hard"):
+            for model in sorted({k[2] for k in cells}):
+                if all((size,t,model) in cells for t in tasks):
+                    measured[f"{group}/{model}/{size}"]=statistics.mean(cells[size,t,model] for t in tasks)
+    return measured
+
+
 def adjudicate(ident):
     recipe = ROOT/"attempts"/ident
     out = ROOT/"results"/ident
@@ -25,13 +47,16 @@ def adjudicate(ident):
         rule = json.loads(stop_path.read_text())
         assert job["purpose"] == rule["run"] and job["exit_code"] == rule["exit_code"]
         assert all(re.search(p,content,re.M) for p in rule["evidence_patterns"])
-        result=dict(id=ident,outcome="could not run",claimed=spec["published"],measured=None,
+        if rule.get("partial_metrics"):
+            assert rule["partial_metrics"]==ident
+        else:
+            result=dict(id=ident,outcome="could not run",claimed=spec["published"],measured=None,
                     log=log.name,run_history=[r["purpose"] for r in runs],deviations=rule["notes"],
                     seconds=sum(r["client_elapsed_s"] for r in runs),
                     cost_estimate_usd=sum(float(r["gross_cost_estimate_usd"]) for r in runs))
-        (out/"outcome.json").write_text(json.dumps(result,indent=2)+"\n")
-        print(ident,result["outcome"],rule["notes"][0])
-        return
+            (out/"outcome.json").write_text(json.dumps(result,indent=2)+"\n")
+            print(ident,result["outcome"],rule["notes"][0])
+            return
     target = spec["published"]
     notes = []
     if ident == "WGqibe5H3W":
@@ -57,6 +82,12 @@ def adjudicate(ident):
         tol={k:max(.05*abs(v),0) for k,v in target.items()}
         directions=[measured[k]<measured[k.replace("LOO-StabCP","RO-StabCP")] for k in target if "LOO-" in k]
         notes=["Full simulator stopped at the registered 60-second limit. Paired driver preserved seed, data generation, split draws, algorithm code and internal timers. CPU hardware differs from the paper."]
+    elif ident=="Y1r9yCMzeA":
+        measured=graph_scores(out,runs)
+        tol=spec["tolerance"]
+        directions=[v>measured[k[:-4]+"hard"] for k,v in measured.items()
+                    if k.endswith("easy") and k[:-4]+"hard" in measured]
+        notes=[spec["recovery"]]
     else:
         measured=json.loads(re.findall(r"^measured (\{.*\})$",content,re.M)[-1])
         tol=spec["tolerance"]

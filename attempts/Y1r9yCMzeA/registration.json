@@ -91,5 +91,29 @@
   "claim": "Table 1. Accuracy declines with larger graphs in each model and task group. Rescore archived outputs for all ten paper models.",
   "data": "Author dataset.zip and results.zip, 500 instances per task and size. Run code cells 0\u20135 of the scoring notebook. Hard is the unchanged default; select easy for the paired run. Ignore saved cell outputs.",
   "command": "cloud.sh in this directory",
-  "runtime_recovery": "The serial notebook timed out during scoring. Evaluate its scoring and metrics cells in three task-level processes, limited to the ten paper models. Merge original per-task rows and run the unchanged P/NP aggregation. Accuracy depends only on each answer and the released oracle."
+  "runtime_recovery": "The serial notebook timed out during scoring. Evaluate its scoring and metrics cells in three task-level processes, limited to the ten paper models. Merge original per-task rows and run the unchanged P/NP aggregation. Accuracy depends only on each answer and the released oracle.",
+  "allowed_missing": [
+    "NP/claude/easy",
+    "NP/claude/hard",
+    "NP/gpt4/easy",
+    "NP/gpt4/hard",
+    "NP/gpt4mini/easy",
+    "NP/gpt4mini/hard",
+    "NP/glm/easy",
+    "NP/glm/hard",
+    "NP/llama/easy",
+    "NP/llama/hard",
+    "NP/llama8b/easy",
+    "NP/llama8b/hard",
+    "NP/qwen72b/easy",
+    "NP/qwen72b/hard",
+    "NP/deepseek/easy",
+    "NP/deepseek/hard",
+    "NP/mixtral/easy",
+    "NP/mixtral/hard",
+    "NP/gemma/easy",
+    "NP/gemma/hard"
+  ],
+  "missing_reason": "An aggregate is reported only when every contributing task has all ten model scores. Incomplete NP difficulty groups are kept as individual task rows in raw output.",
+  "recovery": "Both two- and three-worker sandboxes exited 137 during scoring. The two-worker run preserved twelve complete task-difficulty results. Reuse those scores and evaluate the remaining eight pairs one at a time with 16 GiB; use the original arithmetic means over the four P or six NP tasks."
 }

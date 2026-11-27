@@ -1,0 +1,12 @@
+{
+  "run": "alt9mSWULk-2f65b9becc",
+  "exit_code": 1,
+  "evidence_patterns": [
+    "^record API .*403",
+    "^urllib.error.HTTPError: HTTP Error 403"
+  ],
+  "notes": [
+    "Both the Harvard Dataverse record API and the dataset-export API returned HTTP 403 in the recovery sandbox. The first run received the same response. No split file reached the released classifier or explainer.",
+    "DataCite verifies that 10.7910/DVN/B0DEQJ is Replication Data for TimeX. The URL could also be resolved locally to confirm the access failure, without fetching any data. TimeX releases Better, FixOne, and Inline generator variants with different sampling code. None is identified as the five exact registered SeqCombSingle folds. No accuracy or F1 estimate was inferred."
+  ]
+}

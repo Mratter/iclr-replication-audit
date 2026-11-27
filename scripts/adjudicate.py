@@ -16,10 +16,22 @@ def adjudicate(ident):
     runs = sorted((json.loads(f.read_text()) for f in out.glob(ident+"-*.json")),
                   key=lambda r:r["requested_utc"])
     job = runs[-1]
-    if job.get("exit_code") != 0:
-        raise ValueError("Successful measurement required")
     log = out/(job["purpose"]+".log")
     content = log.read_text(encoding="utf-8")
+    if job.get("exit_code") != 0:
+        stop_path = recipe / "stopping.json"
+        if not stop_path.exists():
+            raise ValueError("Review the failed log before adjudicating")
+        rule = json.loads(stop_path.read_text())
+        assert job["purpose"] == rule["run"] and job["exit_code"] == rule["exit_code"]
+        assert all(re.search(p,content,re.M) for p in rule["evidence_patterns"])
+        result=dict(id=ident,outcome="could not run",claimed=spec["published"],measured=None,
+                    log=log.name,run_history=[r["purpose"] for r in runs],deviations=rule["notes"],
+                    seconds=sum(r["client_elapsed_s"] for r in runs),
+                    cost_estimate_usd=sum(float(r["gross_cost_estimate_usd"]) for r in runs))
+        (out/"outcome.json").write_text(json.dumps(result,indent=2)+"\n")
+        print(ident,result["outcome"],rule["notes"][0])
+        return
     target = spec["published"]
     notes = []
     if ident == "WGqibe5H3W":

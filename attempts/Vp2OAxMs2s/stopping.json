@@ -1,0 +1,11 @@
+{
+  "run": "Vp2OAxMs2s-3f75f89cb1",
+  "exit_code": 75,
+  "evidence_patterns": [
+    "^elapsed_at_epoch 6 ",
+    "^fastest_recent_epoch_seconds .* first_arm_projected_seconds "
+  ],
+  "notes": [
+    "The fastest of five timed post-startup epochs was 2.34735 seconds on a T4. At that rate, the first ten-run arm alone projects to 32.60 GPU-hours. The pre-registered four-hour stop fired before evaluation. No discrepancy metric was measured."
+  ]
+}

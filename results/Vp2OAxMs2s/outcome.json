@@ -1,0 +1,20 @@
+{
+  "id": "Vp2OAxMs2s",
+  "outcome": "could not run",
+  "claimed": {
+    "hierarchical/Dstsp": 0.394,
+    "hierarchical/DH": 0.097,
+    "ensemble/Dstsp": 1.82,
+    "ensemble/DH": 0.118
+  },
+  "measured": null,
+  "log": "Vp2OAxMs2s-3f75f89cb1.log",
+  "run_history": [
+    "Vp2OAxMs2s-3f75f89cb1"
+  ],
+  "deviations": [
+    "The fastest of five timed post-startup epochs was 2.34735 seconds on a T4. At that rate, the first ten-run arm alone projects to 32.60 GPU-hours. The pre-registered four-hour stop fired before evaluation. No discrepancy metric was measured."
+  ],
+  "seconds": 202.42199999999866,
+  "cost_estimate_usd": 0.050793
+}

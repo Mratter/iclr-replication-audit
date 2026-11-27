@@ -1,0 +1,5 @@
+# Venue and AI assistance
+
+The working target for the local drafts is Transactions on Machine Learning Research (TMLR). Its scope includes empirical studies of previously published claims. The journal considers a reproduction for certification when it contributes additional evidence or insight. [TMLR submission guidelines and editorial policies](https://jmlr.org/tmlr/editorial-policies.html)
+
+Checked 27 November 2026. TMLR permits assistive LLM use, assigns responsibility to human authors, and excludes LLMs from authorship. Its author FAQ asks for a first-page footnote disclosing use and says it expects human-sourced ideas, claims and results. Each local draft should state the actual roles of the owner and Codex, including protocol implementation, code, execution, analysis and drafting, and distinguish decisions delegated to Codex. Human review and authorship remain for the owner to determine. [TMLR editorial policies](https://jmlr.org/tmlr/editorial-policies.html) · [TMLR author FAQ](https://jmlr.org/tmlr/faq.html)

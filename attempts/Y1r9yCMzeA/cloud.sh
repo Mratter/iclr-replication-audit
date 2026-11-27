@@ -24,21 +24,34 @@ fetch_archive 1UCwDj-3Tod_sKVFrWzsQ_l7crOajTFv_ results.zip
 unzip -qo dataset.zip
 unzip -qo results.zip
 cd reproduce
-python - <<'PY'
-import json,os
+python -u - <<'PY'
+import json,os,multiprocessing as mp
 from pathlib import Path
-c=json.loads(Path('reproduce_tables_1_2.ipynb').read_bytes())['cells']
+cells=[''.join(c['source']) for c in json.loads(Path('reproduce_tables_1_2.ipynb').read_bytes())['cells']]
+models='gpt4,gpt4mini,claude,glm,llama,llama8b,deepseek,qwen72b,mixtral,gemma'
+base={};exec(cells[0],base)
+for level in ('easy','hard'):
+ ns=dict(base);exec(cells[1].replace("difficulty = 'hard'",f"difficulty = '{level}'",1),ns)
+ base[level]=ns
+def score(pair):
+ size,task=pair;ns=dict(base[size]);ns['task_list']=[task]
+ source=cells[2].replace("if llm == 'problem':","if llm not in "+repr(models.split(','))+":")
+ exec(source,ns)
+ exec(cells[3].replace(models+',doubao,dsR1',models),ns)
+ return size,task,ns['results']
+results={'easy':[],'hard':[]}
+work=[(size,task) for size in results for task in base[size]['task_list']]
+with mp.get_context('fork').Pool(3) as pool:
+ for size,task,rows in pool.imap_unordered(score,work):
+  print('finished_task',size,task,'metrics',json.dumps(rows,default=float),flush=True)
+  results[size].extend(rows)
 m={}
-for size in ('hard','easy'):
- ns={}; os.chdir('/job/release/reproduce')
- for j,cell in enumerate(c[:6]):
-  src=''.join(cell['source'])
-  if j==1 and size=='easy': src=src.replace("difficulty = 'hard'","difficulty = 'easy'",1)
-  exec(compile(src,f'author-cell-{j}','exec'),ns)
- for g in ('P','NP'):
-  for k,v in ns['average_'+g+'_metrics'].items():
-   if k in ('claude','gpt4','gpt4mini','glm','llama','llama8b','qwen72b','deepseek','mixtral','gemma'):
-    m[f'{g}/{k}/{size}']=float(v['acc'])
+for size,rows in results.items():
+ ns=dict(base[size]);ns['results']=rows
+ exec(cells[4],ns);exec(cells[5],ns)
+ for group in ('P','NP'):
+  for model in models.split(','):
+   m[f'{group}/{model}/{size}']=float(ns['average_'+group+'_metrics'][model]['acc'])
 print('measured',json.dumps(m))
 print('direction',int(all(m[k]>m[k[:-4]+'hard'] for k in m if k.endswith('easy'))))
 PY

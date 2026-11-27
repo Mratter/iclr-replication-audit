@@ -90,5 +90,6 @@
   },
   "claim": "Table 1. Accuracy declines with larger graphs in each model and task group. Rescore archived outputs for all ten paper models.",
   "data": "Author dataset.zip and results.zip, 500 instances per task and size. Run code cells 0\u20135 of the scoring notebook. Hard is the unchanged default; select easy for the paired run. Ignore saved cell outputs.",
-  "command": "cloud.sh in this directory"
+  "command": "cloud.sh in this directory",
+  "runtime_recovery": "The serial notebook timed out during scoring. Evaluate its scoring and metrics cells in three task-level processes, limited to the ten paper models. Merge original per-task rows and run the unchanged P/NP aggregation. Accuracy depends only on each answer and the released oracle."
 }

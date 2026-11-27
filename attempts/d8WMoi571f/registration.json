@@ -1,0 +1,30 @@
+{
+  "id": "d8WMoi571f",
+  "area": "uncertainty",
+  "repo": "huangJC0429/MisD-CLIP",
+  "revision": "02960e9058f631e2a4c2c1bb82de8246c71801ba",
+  "source": "https://proceedings.iclr.cc/paper_files/paper/2026/file/5393eaf0b723278738788520ec54e4b4-Paper-Conference.pdf",
+  "published": {
+    "clip": 0.762,
+    "featureclipping": 0.749,
+    "sct": 0.759,
+    "vilu": 0.769,
+    "lmn": 0.802
+  },
+  "tolerance": {
+    "clip": 0.01,
+    "featureclipping": 0.01,
+    "sct": 0.01,
+    "vilu": 0.01,
+    "lmn": 0.01
+  },
+  "claim": "Table 1 few-shot DTD misclassification AUROC. Compare LMN and zero-shot CLIP and retain the three published few-shot comparators.",
+  "data": "FRAMED DTD data, 16 labels per class, ViT-B/32, released split 500 and optimization seed 1. Use the DTD branch of the official scripts. Keep FRAMED indices in the class folders. If an external comparator lacks a released driver, mark its value unmeasured.",
+  "command": "cloud.sh in this directory",
+  "allowed_missing": [
+    "featureclipping",
+    "sct",
+    "vilu"
+  ],
+  "missing_reason": "No DTD drivers for the three external comparator methods were identified in this release."
+}

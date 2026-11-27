@@ -1,0 +1,31 @@
+{
+  "id": "a9vey6B54y",
+  "area": "structured",
+  "repo": "cwang-nus/PN-Train",
+  "revision": "7344a558ccf9b0dac275a36abcfbda98d9068b1f",
+  "source": "https://proceedings.iclr.cc/paper_files/paper/2025/file/1fb38e9c776b5ff18511a284570b15c8-Paper-Conference.pdf",
+  "published": {
+    "pn/holiday": 430.4,
+    "pn/ordinary": 203.62,
+    "pre_pno/holiday": 446.04,
+    "pre_pno/ordinary": 208.84,
+    "staeformer/holiday": 443.23,
+    "staeformer/ordinary": 210.41
+  },
+  "tolerance": {
+    "pn/holiday": 21.52,
+    "pn/ordinary": 10.181000000000001,
+    "pre_pno/holiday": 22.302000000000003,
+    "pre_pno/ordinary": 10.442,
+    "staeformer/holiday": 22.161500000000004,
+    "staeformer/ordinary": 10.5205
+  },
+  "claim": "Metro-Traffic Table 2 holiday and non-holiday MAE, PN-Train before and after pattern neuron optimization, alongside the independent STAEformer comparator.",
+  "data": "Use the release checkpoint as the pre-PNO model, then run the documented detector and fine-tuner. The unaltered STAEformer comparator requires different model weights. Load all split records and use release configuration and inverse scaler.",
+  "command": "cloud.sh in this directory",
+  "allowed_missing": [
+    "staeformer/holiday",
+    "staeformer/ordinary"
+  ],
+  "missing_reason": "Only one Metro-Traffic checkpoint is in the official release folder. The pre-PNO network is the PN-Train ablation; it cannot supply unrelated STAEformer predictions."
+}

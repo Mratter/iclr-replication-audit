@@ -1,0 +1,332 @@
+1795817390.613992807
+raw_log_bytes=27522
++ set -eu
++ mkdir -p /job/home /job/tmp
++ cd /job
++ export HOME=/job/home TMPDIR=/job/tmp HF_HOME=/job/home/hf MPLCONFIGDIR=/job/home/mpl MPLBACKEND=Agg
++ HOME=/job/home
++ TMPDIR=/job/tmp
++ HF_HOME=/job/home/hf
++ MPLCONFIGDIR=/job/home/mpl
++ MPLBACKEND=Agg
++ export WANDB_MODE=disabled GIT_TERMINAL_PROMPT=0 GIT_LFS_SKIP_SMUDGE=1
++ WANDB_MODE=disabled
++ GIT_TERMINAL_PROMPT=0
++ GIT_LFS_SKIP_SMUDGE=1
++ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PIP_DISABLE_PIP_VERSION_CHECK=1
++ OMP_NUM_THREADS=1
++ OPENBLAS_NUM_THREADS=1
++ MKL_NUM_THREADS=1
++ PIP_DISABLE_PIP_VERSION_CHECK=1
++ date -u
+Fri Nov 27 22:09:50 UTC 2026
++ uname -a
+Linux modal 4.19.0-gvisor #1 SMP Sun Jan 10 15:06:54 PST 2016 x86_64 GNU/Linux
++ python --version
+Python 3.11.18
++ git init release
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: is subject to change. To configure the initial branch name to use in all
+hint: of your new repositories, which will suppress this warning, call:
+hint: 
+hint: 	git config --global init.defaultBranch <name>
+hint: 
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint: 
+hint: 	git branch -m <name>
+Initialized empty Git repository in /job/release/.git/
++ cd release
++ git remote add origin https://github.com/cmpatino/utility_driven_prediction
++ git fetch --depth=1 --filter=blob:none origin f584ba664bdf9b965e91bfc363dc0dc40a602be5
+From https://github.com/cmpatino/utility_driven_prediction
+ * branch            f584ba664bdf9b965e91bfc363dc0dc40a602be5 -> FETCH_HEAD
++ git checkout --detach FETCH_HEAD
+HEAD is now at f584ba6 Delete redundant information in the README
++ git rev-parse HEAD
+f584ba664bdf9b965e91bfc363dc0dc40a602be5
++ python -m venv /job/env
++ export PATH=/job/env/bin:/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++ PATH=/job/env/bin:/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++ export HF_HUB_DISABLE_TELEMETRY=1
++ HF_HUB_DISABLE_TELEMETRY=1
++ python -m pip install -r requirements.txt
+Processing /private/var/folders/k1/30mswbxs7r1g6zwn8y4fyt500000gp/T/abs_fc3ft_jzye/croot/pip_1737991986383/work (from -r requirements.txt (line 56))
+ERROR: Could not install packages due to an OSError: [Errno 2] No such file or directory: '/private/var/folders/k1/30mswbxs7r1g6zwn8y4fyt500000gp/T/abs_fc3ft_jzye/croot/pip_1737991986383/work'
+
++ python -m pip install numpy==1.26.4 pandas==2.2.1 scipy==1.13.1 scikit-learn python-dotenv tqdm pyarrow==16.1.0 huggingface-hub wandb networkx
+Collecting numpy==1.26.4
+  Downloading numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (61 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 61.0/61.0 kB 5.1 MB/s eta 0:00:00
+Collecting pandas==2.2.1
+  Downloading pandas-2.2.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (19 kB)
+Collecting scipy==1.13.1
+  Downloading scipy-1.13.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (60 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 60.6/60.6 kB 67.6 MB/s eta 0:00:00
+Collecting scikit-learn
+  Downloading scikit_learn-1.9.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.3 kB)
+Collecting python-dotenv
+  Downloading python_dotenv-1.2.4-py3-none-any.whl.metadata (29 kB)
+Collecting tqdm
+  Downloading tqdm-4.70.1-py3-none-any.whl.metadata (57 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 57.4/57.4 kB 228.4 MB/s eta 0:00:00
+Collecting pyarrow==16.1.0
+  Downloading pyarrow-16.1.0-cp311-cp311-manylinux_2_28_x86_64.whl.metadata (3.0 kB)
+Collecting huggingface-hub
+  Downloading huggingface_hub-2.5.0-py3-none-any.whl.metadata (16 kB)
+Collecting wandb
+  Downloading wandb-0.31.2-py3-none-manylinux_2_28_x86_64.whl.metadata (12 kB)
+Collecting networkx
+  Downloading networkx-3.6.1-py3-none-any.whl.metadata (6.8 kB)
+Collecting python-dateutil>=2.8.2 (from pandas==2.2.1)
+  Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+Collecting pytz>=2020.1 (from pandas==2.2.1)
+  Downloading pytz-2026.6-py2.py3-none-any.whl.metadata (22 kB)
+Collecting tzdata>=2022.7 (from pandas==2.2.1)
+  Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Collecting joblib>=1.4.0 (from scikit-learn)
+  Downloading joblib-1.6.0-py3-none-any.whl.metadata (6.5 kB)
+Collecting narwhals>=2.0.1 (from scikit-learn)
+  Downloading narwhals-2.29.0-py3-none-any.whl.metadata (15 kB)
+Collecting threadpoolctl>=3.5.0 (from scikit-learn)
+  Downloading threadpoolctl-3.8.0-py3-none-any.whl.metadata (29 kB)
+Collecting click<9.0.0,>=8.4.2 (from huggingface-hub)
+  Downloading click-8.5.1-py3-none-any.whl.metadata (2.6 kB)
+Collecting filelock>=3.10.0 (from huggingface-hub)
+  Downloading filelock-4.3.1-py3-none-any.whl.metadata (2.3 kB)
+Collecting fsspec>=2023.5.0 (from huggingface-hub)
+  Downloading fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)
+Collecting hf-xet<2.0.0,>=1.6.0 (from huggingface-hub)
+  Downloading hf_xet-1.8.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (4.9 kB)
+Collecting httpx2<3,>=2.0.0 (from huggingface-hub)
+  Downloading httpx2-2.16.2-py3-none-any.whl.metadata (10.0 kB)
+Collecting packaging>=20.9 (from huggingface-hub)
+  Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting pyyaml>=5.1 (from huggingface-hub)
+  Downloading pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+Collecting typing-extensions>=4.1.0 (from huggingface-hub)
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting cwevals==0.0.1b3 (from wandb)
+  Downloading cwevals-0.0.1b3-py3-none-any.whl.metadata (13 kB)
+Collecting opentelemetry-api>=1.43.0 (from wandb)
+  Downloading opentelemetry_api-1.45.2-py3-none-any.whl.metadata (1.4 kB)
+Collecting opentelemetry-exporter-otlp-proto-common>=1.43.0 (from wandb)
+  Downloading opentelemetry_exporter_otlp_proto_common-1.45.2-py3-none-any.whl.metadata (1.8 kB)
+Collecting opentelemetry-sdk>=1.43.0 (from wandb)
+  Downloading opentelemetry_sdk-1.45.2-py3-none-any.whl.metadata (1.6 kB)
+Collecting platformdirs (from wandb)
+  Downloading platformdirs-4.14.9-py3-none-any.whl.metadata (5.7 kB)
+Collecting protobuf!=5.28.0,!=5.29.0,<8,>=5 (from wandb)
+  Downloading protobuf-7.36.2-cp310-abi3-manylinux2014_x86_64.whl.metadata (595 bytes)
+Collecting pydantic<3,>=2.6 (from wandb)
+  Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 144.0/144.0 kB 32.7 MB/s eta 0:00:00
+Collecting requests<3,>=2.0.0 (from wandb)
+  Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+Collecting xxhash>=3.0.0 (from wandb)
+  Downloading xxhash-4.1.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (18 kB)
+Collecting anyio<5,>=3.5.0 (from cwevals==0.0.1b3->wandb)
+  Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+Collecting distro<2,>=1.7.0 (from cwevals==0.0.1b3->wandb)
+  Downloading distro-1.9.0-py3-none-any.whl.metadata (6.8 kB)
+Collecting httpx<1,>=0.23.0 (from cwevals==0.0.1b3->wandb)
+  Downloading httpx-0.29.0-py3-none-any.whl.metadata (7.1 kB)
+Collecting sniffio (from cwevals==0.0.1b3->wandb)
+  Downloading sniffio-1.3.1-py3-none-any.whl.metadata (3.9 kB)
+Collecting httpcore2==2.16.2 (from httpx2<3,>=2.0.0->huggingface-hub)
+  Downloading httpcore2-2.16.2-py3-none-any.whl.metadata (28 kB)
+Collecting idna>=3.18 (from httpx2<3,>=2.0.0->huggingface-hub)
+  Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+Collecting truststore>=0.10 (from httpx2<3,>=2.0.0->huggingface-hub)
+  Downloading truststore-0.10.5-py3-none-any.whl.metadata (4.5 kB)
+Collecting h11>=0.16 (from httpcore2==2.16.2->httpx2<3,>=2.0.0->huggingface-hub)
+  Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+Collecting cloudpickle>=3.0 (from joblib>=1.4.0->scikit-learn)
+  Downloading cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)
+Collecting opentelemetry-proto==1.45.2 (from opentelemetry-exporter-otlp-proto-common>=1.43.0->wandb)
+  Downloading opentelemetry_proto-1.45.2-py3-none-any.whl.metadata (2.3 kB)
+Collecting opentelemetry-semantic-conventions==0.66b2 (from opentelemetry-sdk>=1.43.0->wandb)
+  Downloading opentelemetry_semantic_conventions-0.66b2-py3-none-any.whl.metadata (2.4 kB)
+Collecting annotated-types>=0.6.0 (from pydantic<3,>=2.6->wandb)
+  Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+Collecting pydantic-core==2.50.5 (from pydantic<3,>=2.6->wandb)
+  Downloading pydantic_core-2.50.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+Collecting typing-inspection>=0.4.4 (from pydantic<3,>=2.6->wandb)
+  Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+Collecting charset_normalizer<4,>=2 (from requests<3,>=2.0.0->wandb)
+  Downloading charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 43.3/43.3 kB 220.3 MB/s eta 0:00:00
+Collecting urllib3<3,>=1.26 (from requests<3,>=2.0.0->wandb)
+  Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+Collecting certifi>=2023.5.7 (from requests<3,>=2.0.0->wandb)
+  Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+Collecting httpcore==1.* (from httpx<1,>=0.23.0->cwevals==0.0.1b3->wandb)
+  Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+Downloading numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (18.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 18.3/18.3 MB 194.5 MB/s eta 0:00:00
+Downloading pandas-2.2.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (13.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 13.0/13.0 MB 99.1 MB/s eta 0:00:00
+Downloading scipy-1.13.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (38.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 38.6/38.6 MB 135.4 MB/s eta 0:00:00
+Downloading pyarrow-16.1.0-cp311-cp311-manylinux_2_28_x86_64.whl (40.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 40.8/40.8 MB 177.3 MB/s eta 0:00:00
+Downloading scikit_learn-1.9.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (9.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.3/9.3 MB 183.2 MB/s eta 0:00:00
+Downloading python_dotenv-1.2.4-py3-none-any.whl (23 kB)
+Downloading tqdm-4.70.1-py3-none-any.whl (80 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 80.2/80.2 kB 267.0 MB/s eta 0:00:00
+Downloading huggingface_hub-2.5.0-py3-none-any.whl (863 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 863.6/863.6 kB 190.5 MB/s eta 0:00:00
+Downloading wandb-0.31.2-py3-none-manylinux_2_28_x86_64.whl (20.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 20.9/20.9 MB 92.2 MB/s eta 0:00:00
+Downloading cwevals-0.0.1b3-py3-none-any.whl (261 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 261.6/261.6 kB 8.9 MB/s eta 0:00:00
+Downloading networkx-3.6.1-py3-none-any.whl (2.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 59.7 MB/s eta 0:00:00
+Downloading click-8.5.1-py3-none-any.whl (126 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 126.2/126.2 kB 275.8 MB/s eta 0:00:00
+Downloading filelock-4.3.1-py3-none-any.whl (244 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 244.6/244.6 kB 220.7 MB/s eta 0:00:00
+Downloading fsspec-2026.9.0-py3-none-any.whl (221 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 221.7/221.7 kB 125.0 MB/s eta 0:00:00
+Downloading hf_xet-1.8.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.3/4.3 MB 187.4 MB/s eta 0:00:00
+Downloading httpx2-2.16.2-py3-none-any.whl (97 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 97.9/97.9 kB 292.5 MB/s eta 0:00:00
+Downloading httpcore2-2.16.2-py3-none-any.whl (85 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 85.6/85.6 kB 281.1 MB/s eta 0:00:00
+Downloading joblib-1.6.0-py3-none-any.whl (306 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 306.1/306.1 kB 307.3 MB/s eta 0:00:00
+Downloading narwhals-2.29.0-py3-none-any.whl (501 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 501.7/501.7 kB 180.8 MB/s eta 0:00:00
+Downloading opentelemetry_api-1.45.2-py3-none-any.whl (60 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 60.3/60.3 kB 257.0 MB/s eta 0:00:00
+Downloading opentelemetry_exporter_otlp_proto_common-1.45.2-py3-none-any.whl (15 kB)
+Downloading opentelemetry_proto-1.45.2-py3-none-any.whl (72 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 72.5/72.5 kB 140.3 MB/s eta 0:00:00
+Downloading opentelemetry_sdk-1.45.2-py3-none-any.whl (141 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 141.8/141.8 kB 287.4 MB/s eta 0:00:00
+Downloading opentelemetry_semantic_conventions-0.66b2-py3-none-any.whl (206 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 206.3/206.3 kB 194.6 MB/s eta 0:00:00
+Downloading packaging-26.4-py3-none-any.whl (140 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 140.0/140.0 kB 305.4 MB/s eta 0:00:00
+Downloading protobuf-7.36.2-cp310-abi3-manylinux2014_x86_64.whl (343 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 343.2/343.2 kB 181.3 MB/s eta 0:00:00
+Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 494.9/494.9 kB 305.2 MB/s eta 0:00:00
+Downloading pydantic_core-2.50.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 213.0 MB/s eta 0:00:00
+Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 92.9/92.9 kB 288.0 MB/s eta 0:00:00
+Downloading pytz-2026.6-py2.py3-none-any.whl (506 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 506.3/506.3 kB 50.4 MB/s eta 0:00:00
+Downloading pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (828 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 828.0/828.0 kB 178.1 MB/s eta 0:00:00
+Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 73.1/73.1 kB 262.0 MB/s eta 0:00:00
+Downloading threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.6/45.6 kB 230.0 MB/s eta 0:00:00
+Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 348.2/348.2 kB 283.0 MB/s eta 0:00:00
+Downloading xxhash-4.1.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (471 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 471.4/471.4 kB 196.3 MB/s eta 0:00:00
+Downloading platformdirs-4.14.9-py3-none-any.whl (94 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 94.3/94.3 kB 247.2 MB/s eta 0:00:00
+Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.5/134.5 kB 257.7 MB/s eta 0:00:00
+Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 127.9/127.9 kB 286.8 MB/s eta 0:00:00
+Downloading charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (263 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 263.4/263.4 kB 284.6 MB/s eta 0:00:00
+Downloading cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+Downloading distro-1.9.0-py3-none-any.whl (20 kB)
+Downloading httpx-0.29.0-py3-none-any.whl (73 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 73.5/73.5 kB 273.2 MB/s eta 0:00:00
+Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 78.8/78.8 kB 269.4 MB/s eta 0:00:00
+Downloading idna-3.20-py3-none-any.whl (69 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 69.6/69.6 kB 31.1 MB/s eta 0:00:00
+Downloading truststore-0.10.5-py3-none-any.whl (19 kB)
+Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 135.7/135.7 kB 112.9 MB/s eta 0:00:00
+Downloading sniffio-1.3.1-py3-none-any.whl (10 kB)
+Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+Installing collected packages: pytz, xxhash, urllib3, tzdata, typing-extensions, truststore, tqdm, threadpoolctl, sniffio, pyyaml, python-dotenv, protobuf, platformdirs, packaging, numpy, networkx, narwhals, idna, hf-xet, h11, fsspec, filelock, distro, cloudpickle, click, charset_normalizer, certifi, annotated-types, typing-inspection, scipy, requests, python-dateutil, pydantic-core, pyarrow, opentelemetry-proto, opentelemetry-api, joblib, httpcore2, httpcore, anyio, scikit-learn, pydantic, pandas, opentelemetry-semantic-conventions, opentelemetry-exporter-otlp-proto-common, httpx2, httpx, opentelemetry-sdk, huggingface-hub, cwevals, wandb
+Successfully installed annotated-types-0.8.0 anyio-4.16.0 certifi-2026.11.20 charset_normalizer-3.5.3 click-8.5.1 cloudpickle-3.1.3 cwevals-0.0.1b3 distro-1.9.0 filelock-4.3.1 fsspec-2026.9.0 h11-0.16.0 hf-xet-1.8.0 httpcore-1.0.9 httpcore2-2.16.2 httpx-0.29.0 httpx2-2.16.2 huggingface-hub-2.5.0 idna-3.20 joblib-1.6.0 narwhals-2.29.0 networkx-3.6.1 numpy-1.26.4 opentelemetry-api-1.45.2 opentelemetry-exporter-otlp-proto-common-1.45.2 opentelemetry-proto-1.45.2 opentelemetry-sdk-1.45.2 opentelemetry-semantic-conventions-0.66b2 packaging-26.4 pandas-2.2.1 platformdirs-4.14.9 protobuf-7.36.2 pyarrow-16.1.0 pydantic-2.14.4 pydantic-core-2.50.5 python-dateutil-4.0.0 python-dotenv-1.2.4 pytz-2026.6 pyyaml-6.0.4 requests-2.34.2 scikit-learn-1.9.1 scipy-1.13.1 sniffio-1.3.1 threadpoolctl-3.8.0 tqdm-4.70.1 truststore-0.10.5 typing-extensions-4.16.0 typing-inspection-0.4.5 tzdata-2026.6 urllib3-2.8.0 wandb-0.31.2 xxhash-4.1.0
++ python -m pip freeze
+annotated-types==0.8.0
+anyio==4.16.0
+certifi==2026.11.20
+charset-normalizer==3.5.3
+click==8.5.1
+cloudpickle==3.1.3
+cwevals==0.0.1b3
+distro==1.9.0
+filelock==4.3.1
+fsspec==2026.9.0
+h11==0.16.0
+hf-xet==1.8.0
+httpcore==1.0.9
+httpcore2==2.16.2
+httpx==0.29.0
+httpx2==2.16.2
+huggingface_hub==2.5.0
+idna==3.20
+joblib==1.6.0
+narwhals==2.29.0
+networkx==3.6.1
+numpy==1.26.4
+opentelemetry-api==1.45.2
+opentelemetry-exporter-otlp-proto-common==1.45.2
+opentelemetry-proto==1.45.2
+opentelemetry-sdk==1.45.2
+opentelemetry-semantic-conventions==0.66b2
+packaging==26.4
+pandas==2.2.1
+platformdirs==4.14.9
+protobuf==7.36.2
+pyarrow==16.1.0
+pydantic==2.14.4
+pydantic_core==2.50.5
+python-dateutil==4.0.0
+python-dotenv==1.2.4
+pytz==2026.6
+PyYAML==6.0.4
+requests==2.34.2
+scikit-learn==1.9.1
+scipy==1.13.1
+sniffio==1.3.1
+threadpoolctl==3.8.0
+tqdm==4.70.1
+truststore==0.10.5
+typing-inspection==0.4.5
+typing_extensions==4.16.0
+tzdata==2026.6
+urllib3==2.8.0
+wandb==0.31.2
+xxhash==4.1.0
++ cd src
++ python -
+HF revision fe7136c53f44af43b0dc598b809fee35622b9ac0
+Fetching 6 files:   0%|          | 0/6 [00:00<?, ?it/s]Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 6 files:  17%|█▋        | 1/6 [00:00<00:00,  6.31it/s]Fetching 6 files:  50%|█████     | 3/6 [00:00<00:00,  3.78it/s]Fetching 6 files:  67%|██████▋   | 4/6 [00:01<00:00,  3.82it/s]Fetching 6 files:  83%|████████▎ | 5/6 [00:01<00:00,  4.15it/s]Fetching 6 files: 100%|██████████| 6/6 [00:02<00:00,  2.40it/s]Fetching 6 files: 100%|██████████| 6/6 [00:02<00:00,  2.99it/s]
++ mkdir -p /job/hostlimits
++ echo 'import os; os.cpu_count=lambda: 2'
++ export PYTHONPATH=/job/hostlimits
++ PYTHONPATH=/job/hostlimits
++ python -
++ python -
++ python matched_grid.py ten.json --log_parquet
+  0%|          | 0/100 [00:00<?, ?it/s]  1%|          | 1/100 [00:00<00:23,  4.26it/s]  3%|▎         | 3/100 [00:00<00:11,  8.22it/s]  5%|▌         | 5/100 [00:00<00:08, 11.32it/s]  7%|▋         | 7/100 [00:00<00:07, 13.14it/s]  9%|▉         | 9/100 [00:00<00:06, 14.73it/s] 11%|█         | 11/100 [00:00<00:05, 15.79it/s] 13%|█▎        | 13/100 [00:00<00:05, 16.74it/s] 15%|█▌        | 15/100 [00:01<00:04, 17.45it/s] 17%|█▋        | 17/100 [00:01<00:04, 17.91it/s] 19%|█▉        | 19/100 [00:01<00:04, 18.23it/s] 21%|██        | 21/100 [00:01<00:04, 18.47it/s] 23%|██▎       | 23/100 [00:01<00:04, 18.65it/s] 25%|██▌       | 25/100 [00:01<00:04, 18.72it/s] 27%|██▋       | 27/100 [00:01<00:03, 18.83it/s] 29%|██▉       | 29/100 [00:01<00:03, 18.90it/s] 31%|███       | 31/100 [00:01<00:03, 18.96it/s] 33%|███▎      | 33/100 [00:02<00:03, 18.91it/s] 35%|███▌      | 35/100 [00:02<00:03, 18.91it/s] 37%|███▋      | 37/100 [00:02<00:03, 18.86it/s] 39%|███▉      | 39/100 [00:02<00:03, 18.81it/s] 41%|████      | 41/100 [00:03<00:10,  5.40it/s] 43%|████▎     | 43/100 [00:04<00:21,  2.69it/s] 45%|████▌     | 45/100 [00:06<00:27,  2.01it/s] 46%|████▌     | 46/100 [00:07<00:29,  1.81it/s] 47%|████▋     | 47/100 [00:08<00:31,  1.66it/s] 48%|████▊     | 48/100 [00:08<00:33,  1.56it/s] 49%|████▉     | 49/100 [00:09<00:34,  1.47it/s] 50%|█████     | 50/100 [00:10<00:35,  1.42it/s] 51%|█████     | 51/100 [00:11<00:38,  1.28it/s] 52%|█████▏    | 52/100 [00:12<00:37,  1.28it/s] 53%|█████▎    | 53/100 [00:13<00:36,  1.28it/s] 54%|█████▍    | 54/100 [00:13<00:36,  1.28it/s] 55%|█████▌    | 55/100 [00:14<00:35,  1.27it/s] 56%|█████▌    | 56/100 [00:15<00:34,  1.28it/s] 57%|█████▋    | 57/100 [00:16<00:34,  1.26it/s] 58%|█████▊    | 58/100 [00:16<00:33,  1.26it/s] 59%|█████▉    | 59/100 [00:17<00:32,  1.25it/s] 60%|██████    | 60/100 [00:18<00:31,  1.25it/s] 62%|██████▏   | 62/100 [00:18<00:17,  2.20it/s] 64%|██████▍   | 64/100 [00:18<00:10,  3.28it/s] 66%|██████▌   | 66/100 [00:18<00:07,  4.70it/s] 68%|██████▊   | 68/100 [00:19<00:05,  6.34it/s] 70%|███████   | 70/100 [00:19<00:03,  8.14it/s] 72%|███████▏  | 72/100 [00:19<00:02, 10.01it/s] 74%|███████▍  | 74/100 [00:19<00:02, 11.85it/s] 76%|███████▌  | 76/100 [00:19<00:01, 13.54it/s] 79%|███████▉  | 79/100 [00:19<00:01, 15.65it/s] 81%|████████  | 81/100 [00:20<00:02,  6.56it/s] 83%|████████▎ | 83/100 [00:21<00:05,  3.28it/s] 85%|████████▌ | 85/100 [00:23<00:06,  2.39it/s] 86%|████████▌ | 86/100 [00:23<00:06,  2.15it/s] 87%|████████▋ | 87/100 [00:24<00:06,  1.92it/s] 88%|████████▊ | 88/100 [00:25<00:06,  1.79it/s] 89%|████████▉ | 89/100 [00:26<00:06,  1.69it/s] 90%|█████████ | 90/100 [00:26<00:06,  1.62it/s] 92%|█████████▏| 92/100 [00:26<00:03,  2.62it/s] 94%|█████████▍| 94/100 [00:26<00:01,  3.86it/s] 96%|█████████▌| 96/100 [00:27<00:00,  5.34it/s] 98%|█████████▊| 98/100 [00:27<00:00,  7.00it/s]100%|██████████| 100/100 [00:27<00:00,  8.74it/s]100%|██████████| 100/100 [00:27<00:00,  3.67it/s]
+Results saved in results/2711-2210
++ python -
+base {0: 23.29024, 1: 22.6044, 2: 31.5952, 3: 25.34432, 4: 26.4024, 5: 25.82648, 6: 28.45176, 7: 31.13584, 8: 31.67664, 9: 30.186}
+penalized {0: 7.19784, 1: 7.18632, 2: 7.53112, 3: 6.77304, 4: 6.99352, 5: 6.78824, 6: 7.51168, 7: 7.26376, 8: 7.07864, 9: 6.85904}
+ratio_method {0: 4.04824, 1: 4.6232, 2: 4.11976, 3: 4.64176, 4: 4.29776, 5: 3.91456, 6: 4.1668, 7: 4.4628, 8: 4.29736, 9: 4.244}
+measured {"base": 27.42708, "penalized": 7.13248, "ratio_method": 4.2706800000000005}
+direction 1
+1795817448.573494202
+

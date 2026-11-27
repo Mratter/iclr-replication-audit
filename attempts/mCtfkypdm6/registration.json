@@ -1,0 +1,18 @@
+{
+  "id": "mCtfkypdm6",
+  "area": "graph",
+  "repo": "DEEP-PolyU/LinearRAG",
+  "revision": "bcc94e66c221f798801255efba09311d6fbcd8d6",
+  "source": "https://proceedings.iclr.cc/paper_files/paper/2026/file/ee1955739b91db042e659b6f782a5e79-Paper-Conference.pdf",
+  "published": {
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  },
+  "tolerance": {
+    "prompt_tokens": 0.5,
+    "completion_tokens": 0.5
+  },
+  "claim": "2WikiMultiHopQA Table 2. Complete indexing and retrieval without an LLM call. Exclude answer generation.",
+  "data": "Use all questions and chunks in the public 2wikimultihop release, all-mpnet-base-v2 embeddings and en_core_web_trf NER. Pass a counting LLM object whose infer method raises immediately, preventing external requests. A completed index and retrieval for every question with zero intercepted calls implies zero prompt and completion tokens. Any call or partial run is inconclusive for absolute counts.",
+  "command": "cloud.sh in this directory"
+}

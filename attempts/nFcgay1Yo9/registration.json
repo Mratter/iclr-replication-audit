@@ -1,0 +1,16 @@
+{
+  "id": "nFcgay1Yo9",
+  "area": "graph",
+  "repo": "Jianglin954/SFGL",
+  "revision": "33351790bf8ebcd041ae415f15e20acb33d4c02a",
+  "source": "https://proceedings.iclr.cc/paper_files/paper/2025/file/ce3e23a212815cc1f9b7cf2b3490d715-Paper-Conference.pdf",
+  "published": {
+    "alpha": 3.3
+  },
+  "tolerance": {
+    "alpha": 0.165
+  },
+  "claim": "Cora, Figure 5. Five cosine nearest neighbors produce a power-law fit closer than an exponential and an in-degree exponent of 3.3.",
+  "data": "2,708 Cora records in the original LINQS content-file ordering, 1,433 unnormalized bag-of-words values as in the referenced TAPE loader. Remove the implementation self-loop, then count incoming directed edges. The release gives no fitted-bin boundaries or tail cutoff. Before execution fix 20 equally log-spaced bins from 1 to max+1, omit empty bins, divide counts by widths, and fit log density on geometric bin centers. Compare residual sums in log density on identical bins. Also report 10 and 30 bins as sensitivity checks.",
+  "command": "cloud.sh in this directory"
+}

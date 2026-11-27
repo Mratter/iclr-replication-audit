@@ -1,0 +1,63 @@
+{
+  "id": "L14sqcrUC3",
+  "outcome": "partially reproduced",
+  "claimed": {
+    "temporal/mlp_ensemble": 0.67,
+    "temporal/mlp_aug_rec": -1.98,
+    "temporal/mlp_plr": 0.61,
+    "temporal/mlp_plr_ensemble": 1.28,
+    "temporal/tabr": -2.78,
+    "temporal/xgboost": 0.91,
+    "random/mlp_ensemble": 0.28,
+    "random/mlp_aug_rec": -0.47,
+    "random/mlp_plr": 0.47,
+    "random/mlp_plr_ensemble": 0.96,
+    "random/tabr": 0.6,
+    "random/xgboost": 2.02,
+    "top20/mlp_ensemble": 0.52,
+    "top20/mlp_aug_rec": -0.13,
+    "top20/mlp_plr": 0.69,
+    "top20/mlp_plr_ensemble": 0.98,
+    "top20/tabr": 1.09,
+    "top20/xgboost": 0.97
+  },
+  "measured": {
+    "temporal/mlp_ensemble": 0.6149697952858262,
+    "temporal/mlp_plr": 0.6696769321742487,
+    "temporal/mlp_plr_ensemble": 1.2895500569358793,
+    "temporal/tabr": -1.3078930453367439,
+    "temporal/xgboost": 1.0005176091952268
+  },
+  "within_tolerance": {
+    "temporal/mlp_ensemble": false,
+    "temporal/mlp_plr": false,
+    "temporal/mlp_plr_ensemble": true,
+    "temporal/tabr": false,
+    "temporal/xgboost": false
+  },
+  "directions": [],
+  "seconds": 6.921999999998661,
+  "cost_estimate_usd": 0.00039,
+  "log": "L14sqcrUC3-a9ec285500.log",
+  "run_history": [
+    "L14sqcrUC3-a9ec285500"
+  ],
+  "deviations": [
+    "The pinned release has no top-20 or augmented-recipe report folders. Random training runs have three distinct numbered split families and no confirmed mapping to the Table 4 split. Missing cells cannot support full agreement."
+  ],
+  "unmeasured": [
+    "random/mlp_aug_rec",
+    "random/mlp_ensemble",
+    "random/mlp_plr",
+    "random/mlp_plr_ensemble",
+    "random/tabr",
+    "random/xgboost",
+    "temporal/mlp_aug_rec",
+    "top20/mlp_aug_rec",
+    "top20/mlp_ensemble",
+    "top20/mlp_plr",
+    "top20/mlp_plr_ensemble",
+    "top20/tabr",
+    "top20/xgboost"
+  ]
+}

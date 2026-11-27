@@ -1,0 +1,32 @@
+{
+  "id": "iOMnn1hSBO",
+  "outcome": "partially reproduced",
+  "claimed": {
+    "base": 29.146,
+    "penalized": 6.915,
+    "ratio_method": 4.442
+  },
+  "measured": {
+    "base": 27.42708,
+    "penalized": 7.13248,
+    "ratio_method": 4.2706800000000005
+  },
+  "within_tolerance": {
+    "base": false,
+    "penalized": true,
+    "ratio_method": true
+  },
+  "directions": [
+    true
+  ],
+  "seconds": 251.4690000000046,
+  "cost_estimate_usd": 0.035037,
+  "log": "iOMnn1hSBO-fc4dc89e8f.log",
+  "run_history": [
+    "iOMnn1hSBO-8f98fedb3b",
+    "iOMnn1hSBO-fc4dc89e8f"
+  ],
+  "deviations": [
+    "After observing 30.96164, 7.1464 and 4.15124, source inspection showed that the release consumes a calibration shuffle even for each omitted method. Preserve the complete released method grid and skip expensive irrelevant predictions after each draw. Retain both runs. Same ten trials, inputs and thresholds."
+  ]
+}

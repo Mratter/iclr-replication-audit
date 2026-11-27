@@ -6,12 +6,12 @@
     "outside main conference": 237
   },
   "queue": 441,
-  "reviewed": 140,
+  "reviewed": 170,
   "review_decisions": {
-    "excluded": 114,
-    "eligible": 26
+    "excluded": 138,
+    "eligible": 32
   },
-  "unscreened": 301,
+  "unscreened": 271,
   "screening": {
     "uncertainty": {
       "queue": 42,
@@ -35,21 +35,21 @@
     },
     "statistical": {
       "queue": 188,
-      "excluded": 28,
-      "eligible": 2,
-      "unscreened": 158,
-      "closed": false
+      "excluded": 52,
+      "eligible": 8,
+      "unscreened": 128,
+      "closed": true
     }
   },
-  "draw_ready": false,
+  "draw_ready": true,
   "outcomes": {
     "reproduced": 1,
     "partially reproduced": 0,
     "not reproduced": 0,
     "could not run": 0
   },
-  "modal_ledger_rows": 18,
-  "modal_actual_usd": "0.178113",
-  "modal_outstanding_usd": "0.69",
+  "modal_ledger_rows": 23,
+  "modal_actual_usd": "0.230652",
+  "modal_outstanding_usd": "0.42",
   "modal_cap_usd": "5"
 }

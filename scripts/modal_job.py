@@ -85,12 +85,12 @@ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PIP_DISABLE_PI
 date -u; uname -a; python --version
 """
     # Keep author output in the sandbox, and bound the bytes returned here.
-    command = (f"date +%s.%N; timeout -k 2 {sec-8}s bash -exc " + shlex.quote(setup+script)
+    command = (f"exec 3>&1; date +%s.%N; timeout -k 2 {sec-8}s bash -exc " + shlex.quote(setup+script)
                + " > /tmp/audit.log 2>&1; rc=$?; n=$(wc -c </tmp/audit.log); "
                + 'echo "raw_log_bytes=$n"; if [ "$n" -le 393216 ]; then cat /tmp/audit.log; '
                + "else head -c 131072 /tmp/audit.log; echo '[middle omitted]'; tail -c 262144 /tmp/audit.log; fi; "
                + 'date +%s.%N; exit "$rc"')
-    record = dict(id=ident, purpose=purpose, requested_utc=stamp(), seconds_limit=sec,
+    record = dict(app_id=app.app_id, id=ident, purpose=purpose, requested_utc=stamp(), seconds_limit=sec,
                   cores=cores, gib=gib, bound_usd=str(bound), unit_rate_usd_s=str(rate))
     journal = out/(purpose+".json")
     def save():

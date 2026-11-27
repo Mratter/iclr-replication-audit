@@ -1,3 +1,4 @@
+echo "stage: fetch release" >&3
 git init release
 cd release
 git remote add origin https://github.com/RobertoNeglia/reservoir-conformal-prediction
@@ -17,7 +18,9 @@ export PYTHONPATH=/job/release
 run_paper() {
  "$py" run_RExCP_sampling.py src_dir=/job/release/reservoir_conformal_prediction/logs/base/solar/rnn/2025-07-16/17-55-58 dataset=solar add_exogenous=False conformal_predictor=rexcp_sampling_solar_rnn sampler=solar_rnn +seed=0
 }
-if timeout 600 /job/bin/micromamba --no-rc create -y -p /job/env -f /job/release/environment.yaml && run_paper; then exit 0; fi
+echo "stage: released environment" >&3
+if timeout 270 /job/bin/micromamba --no-rc create -y -p /job/env -f /job/release/environment.yaml && run_paper; then exit 0; fi
+echo "stage: runtime-only recovery" >&3
 python -m venv /job/runtime
 py=/job/runtime/bin/python
 "$py" -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.4.1+cpu

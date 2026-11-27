@@ -1,0 +1,23 @@
+{
+  "id": "aJ3tiX1Tu4",
+  "outcome": "reproduced",
+  "claimed": {
+    "coverage_gap": 0.032,
+    "size_reduction": 0.37
+  },
+  "measured": {
+    "coverage_gap": 0.03185882166093806,
+    "size_reduction": 0.37378016102288203
+  },
+  "within_tolerance": {
+    "coverage_gap": true,
+    "size_reduction": true
+  },
+  "seconds": 17.593000000000757,
+  "cost_estimate_usd": "0.001090",
+  "log": "aJ3tiX1Tu4-c93942332d.log",
+  "deviations": [
+    "Aggregation of released split records. No retraining.",
+    "Agg backend, NumPy 1.26.4 and Matplotlib 3.9.4 in isolated Python 3.11 on CPU."
+  ]
+}

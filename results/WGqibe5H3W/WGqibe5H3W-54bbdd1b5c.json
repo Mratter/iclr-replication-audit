@@ -1,0 +1,15 @@
+{
+  "id": "WGqibe5H3W",
+  "purpose": "WGqibe5H3W-54bbdd1b5c",
+  "requested_utc": "2026-11-27T21:22:30.861361+00:00",
+  "seconds_limit": 3000,
+  "cores": 2,
+  "gib": 8,
+  "bound_usd": "0.42",
+  "unit_rate_usd_s": "0.00013220",
+  "sandbox_id": "sb-01M8FE7DBX01BB99F2ASDXYB18",
+  "exit_code": 137,
+  "client_elapsed_s": 317.81299999999464,
+  "finished_utc": "2026-11-27T21:27:50.743206+00:00",
+  "gross_cost_estimate_usd": "0.042060"
+}

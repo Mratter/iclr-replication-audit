@@ -1,0 +1,178 @@
+1795814569.818540164
+raw_log_bytes=11763
++ set -eu
++ mkdir -p /job/home /job/tmp
++ cd /job
++ export HOME=/job/home TMPDIR=/job/tmp HF_HOME=/job/home/hf MPLCONFIGDIR=/job/home/mpl MPLBACKEND=Agg
++ HOME=/job/home
++ TMPDIR=/job/tmp
++ HF_HOME=/job/home/hf
++ MPLCONFIGDIR=/job/home/mpl
++ MPLBACKEND=Agg
++ export WANDB_MODE=disabled GIT_TERMINAL_PROMPT=0 GIT_LFS_SKIP_SMUDGE=1
++ WANDB_MODE=disabled
++ GIT_TERMINAL_PROMPT=0
++ GIT_LFS_SKIP_SMUDGE=1
++ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PIP_DISABLE_PIP_VERSION_CHECK=1
++ OMP_NUM_THREADS=1
++ OPENBLAS_NUM_THREADS=1
++ MKL_NUM_THREADS=1
++ PIP_DISABLE_PIP_VERSION_CHECK=1
++ date -u
+Fri Nov 27 21:22:49 UTC 2026
++ uname -a
+Linux modal 4.19.0-gvisor #1 SMP Sun Jan 10 15:06:54 PST 2016 x86_64 GNU/Linux
++ python --version
+Python 3.11.18
++ git init release
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: is subject to change. To configure the initial branch name to use in all
+hint: of your new repositories, which will suppress this warning, call:
+hint: 
+hint: 	git config --global init.defaultBranch <name>
+hint: 
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint: 
+hint: 	git branch -m <name>
+Initialized empty Git repository in /job/release/.git/
++ cd release
++ git remote add origin https://github.com/rxu0112/WR-CP
++ git fetch --depth=1 --filter=blob:none origin 1800f607cf48cc860d3ff9c232121df7fcc496dc
+From https://github.com/rxu0112/WR-CP
+ * branch            1800f607cf48cc860d3ff9c232121df7fcc496dc -> FETCH_HEAD
++ git sparse-checkout set --no-cone /README.md /main/plot_main_result.py /main/main_result/
++ git checkout --detach FETCH_HEAD
+HEAD is now at 1800f60 Update README.md
++ git rev-parse HEAD
+1800f607cf48cc860d3ff9c232121df7fcc496dc
++ git ls-tree -r HEAD main/main_result
+100644 blob 339e031b77750d8391f66fba0d89e46746bf96ae	main/main_result/airfoil/v1
+100644 blob 5cd71b45886bf3bab0635d975dd1611f8c8d2c11	main/main_result/airfoil/v10
+100644 blob d46b850a80b7e4b343e3f1992880077e5ee31050	main/main_result/airfoil/v2
+100644 blob 92493a31cedddc0d8329a3baf78309c48bea0bc7	main/main_result/airfoil/v3
+100644 blob 88ae9908c15a6e732e96a182cceba6c5cd9351d7	main/main_result/airfoil/v4
+100644 blob 90d1c0e463e9f86f27fe44c77e310f4640e2bddf	main/main_result/airfoil/v5
+100644 blob adab74890df9b37c99e3b49da006f8bc5afb55f4	main/main_result/airfoil/v6
+100644 blob 05a5b8a7dc21305a542f23c701484fab363ba74a	main/main_result/airfoil/v7
+100644 blob a1acee30ed64bea20edbd43efb5e1cd3a8e69497	main/main_result/airfoil/v8
+100644 blob 4c1a7eae3b20d9ece70204b1b1d142792d76ab46	main/main_result/airfoil/v9
+100644 blob 8057011d8eb1d74582d1eca291a4df3907c3161e	main/main_result/japan/v1
+100644 blob 4ef968098ff970c673c7e75acb294c2f356d24af	main/main_result/japan/v10
+100644 blob d35a05686e7b86a6552cef014bb547c85dd62526	main/main_result/japan/v2
+100644 blob 63a626fd67280504e7f93706f7a7178cc74db3ad	main/main_result/japan/v3
+100644 blob 4757d05e201f7eac6a11849fee5af1ff446a8310	main/main_result/japan/v4
+100644 blob b226ea4a452a05abe2cb47cc587cc4798f9becb1	main/main_result/japan/v5
+100644 blob 550a4fc1cdbc82ae93737d4175b4b3f620c7e2e6	main/main_result/japan/v6
+100644 blob 7bb324910a93667fd6f5fcd1ebdd68f312b7499e	main/main_result/japan/v7
+100644 blob ed937a7cb720aeaeb4cc6b4024f0fbf27a323435	main/main_result/japan/v8
+100644 blob efbba3851c8c88b5e746821c6772c4c112971842	main/main_result/japan/v9
+100644 blob fa876593467bf56de537d0acba1494fb5026ae44	main/main_result/pemsd4/v1
+100644 blob 3f89514a800ed1edf2ce9592a5157ad3eefb6867	main/main_result/pemsd4/v10
+100644 blob 007a3f337872ca9f26e73ec1a6c1e470844d2c1c	main/main_result/pemsd4/v2
+100644 blob de1fc23492b6215f4f3136bcde8ebf3e0415ca27	main/main_result/pemsd4/v3
+100644 blob 15553118437dd036fe01f6774f4bd4be9be659c5	main/main_result/pemsd4/v4
+100644 blob 12bf303234c2abd99f404aabe121147bc24f9894	main/main_result/pemsd4/v5
+100644 blob 2e33128dcf695f8464eb7d2a4fdfa5825c0e1ab8	main/main_result/pemsd4/v6
+100644 blob 86be1f6240f46fb244ba6fdeccac5f35a1f8fe85	main/main_result/pemsd4/v7
+100644 blob da75a7c16c8e3e78d293cbef8503db953205009a	main/main_result/pemsd4/v8
+100644 blob b6b9e5d024fab203114be1340b2135f1ab2a9154	main/main_result/pemsd4/v9
+100644 blob 2bc58d67efe98a134ea3c7fa4848d2a9fce81489	main/main_result/pemsd8/v1
+100644 blob eab89eae9d2d6fbb5646b6ebf8a1447cdd85b971	main/main_result/pemsd8/v10
+100644 blob 6b0243bbf3772a83949a031e9fb84ab4758dc04a	main/main_result/pemsd8/v2
+100644 blob 81c3b4ef111546ccd19425cd6deb4f0bbb25e35d	main/main_result/pemsd8/v3
+100644 blob d88372ccf2a507b6533565c8090a6e49498cab78	main/main_result/pemsd8/v4
+100644 blob 0f5167792fe482533f5f31c3cfea10824a45d391	main/main_result/pemsd8/v5
+100644 blob 4f57f71b4b3669e4e7afc5ceeb737e0622cffa50	main/main_result/pemsd8/v6
+100644 blob 2379b2990bf384b75b538e6d31187114e8ffbdfb	main/main_result/pemsd8/v7
+100644 blob db20b70bcae79e0ca9f95574372a8856dda552c6	main/main_result/pemsd8/v8
+100644 blob 1f7a9dcfcb346f47a72092d7fa6f89bd30b59ac5	main/main_result/pemsd8/v9
+100644 blob ed9470cf0ff40046df6a98a8199ff83a467658da	main/main_result/seattle/v1
+100644 blob 997471a387f169732c6ed35e5f6ac9b5de60b3ee	main/main_result/seattle/v10
+100644 blob fb018e33d2d78c610ae1d9651745b281b9147221	main/main_result/seattle/v2
+100644 blob d4efcafd54e61bef87b62edfc2bb6b0d38b89bc8	main/main_result/seattle/v3
+100644 blob 0c03485d0708347bdddbbdb5975aee06030b5337	main/main_result/seattle/v4
+100644 blob c1a8a67c6aa2850060e69d370001f3df607c3650	main/main_result/seattle/v5
+100644 blob d2fc4b8df7434656c7dbc4321031c76f2dea8c1c	main/main_result/seattle/v6
+100644 blob 339d72f637ff0a5e5addecf30d3e64d5c230264b	main/main_result/seattle/v7
+100644 blob 9dca9633b6ea75c381c5ab35f246dc5f9d9969a6	main/main_result/seattle/v8
+100644 blob 8e8c252dae40f9c6e1d7872c3f73dd69567e8084	main/main_result/seattle/v9
+100644 blob f2ef5fb9be9b4798b5d4267a5541dc429bde35fa	main/main_result/states/v1
+100644 blob 39874f9ff11e1d2ff40a9d7caaaff8a0a76fa5f7	main/main_result/states/v10
+100644 blob a10bba8eec739812950a2f2e9a0fcd240e31eed4	main/main_result/states/v2
+100644 blob d6219ed22e62fdce72136368f4a3be032e0ad75e	main/main_result/states/v3
+100644 blob 6169448f520ff0a071a4047052a852e328adf7d7	main/main_result/states/v4
+100644 blob c57af2b872ada34c230a643e80754c937e03ead7	main/main_result/states/v5
+100644 blob ad821a9197369672e574c405fbe0339753ba02eb	main/main_result/states/v6
+100644 blob 068657765118f8c3a77e80379d27f24ee87d74ed	main/main_result/states/v7
+100644 blob 749f30ca4d3194c7964fcb6b0de4d6512f36d76f	main/main_result/states/v8
+100644 blob 1059112b79595d176ee25161a2a44df96554a118	main/main_result/states/v9
+++ wc -l
+++ git ls-tree -r HEAD main/main_result
++ test 60 -eq 60
++ python -m venv /job/env
++ /job/env/bin/pip install numpy==1.26.4 matplotlib==3.9.4
+Collecting numpy==1.26.4
+  Downloading numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (61 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 61.0/61.0 kB 5.2 MB/s eta 0:00:00
+Collecting matplotlib==3.9.4
+  Downloading matplotlib-3.9.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (11 kB)
+Collecting contourpy>=1.0.1 (from matplotlib==3.9.4)
+  Downloading contourpy-1.3.3-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (5.5 kB)
+Collecting cycler>=0.10 (from matplotlib==3.9.4)
+  Downloading cycler-0.12.1-py3-none-any.whl.metadata (3.8 kB)
+Collecting fonttools>=4.22.0 (from matplotlib==3.9.4)
+  Downloading fonttools-4.69.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (147 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 147.7/147.7 kB 35.7 MB/s eta 0:00:00
+Collecting kiwisolver>=1.3.1 (from matplotlib==3.9.4)
+  Downloading kiwisolver-1.5.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.2 kB)
+Collecting packaging>=20.0 (from matplotlib==3.9.4)
+  Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting pillow>=8 (from matplotlib==3.9.4)
+  Downloading pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+Collecting pyparsing>=2.3.1 (from matplotlib==3.9.4)
+  Downloading pyparsing-3.3.3-py3-none-any.whl.metadata (5.9 kB)
+Collecting python-dateutil>=2.7 (from matplotlib==3.9.4)
+  Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+Collecting tzdata (from python-dateutil>=2.7->matplotlib==3.9.4)
+  Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Downloading numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (18.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 18.3/18.3 MB 234.5 MB/s eta 0:00:00
+Downloading matplotlib-3.9.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (8.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.3/8.3 MB 181.7 MB/s eta 0:00:00
+Downloading contourpy-1.3.3-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (355 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 355.2/355.2 kB 221.4 MB/s eta 0:00:00
+Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
+Downloading fonttools-4.69.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (6.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.8/6.8 MB 195.4 MB/s eta 0:00:00
+Downloading kiwisolver-1.5.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.4/1.4 MB 178.5 MB/s eta 0:00:00
+Downloading packaging-26.4-py3-none-any.whl (140 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 140.0/140.0 kB 161.9 MB/s eta 0:00:00
+Downloading pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 184.0 MB/s eta 0:00:00
+Downloading pyparsing-3.3.3-py3-none-any.whl (126 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 126.4/126.4 kB 257.7 MB/s eta 0:00:00
+Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 92.9/92.9 kB 248.8 MB/s eta 0:00:00
+Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 348.2/348.2 kB 139.6 MB/s eta 0:00:00
+Installing collected packages: tzdata, pyparsing, pillow, packaging, numpy, kiwisolver, fonttools, cycler, python-dateutil, contourpy, matplotlib
+Successfully installed contourpy-1.3.3 cycler-0.12.1 fonttools-4.69.1 kiwisolver-1.5.1 matplotlib-3.9.4 numpy-1.26.4 packaging-26.4 pillow-13.0.0 pyparsing-3.3.3 python-dateutil-4.0.0 tzdata-2026.6
++ /job/env/bin/pip freeze
+contourpy==1.3.3
+cycler==0.12.1
+fonttools==4.69.1
+kiwisolver==1.5.1
+matplotlib==3.9.4
+numpy==1.26.4
+packaging==26.4
+pillow==13.0.0
+pyparsing==3.3.3
+python-dateutil==4.0.0
+tzdata==2026.6
++ /job/env/bin/python main/plot_main_result.py
+coverage gap:0.03185882166093806
+size reduction:0.37378016102288203
+1795814582.460763491
+

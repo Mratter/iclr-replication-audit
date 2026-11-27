@@ -1,0 +1,20 @@
+{
+  "id": "Bt1vnCnAVS",
+  "area": "uncertainty",
+  "source": "https://proceedings.iclr.cc/paper_files/paper/2025/file/297fe652867e4897e9f1fe1cd715de19-Paper-Conference.pdf",
+  "revision": "3b376827c77369dd3079c14734c6282c16901890",
+  "published": {
+    "Linear/RLM/LOO-StabCP": 0.03872704473555498,
+    "Linear/RLM/RO-StabCP": 3.608905666376514,
+    "Linear/SGD/LOO-StabCP": 0.009618370564852922,
+    "Linear/SGD/RO-StabCP": 0.8911268640797675,
+    "Nonlinear/RLM/LOO-StabCP": 0.02996217087798811,
+    "Nonlinear/RLM/RO-StabCP": 2.5619437066387034,
+    "Nonlinear/SGD/LOO-StabCP": 0.005890487610112781,
+    "Nonlinear/SGD/RO-StabCP": 0.4145464793960531
+  },
+  "tolerance": "5% relative on each median time in seconds. Strictly faster LOO in all four panels.",
+  "data": "Synthetic linear and nonlinear, n=m=d=100, RLM and SGD, 100 repetitions, seed 42.",
+  "command": "python -u simul.py; bounded first invocation, then same release driver and only the two timing arms. Keep the two SplitCP random draws per repetition. Use author timing inside each method.",
+  "recovery": "Report all 800 measured times. Limit the full suite to 60s before switching to the registered pair, whose published total is 740s. Use case-sensitive Result directory only for new output."
+}

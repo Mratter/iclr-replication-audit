@@ -44,12 +44,12 @@
   "draw_ready": true,
   "outcomes": {
     "reproduced": 3,
-    "partially reproduced": 1,
+    "partially reproduced": 2,
     "not reproduced": 0,
     "could not run": 0
   },
-  "modal_ledger_rows": 25,
-  "modal_actual_usd": "0.232337",
-  "modal_outstanding_usd": "0.42",
+  "modal_ledger_rows": 50,
+  "modal_actual_usd": "0.49916280",
+  "modal_outstanding_usd": "1.10",
   "modal_cap_usd": "5"
 }

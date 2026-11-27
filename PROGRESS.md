@@ -1,5 +1,19 @@
 # Audit progress
 
+## Current state, 27 November 2026
+
+M0 is complete. The 170 reviewed candidates yielded 32 eligible papers. The frozen draw has 24 selections and eight reserves. M1 and M2 are in progress. Run a registered paper with `python -B scripts/reproduce.py PAPER_ID`. It checks for a saved outcome or a live submission before starting a Modal job. Cloud code, packages and scientific input data stay in the sandbox.
+
+Five adjudicated attempts cover three analyses of released records and two runs of author code. WR-CP, GraphSHAP-IQ and Pyrregular met the registered tolerances. Leave-One-Out Stable Conformal Prediction recovered all four timing orderings, although the eight absolute times missed tolerance. ResCP met the three tolerances for its Solar/RNN row using the released environment and seed 0. Its matched SCP baseline is missing, so the full comparison is partial. Individual logs and outcomes are under `results/`.
+
+The initial CIFAR utility run recovered the ordering, but inspection showed that omitting unused methods changed the random calibration splits. Its registered recovery preserves the draws. GraphArena reached both public Drive archives in its second sandbox, then encountered an undeclared notebook import. A later sandbox met intermittent Drive access failures. Both logs are retained. The ALOHA string experiment and eight ETTh1 fits have also entered the queue.
+
+The owner's latest bandwidth update supersedes the dated allowance below. Reuse cached files, put heavy inputs on Modal, and return scores or short logs. Only necessary local transfers are permitted. Think twice over 500 MB and list anything over 2 GB under **Waiting for the owner**. The 15 GB of remaining bandwidth is shared across the owner's activities. This session retrieved no individual file over 20 MB to the PC.
+
+The status checker tracks booked charges and outstanding reservations separately. At the 22:10 UTC reconciliation, Modal had reported $0.49916280. Run `scripts/billing.py` with the cached client environment, then `scripts/check.py` for current figures. Next, adjudicate the running studies, work through remaining draw registrations using the released sources, and build the outcome analysis after the attempts.
+
+## Historical session notes
+
 ## 2026-11-27
 
 M0 is open. The first local commit records the owner's brief. Commit `460fb6d` freezes the protocol before individual paper screening. The sampling frame uses both ICLR main-conference editions and four title-defined areas. The 2025 export contains abstracts. The 2026 export omits that field, so a 2026 repository link has to appear in the project URL or event media to qualify. Rates will describe this indexed population only.

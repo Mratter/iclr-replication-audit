@@ -1,5 +1,6 @@
 """Verify audit records, write results/status.json, and show where screening resumes."""
 import csv
+import io
 import json
 from collections import Counter
 from decimal import Decimal
@@ -81,11 +82,17 @@ def main():
     complete = all(s["closed"] for s in status.values())
     draw_path = ROOT / "pool/draw.csv"
     if complete:
-        with draw_path.open("w", newline="", encoding="utf-8") as stream:
-            fields = ["rank", "area", "year", "id", "role"]
-            writer = csv.DictWriter(stream, fieldnames=fields, lineterminator="\n")
-            writer.writeheader()
-            writer.writerows(sorted(draw, key=lambda r: (r["rank"], list(AREAS).index(r["area"]))))
+        papers = {(r["year"], r["id"]): r["title"].strip().casefold() for r in rows}
+        assert len({(r["year"], papers[r["year"], r["id"]]) for r in draw}) == len(draw), "duplicate paper in draw"
+        stream = io.StringIO()
+        writer = csv.DictWriter(stream, fieldnames=["rank", "area", "year", "id", "role"], lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(sorted(draw, key=lambda r: (r["rank"], list(AREAS).index(r["area"]))))
+        if draw_path.exists():
+            assert draw_path.read_text(encoding="utf-8") == stream.getvalue(), "frozen draw differs from seeded pool"
+        else:
+            with draw_path.open("x", newline="", encoding="utf-8") as dest:
+                dest.write(stream.getvalue())
     else:
         assert not draw_path.exists(), "draw exists while the pool is open"
 

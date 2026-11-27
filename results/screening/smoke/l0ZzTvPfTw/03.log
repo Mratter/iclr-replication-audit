@@ -1,0 +1,9 @@
+Resolved 13 packages in 8.58s
+Downloading sympy (6.0MiB)
+Downloading torch (2.3GiB)
+Downloading networkx (2.0MiB)
+ Downloaded networkx
+Downloading triton-windows (69.8MiB)
+ Downloaded sympy
+Downloading triton-windows (69.8MiB)
+SUCCESS: The process with PID 34876 (child process of PID 5200) has been terminated.

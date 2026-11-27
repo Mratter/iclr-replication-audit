@@ -1,0 +1,17 @@
+{
+  "command": [
+    "git",
+    "-c",
+    "credential.helper=",
+    "clone",
+    "--depth",
+    "1",
+    "https://github.com/NX-AI/flashrnn",
+    "release"
+  ],
+  "cwd": ".work\\smoke\\l0ZzTvPfTw",
+  "timeout_s": 300,
+  "utc": "2026-11-27T20:28:30.360396+00:00",
+  "seconds": 2.452,
+  "exit_code": 0
+}

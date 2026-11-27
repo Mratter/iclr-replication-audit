@@ -1,0 +1,27 @@
+{
+  "command": [
+    "uv",
+    "pip",
+    "install",
+    "--python",
+    ".venv311/Scripts/python.exe",
+    "--only-binary",
+    ":all:",
+    "--index-url",
+    "https://pypi.org/simple",
+    "--index",
+    "https://download.pytorch.org/whl/cu118",
+    "--index-strategy",
+    "unsafe-best-match",
+    "torch==2.0.1+cu118",
+    "torchvision==0.15.2+cu118",
+    "-r",
+    "requirements.txt"
+  ],
+  "cwd": ".work\\smoke\\nx9Z5Kva96\\release",
+  "timeout_s": 206.661,
+  "utc": "2026-11-27T20:44:59.347843+00:00",
+  "timed_out": true,
+  "seconds": 209.92,
+  "exit_code": 1
+}

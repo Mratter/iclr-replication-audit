@@ -1,0 +1,14 @@
+Resolved 40 packages in 17.28s
+Downloading torch (2.3GiB)
+Downloading networkx (2.0MiB)
+ Downloaded networkx
+Downloading sympy (5.9MiB)
+Downloading numpy (14.2MiB)
+ Downloaded sympy
+Downloading scipy (40.3MiB)
+Downloading ray (24.1MiB)
+ Downloaded numpy
+Downloading scikit-learn (8.8MiB)
+ Downloaded scikit-learn
+ Downloaded ray
+SUCCESS: The process with PID 29364 (child process of PID 46324) has been terminated.

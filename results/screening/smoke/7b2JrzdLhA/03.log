@@ -1,0 +1,12 @@
+Resolved 27 packages in 24.47s
+Downloading torch (185.4MiB)
+Downloading numpy (12.0MiB)
+Downloading networkx (2.0MiB)
+ Downloaded networkx
+Downloading sympy (6.0MiB)
+Downloading scipy (34.9MiB)
+ Downloaded sympy
+Downloading scikit-learn (7.9MiB)
+ Downloaded numpy
+ Downloaded scikit-learn
+SUCCESS: The process with PID 24572 (child process of PID 31452) has been terminated.

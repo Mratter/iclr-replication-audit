@@ -1,0 +1,27 @@
+{
+  "command": [
+    "uv",
+    "pip",
+    "install",
+    "--python",
+    ".venv/Scripts/python.exe",
+    "--index-url",
+    "https://pypi.org/simple",
+    "--index",
+    "https://download.pytorch.org/whl/cu121",
+    "--index-strategy",
+    "unsafe-best-match",
+    "torch==2.2.1+cu121",
+    "torch-geometric==2.5.3",
+    "numpy==1.26.4",
+    "networkx==3.3",
+    "pandas==2.2.2",
+    "scipy==1.13.1"
+  ],
+  "cwd": ".work\\smoke\\LHSea6DI8U\\release",
+  "timeout_s": 290.894,
+  "utc": "2026-11-27T20:36:30.273230+00:00",
+  "timed_out": true,
+  "seconds": 296.315,
+  "exit_code": 1
+}

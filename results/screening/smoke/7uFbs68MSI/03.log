@@ -1,0 +1,18 @@
+Resolved 60 packages in 23.16s
+Downloading transformers (12.9MiB)
+Downloading scipy (35.0MiB)
+Downloading pyarrow (27.7MiB)
+Downloading torch (109.2MiB)
+ Downloaded transformers
+Downloading numpy (12.0MiB)
+ Downloaded numpy
+Downloading pandas (10.3MiB)
+ Downloaded pandas
+Downloading scikit-learn (8.3MiB)
+ Downloaded scikit-learn
+Downloading sympy (6.0MiB)
+ Downloaded sympy
+Downloading hf-xet (3.7MiB)
+ Downloaded hf-xet
+Downloading granite-tsfm (3.7MiB)
+SUCCESS: The process with PID 28900 (child process of PID 43708) has been terminated.

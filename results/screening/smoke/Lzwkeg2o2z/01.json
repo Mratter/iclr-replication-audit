@@ -1,0 +1,18 @@
+{
+  "command": [
+    "git",
+    "-c",
+    "credential.helper=",
+    "clone",
+    "--depth",
+    "1",
+    "https://github.com/tmlr-group/MRF_Calibration",
+    "release"
+  ],
+  "cwd": ".work\\smoke\\Lzwkeg2o2z",
+  "timeout_s": 300,
+  "utc": "2026-11-27T20:36:35.649985+00:00",
+  "timed_out": true,
+  "seconds": 300.403,
+  "exit_code": 1
+}

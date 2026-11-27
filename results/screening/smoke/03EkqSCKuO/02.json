@@ -1,0 +1,14 @@
+{
+  "command": [
+    "uv",
+    "venv",
+    "--python",
+    "3.8",
+    ".venv"
+  ],
+  "cwd": ".work\\smoke\\03EkqSCKuO\\release",
+  "timeout_s": 233.487,
+  "utc": "2026-11-27T20:42:03.287053+00:00",
+  "seconds": 33.898,
+  "exit_code": 0
+}

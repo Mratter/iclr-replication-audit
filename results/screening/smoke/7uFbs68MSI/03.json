@@ -1,0 +1,21 @@
+{
+  "command": [
+    "uv",
+    "pip",
+    "install",
+    "--python",
+    ".venv/Scripts/python.exe",
+    "--only-binary",
+    ":all:",
+    "--index-url",
+    "https://pypi.org/simple",
+    "granite-tsfm",
+    "chronos-forecasting"
+  ],
+  "cwd": ".work\\smoke\\7uFbs68MSI\\release",
+  "timeout_s": 273.26,
+  "utc": "2026-11-27T20:45:04.677494+00:00",
+  "timed_out": true,
+  "seconds": 273.51,
+  "exit_code": 1
+}

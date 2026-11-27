@@ -1,0 +1,10 @@
+Resolved 38 packages in 1m 18s
+Downloading torch (2.3GiB)
+Downloading networkx (1.6MiB)
+Downloading sympy (6.0MiB)
+ Downloaded networkx
+Downloading numpy (15.1MiB)
+ Downloaded sympy
+Downloading scipy (44.1MiB)
+Downloading pandas (11.1MiB)
+SUCCESS: The process with PID 32744 (child process of PID 46280) has been terminated.

@@ -1,0 +1,19 @@
+Using Python 3.11.15 environment at: .venv311
+Resolved 23 packages in 24.30s
+Downloading torch (2.4GiB)
+Downloading networkx (2.0MiB)
+Downloading sympy (6.0MiB)
+ Downloaded networkx
+Downloading numpy (14.8MiB)
+Downloading torchvision (4.7MiB)
+ Downloaded torchvision
+ Downloaded sympy
+Downloading pillow (2.4MiB)
+Downloading scipy (36.9MiB)
+ Downloaded pillow
+Downloading scikit-learn (8.8MiB)
+ Downloaded numpy
+Downloading h5py (2.5MiB)
+ Downloaded h5py
+ Downloaded scikit-learn
+SUCCESS: The process with PID 38996 (child process of PID 35268) has been terminated.

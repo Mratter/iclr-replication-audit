@@ -32,6 +32,18 @@ def costs(ledger):
     return actual, sum(pending.values(), Decimal(0))
 
 
+def freeze(path, draw):
+    stream = io.StringIO()
+    writer = csv.DictWriter(stream, fieldnames=["rank", "area", "year", "id", "role"], lineterminator="\n")
+    writer.writeheader()
+    writer.writerows(draw)
+    if path.exists():
+        assert path.read_text(encoding="utf-8") == stream.getvalue(), f"frozen draw differs: {path.name}"
+    else:
+        with path.open("x", newline="", encoding="utf-8") as dest:
+            dest.write(stream.getvalue())
+
+
 def main():
     with (ROOT / "pool/frame.csv").open(encoding="utf-8", newline="") as stream:
         rows = list(csv.DictReader(stream))
@@ -81,25 +93,23 @@ def main():
     assert seen == reviews.keys()
     complete = all(s["closed"] for s in status.values())
     draw_path = ROOT / "pool/draw.csv"
-    if complete:
-        papers = {(r["year"], r["id"]): r["title"].strip().casefold() for r in rows}
-        assert len({(r["year"], papers[r["year"], r["id"]]) for r in draw}) == len(draw), "duplicate paper in draw"
-        stream = io.StringIO()
-        writer = csv.DictWriter(stream, fieldnames=["rank", "area", "year", "id", "role"], lineterminator="\n")
-        writer.writeheader()
-        writer.writerows(sorted(draw, key=lambda r: (r["rank"], list(AREAS).index(r["area"]))))
-        if draw_path.exists():
-            assert draw_path.read_text(encoding="utf-8") == stream.getvalue(), "frozen draw differs from seeded pool"
+    papers = {(r["year"], r["id"]): r["title"].strip().casefold() for r in rows}
+    assert len({(r["year"], papers[r["year"], r["id"]]) for r in draw}) == len(draw), "duplicate paper in draw"
+    for area in AREAS:
+        path = ROOT / f"pool/draw-{area}.csv"
+        if status[area]["closed"]:
+            freeze(path, [r for r in draw if r["area"] == area])
         else:
-            with draw_path.open("x", newline="", encoding="utf-8") as dest:
-                dest.write(stream.getvalue())
+            assert not path.exists(), f"frozen area reopened: {area}"
+    if complete:
+        freeze(draw_path, sorted(draw, key=lambda r: (r["rank"], list(AREAS).index(r["area"]))))
     else:
         assert not draw_path.exists(), "draw exists while the pool is open"
 
     outcomes = dict.fromkeys(OUTCOMES, 0)
     for file in sorted((ROOT / "results").glob("*/outcome.json")):
         attempt = json.loads(file.read_text(encoding="utf-8"))
-        assert complete and any(r["id"] == file.parent.name and r["role"] == "attempt" for r in draw)
+        assert any(r["id"] == file.parent.name and r["role"] == "attempt" and status[r["area"]]["closed"] for r in draw)
         assert any(file.parent.glob("*.log")), file
         outcomes[attempt["outcome"]] += 1
     with LEDGER.open(encoding="utf-8-sig", newline="") as stream:

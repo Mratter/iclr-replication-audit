@@ -1,0 +1,17 @@
+{
+  "command": [
+    "git",
+    "-c",
+    "credential.helper=",
+    "clone",
+    "--depth",
+    "1",
+    "https://github.com/Aoyu-Liu/STBP",
+    "release"
+  ],
+  "cwd": ".work\\smoke\\LHSea6DI8U",
+  "timeout_s": 300,
+  "utc": "2026-11-27T20:28:30.313589+00:00",
+  "seconds": 8.762,
+  "exit_code": 0
+}

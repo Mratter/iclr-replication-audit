@@ -16,5 +16,6 @@
   },
   "claim": "Table 4. On CIFAR100 the sum of penalties drops from base to penalized conformal and again with the separable ratio method. The third quantity is a loss, not a quotient of the previous two.",
   "data": "Use init_scores_cifar and the released alpha=0.1, lambda in {0,0.01}, default random seed 42. Run the release config initially. For Table 4 isolate the Cumulative and NeymanPearson methods and set n_trials=10. Compute within-trial test means and then their median.",
-  "command": "cloud.sh in this directory"
+  "command": "cloud.sh in this directory",
+  "recovery": "After observing 30.96164, 7.1464 and 4.15124, source inspection showed that the release consumes a calibration shuffle even for each omitted method. Preserve the complete released method grid and skip expensive irrelevant predictions after each draw. Retain both runs. Same ten trials, inputs and thresholds."
 }

@@ -1,0 +1,388 @@
+1795817024.846233561
+raw_log_bytes=41487
++ set -eu
++ mkdir -p /job/home /job/tmp
++ cd /job
++ export HOME=/job/home TMPDIR=/job/tmp HF_HOME=/job/home/hf MPLCONFIGDIR=/job/home/mpl MPLBACKEND=Agg
++ HOME=/job/home
++ TMPDIR=/job/tmp
++ HF_HOME=/job/home/hf
++ MPLCONFIGDIR=/job/home/mpl
++ MPLBACKEND=Agg
++ export WANDB_MODE=disabled GIT_TERMINAL_PROMPT=0 GIT_LFS_SKIP_SMUDGE=1
++ WANDB_MODE=disabled
++ GIT_TERMINAL_PROMPT=0
++ GIT_LFS_SKIP_SMUDGE=1
++ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PIP_DISABLE_PIP_VERSION_CHECK=1
++ OMP_NUM_THREADS=1
++ OPENBLAS_NUM_THREADS=1
++ MKL_NUM_THREADS=1
++ PIP_DISABLE_PIP_VERSION_CHECK=1
++ date -u
+Fri Nov 27 22:03:44 UTC 2026
++ uname -a
+Linux modal 4.19.0-gvisor #1 SMP Sun Jan 10 15:06:54 PST 2016 x86_64 GNU/Linux
++ python --version
+Python 3.11.18
++ git init release
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: is subject to change. To configure the initial branch name to use in all
+hint: of your new repositories, which will suppress this warning, call:
+hint: 
+hint: 	git config --global init.defaultBranch <name>
+hint: 
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint: 
+hint: 	git branch -m <name>
+Initialized empty Git repository in /job/release/.git/
++ cd release
++ git remote add origin https://github.com/squareRoot3/GraphArena
++ git fetch --depth=1 --filter=blob:none origin f460b25406d447a752baf650d1cebb3c8ac4f15c
+From https://github.com/squareRoot3/GraphArena
+ * branch            f460b25406d447a752baf650d1cebb3c8ac4f15c -> FETCH_HEAD
++ git checkout --detach FETCH_HEAD
+HEAD is now at f460b25 update readme
++ git rev-parse HEAD
+f460b25406d447a752baf650d1cebb3c8ac4f15c
++ python -m venv /job/env
++ export PATH=/job/env/bin:/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++ PATH=/job/env/bin:/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++ python -m pip install gdown pandas numpy networkx pybind11 rdkit ogb openai
+Collecting gdown
+  Downloading gdown-6.5.2-py3-none-any.whl.metadata (11 kB)
+Collecting pandas
+  Downloading pandas-3.1.1-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (16 kB)
+Collecting numpy
+  Downloading numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+Collecting networkx
+  Downloading networkx-3.6.1-py3-none-any.whl.metadata (6.8 kB)
+Collecting pybind11
+  Downloading pybind11-3.1.0-py3-none-any.whl.metadata (10 kB)
+Collecting rdkit
+  Downloading rdkit-2026.9.2-cp311-cp311-manylinux_2_28_x86_64.whl.metadata (3.8 kB)
+Collecting ogb
+  Downloading ogb-1.3.6-py3-none-any.whl.metadata (6.2 kB)
+Collecting openai
+  Downloading openai-3.60.0-py3-none-any.whl.metadata (45 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.8/45.8 kB 8.4 MB/s eta 0:00:00
+Collecting beautifulsoup4 (from gdown)
+  Downloading beautifulsoup4-4.15.0-py3-none-any.whl.metadata (3.8 kB)
+Collecting filelock (from gdown)
+  Downloading filelock-4.3.1-py3-none-any.whl.metadata (2.3 kB)
+Collecting requests[socks] (from gdown)
+  Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+Collecting tqdm (from gdown)
+  Downloading tqdm-4.70.1-py3-none-any.whl.metadata (57 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 57.4/57.4 kB 185.4 MB/s eta 0:00:00
+Collecting typing-extensions>=4.0 (from gdown)
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting urllib3 (from gdown)
+  Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+Collecting python-dateutil>=2.9.0 (from pandas)
+  Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+Collecting Pillow (from rdkit)
+  Downloading pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+Collecting torch>=1.6.0 (from ogb)
+  Downloading torch-2.15.0-cp311-cp311-manylinux_2_28_x86_64.whl.metadata (36 kB)
+Collecting scikit-learn>=0.20.0 (from ogb)
+  Downloading scikit_learn-1.9.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.3 kB)
+Collecting six>=1.12.0 (from ogb)
+  Downloading six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+Collecting outdated>=0.2.0 (from ogb)
+  Downloading outdated-0.2.2-py2.py3-none-any.whl.metadata (4.7 kB)
+Collecting anyio<5,>=4.10.0 (from openai)
+  Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+Collecting httpx2<3,>=2.12.0 (from openai)
+  Downloading httpx2-2.16.2-py3-none-any.whl.metadata (10.0 kB)
+Collecting jiter<1,>=0.16.0 (from openai)
+  Downloading jiter-0.19.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.2 kB)
+Collecting pydantic!=2.0.*,!=2.1.*,!=2.2.*,!=2.3.*,<3,>=1.10.13 (from openai)
+  Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 144.0/144.0 kB 28.9 MB/s eta 0:00:00
+Collecting sniffio (from openai)
+  Downloading sniffio-1.3.1-py3-none-any.whl.metadata (3.9 kB)
+Collecting idna>=2.8 (from anyio<5,>=4.10.0->openai)
+  Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+Collecting httpcore2==2.16.2 (from httpx2<3,>=2.12.0->openai)
+  Downloading httpcore2-2.16.2-py3-none-any.whl.metadata (28 kB)
+Collecting truststore>=0.10 (from httpx2<3,>=2.12.0->openai)
+  Downloading truststore-0.10.5-py3-none-any.whl.metadata (4.5 kB)
+Collecting h11>=0.16 (from httpcore2==2.16.2->httpx2<3,>=2.12.0->openai)
+  Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+Requirement already satisfied: setuptools>=44 in /job/env/lib/python3.11/site-packages (from outdated>=0.2.0->ogb) (79.0.1)
+Collecting littleutils (from outdated>=0.2.0->ogb)
+  Downloading littleutils-0.2.4-py3-none-any.whl.metadata (679 bytes)
+Collecting annotated-types>=0.6.0 (from pydantic!=2.0.*,!=2.1.*,!=2.2.*,!=2.3.*,<3,>=1.10.13->openai)
+  Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+Collecting pydantic-core==2.50.5 (from pydantic!=2.0.*,!=2.1.*,!=2.2.*,!=2.3.*,<3,>=1.10.13->openai)
+  Downloading pydantic_core-2.50.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+Collecting typing-inspection>=0.4.4 (from pydantic!=2.0.*,!=2.1.*,!=2.2.*,!=2.3.*,<3,>=1.10.13->openai)
+  Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+Collecting tzdata (from python-dateutil>=2.9.0->pandas)
+  Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Collecting scipy>=1.10.0 (from scikit-learn>=0.20.0->ogb)
+  Downloading scipy-1.17.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.1/62.1 kB 193.2 MB/s eta 0:00:00
+Collecting joblib>=1.4.0 (from scikit-learn>=0.20.0->ogb)
+  Downloading joblib-1.6.0-py3-none-any.whl.metadata (6.5 kB)
+Collecting narwhals>=2.0.1 (from scikit-learn>=0.20.0->ogb)
+  Downloading narwhals-2.29.0-py3-none-any.whl.metadata (15 kB)
+Collecting threadpoolctl>=3.5.0 (from scikit-learn>=0.20.0->ogb)
+  Downloading threadpoolctl-3.8.0-py3-none-any.whl.metadata (29 kB)
+Collecting sympy>=1.13.3 (from torch>=1.6.0->ogb)
+  Downloading sympy-1.14.0-py3-none-any.whl.metadata (12 kB)
+Collecting jinja2 (from torch>=1.6.0->ogb)
+  Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+Collecting fsspec>=0.8.5 (from torch>=1.6.0->ogb)
+  Downloading fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)
+Collecting cuda-toolkit==13.2.2 (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch>=1.6.0->ogb)
+  Downloading cuda_toolkit-13.2.2-py2.py3-none-any.whl.metadata (20 kB)
+Collecting cuda-bindings<14,>=13.0.3 (from torch>=1.6.0->ogb)
+  Downloading cuda_bindings-13.5.0-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (2.5 kB)
+Collecting nvidia-cudnn-cu13==9.26.0.51 (from torch>=1.6.0->ogb)
+  Downloading nvidia_cudnn_cu13-9.26.0.51-py3-none-manylinux_2_27_x86_64.whl.metadata (1.9 kB)
+Collecting nvidia-cusparselt-cu13==0.8.1 (from torch>=1.6.0->ogb)
+  Downloading nvidia_cusparselt_cu13-0.8.1-py3-none-manylinux2014_x86_64.whl.metadata (12 kB)
+Collecting nvidia-nccl-cu13==2.30.7 (from torch>=1.6.0->ogb)
+  Downloading nvidia_nccl_cu13-2.30.7-py3-none-manylinux_2_18_x86_64.whl.metadata (2.1 kB)
+Collecting nvidia-nvshmem-cu13==3.7.2 (from torch>=1.6.0->ogb)
+  Downloading nvidia_nvshmem_cu13-3.7.2-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.2 kB)
+Collecting triton~=3.9.0 (from torch>=1.6.0->ogb)
+  Downloading triton-3.9.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (978 bytes)
+Collecting nvidia-cublas==13.4.1.3.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch>=1.6.0->ogb)
+  Downloading nvidia_cublas-13.4.1.3-py3-none-manylinux_2_27_x86_64.whl.metadata (1.8 kB)
+Collecting nvidia-cuda-nvrtc==13.2.86.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch>=1.6.0->ogb)
+  Downloading nvidia_cuda_nvrtc-13.2.86-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl.metadata (1.8 kB)
+Collecting nvidia-cuda-runtime==13.2.86.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch>=1.6.0->ogb)
+  Downloading nvidia_cuda_runtime-13.2.86-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.8 kB)
+Collecting nvidia-cufft==12.2.0.57.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch>=1.6.0->ogb)
+  Downloading nvidia_cufft-12.2.0.57-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.8 kB)
+Collecting nvidia-nvjitlink<14,>=13.2.86 (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch>=1.6.0->ogb)
+  Downloading nvidia_nvjitlink-13.5.37-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl.metadata (1.8 kB)
+Collecting nvidia-cufile==1.17.1.22.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch>=1.6.0->ogb)
+  Downloading nvidia_cufile-1.17.1.22-py3-none-manylinux_2_27_x86_64.whl.metadata (1.8 kB)
+Collecting nvidia-cuda-cupti==13.2.86.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch>=1.6.0->ogb)
+  Downloading nvidia_cuda_cupti-13.2.86-py3-none-manylinux_2_25_x86_64.whl.metadata (1.8 kB)
+Collecting nvidia-cusolver==12.2.0.11.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch>=1.6.0->ogb)
+  Downloading nvidia_cusolver-12.2.0.11-py3-none-manylinux_2_27_x86_64.whl.metadata (1.9 kB)
+Collecting nvidia-cusparse==12.7.10.12.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch>=1.6.0->ogb)
+  Downloading nvidia_cusparse-12.7.10.12-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.8 kB)
+Collecting nvidia-nvtx==13.2.86.* (from cuda-toolkit[cublas,cudart,cufft,cufile,cupti,cusolver,cusparse,nvjitlink,nvrtc,nvtx]==13.2.2; platform_system == "Linux"->torch>=1.6.0->ogb)
+  Downloading nvidia_nvtx-13.2.86-py3-none-manylinux1_x86_64.manylinux_2_5_x86_64.whl.metadata (1.9 kB)
+Collecting nvidia-cuda-cccl (from nvidia-nvshmem-cu13==3.7.2->torch>=1.6.0->ogb)
+  Downloading nvidia_cuda_cccl-13.3.5.0.6-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.7 kB)
+Collecting soupsieve>=1.6.1 (from beautifulsoup4->gdown)
+  Downloading soupsieve-4.1.3-py3-none-any.whl.metadata (4.4 kB)
+Collecting charset_normalizer<4,>=2 (from requests[socks]->gdown)
+  Downloading charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 43.3/43.3 kB 163.9 MB/s eta 0:00:00
+Collecting certifi>=2023.5.7 (from requests[socks]->gdown)
+  Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+Collecting PySocks!=1.5.7,>=1.5.6 (from requests[socks]->gdown)
+  Downloading PySocks-1.7.1-py3-none-any.whl.metadata (13 kB)
+Collecting cuda-pathfinder>=1.4.2 (from cuda-bindings<14,>=13.0.3->torch>=1.6.0->ogb)
+  Downloading cuda_pathfinder-1.9.1-py3-none-any.whl.metadata (1.9 kB)
+Collecting cloudpickle>=3.0 (from joblib>=1.4.0->scikit-learn>=0.20.0->ogb)
+  Downloading cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)
+Collecting mpmath<1.4,>=1.1.0 (from sympy>=1.13.3->torch>=1.6.0->ogb)
+  Downloading mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
+Collecting MarkupSafe>=2.0 (from jinja2->torch>=1.6.0->ogb)
+  Downloading markupsafe-3.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+Downloading gdown-6.5.2-py3-none-any.whl (51 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 51.3/51.3 kB 156.5 MB/s eta 0:00:00
+Downloading pandas-3.1.1-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (12.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.4/12.4 MB 221.0 MB/s eta 0:00:00
+Downloading numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.9/16.9 MB 185.2 MB/s eta 0:00:00
+Downloading networkx-3.6.1-py3-none-any.whl (2.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 337.4 MB/s eta 0:00:00
+Downloading pybind11-3.1.0-py3-none-any.whl (319 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 319.4/319.4 kB 178.6 MB/s eta 0:00:00
+Downloading rdkit-2026.9.2-cp311-cp311-manylinux_2_28_x86_64.whl (29.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 29.6/29.6 MB 110.1 MB/s eta 0:00:00
+Downloading ogb-1.3.6-py3-none-any.whl (78 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 78.8/78.8 kB 299.7 MB/s eta 0:00:00
+Downloading openai-3.60.0-py3-none-any.whl (2.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.5/2.5 MB 224.4 MB/s eta 0:00:00
+Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.5/134.5 kB 326.6 MB/s eta 0:00:00
+Downloading httpx2-2.16.2-py3-none-any.whl (97 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 97.9/97.9 kB 297.8 MB/s eta 0:00:00
+Downloading httpcore2-2.16.2-py3-none-any.whl (85 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 85.6/85.6 kB 278.3 MB/s eta 0:00:00
+Downloading jiter-0.19.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (337 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 337.1/337.1 kB 314.1 MB/s eta 0:00:00
+Downloading outdated-0.2.2-py2.py3-none-any.whl (7.5 kB)
+Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 494.9/494.9 kB 121.7 MB/s eta 0:00:00
+Downloading pydantic_core-2.50.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 185.7 MB/s eta 0:00:00
+Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 92.9/92.9 kB 291.4 MB/s eta 0:00:00
+Downloading scikit_learn-1.9.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (9.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.3/9.3 MB 222.1 MB/s eta 0:00:00
+Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+Downloading torch-2.15.0-cp311-cp311-manylinux_2_28_x86_64.whl (539.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 539.1/539.1 MB 156.9 MB/s eta 0:00:00
+Downloading cuda_toolkit-13.2.2-py2.py3-none-any.whl (2.6 kB)
+Downloading nvidia_cudnn_cu13-9.26.0.51-py3-none-manylinux_2_27_x86_64.whl (519.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 519.2/519.2 MB 191.7 MB/s eta 0:00:00
+Downloading nvidia_cusparselt_cu13-0.8.1-py3-none-manylinux2014_x86_64.whl (170.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 170.1/170.1 MB 203.2 MB/s eta 0:00:00
+Downloading nvidia_nccl_cu13-2.30.7-py3-none-manylinux_2_18_x86_64.whl (216.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 216.0/216.0 MB 122.8 MB/s eta 0:00:00
+Downloading nvidia_nvshmem_cu13-3.7.2-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (135.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 135.4/135.4 MB 220.1 MB/s eta 0:00:00
+Downloading nvidia_cublas-13.4.1.3-py3-none-manylinux_2_27_x86_64.whl (404.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 404.9/404.9 MB 224.0 MB/s eta 0:00:00
+Downloading nvidia_cuda_cupti-13.2.86-py3-none-manylinux_2_25_x86_64.whl (12.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.0/12.0 MB 230.2 MB/s eta 0:00:00
+Downloading nvidia_cuda_nvrtc-13.2.86-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl (47.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 47.0/47.0 MB 206.9 MB/s eta 0:00:00
+Downloading nvidia_cuda_runtime-13.2.86-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 229.5 MB/s eta 0:00:00
+Downloading nvidia_cufft-12.2.0.57-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (218.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 218.3/218.3 MB 220.4 MB/s eta 0:00:00
+Downloading nvidia_cufile-1.17.1.22-py3-none-manylinux_2_27_x86_64.whl (1.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.4/1.4 MB 209.6 MB/s eta 0:00:00
+Downloading nvidia_cusolver-12.2.0.11-py3-none-manylinux_2_27_x86_64.whl (227.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 227.9/227.9 MB 218.3 MB/s eta 0:00:00
+Downloading nvidia_cusparse-12.7.10.12-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (151.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 151.0/151.0 MB 190.0 MB/s eta 0:00:00
+Downloading nvidia_nvtx-13.2.86-py3-none-manylinux1_x86_64.manylinux_2_5_x86_64.whl (153 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 153.5/153.5 kB 150.2 MB/s eta 0:00:00
+Downloading tqdm-4.70.1-py3-none-any.whl (80 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 80.2/80.2 kB 282.1 MB/s eta 0:00:00
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.6/45.6 kB 280.0 MB/s eta 0:00:00
+Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 135.7/135.7 kB 307.9 MB/s eta 0:00:00
+Downloading beautifulsoup4-4.15.0-py3-none-any.whl (109 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 109.9/109.9 kB 319.3 MB/s eta 0:00:00
+Downloading filelock-4.3.1-py3-none-any.whl (244 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 244.6/244.6 kB 311.3 MB/s eta 0:00:00
+Downloading pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 199.6 MB/s eta 0:00:00
+Downloading sniffio-1.3.1-py3-none-any.whl (10 kB)
+Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 127.9/127.9 kB 128.4 MB/s eta 0:00:00
+Downloading charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (263 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 263.4/263.4 kB 212.1 MB/s eta 0:00:00
+Downloading cuda_bindings-13.5.0-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (8.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.4/8.4 MB 40.2 MB/s eta 0:00:00
+Downloading fsspec-2026.9.0-py3-none-any.whl (221 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 221.7/221.7 kB 11.2 MB/s eta 0:00:00
+Downloading idna-3.20-py3-none-any.whl (69 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 69.6/69.6 kB 294.4 MB/s eta 0:00:00
+Downloading joblib-1.6.0-py3-none-any.whl (306 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 306.1/306.1 kB 310.9 MB/s eta 0:00:00
+Downloading narwhals-2.29.0-py3-none-any.whl (501 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 501.7/501.7 kB 243.5 MB/s eta 0:00:00
+Downloading PySocks-1.7.1-py3-none-any.whl (16 kB)
+Downloading scipy-1.17.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.3/35.3 MB 209.9 MB/s eta 0:00:00
+Downloading soupsieve-4.1.3-py3-none-any.whl (59 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 59.8/59.8 kB 43.3 MB/s eta 0:00:00
+Downloading sympy-1.14.0-py3-none-any.whl (6.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.3/6.3 MB 211.8 MB/s eta 0:00:00
+Downloading threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+Downloading triton-3.9.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (285.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 285.8/285.8 MB 134.9 MB/s eta 0:00:00
+Downloading truststore-0.10.5-py3-none-any.whl (19 kB)
+Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.9/134.9 kB 308.6 MB/s eta 0:00:00
+Downloading littleutils-0.2.4-py3-none-any.whl (8.1 kB)
+Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 73.1/73.1 kB 301.9 MB/s eta 0:00:00
+Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 348.2/348.2 kB 121.2 MB/s eta 0:00:00
+Downloading cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+Downloading cuda_pathfinder-1.9.1-py3-none-any.whl (63 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 63.5/63.5 kB 289.8 MB/s eta 0:00:00
+Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+Downloading markupsafe-3.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+Downloading mpmath-1.3.0-py3-none-any.whl (536 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 536.2/536.2 kB 165.8 MB/s eta 0:00:00
+Downloading nvidia_nvjitlink-13.5.37-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl (46.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 46.6/46.6 MB 214.7 MB/s eta 0:00:00
+Downloading nvidia_cuda_cccl-13.3.5.0.6-py3-none-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.1/4.1 MB 234.4 MB/s eta 0:00:00
+Installing collected packages: nvidia-cusparselt-cu13, mpmath, cuda-toolkit, urllib3, tzdata, typing-extensions, truststore, triton, tqdm, threadpoolctl, sympy, soupsieve, sniffio, six, PySocks, pybind11, Pillow, nvidia-nvtx, nvidia-nvjitlink, nvidia-nccl-cu13, nvidia-cufile, nvidia-cuda-runtime, nvidia-cuda-nvrtc, nvidia-cuda-cupti, nvidia-cuda-cccl, numpy, networkx, narwhals, MarkupSafe, littleutils, jiter, idna, h11, fsspec, filelock, cuda-pathfinder, cloudpickle, charset_normalizer, certifi, annotated-types, typing-inspection, scipy, requests, rdkit, python-dateutil, pydantic-core, nvidia-nvshmem-cu13, nvidia-cusparse, nvidia-cufft, nvidia-cublas, joblib, jinja2, httpcore2, cuda-bindings, beautifulsoup4, anyio, scikit-learn, pydantic, pandas, outdated, nvidia-cusolver, nvidia-cudnn-cu13, httpx2, openai, gdown, torch, ogb
+Successfully installed MarkupSafe-3.0.4 Pillow-13.0.0 PySocks-1.7.1 annotated-types-0.8.0 anyio-4.16.0 beautifulsoup4-4.15.0 certifi-2026.11.20 charset_normalizer-3.5.3 cloudpickle-3.1.3 cuda-bindings-13.5.0 cuda-pathfinder-1.9.1 cuda-toolkit-13.2.2 filelock-4.3.1 fsspec-2026.9.0 gdown-6.5.2 h11-0.16.0 httpcore2-2.16.2 httpx2-2.16.2 idna-3.20 jinja2-3.1.6 jiter-0.19.0 joblib-1.6.0 littleutils-0.2.4 mpmath-1.3.0 narwhals-2.29.0 networkx-3.6.1 numpy-2.4.6 nvidia-cublas-13.4.1.3 nvidia-cuda-cccl-13.3.5.0.6 nvidia-cuda-cupti-13.2.86 nvidia-cuda-nvrtc-13.2.86 nvidia-cuda-runtime-13.2.86 nvidia-cudnn-cu13-9.26.0.51 nvidia-cufft-12.2.0.57 nvidia-cufile-1.17.1.22 nvidia-cusolver-12.2.0.11 nvidia-cusparse-12.7.10.12 nvidia-cusparselt-cu13-0.8.1 nvidia-nccl-cu13-2.30.7 nvidia-nvjitlink-13.5.37 nvidia-nvshmem-cu13-3.7.2 nvidia-nvtx-13.2.86 ogb-1.3.6 openai-3.60.0 outdated-0.2.2 pandas-3.1.1 pybind11-3.1.0 pydantic-2.14.4 pydantic-core-2.50.5 python-dateutil-4.0.0 rdkit-2026.9.2 requests-2.34.2 scikit-learn-1.9.1 scipy-1.17.1 six-1.17.0 sniffio-1.3.1 soupsieve-4.1.3 sympy-1.14.0 threadpoolctl-3.8.0 torch-2.15.0 tqdm-4.70.1 triton-3.9.0 truststore-0.10.5 typing-extensions-4.16.0 typing-inspection-0.4.5 tzdata-2026.6 urllib3-2.8.0
++ python -m pip install graph-walker
+Collecting graph-walker
+  Downloading graph-walker-1.0.6.tar.gz (6.5 kB)
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'error'
+  error: subprocess-exited-with-error
+  
+  × Getting requirements to build wheel did not run successfully.
+  │ exit code: 1
+  ╰─> [21 lines of output]
+      Traceback (most recent call last):
+        File "/job/env/lib/python3.11/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py", line 353, in <module>
+          main()
+        File "/job/env/lib/python3.11/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py", line 335, in main
+          json_out['return_val'] = hook(**hook_input['kwargs'])
+                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/job/env/lib/python3.11/site-packages/pip/_vendor/pyproject_hooks/_in_process/_in_process.py", line 118, in get_requires_for_build_wheel
+          return hook(config_settings)
+                 ^^^^^^^^^^^^^^^^^^^^^
+        File "/job/tmp/pip-build-env-071yfwn1/overlay/lib/python3.11/site-packages/setuptools/build_meta.py", line 333, in get_requires_for_build_wheel
+          return self._get_build_requires(config_settings, requirements=[])
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        File "/job/tmp/pip-build-env-071yfwn1/overlay/lib/python3.11/site-packages/setuptools/build_meta.py", line 301, in _get_build_requires
+          self.run_setup()
+        File "/job/tmp/pip-build-env-071yfwn1/overlay/lib/python3.11/site-packages/setuptools/build_meta.py", line 520, in run_setup
+          super().run_setup(setup_script=setup_script)
+        File "/job/tmp/pip-build-env-071yfwn1/overlay/lib/python3.11/site-packages/setuptools/build_meta.py", line 317, in run_setup
+          exec(code, locals())  # noqa: S102 # exec is intentional here
+          ^^^^^^^^^^^^^^^^^^^^
+        File "<string>", line 4, in <module>
+      ModuleNotFoundError: No module named 'pybind11'
+      [end of output]
+  
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+error: subprocess-exited-with-error
+
+× Getting requirements to build wheel did not run successfully.
+│ exit code: 1
+╰─> See above for output.
+
+note: This error originates from a subprocess, and is likely not a problem with pip.
++ echo 'optional graph-walker install exit 1'
+optional graph-walker install exit 1
++ gdown 1NjULkBbM3kS15Q_1YVcPmTQ-DWiNJM9r -O dataset.zip
+Downloading...
+From (original): https://drive.google.com/uc?id=1NjULkBbM3kS15Q_1YVcPmTQ-DWiNJM9r
+From (redirected): https://drive.google.com/uc?id=1NjULkBbM3kS15Q_1YVcPmTQ-DWiNJM9r&confirm=t&uuid=fd4a1692-0783-46e4-bdb5-04c9161efe61
+To: /job/release/dataset.zip
+  0%|          | 0.00/1.43G [00:00<?, ?B/s]  0%|          | 4.72M/1.43G [00:00<01:41, 14.0MB/s]  1%|          | 11.0M/1.43G [00:00<01:22, 17.1MB/s]  1%|          | 17.3M/1.43G [00:01<01:53, 12.4MB/s]  2%|▏         | 23.6M/1.43G [00:01<01:33, 15.0MB/s]  2%|▏         | 29.9M/1.43G [00:02<01:51, 12.5MB/s]  3%|▎         | 38.3M/1.43G [00:02<01:15, 18.4MB/s]  3%|▎         | 41.4M/1.43G [00:02<01:15, 18.3MB/s]  3%|▎         | 45.6M/1.43G [00:02<01:12, 19.0MB/s]  4%|▍         | 54.0M/1.43G [00:02<00:53, 25.8MB/s]  4%|▍         | 57.7M/1.43G [00:03<00:50, 27.3MB/s]  4%|▍         | 62.4M/1.43G [00:03<00:44, 30.7MB/s]  5%|▍         | 66.6M/1.43G [00:03<00:49, 27.6MB/s]  5%|▌         | 77.1M/1.43G [00:03<00:40, 33.2MB/s]  6%|▌         | 87.0M/1.43G [00:03<00:32, 41.0MB/s]  6%|▋         | 91.8M/1.43G [00:03<00:35, 37.2MB/s]  7%|▋         | 104M/1.43G [00:04<00:30, 43.1MB/s]   8%|▊         | 109M/1.43G [00:04<00:35, 37.1MB/s]  8%|▊         | 121M/1.43G [00:04<00:26, 48.8MB/s]  9%|▉         | 127M/1.43G [00:04<00:26, 48.4MB/s]  9%|▉         | 133M/1.43G [00:04<00:25, 51.2MB/s] 10%|█         | 146M/1.43G [00:04<00:23, 54.6MB/s] 11%|█         | 157M/1.43G [00:05<00:19, 66.7MB/s] 12%|█▏        | 165M/1.43G [00:05<00:21, 58.4MB/s] 12%|█▏        | 174M/1.43G [00:05<00:21, 57.1MB/s] 13%|█▎        | 185M/1.43G [00:05<00:19, 62.7MB/s] 14%|█▎        | 196M/1.43G [00:05<00:16, 72.7MB/s] 14%|█▍        | 203M/1.43G [00:05<00:18, 67.0MB/s] 15%|█▌        | 214M/1.43G [00:05<00:15, 76.7MB/s] 16%|█▌        | 223M/1.43G [00:06<00:20, 58.3MB/s] 16%|█▋        | 235M/1.43G [00:06<00:16, 72.3MB/s] 17%|█▋        | 244M/1.43G [00:06<00:16, 70.6MB/s] 18%|█▊        | 253M/1.43G [00:06<00:33, 35.0MB/s] 19%|█▊        | 266M/1.43G [00:07<00:27, 42.0MB/s] 20%|█▉        | 279M/1.43G [00:07<00:21, 54.0MB/s] 20%|██        | 288M/1.43G [00:07<00:20, 54.6MB/s] 21%|██        | 298M/1.43G [00:07<00:18, 61.5MB/s] 22%|██▏       | 310M/1.43G [00:07<00:18, 60.4MB/s] 22%|██▏       | 318M/1.43G [00:08<00:40, 27.4MB/s] 23%|██▎       | 330M/1.43G [00:08<00:29, 37.1MB/s] 24%|██▍       | 343M/1.43G [00:08<00:22, 48.6MB/s] 25%|██▍       | 352M/1.43G [00:08<00:20, 52.8MB/s] 25%|██▌       | 362M/1.43G [00:08<00:17, 61.0MB/s] 26%|██▌       | 371M/1.43G [00:09<00:16, 66.0MB/s] 27%|██▋       | 380M/1.43G [00:09<00:15, 65.5MB/s] 28%|██▊       | 395M/1.43G [00:09<00:16, 62.0MB/s] 28%|██▊       | 403M/1.43G [00:09<00:16, 62.7MB/s] 29%|██▉       | 418M/1.43G [00:09<00:12, 80.1MB/s] 30%|██▉       | 427M/1.43G [00:09<00:12, 77.7MB/s] 31%|███       | 439M/1.43G [00:09<00:11, 87.6MB/s] 31%|███▏      | 449M/1.43G [00:10<00:12, 78.0MB/s] 32%|███▏      | 458M/1.43G [00:10<00:17, 56.0MB/s] 33%|███▎      | 475M/1.43G [00:10<00:12, 76.7MB/s] 34%|███▍      | 485M/1.43G [00:10<00:12, 74.5MB/s] 35%|███▍      | 494M/1.43G [00:10<00:18, 51.3MB/s] 36%|███▌      | 510M/1.43G [00:11<00:13, 69.2MB/s] 36%|███▋      | 520M/1.43G [00:11<00:13, 64.9MB/s] 37%|███▋      | 531M/1.43G [00:11<00:12, 73.2MB/s] 38%|███▊      | 544M/1.43G [00:11<00:10, 85.2MB/s] 39%|███▉      | 554M/1.43G [00:11<00:11, 79.1MB/s] 40%|███▉      | 566M/1.43G [00:11<00:09, 86.9MB/s] 40%|████      | 576M/1.43G [00:11<00:10, 77.7MB/s] 42%|████▏     | 592M/1.43G [00:11<00:08, 98.3MB/s] 42%|████▏     | 604M/1.43G [00:12<00:10, 77.4MB/s] 44%|████▎     | 621M/1.43G [00:12<00:08, 96.1MB/s] 44%|████▍     | 632M/1.43G [00:12<00:09, 85.1MB/s] 45%|████▌     | 649M/1.43G [00:12<00:09, 82.4MB/s] 47%|████▋     | 665M/1.43G [00:12<00:07, 99.3MB/s] 47%|████▋     | 677M/1.43G [00:13<00:09, 75.6MB/s] 49%|████▊     | 694M/1.43G [00:13<00:08, 88.1MB/s] 49%|████▉     | 704M/1.43G [00:13<00:09, 74.9MB/s] 51%|█████     | 721M/1.43G [00:13<00:07, 92.5MB/s] 51%|█████▏    | 732M/1.43G [00:13<00:07, 93.1MB/s] 52%|█████▏    | 743M/1.43G [00:13<00:09, 72.2MB/s] 53%|█████▎    | 760M/1.43G [00:13<00:07, 90.3MB/s] 54%|█████▍    | 774M/1.43G [00:14<00:07, 89.9MB/s] 55%|█████▌    | 791M/1.43G [00:14<00:07, 90.3MB/s] 56%|█████▋    | 805M/1.43G [00:14<00:06, 101MB/s]  57%|█████▋    | 817M/1.43G [00:14<00:05, 105MB/s] 58%|█████▊    | 829M/1.43G [00:14<00:05, 109MB/s] 59%|█████▉    | 841M/1.43G [00:14<00:06, 90.4MB/s] 60%|█████▉    | 854M/1.43G [00:14<00:05, 97.9MB/s] 61%|██████    | 865M/1.43G [00:15<00:05, 97.7MB/s] 61%|██████▏   | 875M/1.43G [00:15<00:14, 37.1MB/s] 62%|██████▏   | 891M/1.43G [00:15<00:10, 51.9MB/s] 63%|██████▎   | 903M/1.43G [00:16<00:15, 33.0MB/s] 64%|██████▍   | 911M/1.43G [00:16<00:15, 34.1MB/s] 65%|██████▍   | 927M/1.43G [00:16<00:10, 48.7MB/s] 66%|██████▌   | 941M/1.43G [00:17<00:08, 57.2MB/s] 67%|██████▋   | 952M/1.43G [00:17<00:07, 65.4MB/s] 67%|██████▋   | 962M/1.43G [00:17<00:09, 46.8MB/s] 69%|██████▊   | 978M/1.43G [00:17<00:07, 63.5MB/s] 69%|██████▉   | 988M/1.43G [00:17<00:08, 53.7MB/s] 70%|███████   | 1.00G/1.43G [00:17<00:05, 70.8MB/s] 71%|███████   | 1.02G/1.43G [00:18<00:06, 59.9MB/s] 72%|███████▏  | 1.03G/1.43G [00:18<00:05, 77.8MB/s] 73%|███████▎  | 1.04G/1.43G [00:18<00:05, 72.6MB/s] 74%|███████▍  | 1.06G/1.43G [00:18<00:04, 85.4MB/s] 75%|███████▍  | 1.07G/1.43G [00:18<00:04, 77.2MB/s] 76%|███████▌  | 1.08G/1.43G [00:18<00:03, 94.6MB/s] 77%|███████▋  | 1.10G/1.43G [00:19<00:03, 94.7MB/s] 78%|███████▊  | 1.11G/1.43G [00:19<00:03, 90.3MB/s] 78%|███████▊  | 1.12G/1.43G [00:19<00:04, 71.7MB/s] 79%|███████▉  | 1.13G/1.43G [00:19<00:03, 90.0MB/s] 80%|████████  | 1.15G/1.43G [00:19<00:03, 93.7MB/s] 81%|████████  | 1.16G/1.43G [00:19<00:03, 76.6MB/s] 82%|████████▏ | 1.17G/1.43G [00:19<00:02, 89.6MB/s] 83%|████████▎ | 1.19G/1.43G [00:20<00:02, 99.3MB/s] 84%|████████▍ | 1.20G/1.43G [00:20<00:02, 86.7MB/s] 85%|████████▍ | 1.21G/1.43G [00:20<00:02, 83.0MB/s] 86%|████████▌ | 1.22G/1.43G [00:20<00:02, 97.4MB/s] 86%|████████▋ | 1.23G/1.43G [00:20<00:02, 66.1MB/s] 88%|████████▊ | 1.25G/1.43G [00:20<00:02, 84.9MB/s] 88%|████████▊ | 1.26G/1.43G [00:21<00:02, 81.9MB/s] 89%|████████▉ | 1.27G/1.43G [00:21<00:01, 92.0MB/s] 90%|█████████ | 1.29G/1.43G [00:21<00:01, 108MB/s]  91%|█████████▏| 1.30G/1.43G [00:21<00:02, 61.3MB/s] 92%|█████████▏| 1.31G/1.43G [00:21<00:01, 69.1MB/s] 93%|█████████▎| 1.32G/1.43G [00:21<00:01, 71.8MB/s] 94%|█████████▎| 1.34G/1.43G [00:22<00:01, 83.6MB/s] 95%|█████████▍| 1.35G/1.43G [00:22<00:00, 88.4MB/s] 95%|█████████▌| 1.36G/1.43G [00:22<00:00, 73.1MB/s] 96%|█████████▋| 1.38G/1.43G [00:22<00:00, 91.1MB/s] 97%|█████████▋| 1.39G/1.43G [00:22<00:00, 87.0MB/s] 98%|█████████▊| 1.40G/1.43G [00:22<00:00, 88.6MB/s] 99%|█████████▊| 1.41G/1.43G [00:22<00:00, 85.3MB/s] 99%|█████████▉| 1.42G/1.43G [00:22<00:00, 80.5MB/s]100%|██████████| 1.43G/1.43G [00:23<00:00, 61.9MB/s]
++ gdown 1UCwDj-3Tod_sKVFrWzsQ_l7crOajTFv_ -O results.zip
+Using cookies from /job/home/.cache/gdown/cookies.txt
+Downloading...
+From (original): https://drive.google.com/uc?id=1UCwDj-3Tod_sKVFrWzsQ_l7crOajTFv_
+From (redirected): https://drive.google.com/uc?id=1UCwDj-3Tod_sKVFrWzsQ_l7crOajTFv_&confirm=t&uuid=2e32de2b-f6bc-457d-97cc-3c228acb520b
+To: /job/release/results.zip
+  0%|          | 0.00/79.3M [00:00<?, ?B/s]  6%|▌         | 4.72M/79.3M [00:00<00:03, 18.9MB/s] 13%|█▎        | 10.5M/79.3M [00:00<00:02, 32.8MB/s] 22%|██▏       | 17.3M/79.3M [00:00<00:01, 31.5MB/s] 35%|███▌      | 27.8M/79.3M [00:00<00:01, 36.9MB/s] 44%|████▎     | 34.6M/79.3M [00:00<00:01, 43.5MB/s] 50%|█████     | 39.8M/79.3M [00:01<00:00, 39.5MB/s] 60%|██████    | 47.7M/79.3M [00:01<00:00, 48.2MB/s] 67%|██████▋   | 53.5M/79.3M [00:01<00:00, 44.9MB/s] 75%|███████▍  | 59.2M/79.3M [00:01<00:00, 45.1MB/s] 83%|████████▎ | 65.5M/79.3M [00:01<00:00, 49.3MB/s] 90%|████████▉ | 71.3M/79.3M [00:01<00:00, 49.8MB/s] 99%|█████████▉| 78.6M/79.3M [00:01<00:00, 56.0MB/s]100%|██████████| 79.3M/79.3M [00:01<00:00, 44.5MB/s]
++ unzip -qo dataset.zip
++ unzip -qo results.zip
++ cd reproduce
++ python -
+Traceback (most recent call last):
+  File "<stdin>", line 10, in <module>
+  File "author-cell-0", line 6, in <module>
+  File "/job/release/reproduce/../tasks/__init__.py", line 1, in <module>
+    from .MCS import MCS_Task
+  File "/job/release/reproduce/../tasks/MCS.py", line 1, in <module>
+    from tasks.base import *
+  File "/job/release/reproduce/../tasks/base.py", line 12, in <module>
+    from matplotlib import pyplot as plt
+ModuleNotFoundError: No module named 'matplotlib'
+1795817167.436010455
+

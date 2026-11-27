@@ -22,12 +22,22 @@ PY
 mkdir -p /job/hostlimits
 echo 'import os; os.cpu_count=lambda: 2' > /job/hostlimits/sitecustomize.py
 export PYTHONPATH=/job/hostlimits
-timeout 120 python main.py configs/cifar.json --log_parquet || echo "one-trial released config exit $?"
+# The initial run above is archived. Keep the full method grid so the RNG advances identically.
+# Skip unused methods immediately after their calibration split. They do not modify rng afterward.
+
 python - <<'PY'
 import json
-p=json.load(open('configs/cifar.json'));p.update(n_trials=10,loss_functions=['Cumulative','NeymanPearson']);json.dump(p,open('ten.json','w'))
+p=json.load(open('configs/cifar.json'));p.update(n_trials=10);json.dump(p,open('ten.json','w'))
 PY
-python main.py ten.json --log_parquet
+python - <<'PY'
+from pathlib import Path
+p=Path('main.py')
+s=p.read_text()
+marker='        loss = getattr(losses, loss_function)'
+assert s.count(marker)==1
+Path('matched_grid.py').write_text(s.replace(marker, "        if loss_function not in ('Cumulative','NeymanPearson'):\n            continue\n"+marker))
+PY
+python matched_grid.py ten.json --log_parquet
 python - <<'PY'
 from pathlib import Path
 import json,pandas as pd

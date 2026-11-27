@@ -6,8 +6,13 @@ git checkout --detach FETCH_HEAD
 git rev-parse HEAD
 python -m venv /job/env
 export PATH=/job/env/bin:$PATH
-python -m pip install gdown pandas numpy networkx pybind11 rdkit ogb openai
-python -m pip install graph-walker || echo "optional graph-walker install exit $?"
+python -m pip install gdown pandas numpy networkx pybind11 rdkit matplotlib munkres fast-tsp scipy wheel setuptools
+if ! python -m pip install --no-build-isolation graph-walker; then
+ # The scoring notebook does not generate graph walks. Preserve a failing guard if it ever requests one.
+ mkdir /job/optional
+ echo 'def random_walks(*args, **kwargs): raise RuntimeError("graph generation requested during scoring")' > /job/optional/walker.py
+ export PYTHONPATH=/job/optional
+fi
 gdown 1NjULkBbM3kS15Q_1YVcPmTQ-DWiNJM9r -O dataset.zip
 gdown 1UCwDj-3Tod_sKVFrWzsQ_l7crOajTFv_ -O results.zip
 unzip -qo dataset.zip

@@ -31,5 +31,6 @@
   "claim": "Tables 1 and 5, ETTh1 multivariate forecasts. Lower MixLinear MSE at every horizon with fewer parameters at 720.",
   "data": "ETDataset ETTh1, hash checked on Modal. Released single-run seed 2023, chronological split, training-set scaler. Record both implementations at horizon 720 with PyTorch numel. Use one GPU and serialize released commands, setting device 0 and zero loader workers.",
   "command": "cloud.sh in this directory",
-  "recovery": "Before the first training batch, current pandas interpreted the positional parameter in Series.apply as an argument iterable. Use pandas 1.5.3 with NumPy 1.26.4, the same PyTorch version from its official image, without altering the released loader or selected columns."
+  "recovery": "Before the first training batch, current pandas interpreted the positional parameter in Series.apply as an argument iterable. Use pandas 1.5.3 with NumPy 1.26.4, the same PyTorch version from its official image, without altering the released loader or selected columns.",
+  "continuation": "The 720-step SparseTSF fit was blocked by the audit parameter counter requesting an absent d_model. Its linear branch does not use this field. Instantiate that branch with it present, run only the unfinished fit and join the two logs by model and horizon."
 }

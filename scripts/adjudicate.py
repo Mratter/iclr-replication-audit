@@ -49,6 +49,16 @@ def adjudicate(ident):
         measured=json.loads(re.findall(r"^measured (\{.*\})$",content,re.M)[-1])
         tol=spec["tolerance"]
         directions=[bool(int(x)) for x in re.findall(r"^direction ([01])$",content,re.M)]
+        if ident == "QUj0KuCumD":
+            for run in runs:
+                raw=(out/(run["purpose"]+".log")).read_text(encoding="utf-8")
+                for model,horizon,v in re.findall(r"^cell (\w+) (\d+) ([-+0-9.eE]+)$",raw,re.M):
+                    measured[model+"/"+horizon]=float(v)
+                for model,v in re.findall(r"^parameter count (\w+) (\d+)$",raw,re.M):
+                    measured[model+"/params"]=int(v)
+            directions=[all(measured["MixLinear/"+k]<measured["SparseTSF/"+k]
+                            for k in ("96","192","336","720","params"))]
+            notes=[spec["recovery"],spec["continuation"]]
         if ident=="9tKC0YM8sX":
             notes=["Recomputed fits from the authors' per-graph counts. The naive reference has 2^n calls by enumeration."]
         if ident=="qetBM8nLkf":

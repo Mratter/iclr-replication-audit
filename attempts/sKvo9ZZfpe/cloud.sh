@@ -7,6 +7,7 @@ git rev-parse HEAD
 python -m venv /job/env
 export PATH=/job/env/bin:$PATH
 python -m pip install -e .
+python -m pip install orjson
 python - <<'PY'
 from huggingface_hub import hf_hub_download
 tasks=('atsp','rcvrp','rcvrptw');splits=('in_distribution','out_of_distribution','in_distribution_cluster')

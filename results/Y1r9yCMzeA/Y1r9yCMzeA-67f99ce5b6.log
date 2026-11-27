@@ -1,0 +1,242 @@
+1795817390.354228634
+raw_log_bytes=25170
++ set -eu
++ mkdir -p /job/home /job/tmp
++ cd /job
++ export HOME=/job/home TMPDIR=/job/tmp HF_HOME=/job/home/hf MPLCONFIGDIR=/job/home/mpl MPLBACKEND=Agg
++ HOME=/job/home
++ TMPDIR=/job/tmp
++ HF_HOME=/job/home/hf
++ MPLCONFIGDIR=/job/home/mpl
++ MPLBACKEND=Agg
++ export WANDB_MODE=disabled GIT_TERMINAL_PROMPT=0 GIT_LFS_SKIP_SMUDGE=1
++ WANDB_MODE=disabled
++ GIT_TERMINAL_PROMPT=0
++ GIT_LFS_SKIP_SMUDGE=1
++ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PIP_DISABLE_PIP_VERSION_CHECK=1
++ OMP_NUM_THREADS=1
++ OPENBLAS_NUM_THREADS=1
++ MKL_NUM_THREADS=1
++ PIP_DISABLE_PIP_VERSION_CHECK=1
++ date -u
+Fri Nov 27 22:09:50 UTC 2026
++ uname -a
+Linux modal 4.19.0-gvisor #1 SMP Sun Jan 10 15:06:54 PST 2016 x86_64 GNU/Linux
++ python --version
+Python 3.11.18
++ git init release
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: is subject to change. To configure the initial branch name to use in all
+hint: of your new repositories, which will suppress this warning, call:
+hint: 
+hint: 	git config --global init.defaultBranch <name>
+hint: 
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint: 
+hint: 	git branch -m <name>
+Initialized empty Git repository in /job/release/.git/
++ cd release
++ git remote add origin https://github.com/squareRoot3/GraphArena
++ git fetch --depth=1 --filter=blob:none origin f460b25406d447a752baf650d1cebb3c8ac4f15c
+From https://github.com/squareRoot3/GraphArena
+ * branch            f460b25406d447a752baf650d1cebb3c8ac4f15c -> FETCH_HEAD
++ git checkout --detach FETCH_HEAD
+HEAD is now at f460b25 update readme
++ git rev-parse HEAD
+f460b25406d447a752baf650d1cebb3c8ac4f15c
++ python -m venv /job/env
++ export PATH=/job/env/bin:/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++ PATH=/job/env/bin:/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++ python -m pip install gdown pandas numpy networkx pybind11 rdkit matplotlib munkres fast-tsp scipy wheel setuptools
+Collecting gdown
+  Downloading gdown-6.5.2-py3-none-any.whl.metadata (11 kB)
+Collecting pandas
+  Downloading pandas-3.1.1-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (16 kB)
+Collecting numpy
+  Downloading numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+Collecting networkx
+  Downloading networkx-3.6.1-py3-none-any.whl.metadata (6.8 kB)
+Collecting pybind11
+  Downloading pybind11-3.1.0-py3-none-any.whl.metadata (10 kB)
+Collecting rdkit
+  Downloading rdkit-2026.9.2-cp311-cp311-manylinux_2_28_x86_64.whl.metadata (3.8 kB)
+Collecting matplotlib
+  Downloading matplotlib-3.11.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (80 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 80.3/80.3 kB 4.6 MB/s eta 0:00:00
+Collecting munkres
+  Downloading munkres-3.0.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (13 kB)
+Collecting fast-tsp
+  Downloading fast_tsp-0.2.2-cp310-abi3-manylinux_2_28_x86_64.whl.metadata (7.5 kB)
+Collecting scipy
+  Downloading scipy-1.17.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.1/62.1 kB 136.1 MB/s eta 0:00:00
+Collecting wheel
+  Downloading wheel-0.48.0-py3-none-any.whl.metadata (2.3 kB)
+Requirement already satisfied: setuptools in /job/env/lib/python3.11/site-packages (79.0.1)
+Collecting beautifulsoup4 (from gdown)
+  Downloading beautifulsoup4-4.15.0-py3-none-any.whl.metadata (3.8 kB)
+Collecting filelock (from gdown)
+  Downloading filelock-4.3.1-py3-none-any.whl.metadata (2.3 kB)
+Collecting requests[socks] (from gdown)
+  Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+Collecting tqdm (from gdown)
+  Downloading tqdm-4.70.1-py3-none-any.whl.metadata (57 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 57.4/57.4 kB 179.8 MB/s eta 0:00:00
+Collecting typing-extensions>=4.0 (from gdown)
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting urllib3 (from gdown)
+  Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+Collecting python-dateutil>=2.9.0 (from pandas)
+  Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+Collecting Pillow (from rdkit)
+  Downloading pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+Collecting contourpy>=1.0.1 (from matplotlib)
+  Downloading contourpy-1.3.3-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (5.5 kB)
+Collecting cycler>=0.10 (from matplotlib)
+  Downloading cycler-0.12.1-py3-none-any.whl.metadata (3.8 kB)
+Collecting fonttools>=4.28.2 (from matplotlib)
+  Downloading fonttools-4.69.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (147 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 147.7/147.7 kB 11.7 MB/s eta 0:00:00
+Collecting kiwisolver>=1.3.1 (from matplotlib)
+  Downloading kiwisolver-1.5.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.2 kB)
+Collecting packaging>=20.0 (from matplotlib)
+  Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting pyparsing>=3 (from matplotlib)
+  Downloading pyparsing-3.3.3-py3-none-any.whl.metadata (5.9 kB)
+Collecting tzdata (from python-dateutil>=2.9.0->pandas)
+  Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Collecting soupsieve>=1.6.1 (from beautifulsoup4->gdown)
+  Downloading soupsieve-4.1.3-py3-none-any.whl.metadata (4.4 kB)
+Collecting charset_normalizer<4,>=2 (from requests[socks]->gdown)
+  Downloading charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 43.3/43.3 kB 256.0 MB/s eta 0:00:00
+Collecting idna<4,>=2.5 (from requests[socks]->gdown)
+  Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+Collecting certifi>=2023.5.7 (from requests[socks]->gdown)
+  Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+Collecting PySocks!=1.5.7,>=1.5.6 (from requests[socks]->gdown)
+  Downloading PySocks-1.7.1-py3-none-any.whl.metadata (13 kB)
+Downloading gdown-6.5.2-py3-none-any.whl (51 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 51.3/51.3 kB 233.9 MB/s eta 0:00:00
+Downloading pandas-3.1.1-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (12.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.4/12.4 MB 149.8 MB/s eta 0:00:00
+Downloading numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.9/16.9 MB 129.7 MB/s eta 0:00:00
+Downloading networkx-3.6.1-py3-none-any.whl (2.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 360.6 MB/s eta 0:00:00
+Downloading pybind11-3.1.0-py3-none-any.whl (319 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 319.4/319.4 kB 202.9 MB/s eta 0:00:00
+Downloading rdkit-2026.9.2-cp311-cp311-manylinux_2_28_x86_64.whl (29.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 29.6/29.6 MB 143.2 MB/s eta 0:00:00
+Downloading matplotlib-3.11.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (9.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.9/9.9 MB 142.7 MB/s eta 0:00:00
+Downloading munkres-3.0.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (174 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 174.7/174.7 kB 443.7 MB/s eta 0:00:00
+Downloading fast_tsp-0.2.2-cp310-abi3-manylinux_2_28_x86_64.whl (345 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 345.3/345.3 kB 389.5 MB/s eta 0:00:00
+Downloading scipy-1.17.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.3/35.3 MB 151.5 MB/s eta 0:00:00
+Downloading wheel-0.48.0-py3-none-any.whl (33 kB)
+Downloading contourpy-1.3.3-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (355 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 355.2/355.2 kB 405.6 MB/s eta 0:00:00
+Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
+Downloading fonttools-4.69.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (6.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.8/6.8 MB 118.5 MB/s eta 0:00:00
+Downloading kiwisolver-1.5.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.4/1.4 MB 499.0 MB/s eta 0:00:00
+Downloading packaging-26.4-py3-none-any.whl (140 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 140.0/140.0 kB 453.8 MB/s eta 0:00:00
+Downloading pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 127.0 MB/s eta 0:00:00
+Downloading pyparsing-3.3.3-py3-none-any.whl (126 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 126.4/126.4 kB 374.0 MB/s eta 0:00:00
+Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 92.9/92.9 kB 381.4 MB/s eta 0:00:00
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.6/45.6 kB 302.1 MB/s eta 0:00:00
+Downloading beautifulsoup4-4.15.0-py3-none-any.whl (109 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 109.9/109.9 kB 391.9 MB/s eta 0:00:00
+Downloading filelock-4.3.1-py3-none-any.whl (244 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 244.6/244.6 kB 298.2 MB/s eta 0:00:00
+Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 135.7/135.7 kB 423.3 MB/s eta 0:00:00
+Downloading tqdm-4.70.1-py3-none-any.whl (80 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 80.2/80.2 kB 216.2 MB/s eta 0:00:00
+Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 127.9/127.9 kB 207.7 MB/s eta 0:00:00
+Downloading charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (263 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 263.4/263.4 kB 340.4 MB/s eta 0:00:00
+Downloading idna-3.20-py3-none-any.whl (69 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 69.6/69.6 kB 200.0 MB/s eta 0:00:00
+Downloading PySocks-1.7.1-py3-none-any.whl (16 kB)
+Downloading soupsieve-4.1.3-py3-none-any.whl (59 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 59.8/59.8 kB 172.0 MB/s eta 0:00:00
+Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 73.1/73.1 kB 230.5 MB/s eta 0:00:00
+Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 348.2/348.2 kB 278.3 MB/s eta 0:00:00
+Installing collected packages: urllib3, tzdata, typing-extensions, tqdm, soupsieve, PySocks, pyparsing, pybind11, Pillow, packaging, numpy, networkx, munkres, kiwisolver, idna, fonttools, filelock, fast-tsp, cycler, charset_normalizer, certifi, wheel, scipy, requests, rdkit, python-dateutil, contourpy, beautifulsoup4, pandas, matplotlib, gdown
+Successfully installed Pillow-13.0.0 PySocks-1.7.1 beautifulsoup4-4.15.0 certifi-2026.11.20 charset_normalizer-3.5.3 contourpy-1.3.3 cycler-0.12.1 fast-tsp-0.2.2 filelock-4.3.1 fonttools-4.69.1 gdown-6.5.2 idna-3.20 kiwisolver-1.5.1 matplotlib-3.11.2 munkres-3.0.0 networkx-3.6.1 numpy-2.4.6 packaging-26.4 pandas-3.1.1 pybind11-3.1.0 pyparsing-3.3.3 python-dateutil-4.0.0 rdkit-2026.9.2 requests-2.34.2 scipy-1.17.1 soupsieve-4.1.3 tqdm-4.70.1 typing-extensions-4.16.0 tzdata-2026.6 urllib3-2.8.0 wheel-0.48.0
++ python -m pip install --no-build-isolation graph-walker
+Collecting graph-walker
+  Downloading graph-walker-1.0.6.tar.gz (6.5 kB)
+  Preparing metadata (setup.py): started
+  Preparing metadata (setup.py): finished with status 'done'
+Requirement already satisfied: networkx in /job/env/lib/python3.11/site-packages (from graph-walker) (3.6.1)
+Requirement already satisfied: numpy in /job/env/lib/python3.11/site-packages (from graph-walker) (2.4.6)
+Requirement already satisfied: scipy in /job/env/lib/python3.11/site-packages (from graph-walker) (1.17.1)
+Requirement already satisfied: pybind11 in /job/env/lib/python3.11/site-packages (from graph-walker) (3.1.0)
+Collecting scikit-learn (from graph-walker)
+  Downloading scikit_learn-1.9.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.3 kB)
+Collecting joblib>=1.4.0 (from scikit-learn->graph-walker)
+  Downloading joblib-1.6.0-py3-none-any.whl.metadata (6.5 kB)
+Collecting narwhals>=2.0.1 (from scikit-learn->graph-walker)
+  Downloading narwhals-2.29.0-py3-none-any.whl.metadata (15 kB)
+Collecting threadpoolctl>=3.5.0 (from scikit-learn->graph-walker)
+  Downloading threadpoolctl-3.8.0-py3-none-any.whl.metadata (29 kB)
+Collecting cloudpickle>=3.0 (from joblib>=1.4.0->scikit-learn->graph-walker)
+  Downloading cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)
+Downloading scikit_learn-1.9.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (9.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.3/9.3 MB 70.4 MB/s eta 0:00:00
+Downloading joblib-1.6.0-py3-none-any.whl (306 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 306.1/306.1 kB 392.9 MB/s eta 0:00:00
+Downloading narwhals-2.29.0-py3-none-any.whl (501 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 501.7/501.7 kB 322.5 MB/s eta 0:00:00
+Downloading threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+Downloading cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+Building wheels for collected packages: graph-walker
+  Building wheel for graph-walker (setup.py): started
+  Building wheel for graph-walker (setup.py): finished with status 'done'
+  Created wheel for graph-walker: filename=graph_walker-1.0.6-cp311-cp311-linux_x86_64.whl size=2100352 sha256=7dbf9cf655ba5c5c9c1561829503ca8c52b1ab5e926f21344704a6ed6cd100d3
+  Stored in directory: /job/tmp/pip-ephem-wheel-cache-wq7x7udk/wheels/a5/45/f0/d2578251e9fb627227155b883f8b8d05d85d43c7f569f6791a
+Successfully built graph-walker
+Installing collected packages: threadpoolctl, narwhals, cloudpickle, joblib, scikit-learn, graph-walker
+Successfully installed cloudpickle-3.1.3 graph-walker-1.0.6 joblib-1.6.0 narwhals-2.29.0 scikit-learn-1.9.1 threadpoolctl-3.8.0
++ fetch_archive 1NjULkBbM3kS15Q_1YVcPmTQ-DWiNJM9r dataset.zip
++ gdown --retries 2 1NjULkBbM3kS15Q_1YVcPmTQ-DWiNJM9r -O dataset.zip
+Downloading...
+From (original): https://drive.google.com/uc?id=1NjULkBbM3kS15Q_1YVcPmTQ-DWiNJM9r
+From (redirected): https://drive.google.com/uc?id=1NjULkBbM3kS15Q_1YVcPmTQ-DWiNJM9r&confirm=t&uuid=aff75a9c-c5d6-4be2-bb54-6763ff537b47
+To: /job/release/dataset.zip
+  0%|          | 0.00/1.43G [00:00<?, ?B/s]  0%|          | 4.72M/1.43G [00:00<01:31, 15.5MB/s]  1%|▏         | 21.0M/1.43G [00:00<00:22, 62.3MB/s]  2%|▏         | 31.5M/1.43G [00:00<00:30, 45.8MB/s]  3%|▎         | 45.6M/1.43G [00:00<00:21, 65.1MB/s]  4%|▍         | 55.6M/1.43G [00:01<00:29, 45.8MB/s]  5%|▍         | 68.7M/1.43G [00:01<00:31, 43.7MB/s]  6%|▌         | 88.6M/1.43G [00:01<00:19, 67.1MB/s]  7%|▋         | 99.6M/1.43G [00:01<00:24, 54.1MB/s]  8%|▊         | 111M/1.43G [00:02<00:25, 52.5MB/s]   8%|▊         | 118M/1.43G [00:02<00:24, 53.4MB/s]  9%|▉         | 133M/1.43G [00:02<00:21, 60.5MB/s] 10%|▉         | 141M/1.43G [00:02<00:33, 38.0MB/s] 11%|█         | 158M/1.43G [00:03<00:28, 43.9MB/s] 13%|█▎        | 180M/1.43G [00:03<00:18, 65.7MB/s] 13%|█▎        | 190M/1.43G [00:03<00:25, 49.0MB/s] 15%|█▍        | 209M/1.43G [00:03<00:18, 66.6MB/s] 15%|█▌        | 220M/1.43G [00:04<00:23, 52.4MB/s] 17%|█▋        | 238M/1.43G [00:04<00:20, 57.4MB/s] 18%|█▊        | 250M/1.43G [00:04<00:17, 66.8MB/s] 18%|█▊        | 262M/1.43G [00:04<00:20, 58.2MB/s] 19%|█▉        | 278M/1.43G [00:04<00:15, 73.3MB/s] 20%|██        | 288M/1.43G [00:05<00:17, 65.1MB/s] 21%|██        | 303M/1.43G [00:05<00:14, 79.4MB/s] 22%|██▏       | 314M/1.43G [00:05<00:16, 66.7MB/s] 23%|██▎       | 330M/1.43G [00:05<00:13, 82.8MB/s] 24%|██▍       | 341M/1.43G [00:05<00:13, 81.0MB/s] 25%|██▍       | 351M/1.43G [00:05<00:13, 79.9MB/s] 25%|██▌       | 362M/1.43G [00:05<00:12, 87.3MB/s] 26%|██▌       | 374M/1.43G [00:06<00:11, 89.3MB/s] 27%|██▋       | 386M/1.43G [00:06<00:11, 92.5MB/s] 28%|██▊       | 401M/1.43G [00:06<00:12, 82.9MB/s] 29%|██▉       | 414M/1.43G [00:06<00:11, 89.0MB/s] 30%|███       | 435M/1.43G [00:06<00:08, 116MB/s]  31%|███▏      | 448M/1.43G [00:07<00:14, 67.2MB/s] 33%|███▎      | 469M/1.43G [00:07<00:10, 91.4MB/s] 34%|███▍      | 483M/1.43G [00:07<00:13, 72.5MB/s] 35%|███▌      | 500M/1.43G [00:07<00:13, 69.4MB/s] 37%|███▋      | 522M/1.43G [00:07<00:09, 93.5MB/s] 38%|███▊      | 536M/1.43G [00:08<00:11, 74.8MB/s] 39%|███▉      | 556M/1.43G [00:08<00:09, 95.5MB/s] 40%|███▉      | 570M/1.43G [00:08<00:11, 77.5MB/s] 41%|████      | 581M/1.43G [00:08<00:10, 83.4MB/s] 42%|████▏     | 596M/1.43G [00:08<00:10, 77.9MB/s] 43%|████▎     | 607M/1.43G [00:09<00:11, 70.8MB/s] 43%|████▎     | 616M/1.43G [00:09<00:11, 67.9MB/s] 45%|████▍     | 635M/1.43G [00:09<00:08, 93.1MB/s] 45%|████▌     | 647M/1.43G [00:09<00:11, 70.4MB/s] 46%|████▋     | 662M/1.43G [00:09<00:13, 57.5MB/s] 48%|████▊     | 679M/1.43G [00:10<00:09, 75.5MB/s] 48%|████▊     | 692M/1.43G [00:10<00:10, 72.4MB/s] 49%|████▉     | 701M/1.43G [00:10<00:10, 66.2MB/s] 50%|█████     | 720M/1.43G [00:10<00:08, 87.4MB/s] 51%|█████▏    | 731M/1.43G [00:10<00:10, 69.0MB/s] 53%|█████▎    | 752M/1.43G [00:10<00:07, 92.8MB/s] 54%|█████▎    | 764M/1.43G [00:11<00:07, 85.5MB/s] 54%|█████▍    | 775M/1.43G [00:11<00:07, 89.3MB/s] 56%|█████▌    | 793M/1.43G [00:11<00:08, 75.1MB/s] 57%|█████▋    | 809M/1.43G [00:11<00:06, 90.6MB/s] 57%|█████▋    | 821M/1.43G [00:11<00:06, 87.4MB/s] 58%|█████▊    | 831M/1.43G [00:11<00:06, 89.4MB/s] 59%|█████▉    | 841M/1.43G [00:11<00:06, 90.4MB/s] 60%|█████▉    | 851M/1.43G [00:12<00:07, 76.5MB/s] 61%|██████    | 865M/1.43G [00:12<00:06, 86.2MB/s] 61%|██████▏   | 875M/1.43G [00:12<00:07, 75.3MB/s] 62%|██████▏   | 889M/1.43G [00:12<00:06, 89.5MB/s] 63%|██████▎   | 900M/1.43G [00:12<00:05, 92.7MB/s] 64%|██████▍   | 911M/1.43G [00:12<00:07, 67.4MB/s] 65%|██████▌   | 930M/1.43G [00:13<00:05, 91.2MB/s] 66%|██████▋   | 947M/1.43G [00:13<00:05, 91.8MB/s] 67%|██████▋   | 958M/1.43G [00:13<00:04, 94.0MB/s] 68%|██████▊   | 969M/1.43G [00:13<00:06, 69.5MB/s] 69%|██████▉   | 991M/1.43G [00:13<00:04, 98.8MB/s] 70%|███████   | 1.00G/1.43G [00:14<00:06, 67.2MB/s] 72%|███████▏  | 1.03G/1.43G [00:14<00:04, 90.8MB/s] 73%|███████▎  | 1.04G/1.43G [00:14<00:04, 82.9MB/s] 74%|███████▎  | 1.05G/1.43G [00:14<00:04, 88.1MB/s] 75%|███████▌  | 1.07G/1.43G [00:14<00:03, 115MB/s]  76%|███████▋  | 1.09G/1.43G [00:14<00:03, 93.4MB/s] 78%|███████▊  | 1.11G/1.43G [00:14<00:02, 114MB/s]  79%|███████▊  | 1.12G/1.43G [00:15<00:03, 81.5MB/s] 80%|████████  | 1.14G/1.43G [00:15<00:03, 93.2MB/s] 81%|████████  | 1.15G/1.43G [00:15<00:02, 97.1MB/s] 82%|████████▏ | 1.17G/1.43G [00:15<00:02, 97.8MB/s] 83%|████████▎ | 1.18G/1.43G [00:15<00:02, 110MB/s]  84%|████████▎ | 1.19G/1.43G [00:16<00:03, 72.8MB/s] 85%|████████▌ | 1.22G/1.43G [00:16<00:02, 98.9MB/s] 86%|████████▌ | 1.23G/1.43G [00:16<00:02, 77.6MB/s] 88%|████████▊ | 1.25G/1.43G [00:16<00:01, 96.9MB/s] 88%|████████▊ | 1.26G/1.43G [00:16<00:01, 94.1MB/s] 90%|████████▉ | 1.28G/1.43G [00:16<00:01, 92.1MB/s] 91%|█████████ | 1.30G/1.43G [00:17<00:01, 81.7MB/s] 92%|█████████▏| 1.32G/1.43G [00:17<00:01, 99.4MB/s] 93%|█████████▎| 1.33G/1.43G [00:17<00:00, 113MB/s]  94%|█████████▍| 1.35G/1.43G [00:17<00:00, 97.2MB/s] 95%|█████████▌| 1.36G/1.43G [00:17<00:00, 96.0MB/s] 96%|█████████▌| 1.37G/1.43G [00:17<00:00, 82.2MB/s] 97%|█████████▋| 1.39G/1.43G [00:17<00:00, 104MB/s]  98%|█████████▊| 1.40G/1.43G [00:18<00:00, 103MB/s] 99%|█████████▉| 1.41G/1.43G [00:18<00:00, 101MB/s]100%|█████████▉| 1.42G/1.43G [00:18<00:00, 101MB/s]100%|██████████| 1.43G/1.43G [00:18<00:00, 77.7MB/s]
++ tail -n 1
++ unzip -tq dataset.zip
+No errors detected in compressed data of dataset.zip.
++ fetch_archive 1UCwDj-3Tod_sKVFrWzsQ_l7crOajTFv_ results.zip
++ gdown --retries 2 1UCwDj-3Tod_sKVFrWzsQ_l7crOajTFv_ -O results.zip
+Using cookies from /job/home/.cache/gdown/cookies.txt
+Downloading...
+From (original): https://drive.google.com/uc?id=1UCwDj-3Tod_sKVFrWzsQ_l7crOajTFv_
+From (redirected): https://drive.google.com/uc?id=1UCwDj-3Tod_sKVFrWzsQ_l7crOajTFv_&confirm=t&uuid=de30d6b4-1004-4f67-bf8c-71149a82c4b0
+To: /job/release/results.zip
+  0%|          | 0.00/79.3M [00:00<?, ?B/s]  6%|▌         | 4.72M/79.3M [00:00<00:03, 19.5MB/s] 15%|█▌        | 12.1M/79.3M [00:00<00:01, 39.1MB/s] 22%|██▏       | 17.3M/79.3M [00:00<00:01, 31.1MB/s] 35%|███▌      | 27.8M/79.3M [00:00<00:01, 36.3MB/s] 49%|████▉     | 38.8M/79.3M [00:01<00:01, 39.5MB/s] 57%|█████▋    | 45.1M/79.3M [00:01<00:00, 42.5MB/s] 65%|██████▍   | 51.4M/79.3M [00:01<00:00, 38.9MB/s] 80%|███████▉  | 63.4M/79.3M [00:01<00:00, 40.5MB/s] 96%|█████████▌| 76.0M/79.3M [00:01<00:00, 40.0MB/s]100%|██████████| 79.3M/79.3M [00:02<00:00, 39.6MB/s]
++ tail -n 1
++ unzip -tq results.zip
+No errors detected in compressed data of results.zip.
++ unzip -qo dataset.zip
++ unzip -qo results.zip
++ cd reproduce
++ python -
+1795818583.731996036
+

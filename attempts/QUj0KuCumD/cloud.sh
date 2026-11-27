@@ -24,11 +24,12 @@ import torch
 assert torch.cuda.is_available()
 print(torch.cuda.get_device_name(0))
 measured={}
-for model,repo in (('MixLinear','/job/release'),('SparseTSF','/job/baseline')):
+for model,repo in [('SparseTSF','/job/baseline')]:
  os.chdir(repo)
  for h,(lpf,alpha) in zip((96,192,336,720),((1,.95),(5,.95),(2,.99),(19,.99))):
+  if h!=720: continue
   if h==720:
-   code=f'from models.{model} import Model; from types import SimpleNamespace; m=Model(SimpleNamespace(seq_len=720,pred_len=720,enc_in=7,period_len=24,lpf={lpf},alpha={alpha},model_type="linear",individual=False));print(sum(p.numel() for p in m.parameters() if p.requires_grad))'
+   code=f'from models.{model} import Model; from types import SimpleNamespace; m=Model(SimpleNamespace(seq_len=720,pred_len=720,enc_in=7,period_len=24,lpf={lpf},alpha={alpha},model_type="linear",d_model=128,individual=False));print(sum(p.numel() for p in m.parameters() if p.requires_grad))'
    val=subprocess.check_output([sys.executable,'-c',code],text=True)
    measured[model+'/params']=int(val.strip().splitlines()[-1])
    print('parameter count',model, measured[model+'/params'])
@@ -41,5 +42,4 @@ for model,repo in (('MixLinear','/job/release'),('SparseTSF','/job/baseline')):
   measured[model+'/'+str(h)]=float(value)
   print('cell',model,h,value,flush=True)
 print('measured',json.dumps(measured))
-print('direction',int(all(measured['MixLinear/'+k]<measured['SparseTSF/'+k] for k in ('96','192','336','720','params'))))
 PY

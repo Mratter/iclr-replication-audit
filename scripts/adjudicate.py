@@ -53,11 +53,14 @@ def adjudicate(ident):
             notes=["Recomputed fits from the authors' per-graph counts. The naive reference has 2^n calls by enumeration."]
         if ident=="qetBM8nLkf":
             notes=["Rank reanalysis on released per-dataset scores. Missing classifiers tied below observed F1; see the registered sensitivity analysis."]
-    assert measured.keys()==target.keys() and all(math.isfinite(v) for v in measured.values())
+    missing = set(target) - set(measured)
+    assert not (set(measured) - set(target))
+    assert missing <= set(spec.get("allowed_missing", []))
+    assert measured and all(math.isfinite(v) for v in measured.values())
     within={k:abs(v-target[k])<=tol[k] for k,v in measured.items()}
     if directions and not all(directions):
         outcome="not reproduced"
-    elif all(within.values()):
+    elif all(within.values()) and not missing:
         outcome="reproduced"
     elif any(within.values()) or directions:
         outcome="partially reproduced"
@@ -67,6 +70,11 @@ def adjudicate(ident):
                 directions=directions,seconds=sum(r["client_elapsed_s"] for r in runs),
                 cost_estimate_usd=sum(float(r["gross_cost_estimate_usd"]) for r in runs),
                 log=log.name,run_history=[r["purpose"] for r in runs],deviations=notes)
+    if missing:
+        result["unmeasured"] = sorted(missing)
+        result["deviations"].append(spec["missing_reason"])
+    if ident == "iOMnn1hSBO":
+        result["deviations"].append(spec["recovery"])
     if ident == "WGqibe5H3W":
         result.update(claimed=spec["published"], measured={"ResCP": measured, "SCP": None},
                       outcome="partially reproduced" if any(within.values()) else "not reproduced")

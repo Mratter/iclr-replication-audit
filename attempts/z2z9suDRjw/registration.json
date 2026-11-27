@@ -1,0 +1,52 @@
+{
+  "id": "z2z9suDRjw",
+  "area": "statistical",
+  "repo": "naver/goal-co",
+  "revision": "f9bd6ae5cc540d664f6da908d375a4d45ab82805",
+  "source": "https://proceedings.iclr.cc/paper_files/paper/2025/file/826aea2253363fe04e8c4991b2a8869e-Paper-Conference.pdf",
+  "published": {
+    "single/tsp": 0.3,
+    "single/cvrp": 2.34,
+    "single/cvrptw": 2.61,
+    "single/op": -0.04,
+    "single/kp": 0.1,
+    "single/mvc": 0.23,
+    "single/upms": 2.82,
+    "single/jssp": 2.73,
+    "multi/tsp": 0.91,
+    "multi/cvrp": 3.16,
+    "multi/cvrptw": 3.82,
+    "multi/op": 0.43,
+    "multi/kp": 0.12,
+    "multi/mvc": 0.37,
+    "multi/upms": 3.84,
+    "multi/jssp": 4.13,
+    "single_best_vs_all_methods": 7
+  },
+  "tolerance": {
+    "single/tsp": 0.015,
+    "single/cvrp": 0.11699999999999999,
+    "single/cvrptw": 0.1305,
+    "single/op": 0.005,
+    "single/kp": 0.005000000000000001,
+    "single/mvc": 0.011500000000000002,
+    "single/upms": 0.141,
+    "single/jssp": 0.1365,
+    "multi/tsp": 0.045500000000000006,
+    "multi/cvrp": 0.15800000000000003,
+    "multi/cvrptw": 0.191,
+    "multi/op": 0.021500000000000002,
+    "multi/kp": 0.006,
+    "multi/mvc": 0.0185,
+    "multi/upms": 0.192,
+    "multi/jssp": 0.20650000000000002,
+    "single_best_vs_all_methods": 0.35000000000000003
+  },
+  "claim": "Table 1. Recompute GOAL single-task and multitask objective gaps for each of eight problems. The seven-of-eight claim in the text compares with all external baselines, not just the multi-task policy.",
+  "data": "128 released cases per task; checkpoint inference only. Deterministic seed 0 for unspecified seed. ATSP task uses the release identifier tsp. Units are percent gap relative to the included oracle.",
+  "command": "cloud.sh in this directory",
+  "allowed_missing": [
+    "single_best_vs_all_methods"
+  ],
+  "missing_reason": "The released checkpoints cover both GOAL arms. Independently rerunning all external comparator methods from Table 1 is outside this attempt. The published count is retained as unmeasured."
+}

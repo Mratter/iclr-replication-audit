@@ -1,0 +1,32 @@
+{
+  "id": "9tKC0YM8sX",
+  "outcome": "reproduced",
+  "claimed": {
+    "1": 0.99,
+    "2": 0.85,
+    "3": 0.76,
+    "4": 0.77
+  },
+  "measured": {
+    "1": 0.9901062607192155,
+    "2": 0.8528728010144657,
+    "3": 0.7591979120030311,
+    "4": 0.7728851037291076
+  },
+  "within_tolerance": {
+    "1": true,
+    "2": true,
+    "3": true,
+    "4": true
+  },
+  "directions": [],
+  "seconds": 30.843999999997322,
+  "cost_estimate_usd": 0.001863,
+  "log": "9tKC0YM8sX-e8b7b82245.log",
+  "run_history": [
+    "9tKC0YM8sX-e8b7b82245"
+  ],
+  "deviations": [
+    "Recomputed fits from the authors' per-graph counts. The naive reference has 2^n calls by enumeration."
+  ]
+}

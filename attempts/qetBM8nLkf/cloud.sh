@@ -12,8 +12,10 @@ python -m pip freeze
 python - <<'PY'
 import pandas as pd,json
 t=pd.read_csv('assets/results/f1_mean.csv').drop(columns=['dataset','abbreviation'])
-assert t.shape==(34,12) and t.notna().all().all(),t.isna().sum()
-r=t.rank(axis=1,ascending=False,method='average').mean()
+assert t.shape==(34,12) and t.ROCKET.notna().all()
+print('missing per method',t.isna().sum().to_dict())
+print('complete-case sensitivity',t.dropna().rank(axis=1,ascending=False).mean().to_dict())
+r=t.rank(axis=1,ascending=False,method='average',na_option='bottom').mean()
 print('all_ranks',r.to_json(double_precision=15))
 print('measured',json.dumps({'ROCKET':float(r.ROCKET)}))
 print('direction',int(r.ROCKET<r.drop('ROCKET').min()))

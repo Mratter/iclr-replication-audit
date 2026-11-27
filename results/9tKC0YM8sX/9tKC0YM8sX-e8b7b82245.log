@@ -1,0 +1,138 @@
+1795815944.913984705
+raw_log_bytes=12593
++ set -eu
++ mkdir -p /job/home /job/tmp
++ cd /job
++ export HOME=/job/home TMPDIR=/job/tmp HF_HOME=/job/home/hf MPLCONFIGDIR=/job/home/mpl MPLBACKEND=Agg
++ HOME=/job/home
++ TMPDIR=/job/tmp
++ HF_HOME=/job/home/hf
++ MPLCONFIGDIR=/job/home/mpl
++ MPLBACKEND=Agg
++ export WANDB_MODE=disabled GIT_TERMINAL_PROMPT=0 GIT_LFS_SKIP_SMUDGE=1
++ WANDB_MODE=disabled
++ GIT_TERMINAL_PROMPT=0
++ GIT_LFS_SKIP_SMUDGE=1
++ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PIP_DISABLE_PIP_VERSION_CHECK=1
++ OMP_NUM_THREADS=1
++ OPENBLAS_NUM_THREADS=1
++ MKL_NUM_THREADS=1
++ PIP_DISABLE_PIP_VERSION_CHECK=1
++ date -u
+Fri Nov 27 21:45:44 UTC 2026
++ uname -a
+Linux modal 4.19.0-gvisor #1 SMP Sun Jan 10 15:06:54 PST 2016 x86_64 GNU/Linux
++ python --version
+Python 3.11.18
++ git init release
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: is subject to change. To configure the initial branch name to use in all
+hint: of your new repositories, which will suppress this warning, call:
+hint: 
+hint: 	git config --global init.defaultBranch <name>
+hint: 
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint: 
+hint: 	git branch -m <name>
+Initialized empty Git repository in /job/release/.git/
++ cd release
++ git remote add origin https://github.com/FFmgll/GraphSHAP-IQ
++ git fetch --depth=1 --filter=blob:none origin 6756d9597971f3b27796017f7165224834636ec4
+From https://github.com/FFmgll/GraphSHAP-IQ
+ * branch            6756d9597971f3b27796017f7165224834636ec4 -> FETCH_HEAD
++ git sparse-checkout set --no-cone /graph_shapiq_experiments/complexity_plot.py /results/complexity_analysis/
++ git checkout --detach FETCH_HEAD
+HEAD is now at 6756d95 adjusted plot
++ git rev-parse HEAD
+6756d9597971f3b27796017f7165224834636ec4
++ python -m venv /job/env
++ export PATH=/job/env/bin:/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++ PATH=/job/env/bin:/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++ python -m pip install 'numpy<2' 'pandas<2' 'matplotlib<3.9' scipy
+Collecting numpy<2
+  Downloading numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (61 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 61.0/61.0 kB 2.6 MB/s eta 0:00:00
+Collecting pandas<2
+  Downloading pandas-1.5.3-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (11 kB)
+Collecting matplotlib<3.9
+  Downloading matplotlib-3.8.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (5.8 kB)
+Collecting scipy
+  Downloading scipy-1.17.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.1/62.1 kB 182.6 MB/s eta 0:00:00
+Collecting python-dateutil>=2.8.1 (from pandas<2)
+  Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+Collecting pytz>=2020.1 (from pandas<2)
+  Downloading pytz-2026.6-py2.py3-none-any.whl.metadata (22 kB)
+Collecting contourpy>=1.0.1 (from matplotlib<3.9)
+  Downloading contourpy-1.3.3-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (5.5 kB)
+Collecting cycler>=0.10 (from matplotlib<3.9)
+  Downloading cycler-0.12.1-py3-none-any.whl.metadata (3.8 kB)
+Collecting fonttools>=4.22.0 (from matplotlib<3.9)
+  Downloading fonttools-4.69.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (147 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 147.7/147.7 kB 8.4 MB/s eta 0:00:00
+Collecting kiwisolver>=1.3.1 (from matplotlib<3.9)
+  Downloading kiwisolver-1.5.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.2 kB)
+Collecting packaging>=20.0 (from matplotlib<3.9)
+  Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting pillow>=8 (from matplotlib<3.9)
+  Downloading pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+Collecting pyparsing>=2.3.1 (from matplotlib<3.9)
+  Downloading pyparsing-3.3.3-py3-none-any.whl.metadata (5.9 kB)
+Collecting tzdata (from python-dateutil>=2.8.1->pandas<2)
+  Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Downloading numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (18.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 18.3/18.3 MB 104.2 MB/s eta 0:00:00
+Downloading pandas-1.5.3-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (12.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.0/12.0 MB 102.2 MB/s eta 0:00:00
+Downloading matplotlib-3.8.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (11.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 11.6/11.6 MB 117.0 MB/s eta 0:00:00
+Downloading scipy-1.17.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.3/35.3 MB 104.1 MB/s eta 0:00:00
+Downloading contourpy-1.3.3-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (355 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 355.2/355.2 kB 255.9 MB/s eta 0:00:00
+Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
+Downloading fonttools-4.69.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (6.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.8/6.8 MB 96.2 MB/s eta 0:00:00
+Downloading kiwisolver-1.5.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.4/1.4 MB 289.8 MB/s eta 0:00:00
+Downloading packaging-26.4-py3-none-any.whl (140 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 140.0/140.0 kB 270.2 MB/s eta 0:00:00
+Downloading pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 102.0 MB/s eta 0:00:00
+Downloading pyparsing-3.3.3-py3-none-any.whl (126 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 126.4/126.4 kB 226.8 MB/s eta 0:00:00
+Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 92.9/92.9 kB 268.1 MB/s eta 0:00:00
+Downloading pytz-2026.6-py2.py3-none-any.whl (506 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 506.3/506.3 kB 310.5 MB/s eta 0:00:00
+Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 348.2/348.2 kB 232.1 MB/s eta 0:00:00
+Installing collected packages: pytz, tzdata, pyparsing, pillow, packaging, numpy, kiwisolver, fonttools, cycler, scipy, python-dateutil, contourpy, pandas, matplotlib
+Successfully installed contourpy-1.3.3 cycler-0.12.1 fonttools-4.69.1 kiwisolver-1.5.1 matplotlib-3.8.4 numpy-1.26.4 packaging-26.4 pandas-1.5.3 pillow-13.0.0 pyparsing-3.3.3 python-dateutil-4.0.0 pytz-2026.6 scipy-1.17.1 tzdata-2026.6
++ python -m pip freeze
+contourpy==1.3.3
+cycler==0.12.1
+fonttools==4.69.1
+kiwisolver==1.5.1
+matplotlib==3.8.4
+numpy==1.26.4
+packaging==26.4
+pandas==1.5.3
+pillow==13.0.0
+pyparsing==3.3.3
+python-dateutil==4.0.0
+pytz==2026.6
+scipy==1.17.1
+tzdata==2026.6
++ cd graph_shapiq_experiments
++ mkdir -p ../results/complexity_analysis/plots
++ python complexity_plot.py
++ python -
+../results/complexity_analysis/complexity_BZR_1.csv 405 41 node-group medians {13: 1.8864907251724818, 16: 2.0211892990699383, 17: 2.041392685158225, 19: 2.0863598306747484, 20: 2.1137376717411853, 21: 2.155336037465062, 22: 2.167317334748176, 23: 2.1903316981702914, 24: 2.232996110392154, 25: 2.2430380486862944, 26: 2.278753600952829, 27: 2.271841606536499, 28: 2.307496037913213, 29: 2.315970345456918, 30: 2.315970345456918, 31: 2.3443922736851106, 32: 2.3502480183341627, 33: 2.3710678622717363, 34: 2.3961993470957363, 35: 2.397048747020605, 36: 2.417464548230288, 37: 2.4265112613645754, 38: 2.439332693830263, 39: 2.4638929889859074, 40: 2.4927603890268375, 41: 2.4871383754771865, 42: 2.4756711883244296, 43: 2.510545010206612, 44: 2.503790683057181, 45: 2.507855871695831, 46: 2.57978359661681, 47: 2.5211380837040362, 48: 2.570316862567409, 49: 2.53655844257153, 50: 2.6111761196239014, 51: 2.615950051656401, 52: 2.639486489268586, 53: 2.663700925389648, 54: 2.6201360549737576, 56: 2.6893088591236203, 57: 2.625312450961674}
+../results/complexity_analysis/complexity_BZR_2.csv 405 41 node-group medians {13: 3.1209426337258517, 16: 3.2016701796465816, 17: 3.4650852875574327, 19: 3.518777068926775, 20: 3.4669122851247973, 21: 3.6700602174731345, 22: 3.6817837664678814, 23: 3.6944940024240482, 24: 3.7461669643772852, 25: 3.756027212973441, 26: 3.9711830408561615, 27: 3.6726519228400023, 28: 3.756027212973441, 29: 3.747167185711386, 30: 3.759290033024304, 31: 3.9145018228273143, 32: 3.8247833238898234, 33: 3.8771985152717896, 34: 4.00021709297223, 35: 3.9193396367874134, 36: 3.9524466387949024, 37: 4.015862508097314, 38: 3.9794111714513494, 39: 4.318000691817921, 40: 4.217088951479172, 41: 4.18052728291341, 42: 3.9608036249117697, 43: 4.2646289582612225, 44: 4.0704589105657165, 45: 4.065206128054312, 46: 4.349939141198548, 47: 3.9327273673015295, 48: 4.491753782772148, 49: 3.970021265828366, 50: 4.476751120322758, 51: 4.358772151492734, 52: 4.561338556470359, 53: 4.50500066392687, 54: 4.373206340142947, 56: 4.528801044336473, 57: 4.2632572270140665}
+../results/complexity_analysis/complexity_BZR_3.csv 405 41 node-group medians {13: 3.8920139534212805, 16: 4.55745907796723, 17: 4.934255986652603, 19: 4.9432174287734, 20: 4.760245476510564, 21: 5.439547419100895, 22: 5.447158031342219, 23: 5.461990468479139, 24: 5.608474685381351, 25: 5.501574082274997, 26: 6.006921064219013, 27: 6.014728815754498, 28: 5.500170584444664, 29: 5.673970785671655, 30: 6.173573171906363, 31: 5.934514610737604, 32: 6.206166242969285, 33: 6.312599997156489, 34: 6.258870886597212, 35: 6.416648494289793, 36: 6.260417783877131, 37: 6.328154445971281, 38: 6.63160602887249, 39: 6.462527368432428, 40: 6.668537986327958, 41: 6.408337670578847, 42: 6.34713478291002, 43: 6.499678286691723, 44: 6.233772844749199, 45: 5.985645587059318, 46: 6.894383974302702, 47: 5.829597063824992, 48: 6.625287218222623, 49: 5.650905601957113, 50: 6.931414658838513, 51: 6.093511336704465, 52: 6.945232134697653, 53: 6.980748536076075, 54: 6.502475190172305, 56: 6.992899004560494, 57: 6.342005557868511}
+../results/complexity_analysis/complexity_BZR_4.csv 405 41 node-group medians {13: 3.9133899436317554, 16: 4.816479930623699, 17: 5.11750992628768, 19: 5.719569917615643, 20: 5.726251898394634, 21: 6.321629908943605, 22: 6.497721167999287, 23: 6.719569917615643, 24: 7.224719895935548, 25: 7.194828141533726, 26: 7.633065566676855, 27: 7.94074210007557, 28: 6.920283651579656, 29: 7.58708493970849, 30: 8.55939399390033, 31: 7.854777132385493, 32: 8.652065729804264, 33: 8.938710148571925, 34: 8.68081484047103, 35: 8.856494136383697, 36: 8.766972631134838, 37: 8.762141969442458, 38: 9.172495208182365, 39: 9.412966978441633, 40: 9.257714783441967, 41: 8.949594516066265, 42: 8.824996435425096, 43: 9.016830175597567, 44: 8.437121828877409, 45: 7.902810982126441, 46: 9.258494964194416, 47: 7.8390854839993995, 48: 8.899712964953139, 49: 7.799679690607899, 50: 9.404146400021851, 51: 8.186998802758383, 52: 9.559761334736452, 53: 9.295500232375836, 54: 9.175072625758485, 56: 9.320644419113554, 57: 8.470448784828108}
+measured {"1": 0.9901062607192155, "2": 0.8528728010144657, "3": 0.7591979120030311, "4": 0.7728851037291076}
+1795815973.379824036
+

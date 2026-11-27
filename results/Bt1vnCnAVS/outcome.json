@@ -1,0 +1,49 @@
+{
+  "id": "Bt1vnCnAVS",
+  "outcome": "partially reproduced",
+  "claimed": {
+    "Linear/RLM/LOO-StabCP": 0.03872704473555498,
+    "Linear/RLM/RO-StabCP": 3.608905666376514,
+    "Linear/SGD/LOO-StabCP": 0.009618370564852922,
+    "Linear/SGD/RO-StabCP": 0.8911268640797675,
+    "Nonlinear/RLM/LOO-StabCP": 0.02996217087798811,
+    "Nonlinear/RLM/RO-StabCP": 2.5619437066387034,
+    "Nonlinear/SGD/LOO-StabCP": 0.005890487610112781,
+    "Nonlinear/SGD/RO-StabCP": 0.4145464793960531
+  },
+  "measured": {
+    "Linear/RLM/RO-StabCP": 2.878341743642427,
+    "Linear/RLM/LOO-StabCP": 0.03320633986576061,
+    "Linear/SGD/RO-StabCP": 0.6129095536537622,
+    "Linear/SGD/LOO-StabCP": 0.010757206472807956,
+    "Nonlinear/RLM/RO-StabCP": 2.9512292730679306,
+    "Nonlinear/RLM/LOO-StabCP": 0.033974646665338885,
+    "Nonlinear/SGD/RO-StabCP": 0.6205185610143075,
+    "Nonlinear/SGD/LOO-StabCP": 0.01086127750110326
+  },
+  "within_tolerance": {
+    "Linear/RLM/RO-StabCP": false,
+    "Linear/RLM/LOO-StabCP": false,
+    "Linear/SGD/RO-StabCP": false,
+    "Linear/SGD/LOO-StabCP": false,
+    "Nonlinear/RLM/RO-StabCP": false,
+    "Nonlinear/RLM/LOO-StabCP": false,
+    "Nonlinear/SGD/RO-StabCP": false,
+    "Nonlinear/SGD/LOO-StabCP": false
+  },
+  "directions": [
+    true,
+    true,
+    true,
+    true
+  ],
+  "seconds": 818.5469999999987,
+  "cost_estimate_usd": 0.048694,
+  "log": "Bt1vnCnAVS-7cedf637e5.log",
+  "run_history": [
+    "Bt1vnCnAVS-7cedf637e5"
+  ],
+  "deviations": [
+    "Full simulator stopped at the registered 60-second limit. Paired driver preserved seed, data generation, split draws, algorithm code and internal timers. CPU hardware differs from the paper."
+  ]
+}

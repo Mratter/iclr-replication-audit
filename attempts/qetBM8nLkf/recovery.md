@@ -1,0 +1,2 @@
+
+The first ranking attempt found missing cells in the published F1 matrix. Appendix Table 8 attributes them to memory or time limits. Before obtaining a rank, register failed classifiers tied below observed results within a dataset, and also report a complete-case sensitivity. ROCKET has all 34 observations. Tying failed competitors last leaves the rank of each observed ROCKET score equal to its rank among completed competitors. Keep the first failed validity check in the record.

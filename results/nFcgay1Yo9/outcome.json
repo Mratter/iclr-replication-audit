@@ -1,0 +1,24 @@
+{
+  "id": "nFcgay1Yo9",
+  "outcome": "partially reproduced",
+  "claimed": {
+    "alpha": 3.3
+  },
+  "measured": {
+    "alpha": 2.297989898407088
+  },
+  "within_tolerance": {
+    "alpha": false
+  },
+  "directions": [
+    true
+  ],
+  "seconds": 103.48500000000058,
+  "cost_estimate_usd": 0.006222,
+  "log": "nFcgay1Yo9-a6d4f23dbf.log",
+  "run_history": [
+    "nFcgay1Yo9-d51f51be3c",
+    "nFcgay1Yo9-a6d4f23dbf"
+  ],
+  "deviations": []
+}

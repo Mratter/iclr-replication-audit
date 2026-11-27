@@ -12,6 +12,8 @@ The owner's latest bandwidth update supersedes the dated allowance below. Reuse 
 
 The status checker tracks booked charges and outstanding reservations separately. At the 22:10 UTC reconciliation, Modal had reported $0.49916280. Run `scripts/billing.py` with the cached client environment, then `scripts/check.py` for current figures. Next, adjudicate the running studies, work through remaining draw registrations using the released sources, and build the outcome analysis after the attempts.
 
+The first Solar study’s temporary local environment remains in `.work/attempts/WGqibe5H3W`. The repository verifies its committed results. Automatic execution review blocked a scoped PowerShell recursive cleanup despite verifying its absolute location. At the time of the check drive E had 38.46 GiB free. All newer runs use disposable remote containers.
+
 ## Historical session notes
 
 ## 2026-11-27

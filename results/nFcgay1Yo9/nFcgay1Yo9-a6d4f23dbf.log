@@ -1,0 +1,104 @@
+1795818249.155278748
+raw_log_bytes=6038
++ set -eu
++ mkdir -p /job/home /job/tmp
++ cd /job
++ export HOME=/job/home TMPDIR=/job/tmp HF_HOME=/job/home/hf MPLCONFIGDIR=/job/home/mpl MPLBACKEND=Agg
++ HOME=/job/home
++ TMPDIR=/job/tmp
++ HF_HOME=/job/home/hf
++ MPLCONFIGDIR=/job/home/mpl
++ MPLBACKEND=Agg
++ export WANDB_MODE=disabled GIT_TERMINAL_PROMPT=0 GIT_LFS_SKIP_SMUDGE=1
++ WANDB_MODE=disabled
++ GIT_TERMINAL_PROMPT=0
++ GIT_LFS_SKIP_SMUDGE=1
++ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PIP_DISABLE_PIP_VERSION_CHECK=1
++ OMP_NUM_THREADS=1
++ OPENBLAS_NUM_THREADS=1
++ MKL_NUM_THREADS=1
++ PIP_DISABLE_PIP_VERSION_CHECK=1
++ date -u
+Fri Nov 27 22:24:09 UTC 2026
++ uname -a
+Linux modal 4.19.0-gvisor #1 SMP Sun Jan 10 15:06:54 PST 2016 x86_64 GNU/Linux
++ python --version
+Python 3.11.18
++ git init release
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: is subject to change. To configure the initial branch name to use in all
+hint: of your new repositories, which will suppress this warning, call:
+hint: 
+hint: 	git config --global init.defaultBranch <name>
+hint: 
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint: 
+hint: 	git branch -m <name>
+Initialized empty Git repository in /job/release/.git/
++ cd release
++ git remote add origin https://github.com/Jianglin954/SFGL
++ git fetch --depth=1 --filter=blob:none origin 33351790bf8ebcd041ae415f15e20acb33d4c02a
+From https://github.com/Jianglin954/SFGL
+ * branch            33351790bf8ebcd041ae415f15e20acb33d4c02a -> FETCH_HEAD
++ git checkout --detach FETCH_HEAD
+HEAD is now at 3335179 update
++ git rev-parse HEAD
+33351790bf8ebcd041ae415f15e20acb33d4c02a
++ python -m venv /job/env
++ export PATH=/job/env/bin:/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++ PATH=/job/env/bin:/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++ python -m pip install 'numpy<2' scikit-learn==1.4.2 'scipy<1.14'
+Collecting numpy<2
+  Downloading numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (61 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 61.0/61.0 kB 5.2 MB/s eta 0:00:00
+Collecting scikit-learn==1.4.2
+  Downloading scikit_learn-1.4.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (11 kB)
+Collecting scipy<1.14
+  Downloading scipy-1.13.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (60 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 60.6/60.6 kB 186.3 MB/s eta 0:00:00
+Collecting joblib>=1.2.0 (from scikit-learn==1.4.2)
+  Downloading joblib-1.6.0-py3-none-any.whl.metadata (6.5 kB)
+Collecting threadpoolctl>=2.0.0 (from scikit-learn==1.4.2)
+  Downloading threadpoolctl-3.8.0-py3-none-any.whl.metadata (29 kB)
+Collecting cloudpickle>=3.0 (from joblib>=1.2.0->scikit-learn==1.4.2)
+  Downloading cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)
+Downloading scikit_learn-1.4.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (12.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.1/12.1 MB 95.6 MB/s eta 0:00:00
+Downloading numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (18.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 18.3/18.3 MB 167.0 MB/s eta 0:00:00
+Downloading scipy-1.13.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (38.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 38.6/38.6 MB 112.0 MB/s eta 0:00:00
+Downloading joblib-1.6.0-py3-none-any.whl (306 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 306.1/306.1 kB 161.1 MB/s eta 0:00:00
+Downloading threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+Downloading cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+Installing collected packages: threadpoolctl, numpy, cloudpickle, scipy, joblib, scikit-learn
+Successfully installed cloudpickle-3.1.3 joblib-1.6.0 numpy-1.26.4 scikit-learn-1.4.2 scipy-1.13.1 threadpoolctl-3.8.0
++ python -c 'from core.data_utils.load import load_data; load_data("cora")'
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/job/release/core/data_utils/load.py", line 5, in <module>
+    import torch
+ModuleNotFoundError: No module named 'torch'
++ echo 'released loader exit 1'
+released loader exit 1
++ curl -fsSL --retry 2 https://linqs-data.soe.ucsc.edu/public/lbc/cora.tgz -o /job/cora.tgz
+curl: (60) SSL certificate problem: unable to get local issuer certificate
+More details here: https://curl.se/docs/sslcerts.html
+
+curl failed to verify the legitimacy of the server and therefore could not
+establish a secure connection to it. To learn more about this situation and
+how to fix it, please visit the web page mentioned above.
++ curl -fsSL https://raw.githubusercontent.com/tkipf/pygcn/master/data/cora/cora.content -o /job/cora.content
++ sha256sum /job/cora.content
+b8ebed0fd45e53995abafd1b70cf6a9fcc8f86abc5826d69b97fe6ca46e9c8ee  /job/cora.content
++ python -
+in-degree counts [230, 354, 390, 356, 303, 231, 187, 148, 107, 84, 72, 51, 31, 31, 22, 21, 9, 8, 7, 5, 11, 5, 7, 8, 2, 1, 0, 3, 2, 1, 2, 1, 1, 1, 1, 1, 0, 1, 0, 0, 1, 4, 1, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1]
+fit 10 2.306502574795787 8.361556596504423 16.23435727313656
+fit 20 2.297989898407088 6.059059915375933 33.63412398215488
+measured {"alpha": 2.297989898407088}
+direction 1
+fit 30 2.493866954365034 8.59483731889057 53.94857079400074
+1795818310.654189470
+

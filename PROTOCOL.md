@@ -44,8 +44,12 @@ For deep dive one, take the largest absolute primary discrepancy divided by its 
 
 ## Cost
 
-At registration, Modal lists T4 at $0.000164/s, L4 at $0.000222/s, physical CPU cores at $0.0000131/core/s and memory at $0.00000222/GiB/s for standard GPU tasks. Recheck prices and all applicable charges before reserving capacity. Bound total container-seconds including retries, charge gross usage before credits, append the worst case before launch and actual afterward, and count outstanding reservations against the $8 cap. Use local compute by default. [Modal pricing](https://modal.com/pricing)
+At registration, Modal lists T4 at $0.000164/s, L4 at $0.000222/s, physical CPU cores at $0.0000131/core/s and memory at $0.00000222/GiB/s for standard GPU tasks. Recheck prices and all applicable charges before reserving capacity. Bound total container-seconds including retries, charge gross usage before credits, append the worst case before launch and actual afterward, and count outstanding reservations against the $5 project cap. Use local compute by default. [Modal pricing](https://modal.com/pricing)
 
 ## Amendments
 
-None at registration.
+2026-11-27, during M0 screening and before any reproduction or draw: a candidate's headline procedure must be executable within the audit's operating boundaries. Record explicit operational exclusions for a required external upload or a required attack that extracts another party's private data. Keep the paper in the frame and label the reason separately from missing code, hardware limits and reproduction outcomes. The graph screening queue includes a paper whose headline procedure is a private-data reconstruction attack.
+
+2026-11-27, during screening, the owner lowered the Modal project cap from $8 to $5 to reallocate $3 to another project. No attempts or reservations had been made. The $1 limit per paper still applies.
+
+2026-11-27, before the draw or any run, several consecutive papers needed further evidence. Screening continued in rank order while these decisions were pending. If resolving them moves the eighth eligible paper earlier in the queue, keep the later reviews on file and stop the eligible pool at the eighth paper by screening rank. Only unresolved rows before that cutoff can affect the draw.

@@ -9,6 +9,26 @@ from frame import AREAS, ROOT, rank
 
 OUTCOMES = ("reproduced", "partially reproduced", "not reproduced", "could not run")
 LEDGER = Path("E:/Flagships/_orchestrator/modal-ledger.csv")
+MODAL_CAP = Decimal("5")
+
+
+def costs(ledger):
+    actual = Decimal(0)
+    pending = {}
+    for row in ledger:
+        amount = Decimal(row["usd_estimate"])
+        assert amount.is_finite() and amount >= 0, row["purpose"]
+        purpose = row["purpose"].strip()
+        assert purpose
+        if row["status"] == "reserved":
+            assert purpose not in pending and amount <= 1, purpose
+            pending[purpose] = amount
+        else:
+            assert row["status"] == "actual" and purpose in pending, purpose
+            assert amount <= pending.pop(purpose), purpose
+            actual += amount
+        assert actual + sum(pending.values()) <= MODAL_CAP, "project cap exceeded"
+    return actual, sum(pending.values(), Decimal(0))
 
 
 def main():
@@ -35,20 +55,23 @@ def main():
         counts = Counter()
         eligible = []
         next_row = None
+        pending_before_cutoff = False
         for pos, row in enumerate(queue):
             key = row["year"], row["id"]
             if key in reviews:
-                assert counts["eligible"] < 8 and counts["unscreened"] == 0, key
+                assert counts["unscreened"] == 0, key
                 seen.add(key)
                 decision = reviews[key]["status"]
-                if decision == "eligible":
+                if len(eligible) < 8 and decision == "pending":
+                    pending_before_cutoff = True
+                if len(eligible) < 8 and decision == "eligible":
                     eligible.append(row)
             else:
                 decision = "unscreened"
             counts[decision] += 1
             if next_row is None and decision in {"pending", "unscreened"}:
                 next_row = (pos + 1, row["id"])
-        closed = not counts["pending"] and (len(eligible) == 8 or not counts["unscreened"])
+        closed = not pending_before_cutoff and (len(eligible) == 8 or not counts["unscreened"])
         status[area] = dict(queue=len(queue), **counts, closed=closed)
         if not closed:
             print(area, "next unresolved rank and forum:", next_row)
@@ -74,11 +97,14 @@ def main():
         outcomes[attempt["outcome"]] += 1
     with LEDGER.open(encoding="utf-8-sig", newline="") as stream:
         ledger = [r for r in csv.DictReader(stream) if r["project"].strip().casefold() == "audit"]
-    assert all(r["status"] in {"reserved", "actual"} for r in ledger), "review ledger status vocabulary"
-    actual = sum((Decimal(r["usd_estimate"]) for r in ledger if r["status"] == "actual"), Decimal(0))
+    actual, reserved = costs(ledger)
+    review_counts = Counter(r["status"] for r in reviews.values())
+    total_queue = sum(s["queue"] for s in status.values())
     summary = dict(program_rows=len(rows), frame_exclusions=dict(Counter(r["frame_reason"] for r in rows if r["frame_reason"])),
-                   screening=status, draw_ready=complete, outcomes=outcomes, modal_ledger_rows=len(ledger),
-                   modal_actual_usd=str(actual))
+                   queue=total_queue, reviewed=len(reviews), review_decisions=dict(review_counts),
+                   unscreened=total_queue-len(reviews), screening=status, draw_ready=complete,
+                   outcomes=outcomes, modal_ledger_rows=len(ledger), modal_actual_usd=str(actual),
+                   modal_outstanding_usd=str(reserved), modal_cap_usd=str(MODAL_CAP))
     out = ROOT / "results/status.json"
     out.parent.mkdir(exist_ok=True)
     out.write_text(json.dumps(summary, indent=2) + "\n", encoding="utf-8")
@@ -86,4 +112,7 @@ def main():
 
 
 if __name__ == "__main__":
+    trial = dict(purpose="example", status="reserved", usd_estimate="0.90")
+    assert costs([trial]) == (0, Decimal("0.90"))
+    assert costs([trial, dict(trial, status="actual", usd_estimate="0.35")]) == (Decimal("0.35"), 0)
     main()

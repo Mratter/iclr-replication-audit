@@ -5,33 +5,43 @@
     "no indexed repository link": 946,
     "outside main conference": 237
   },
+  "queue": 441,
+  "reviewed": 38,
+  "review_decisions": {
+    "excluded": 10,
+    "eligible": 2,
+    "pending": 26
+  },
+  "unscreened": 403,
   "screening": {
     "uncertainty": {
       "queue": 42,
       "excluded": 1,
       "eligible": 1,
-      "pending": 3,
-      "unscreened": 37,
+      "pending": 10,
+      "unscreened": 30,
       "closed": false
     },
     "structured": {
       "queue": 76,
-      "excluded": 1,
-      "pending": 3,
-      "unscreened": 72,
+      "excluded": 3,
+      "pending": 8,
+      "eligible": 1,
+      "unscreened": 64,
       "closed": false
     },
     "graph": {
       "queue": 135,
-      "pending": 2,
-      "unscreened": 133,
+      "pending": 5,
+      "excluded": 2,
+      "unscreened": 128,
       "closed": false
     },
     "statistical": {
       "queue": 188,
-      "excluded": 1,
+      "excluded": 4,
       "pending": 3,
-      "unscreened": 184,
+      "unscreened": 181,
       "closed": false
     }
   },
@@ -43,5 +53,7 @@
     "could not run": 0
   },
   "modal_ledger_rows": 0,
-  "modal_actual_usd": "0"
+  "modal_actual_usd": "0",
+  "modal_outstanding_usd": "0",
+  "modal_cap_usd": "5"
 }

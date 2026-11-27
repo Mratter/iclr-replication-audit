@@ -43,10 +43,11 @@ These rules outrank finishing.
 
 - Local: one RTX 3050 with 8 GB, shared with other projects. Check free GPU memory before
   a run and try again later if it is busy.
-- Modal: a hard cap of **$8 for this project**. Look up Modal's current prices. Every
-  Modal function has a timeout. Before a run, append a row with the worst-case cost to
-  `E:\Flagships\_orchestrator\modal-ledger.csv`; after it, append the actual. Stop using
-  Modal when this project's rows reach $8. Invoke Modal as
+- Modal: a hard cap of **$5 for this project** (lowered from $8 on 27 November 2026; the
+  difference went to another project). Prefer the local GPU. Look up Modal's current
+  prices. Every Modal function has a timeout. Before a run, append a row with the
+  worst-case cost to `E:\Flagships\_orchestrator\modal-ledger.csv`; after it, append the
+  actual. Stop using Modal when this project's rows reach $5. Invoke Modal as
   `uv run --with modal python -m modal ...`; the login is already saved.
 - A paper whose headline claim needs more than about four GPU-hours on this hardware or
   more than $1 of Modal is out of scope by the inclusion rule. Say so in the exclusions.

@@ -1,0 +1,15 @@
+{
+  "id": "qetBM8nLkf",
+  "purpose": "qetBM8nLkf-f6dd71b943",
+  "requested_utc": "2026-11-27T21:24:41.386570+00:00",
+  "seconds_limit": 300,
+  "cores": 1,
+  "gib": 4,
+  "bound_usd": "0.04",
+  "unit_rate_usd_s": "0.00006610",
+  "sandbox_id": "sb-01M8FEAX88KCB72DP2K6QH6F14",
+  "exit_code": 0,
+  "client_elapsed_s": 31.79699999999866,
+  "finished_utc": "2026-11-27T21:25:15.373748+00:00",
+  "gross_cost_estimate_usd": "0.002136"
+}

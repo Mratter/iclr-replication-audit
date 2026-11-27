@@ -6,13 +6,12 @@
     "outside main conference": 237
   },
   "queue": 441,
-  "reviewed": 122,
+  "reviewed": 140,
   "review_decisions": {
-    "excluded": 95,
-    "eligible": 21,
-    "pending": 6
+    "excluded": 114,
+    "eligible": 26
   },
-  "unscreened": 319,
+  "unscreened": 301,
   "screening": {
     "uncertainty": {
       "queue": 42,
@@ -22,37 +21,35 @@
     },
     "structured": {
       "queue": 76,
-      "excluded": 23,
-      "eligible": 6,
-      "pending": 4,
-      "unscreened": 43,
-      "closed": false
+      "excluded": 29,
+      "eligible": 8,
+      "unscreened": 39,
+      "closed": true
     },
     "graph": {
       "queue": 135,
-      "excluded": 18,
-      "eligible": 6,
-      "pending": 2,
-      "unscreened": 109,
-      "closed": false
+      "excluded": 23,
+      "eligible": 8,
+      "unscreened": 104,
+      "closed": true
     },
     "statistical": {
       "queue": 188,
-      "excluded": 20,
-      "eligible": 1,
-      "unscreened": 167,
+      "excluded": 28,
+      "eligible": 2,
+      "unscreened": 158,
       "closed": false
     }
   },
   "draw_ready": false,
   "outcomes": {
-    "reproduced": 0,
+    "reproduced": 1,
     "partially reproduced": 0,
     "not reproduced": 0,
     "could not run": 0
   },
-  "modal_ledger_rows": 0,
-  "modal_actual_usd": "0",
-  "modal_outstanding_usd": "0",
+  "modal_ledger_rows": 18,
+  "modal_actual_usd": "0.178113",
+  "modal_outstanding_usd": "0.69",
   "modal_cap_usd": "5"
 }

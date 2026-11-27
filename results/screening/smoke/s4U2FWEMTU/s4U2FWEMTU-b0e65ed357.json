@@ -1,0 +1,15 @@
+{
+  "id": "s4U2FWEMTU",
+  "purpose": "s4U2FWEMTU-b0e65ed357",
+  "requested_utc": "2026-11-27T21:25:18.927408+00:00",
+  "seconds_limit": 300,
+  "cores": 1,
+  "gib": 4,
+  "bound_usd": "0.04",
+  "unit_rate_usd_s": "0.00006610",
+  "sandbox_id": "sb-01M8FEC1TMY0VHBANCFG5CCA34",
+  "exit_code": 1,
+  "client_elapsed_s": 41.8440000000046,
+  "finished_utc": "2026-11-27T21:26:02.508678+00:00",
+  "gross_cost_estimate_usd": "0.002797"
+}

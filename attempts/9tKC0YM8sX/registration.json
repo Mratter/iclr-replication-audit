@@ -1,0 +1,22 @@
+{
+  "id": "9tKC0YM8sX",
+  "area": "graph",
+  "repo": "FFmgll/GraphSHAP-IQ",
+  "revision": "6756d9597971f3b27796017f7165224834636ec4",
+  "source": "https://proceedings.iclr.cc/paper_files/paper/2025/file/59b9582cd35f555ea8415030073e7b22-Paper-Conference.pdf",
+  "published": {
+    "1": 0.99,
+    "2": 0.85,
+    "3": 0.76,
+    "4": 0.77
+  },
+  "tolerance": {
+    "1": 0.0495,
+    "2": 0.0425,
+    "3": 0.038,
+    "4": 0.0385
+  },
+  "claim": "Figure 3. Layer-specific log fits to the median log10 number of calls at each graph size for BZR. R-squared is a goodness-of-fit score, using 5% relative tolerance. Compare the naive exponential reference analytically.",
+  "data": "Released per-graph BZR complexity records, all four depths; deterministic fit using the authors\u2019 plot_trend_curve. Log aggregate and graph counts. No network training.",
+  "command": "cloud.sh in this directory"
+}

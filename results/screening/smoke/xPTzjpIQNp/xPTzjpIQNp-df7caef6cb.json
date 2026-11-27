@@ -1,0 +1,15 @@
+{
+  "id": "xPTzjpIQNp",
+  "purpose": "xPTzjpIQNp-df7caef6cb",
+  "requested_utc": "2026-11-27T21:27:46.269837+00:00",
+  "seconds_limit": 300,
+  "cores": 1,
+  "gib": 4,
+  "bound_usd": "0.10",
+  "unit_rate_usd_s": "0.00023010",
+  "sandbox_id": "sb-GLAdV7YtSLTNV3hjIAZPuK",
+  "exit_code": 134,
+  "client_elapsed_s": 292.20300000000134,
+  "finished_utc": "2026-11-27T21:32:39.104599+00:00",
+  "gross_cost_estimate_usd": "0.067440"
+}

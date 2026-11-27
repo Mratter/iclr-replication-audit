@@ -1,0 +1,15 @@
+{
+  "id": "BpyHIrpUOL",
+  "purpose": "BpyHIrpUOL-0d4509e92e",
+  "requested_utc": "2026-11-27T21:24:41.388718+00:00",
+  "seconds_limit": 300,
+  "cores": 1,
+  "gib": 4,
+  "bound_usd": "0.04",
+  "unit_rate_usd_s": "0.00006610",
+  "sandbox_id": "sb-01M8FEAX88A1GS62W1F8XQC0K8",
+  "exit_code": 124,
+  "client_elapsed_s": 294.5309999999954,
+  "finished_utc": "2026-11-27T21:29:37.725971+00:00",
+  "gross_cost_estimate_usd": "0.019520"
+}

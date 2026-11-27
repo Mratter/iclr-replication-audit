@@ -114,12 +114,12 @@ the scarcest resource in the project.
   shared package cache `E:\Flagships\_cache\uv` (set `UV_CACHE_DIR` to it; do not use a
   per-project package cache, and do not create a new environment when an existing one
   will do).
-- **No single new download over 200 MB, and no more than 1 GB in total from now on,**
+- **The owner has 15 GB of data left in total, for everything they do. No single new download over 100 MB, and no more than 300 MB in total for this project from now on,**
   without the owner's approval. If the work needs more, do not download it: record what
   is needed, its size and why under "Waiting for the owner" in PROGRESS.md, and carry on
   with work that does not need it.
 - **Move heavy data to the cloud side.** Where this project is allowed to use Modal,
   fetch large models and datasets inside Modal and bring back only results, so the bytes
-  never cross the owner's connection. Where it is not allowed to use Modal, the 1 GB
-  limit simply applies.
+  never cross the owner's connection. Where it is not allowed to use Modal, the 300 MB
+  limit simply applies. Results and model files brought back from Modal count toward it: bring back the smallest artefact that does the job (scores, logs, a quantized or half-precision model), never raw checkpoints or datasets.
 - Record every download over 20 MB (what, size, why) in PROGRESS.md.

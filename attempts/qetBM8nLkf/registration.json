@@ -1,0 +1,16 @@
+{
+  "id": "qetBM8nLkf",
+  "area": "structured",
+  "repo": "fspinna/pyrregular",
+  "revision": "ef68a051b4a3aaa76413392e862ba5434fde4ba7",
+  "source": "https://proceedings.iclr.cc/paper_files/paper/2026/file/878147474808c35add04cf4852d2c996-Paper-Conference.pdf",
+  "published": {
+    "ROCKET": 3.4706
+  },
+  "tolerance": {
+    "ROCKET": 0.17353
+  },
+  "claim": "Figure 5. ROCKET has the lowest mean F1 rank in a 12-classifier comparison. Strictly smaller than all other mean ranks.",
+  "data": "34 rows of released mean F1 values. Within each dataset rank descending with average ties, weight datasets equally. No classifier retraining. The saved scores are the input to this comparison.",
+  "command": "cloud.sh in this directory"
+}

@@ -1,0 +1,39 @@
+{
+  "program_rows": 9730,
+  "frame_exclusions": {
+    "outside title areas": 8106,
+    "no indexed repository link": 946,
+    "outside main conference": 237
+  },
+  "screening": {
+    "uncertainty": {
+      "queue": 42,
+      "unscreened": 42,
+      "closed": false
+    },
+    "structured": {
+      "queue": 76,
+      "unscreened": 76,
+      "closed": false
+    },
+    "graph": {
+      "queue": 135,
+      "unscreened": 135,
+      "closed": false
+    },
+    "statistical": {
+      "queue": 188,
+      "unscreened": 188,
+      "closed": false
+    }
+  },
+  "draw_ready": false,
+  "outcomes": {
+    "reproduced": 0,
+    "partially reproduced": 0,
+    "not reproduced": 0,
+    "could not run": 0
+  },
+  "modal_ledger_rows": 0,
+  "modal_actual_usd": "0"
+}

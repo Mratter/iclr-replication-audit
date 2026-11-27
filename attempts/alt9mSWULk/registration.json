@@ -1,0 +1,25 @@
+{
+  "id": "alt9mSWULk",
+  "area": "structured",
+  "repo": "kimhwijin/TimeSeg",
+  "revision": "9293a5dbb1118de35fe6d310e29ff58ba6a5a310",
+  "source": "https://proceedings.iclr.cc/paper_files/paper/2026/file/f4fba41b554f9aaa013c4062a1c40518-Paper-Conference.pdf",
+  "published": {
+    "TimeSeg": 0.645,
+    "TimeX++": 0.636,
+    "LIMESegment": 0.43
+  },
+  "tolerance": {
+    "TimeSeg": 0.01,
+    "TimeX++": 0.01,
+    "LIMESegment": 0.01
+  },
+  "claim": "Table 1. SeqComb-UV saliency explanation F1, mean over the five folds, excluding class zero as in the evaluation code.",
+  "data": "Use Harvard Dataverse TimeX splits. Train the released TCN and use the 600 PPO epochs in Table 8. Code default caps the classifier at 100 epochs. Keep the five mask F1s before averaging. External comparison implementations are not in this repository. The training-free original mask is not a baseline from the paper. If the full cohort cannot finish, record observed steps, never a five-fold estimate based on fewer folds.",
+  "command": "cloud.sh in this directory",
+  "allowed_missing": [
+    "TimeX++",
+    "LIMESegment"
+  ],
+  "missing_reason": "TimeSeg compares its mask with an all-ones mask in the released evaluation. The two reported external baseline evaluations are absent from that script."
+}

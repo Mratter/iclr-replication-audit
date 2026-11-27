@@ -1,0 +1,1061 @@
+1795818522.433638457
+raw_log_bytes=134529
++ set -eu
++ mkdir -p /job/home /job/tmp
++ cd /job
++ export HOME=/job/home TMPDIR=/job/tmp HF_HOME=/job/home/hf MPLCONFIGDIR=/job/home/mpl MPLBACKEND=Agg
++ HOME=/job/home
++ TMPDIR=/job/tmp
++ HF_HOME=/job/home/hf
++ MPLCONFIGDIR=/job/home/mpl
++ MPLBACKEND=Agg
++ export WANDB_MODE=disabled GIT_TERMINAL_PROMPT=0 GIT_LFS_SKIP_SMUDGE=1
++ WANDB_MODE=disabled
++ GIT_TERMINAL_PROMPT=0
++ GIT_LFS_SKIP_SMUDGE=1
++ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PIP_DISABLE_PIP_VERSION_CHECK=1
++ OMP_NUM_THREADS=1
++ OPENBLAS_NUM_THREADS=1
++ MKL_NUM_THREADS=1
++ PIP_DISABLE_PIP_VERSION_CHECK=1
++ date -u
+Fri Nov 27 22:28:42 UTC 2026
++ uname -a
+Linux modal 4.19.0-gvisor #1 SMP Sun Jan 10 15:06:54 PST 2016 x86_64 x86_64 x86_64 GNU/Linux
++ python --version
+Python 3.10.14
++ command -v git
++ apt-get update -qq
++ apt-get install -y -qq git
+debconf: delaying package configuration, since apt-utils is not installed
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6643 files and directories currently installed.)
+Preparing to unpack .../perl-base_5.34.0-3ubuntu1.10_amd64.deb ...
+Unpacking perl-base (5.34.0-3ubuntu1.10) over (5.34.0-3ubuntu1.3) ...
+Setting up perl-base (5.34.0-3ubuntu1.10) ...
+Selecting previously unselected package perl-modules-5.34.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6643 files and directories currently installed.)
+Preparing to unpack .../00-perl-modules-5.34_5.34.0-3ubuntu1.10_all.deb ...
+Unpacking perl-modules-5.34 (5.34.0-3ubuntu1.10) ...
+Selecting previously unselected package libgdbm6:amd64.
+Preparing to unpack .../01-libgdbm6_1.23-1_amd64.deb ...
+Unpacking libgdbm6:amd64 (1.23-1) ...
+Selecting previously unselected package libgdbm-compat4:amd64.
+Preparing to unpack .../02-libgdbm-compat4_1.23-1_amd64.deb ...
+Unpacking libgdbm-compat4:amd64 (1.23-1) ...
+Selecting previously unselected package libperl5.34:amd64.
+Preparing to unpack .../03-libperl5.34_5.34.0-3ubuntu1.10_amd64.deb ...
+Unpacking libperl5.34:amd64 (5.34.0-3ubuntu1.10) ...
+Selecting previously unselected package perl.
+Preparing to unpack .../04-perl_5.34.0-3ubuntu1.10_amd64.deb ...
+Unpacking perl (5.34.0-3ubuntu1.10) ...
+Selecting previously unselected package less.
+Preparing to unpack .../05-less_590-1ubuntu0.22.04.3_amd64.deb ...
+Unpacking less (590-1ubuntu0.22.04.3) ...
+Selecting previously unselected package libmd0:amd64.
+Preparing to unpack .../06-libmd0_1.0.4-1build1_amd64.deb ...
+Unpacking libmd0:amd64 (1.0.4-1build1) ...
+Selecting previously unselected package libbsd0:amd64.
+Preparing to unpack .../07-libbsd0_0.11.5-1_amd64.deb ...
+Unpacking libbsd0:amd64 (0.11.5-1) ...
+Selecting previously unselected package libexpat1:amd64.
+Preparing to unpack .../08-libexpat1_2.4.7-1ubuntu0.10_amd64.deb ...
+Unpacking libexpat1:amd64 (2.4.7-1ubuntu0.10) ...
+Selecting previously unselected package netbase.
+Preparing to unpack .../09-netbase_6.3_all.deb ...
+Unpacking netbase (6.3) ...
+Selecting previously unselected package libcbor0.8:amd64.
+Preparing to unpack .../10-libcbor0.8_0.8.0-2ubuntu1_amd64.deb ...
+Unpacking libcbor0.8:amd64 (0.8.0-2ubuntu1) ...
+Selecting previously unselected package libedit2:amd64.
+Preparing to unpack .../11-libedit2_3.1-20210910-1build1_amd64.deb ...
+Unpacking libedit2:amd64 (3.1-20210910-1build1) ...
+Selecting previously unselected package libfido2-1:amd64.
+Preparing to unpack .../12-libfido2-1_1.10.0-1_amd64.deb ...
+Unpacking libfido2-1:amd64 (1.10.0-1) ...
+Selecting previously unselected package libnghttp2-14:amd64.
+Preparing to unpack .../13-libnghttp2-14_1.43.0-1ubuntu0.4_amd64.deb ...
+Unpacking libnghttp2-14:amd64 (1.43.0-1ubuntu0.4) ...
+Selecting previously unselected package libpsl5:amd64.
+Preparing to unpack .../14-libpsl5_0.21.0-1.2build2_amd64.deb ...
+Unpacking libpsl5:amd64 (0.21.0-1.2build2) ...
+Selecting previously unselected package libxau6:amd64.
+Preparing to unpack .../15-libxau6_1%3a1.0.9-1build5_amd64.deb ...
+Unpacking libxau6:amd64 (1:1.0.9-1build5) ...
+Selecting previously unselected package libxdmcp6:amd64.
+Preparing to unpack .../16-libxdmcp6_1%3a1.1.3-0ubuntu5_amd64.deb ...
+Unpacking libxdmcp6:amd64 (1:1.1.3-0ubuntu5) ...
+Selecting previously unselected package libxcb1:amd64.
+Preparing to unpack .../17-libxcb1_1.14-3ubuntu3_amd64.deb ...
+Unpacking libxcb1:amd64 (1.14-3ubuntu3) ...
+Selecting previously unselected package libx11-data.
+Preparing to unpack .../18-libx11-data_2%3a1.7.5-1ubuntu0.4_all.deb ...
+Unpacking libx11-data (2:1.7.5-1ubuntu0.4) ...
+Selecting previously unselected package libx11-6:amd64.
+Preparing to unpack .../19-libx11-6_2%3a1.7.5-1ubuntu0.4_amd64.deb ...
+Unpacking libx11-6:amd64 (2:1.7.5-1ubuntu0.4) ...
+Selecting previously unselected package libxext6:amd64.
+Preparing to unpack .../20-libxext6_2%3a1.3.4-1build1_amd64.deb ...
+Unpacking libxext6:amd64 (2:1.3.4-1build1) ...
+Selecting previously unselected package libxmuu1:amd64.
+Preparing to unpack .../21-libxmuu1_2%3a1.1.3-3_amd64.deb ...
+Unpacking libxmuu1:amd64 (2:1.1.3-3) ...
+Selecting previously unselected package openssh-client.
+Preparing to unpack .../22-openssh-client_1%3a8.9p1-3ubuntu0.18_amd64.deb ...
+Unpacking openssh-client (1:8.9p1-3ubuntu0.18) ...
+Selecting previously unselected package publicsuffix.
+Preparing to unpack .../23-publicsuffix_20211207.1025-1_all.deb ...
+Unpacking publicsuffix (20211207.1025-1) ...
+Selecting previously unselected package xauth.
+Preparing to unpack .../24-xauth_1%3a1.1-1build2_amd64.deb ...
+Unpacking xauth (1:1.1-1build2) ...
+Selecting previously unselected package libbrotli1:amd64.
+Preparing to unpack .../25-libbrotli1_1.0.9-2ubuntu0.1_amd64.deb ...
+Unpacking libbrotli1:amd64 (1.0.9-2ubuntu0.1) ...
+Selecting previously unselected package libsasl2-modules-db:amd64.
+Preparing to unpack .../26-libsasl2-modules-db_2.1.27+dfsg2-3ubuntu1.2_amd64.deb ...
+Unpacking libsasl2-modules-db:amd64 (2.1.27+dfsg2-3ubuntu1.2) ...
+Selecting previously unselected package libsasl2-2:amd64.
+Preparing to unpack .../27-libsasl2-2_2.1.27+dfsg2-3ubuntu1.2_amd64.deb ...
+Unpacking libsasl2-2:amd64 (2.1.27+dfsg2-3ubuntu1.2) ...
+Selecting previously unselected package libldap-2.5-0:amd64.
+Preparing to unpack .../28-libldap-2.5-0_2.5.20+dfsg-0ubuntu0.22.04.1_amd64.deb ...
+Unpacking libldap-2.5-0:amd64 (2.5.20+dfsg-0ubuntu0.22.04.1) ...
+Selecting previously unselected package librtmp1:amd64.
+Preparing to unpack .../29-librtmp1_2.4+20151223.gitfa8646d.1-2build4_amd64.deb ...
+Unpacking librtmp1:amd64 (2.4+20151223.gitfa8646d.1-2build4) ...
+Selecting previously unselected package libssh-4:amd64.
+Preparing to unpack .../30-libssh-4_0.9.6-2ubuntu0.22.04.9_amd64.deb ...
+Unpacking libssh-4:amd64 (0.9.6-2ubuntu0.22.04.9) ...
+Selecting previously unselected package libcurl3-gnutls:amd64.
+Preparing to unpack .../31-libcurl3-gnutls_7.81.0-1ubuntu1.30_amd64.deb ...
+Unpacking libcurl3-gnutls:amd64 (7.81.0-1ubuntu1.30) ...
+Selecting previously unselected package liberror-perl.
+Preparing to unpack .../32-liberror-perl_0.17029-1_all.deb ...
+Unpacking liberror-perl (0.17029-1) ...
+Selecting previously unselected package git-man.
+Preparing to unpack .../33-git-man_1%3a2.34.1-1ubuntu1.18_all.deb ...
+Unpacking git-man (1:2.34.1-1ubuntu1.18) ...
+Selecting previously unselected package git.
+Preparing to unpack .../34-git_1%3a2.34.1-1ubuntu1.18_amd64.deb ...
+Unpacking git (1:2.34.1-1ubuntu1.18) ...
+Selecting previously unselected package libldap-common.
+Preparing to unpack .../35-libldap-common_2.5.20+dfsg-0ubuntu0.22.04.1_all.deb ...
+Unpacking libldap-common (2.5.20+dfsg-0ubuntu0.22.04.1) ...
+Selecting previously unselected package libsasl2-modules:amd64.
+Preparing to unpack .../36-libsasl2-modules_2.1.27+dfsg2-3ubuntu1.2_amd64.deb ...
+Unpacking libsasl2-modules:amd64 (2.1.27+dfsg2-3ubuntu1.2) ...
+Selecting previously unselected package patch.
+Preparing to unpack .../37-patch_2.7.6-7build2_amd64.deb ...
+Unpacking patch (2.7.6-7build2) ...
+Setting up libexpat1:amd64 (2.4.7-1ubuntu0.10) ...
+Setting up libxau6:amd64 (1:1.0.9-1build5) ...
+Setting up libpsl5:amd64 (0.21.0-1.2build2) ...
+Setting up libcbor0.8:amd64 (0.8.0-2ubuntu1) ...
+Setting up libbrotli1:amd64 (1.0.9-2ubuntu0.1) ...
+Setting up libsasl2-modules:amd64 (2.1.27+dfsg2-3ubuntu1.2) ...
+Setting up libnghttp2-14:amd64 (1.43.0-1ubuntu0.4) ...
+Setting up less (590-1ubuntu0.22.04.3) ...
+Setting up perl-modules-5.34 (5.34.0-3ubuntu1.10) ...
+Setting up libldap-common (2.5.20+dfsg-0ubuntu0.22.04.1) ...
+Setting up libsasl2-modules-db:amd64 (2.1.27+dfsg2-3ubuntu1.2) ...
+Setting up libx11-data (2:1.7.5-1ubuntu0.4) ...
+Setting up librtmp1:amd64 (2.4+20151223.gitfa8646d.1-2build4) ...
+Setting up patch (2.7.6-7build2) ...
+Setting up libsasl2-2:amd64 (2.1.27+dfsg2-3ubuntu1.2) ...
+Setting up libssh-4:amd64 (0.9.6-2ubuntu0.22.04.9) ...
+Setting up libmd0:amd64 (1.0.4-1build1) ...
+Setting up git-man (1:2.34.1-1ubuntu1.18) ...
+Setting up netbase (6.3) ...
+Setting up libfido2-1:amd64 (1.10.0-1) ...
+Setting up libbsd0:amd64 (0.11.5-1) ...
+Setting up publicsuffix (20211207.1025-1) ...
+Setting up libgdbm6:amd64 (1.23-1) ...
+Setting up libxdmcp6:amd64 (1:1.1.3-0ubuntu5) ...
+Setting up libxcb1:amd64 (1.14-3ubuntu3) ...
+Setting up libedit2:amd64 (3.1-20210910-1build1) ...
+Setting up libldap-2.5-0:amd64 (2.5.20+dfsg-0ubuntu0.22.04.1) ...
+Setting up libgdbm-compat4:amd64 (1.23-1) ...
+Setting up libx11-6:amd64 (2:1.7.5-1ubuntu0.4) ...
+Setting up libxmuu1:amd64 (2:1.1.3-3) ...
+Setting up libperl5.34:amd64 (5.34.0-3ubuntu1.10) ...
+Setting up openssh-client (1:8.9p1-3ubuntu0.18) ...
+update-alternatives: using /usr/bin/ssh to provide /usr/bin/rsh (rsh) in auto mode
+update-alternatives: warning: skip creation of /usr/share/man/man1/rsh.1.gz because associated file /usr/share/man/man1/ssh.1.gz (of link group rsh) doesn't exist
+update-alternatives: using /usr/bin/slogin to provide /usr/bin/rlogin (rlogin) in auto mode
+update-alternatives: warning: skip creation of /usr/share/man/man1/rlogin.1.gz because associated file /usr/share/man/man1/slogin.1.gz (of link group rlogin) doesn't exist
+update-alternatives: using /usr/bin/scp to provide /usr/bin/rcp (rcp) in auto mode
+update-alternatives: warning: skip creation of /usr/share/man/man1/rcp.1.gz because associated file /usr/share/man/man1/scp.1.gz (of link group rcp) doesn't exist
+Setting up libxext6:amd64 (2:1.3.4-1build1) ...
+Setting up libcurl3-gnutls:amd64 (7.81.0-1ubuntu1.30) ...
+Setting up perl (5.34.0-3ubuntu1.10) ...
+Setting up xauth (1:1.1-1build2) ...
+Setting up liberror-perl (0.17029-1) ...
+Setting up git (1:2.34.1-1ubuntu1.18) ...
+Processing triggers for libc-bin (2.35-0ubuntu3.6) ...
++ git init release
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: is subject to change. To configure the initial branch name to use in all
+hint: of your new repositories, which will suppress this warning, call:
+hint: 
+hint: 	git config --global init.defaultBranch <name>
+hint: 
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint: 
+hint: 	git branch -m <name>
+Initialized empty Git repository in /job/release/.git/
++ cd release
++ git remote add origin https://github.com/Jayaos/flow_cp
++ git fetch --depth=1 --filter=blob:none origin 7f214bd9ce4cf4f3a5c0bf2246c9c102335b33e0
+From https://github.com/Jayaos/flow_cp
+ * branch            7f214bd9ce4cf4f3a5c0bf2246c9c102335b33e0 -> FETCH_HEAD
++ git checkout --detach FETCH_HEAD
+HEAD is now at 7f214bd update badge
++ git rev-parse HEAD
+7f214bd9ce4cf4f3a5c0bf2246c9c102335b33e0
++ python -m venv --system-site-packages /job/env
++ export PATH=/job/env/bin:/opt/conda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++ PATH=/job/env/bin:/opt/conda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++ timeout 75 python -m pip install -r requirements.txt
+Collecting absl-py==2.1.0
+  Downloading absl_py-2.1.0-py3-none-any.whl (133 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 133.7/133.7 kB 7.3 MB/s eta 0:00:00
+Collecting adagio==0.2.6
+  Downloading adagio-0.2.6-py3-none-any.whl (19 kB)
+Collecting aiohttp==3.9.5
+  Downloading aiohttp-3.9.5-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (1.2 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 96.2 MB/s eta 0:00:00
+Collecting aiosignal==1.3.1
+  Downloading aiosignal-1.3.1-py3-none-any.whl (7.6 kB)
+Collecting antlr4-python3-runtime==4.9.3
+  Downloading antlr4-python3-runtime-4.9.3.tar.gz (117 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 117.0/117.0 kB 145.9 MB/s eta 0:00:00
+  Preparing metadata (setup.py): started
+  Preparing metadata (setup.py): finished with status 'done'
+Collecting appdirs==1.4.4
+  Downloading appdirs-1.4.4-py2.py3-none-any.whl (9.6 kB)
+Collecting asttokens==2.4.1
+  Downloading asttokens-2.4.1-py2.py3-none-any.whl (27 kB)
+Collecting async-timeout==4.0.3
+  Downloading async_timeout-4.0.3-py3-none-any.whl (5.7 kB)
+Collecting attrs==23.2.0
+  Downloading attrs-23.2.0-py3-none-any.whl (60 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 60.8/60.8 kB 84.1 MB/s eta 0:00:00
+Collecting beautifulsoup4==4.12.3
+  Downloading beautifulsoup4-4.12.3-py3-none-any.whl (147 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 147.9/147.9 kB 194.9 MB/s eta 0:00:00
+Collecting cachetools==4.2.4
+  Downloading cachetools-4.2.4-py3-none-any.whl (10 kB)
+Requirement already satisfied: certifi==2024.2.2 in /opt/conda/lib/python3.10/site-packages (from -r requirements.txt (line 12)) (2024.2.2)
+Collecting charset-normalizer==3.3.2
+  Downloading charset_normalizer-3.3.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (142 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 142.1/142.1 kB 201.4 MB/s eta 0:00:00
+Collecting cloudpickle==3.1.1
+  Downloading cloudpickle-3.1.1-py3-none-any.whl (20 kB)
+Collecting cmdstanpy==1.2.2
+  Downloading cmdstanpy-1.2.2-py3-none-any.whl (94 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 94.4/94.4 kB 170.4 MB/s eta 0:00:00
+Collecting colorama==0.4.6
+  Downloading colorama-0.4.6-py2.py3-none-any.whl (25 kB)
+Collecting comm==0.2.2
+  Downloading comm-0.2.2-py3-none-any.whl (7.2 kB)
+Collecting contourpy==1.2.0
+  Downloading contourpy-1.2.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (310 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 310.7/310.7 kB 140.8 MB/s eta 0:00:00
+Collecting copulae==0.7.9
+  Downloading copulae-0.7.9-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (2.8 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.8/2.8 MB 14.9 MB/s eta 0:00:00
+Collecting coreforecast==0.0.16
+  Downloading coreforecast-0.0.16-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (283 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 284.0/284.0 kB 166.6 MB/s eta 0:00:00
+Collecting cycler==0.12.1
+  Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
+Collecting Cython==3.0.10
+  Downloading Cython-3.0.10-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.6 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.6/3.6 MB 135.1 MB/s eta 0:00:00
+Collecting darts==0.37.1
+  Downloading darts-0.37.1-py3-none-any.whl (1.1 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.1/1.1 MB 16.7 MB/s eta 0:00:00
+Collecting datasets==2.19.1
+  Downloading datasets-2.19.1-py3-none-any.whl (542 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 542.0/542.0 kB 164.7 MB/s eta 0:00:00
+Collecting debugpy==1.8.1
+  Downloading debugpy-1.8.1-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.0 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.0/3.0 MB 36.5 MB/s eta 0:00:00
+Requirement already satisfied: decorator==5.1.1 in /opt/conda/lib/python3.10/site-packages (from -r requirements.txt (line 26)) (5.1.1)
+Collecting dill==0.3.8
+  Downloading dill-0.3.8-py3-none-any.whl (116 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 116.3/116.3 kB 191.8 MB/s eta 0:00:00
+Collecting einops==0.8.1
+  Downloading einops-0.8.1-py3-none-any.whl (64 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 64.4/64.4 kB 191.9 MB/s eta 0:00:00
+Requirement already satisfied: exceptiongroup==1.2.0 in /opt/conda/lib/python3.10/site-packages (from -r requirements.txt (line 29)) (1.2.0)
+Collecting executing==2.0.1
+  Downloading executing-2.0.1-py2.py3-none-any.whl (24 kB)
+Collecting filelock==3.9.0
+  Downloading filelock-3.9.0-py3-none-any.whl (9.7 kB)
+Collecting fonttools==4.50.0
+  Downloading fonttools-4.50.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (4.6 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.6/4.6 MB 22.0 MB/s eta 0:00:00
+Collecting frozenlist==1.4.1
+  Downloading frozenlist-1.4.1-cp310-cp310-manylinux_2_5_x86_64.manylinux1_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl (239 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 239.5/239.5 kB 212.4 MB/s eta 0:00:00
+Collecting fs==2.4.16
+  Downloading fs-2.4.16-py2.py3-none-any.whl (135 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 135.3/135.3 kB 107.7 MB/s eta 0:00:00
+Requirement already satisfied: fsspec==2024.3.1 in /opt/conda/lib/python3.10/site-packages (from -r requirements.txt (line 35)) (2024.3.1)
+Collecting fugue==0.9.1
+  Downloading fugue-0.9.1-py3-none-any.whl (278 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 278.2/278.2 kB 198.7 MB/s eta 0:00:00
+Collecting gdown==5.2.0
+  Downloading gdown-5.2.0-py3-none-any.whl (18 kB)
+Collecting gitdb==4.0.11
+  Downloading gitdb-4.0.11-py3-none-any.whl (62 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.7/62.7 kB 195.4 MB/s eta 0:00:00
+Collecting GitPython==3.1.43
+  Downloading GitPython-3.1.43-py3-none-any.whl (207 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 207.3/207.3 kB 148.9 MB/s eta 0:00:00
+Collecting google-auth==1.35.0
+  Downloading google_auth-1.35.0-py2.py3-none-any.whl (152 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 152.9/152.9 kB 107.7 MB/s eta 0:00:00
+Collecting google-auth-oauthlib==0.4.6
+  Downloading google_auth_oauthlib-0.4.6-py2.py3-none-any.whl (18 kB)
+Collecting grpcio==1.66.1
+  Downloading grpcio-1.66.1-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (5.7 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.7/5.7 MB 53.6 MB/s eta 0:00:00
+Collecting h5py==3.14.0
+  Downloading h5py-3.14.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (4.6 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.6/4.6 MB 138.3 MB/s eta 0:00:00
+Collecting holidays==0.48
+  Downloading holidays-0.48-py3-none-any.whl (1.0 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.0/1.0 MB 163.0 MB/s eta 0:00:00
+Collecting huggingface-hub==0.23.0
+  Downloading huggingface_hub-0.23.0-py3-none-any.whl (401 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 401.2/401.2 kB 207.8 MB/s eta 0:00:00
+Collecting idna==3.7
+  Downloading idna-3.7-py3-none-any.whl (66 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 66.8/66.8 kB 67.0 MB/s eta 0:00:00
+Collecting importlib_metadata==7.1.0
+  Downloading importlib_metadata-7.1.0-py3-none-any.whl (24 kB)
+Collecting importlib_resources==6.4.0
+  Downloading importlib_resources-6.4.0-py3-none-any.whl (38 kB)
+Collecting ipykernel==6.29.4
+  Downloading ipykernel-6.29.4-py3-none-any.whl (117 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 117.1/117.1 kB 190.1 MB/s eta 0:00:00
+Collecting ipython==8.18.1
+  Downloading ipython-8.18.1-py3-none-any.whl (808 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 808.2/808.2 kB 193.1 MB/s eta 0:00:00
+Collecting ipywidgets==8.1.5
+  Downloading ipywidgets-8.1.5-py3-none-any.whl (139 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 139.8/139.8 kB 203.0 MB/s eta 0:00:00
+Collecting jedi==0.19.1
+  Downloading jedi-0.19.1-py2.py3-none-any.whl (1.6 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.6/1.6 MB 162.6 MB/s eta 0:00:00
+Collecting Jinja2==3.1.2
+  Downloading Jinja2-3.1.2-py3-none-any.whl (133 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 133.1/133.1 kB 207.8 MB/s eta 0:00:00
+Collecting joblib==1.5.2
+  Downloading joblib-1.5.2-py3-none-any.whl (308 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 308.4/308.4 kB 217.4 MB/s eta 0:00:00
+Collecting jupyter_client==8.6.1
+  Downloading jupyter_client-8.6.1-py3-none-any.whl (105 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 105.9/105.9 kB 197.6 MB/s eta 0:00:00
+Collecting jupyter_core==5.7.2
+  Downloading jupyter_core-5.7.2-py3-none-any.whl (28 kB)
+Collecting jupyterlab_widgets==3.0.13
+  Downloading jupyterlab_widgets-3.0.13-py3-none-any.whl (214 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 214.4/214.4 kB 213.3 MB/s eta 0:00:00
+Collecting kiwisolver==1.4.5
+  Downloading kiwisolver-1.4.5-cp310-cp310-manylinux_2_12_x86_64.manylinux2010_x86_64.whl (1.6 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.6/1.6 MB 128.7 MB/s eta 0:00:00
+Collecting lightgbm==4.3.0
+  Downloading lightgbm-4.3.0-py3-none-manylinux_2_28_x86_64.whl (3.1 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.1/3.1 MB 159.0 MB/s eta 0:00:00
+Collecting lightning==2.5.0.post0
+  Downloading lightning-2.5.0.post0-py3-none-any.whl (815 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 815.2/815.2 kB 158.1 MB/s eta 0:00:00
+Collecting lightning-utilities==0.11.9
+  Downloading lightning_utilities-0.11.9-py3-none-any.whl (28 kB)
+Collecting llvmlite==0.43.0
+  Downloading llvmlite-0.43.0-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (43.9 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 43.9/43.9 MB 108.1 MB/s eta 0:00:00
+Collecting Markdown==3.7
+  Downloading Markdown-3.7-py3-none-any.whl (106 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 106.3/106.3 kB 143.3 MB/s eta 0:00:00
+Requirement already satisfied: MarkupSafe==2.1.3 in /opt/conda/lib/python3.10/site-packages (from -r requirements.txt (line 64)) (2.1.3)
+Collecting matplotlib==3.8.3
+  Downloading matplotlib-3.8.3-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (11.6 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 11.6/11.6 MB 17.2 MB/s eta 0:00:00
+Requirement already satisfied: matplotlib-inline==0.1.6 in /opt/conda/lib/python3.10/site-packages (from -r requirements.txt (line 66)) (0.1.6)
+Requirement already satisfied: mpmath==1.3.0 in /opt/conda/lib/python3.10/site-packages (from -r requirements.txt (line 67)) (1.3.0)
+Collecting multidict==6.0.5
+  Downloading multidict-6.0.5-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (124 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 124.3/124.3 kB 166.6 MB/s eta 0:00:00
+Collecting multiprocess==0.70.16
+  Downloading multiprocess-0.70.16-py310-none-any.whl (134 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.8/134.8 kB 159.0 MB/s eta 0:00:00
+Collecting narwhals==2.5.0
+  Downloading narwhals-2.5.0-py3-none-any.whl (407 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 407.3/407.3 kB 129.1 MB/s eta 0:00:00
+Collecting nest-asyncio==1.6.0
+  Downloading nest_asyncio-1.6.0-py3-none-any.whl (5.2 kB)
+Requirement already satisfied: networkx==3.2.1 in /opt/conda/lib/python3.10/site-packages (from -r requirements.txt (line 72)) (3.2.1)
+Collecting nfoursid==1.0.2
+  Downloading nfoursid-1.0.2-py3-none-any.whl (18 kB)
+Collecting numba==0.60.0
+  Downloading numba-0.60.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (3.7 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.7/3.7 MB 143.8 MB/s eta 0:00:00
+Requirement already satisfied: numpy==1.26.4 in /opt/conda/lib/python3.10/site-packages (from -r requirements.txt (line 75)) (1.26.4)
+Collecting oauthlib==3.2.2
+  Downloading oauthlib-3.2.2-py3-none-any.whl (151 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 151.7/151.7 kB 101.1 MB/s eta 0:00:00
+Collecting omegaconf==2.3.0
+  Downloading omegaconf-2.3.0-py3-none-any.whl (79 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 79.5/79.5 kB 187.3 MB/s eta 0:00:00
+Collecting online-conformal==1.0.2
+  Downloading online_conformal-1.0.2-py3-none-any.whl (23 kB)
+Collecting packaging==24.0
+  Downloading packaging-24.0-py3-none-any.whl (53 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 53.5/53.5 kB 144.3 MB/s eta 0:00:00
+Collecting pandas==2.2.1
+  Downloading pandas-2.2.1-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (13.0 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 13.0/13.0 MB 28.5 MB/s eta 0:00:00
+Requirement already satisfied: parso==0.8.3 in /opt/conda/lib/python3.10/site-packages (from -r requirements.txt (line 81)) (0.8.3)
+Collecting pastel==0.2.1
+  Downloading pastel-0.2.1-py2.py3-none-any.whl (6.0 kB)
+Collecting patsy==0.5.6
+  Downloading patsy-0.5.6-py2.py3-none-any.whl (233 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 233.9/233.9 kB 177.7 MB/s eta 0:00:00
+Requirement already satisfied: pillow==10.2.0 in /opt/conda/lib/python3.10/site-packages (from -r requirements.txt (line 84)) (10.2.0)
+Collecting pip==24.0
+  Downloading pip-24.0-py3-none-any.whl (2.1 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 116.1 MB/s eta 0:00:00
+Collecting platformdirs==4.2.0
+  Downloading platformdirs-4.2.0-py3-none-any.whl (17 kB)
+Collecting plotly==5.22.0
+  Downloading plotly-5.22.0-py3-none-any.whl (16.4 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.4/16.4 MB 144.1 MB/s eta 0:00:00
+Collecting poethepoet==0.10.0
+  Downloading poethepoet-0.10.0-py3-none-any.whl (31 kB)
+Collecting POT==0.9.4
+  Downloading POT-0.9.4-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (835 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 835.4/835.4 kB 112.2 MB/s eta 0:00:00
+Requirement already satisfied: prompt-toolkit==3.0.43 in /opt/conda/lib/python3.10/site-packages (from -r requirements.txt (line 90)) (3.0.43)
+Collecting prophet==1.1.5
+  Downloading prophet-1.1.5-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (14.4 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 14.4/14.4 MB 130.1 MB/s eta 0:00:00
+Collecting protobuf==5.28.0
+  Downloading protobuf-5.28.0-cp38-abi3-manylinux2014_x86_64.whl (316 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 316.6/316.6 kB 164.8 MB/s eta 0:00:00
+Collecting psutil==5.9.8
+  Downloading psutil-5.9.8-cp36-abi3-manylinux_2_12_x86_64.manylinux2010_x86_64.manylinux_2_17_x86_64.manylinux2014_x86_64.whl (288 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 288.2/288.2 kB 187.3 MB/s eta 0:00:00
+Requirement already satisfied: pure-eval==0.2.2 in /opt/conda/lib/python3.10/site-packages (from -r requirements.txt (line 94)) (0.2.2)
+Collecting py4j==0.10.9.7
+  Downloading py4j-0.10.9.7-py2.py3-none-any.whl (200 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 200.5/200.5 kB 162.8 MB/s eta 0:00:00
+Collecting pyarrow==16.1.0
+  Downloading pyarrow-16.1.0-cp310-cp310-manylinux_2_28_x86_64.whl (40.8 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 40.8/40.8 MB 92.9 MB/s eta 0:00:00
+Collecting pyarrow-hotfix==0.6
+  Downloading pyarrow_hotfix-0.6-py3-none-any.whl (7.9 kB)
+Collecting pyasn1==0.6.0
+  Downloading pyasn1-0.6.0-py2.py3-none-any.whl (85 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 85.3/85.3 kB 180.5 MB/s eta 0:00:00
+Collecting pyasn1_modules==0.4.0
+  Downloading pyasn1_modules-0.4.0-py3-none-any.whl (181 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 181.2/181.2 kB 189.9 MB/s eta 0:00:00
+Collecting Pygments==2.17.2
+  Downloading pygments-2.17.2-py3-none-any.whl (1.2 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 176.8 MB/s eta 0:00:00
+Collecting pyod==2.0.5
+  Downloading pyod-2.0.5-py3-none-any.whl (200 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 200.6/200.6 kB 120.8 MB/s eta 0:00:00
+Collecting pyparsing==3.1.2
+  Downloading pyparsing-3.1.2-py3-none-any.whl (103 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 103.2/103.2 kB 161.0 MB/s eta 0:00:00
+Requirement already satisfied: PySocks==1.7.1 in /opt/conda/lib/python3.10/site-packages (from -r requirements.txt (line 103)) (1.7.1)
+Collecting python-dateutil==2.9.0.post0
+  Downloading python_dateutil-2.9.0.post0-py2.py3-none-any.whl (229 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 229.9/229.9 kB 156.7 MB/s eta 0:00:00
+Collecting pytorch-forecasting==1.2.0
+  Downloading pytorch_forecasting-1.2.0-py3-none-any.whl (181 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 181.9/181.9 kB 173.9 MB/s eta 0:00:00
+Collecting pytorch-lightning==2.4.0
+  Downloading pytorch_lightning-2.4.0-py3-none-any.whl (815 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 815.2/815.2 kB 147.4 MB/s eta 0:00:00
+Collecting pytz==2024.1
+  Downloading pytz-2024.1-py2.py3-none-any.whl (505 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 505.5/505.5 kB 131.6 MB/s eta 0:00:00
+ERROR: Ignored the following versions that require a different python version: 0.0.19 Requires-Python >=3.11; 0.0.20 Requires-Python >=3.11; 0.108 Requires-Python >=3.11; 0.108.dev20261021003338 Requires-Python >=3.11; 0.108.dev20261022201244 Requires-Python >=3.11; 0.108.dev20261022203917 Requires-Python >=3.11; 0.108.dev20261022231056 Requires-Python >=3.11; 0.108.dev20261022232533 Requires-Python >=3.11; 0.108.dev20261022233212 Requires-Python >=3.11; 0.108.dev20261023165245 Requires-Python >=3.11; 0.108.dev20261024170321 Requires-Python >=3.11; 0.108.dev20261024170955 Requires-Python >=3.11; 0.108.dev20261025014047 Requires-Python >=3.11; 0.108.dev20261025014450 Requires-Python >=3.11; 0.108.dev20261025132441 Requires-Python >=3.11; 0.108.dev20261025235743 Requires-Python >=3.11; 0.108.dev20261026000201 Requires-Python >=3.11; 0.108.dev20261026120738 Requires-Python >=3.11; 0.108.dev20261028235625 Requires-Python >=3.11; 0.108.dev20261029045548 Requires-Python >=3.11; 0.108.dev20261029204405 Requires-Python >=3.11; 0.108.dev20261030072542 Requires-Python >=3.11; 0.108.dev20261030230758 Requires-Python >=3.11; 0.108.dev20261030235531 Requires-Python >=3.11; 0.108.dev20261101202932 Requires-Python >=3.11; 0.109 Requires-Python >=3.11; 0.109.dev20261106141121 Requires-Python >=3.11; 0.109.dev20261109152658 Requires-Python >=3.11; 0.109.dev20261109210652 Requires-Python >=3.11; 0.109.dev20261110015335 Requires-Python >=3.11; 0.109.dev20261110015807 Requires-Python >=3.11; 0.109.dev20261110033326 Requires-Python >=3.11; 0.109.dev20261110033727 Requires-Python >=3.11; 0.109.dev20261111022109 Requires-Python >=3.11; 0.109.dev20261111120321 Requires-Python >=3.11; 0.109.dev20261111131915 Requires-Python >=3.11; 0.109.dev20261111144243 Requires-Python >=3.11; 0.109.dev20261111200021 Requires-Python >=3.11; 0.109.dev20261112060739 Requires-Python >=3.11; 0.109.dev20261112061146 Requires-Python >=3.11; 0.109.dev20261112123455 Requires-Python >=3.11; 0.109.dev20261113122512 Requires-Python >=3.11; 0.109.dev20261113124356 Requires-Python >=3.11; 0.109.dev20261113173205 Requires-Python >=3.11; 0.109.dev20261114162808 Requires-Python >=3.11; 0.109.dev20261115134655 Requires-Python >=3.11; 0.109.dev20261115171124 Requires-Python >=3.11; 0.109.dev20261115171537 Requires-Python >=3.11; 0.109.dev20261115172540 Requires-Python >=3.11; 0.109.dev20261116225249 Requires-Python >=3.11; 0.109.dev20261116225759 Requires-Python >=3.11; 0.109.dev20261116230204 Requires-Python >=3.11; 0.110.dev20261118035921 Requires-Python >=3.11; 0.110.dev20261118063242 Requires-Python >=3.11; 0.110.dev20261119030846 Requires-Python >=3.11; 0.110.dev20261119134900 Requires-Python >=3.11; 0.110.dev20261119150447 Requires-Python >=3.11; 0.110.dev20261119202408 Requires-Python >=3.11; 0.110.dev20261120155039 Requires-Python >=3.11; 0.110.dev20261120160323 Requires-Python >=3.11; 0.110.dev20261120202424 Requires-Python >=3.11; 0.110.dev20261120202916 Requires-Python >=3.11; 0.110.dev20261121153511 Requires-Python >=3.11; 0.110.dev20261121183526 Requires-Python >=3.11; 0.110.dev20261121183933 Requires-Python >=3.11; 0.110.dev20261121230542 Requires-Python >=3.11; 0.110.dev20261122034338 Requires-Python >=3.11; 0.110.dev20261122051651 Requires-Python >=3.11; 0.110.dev20261122052220 Requires-Python >=3.11; 0.110.dev20261122133752 Requires-Python >=3.11; 0.110.dev20261122134141 Requires-Python >=3.11; 0.110.dev20261122145002 Requires-Python >=3.11; 0.110.dev20261122165353 Requires-Python >=3.11; 0.110.dev20261122182046 Requires-Python >=3.11; 0.110.dev20261123020628 Requires-Python >=3.11; 0.110.dev20261123021027 Requires-Python >=3.11; 0.110.dev20261123201640 Requires-Python >=3.11; 0.110.dev20261124073618 Requires-Python >=3.11; 0.110.dev20261124085950 Requires-Python >=3.11; 0.110.dev20261124090817 Requires-Python >=3.11; 0.110.dev20261124093252 Requires-Python >=3.11; 0.110.dev20261124094648 Requires-Python >=3.11; 0.110.dev20261124130034 Requires-Python >=3.11; 0.110.dev20261126030748 Requires-Python >=3.11; 0.110.dev20261126031150 Requires-Python >=3.11; 0.110.dev20261126145235 Requires-Python >=3.11; 0.110.dev20261126163416 Requires-Python >=3.11; 0.110.dev20261127142747 Requires-Python >=3.11; 0.110.dev20261127144209 Requires-Python >=3.11; 0.110.dev20261127201536 Requires-Python >=3.11; 0.110.dev20261127202214 Requires-Python >=3.11; 0.110.dev20261127202640 Requires-Python >=3.11; 0.36.0 Requires-Python >=3.6,<3.10; 0.37.0 Requires-Python >=3.7,<3.10; 0.48.0 Requires-Python >=3.11; 0.48.1 Requires-Python >=3.11; 0.52.0 Requires-Python >=3.6,<3.9; 0.52.0rc3 Requires-Python >=3.6,<3.9; 0.53.0 Requires-Python >=3.6,<3.10; 0.53.0rc1.post1 Requires-Python >=3.6,<3.10; 0.53.0rc2 Requires-Python >=3.6,<3.10; 0.53.0rc3 Requires-Python >=3.6,<3.10; 0.53.1 Requires-Python >=3.6,<3.10; 0.54.0 Requires-Python >=3.7,<3.10; 0.54.0rc2 Requires-Python >=3.7,<3.10; 0.54.0rc3 Requires-Python >=3.7,<3.10; 0.54.1 Requires-Python >=3.7,<3.10; 0.9.8 Requires-Python >=3.11; 0.9.9 Requires-Python >=3.11; 0.9.9.dev0 Requires-Python >=3.11; 0.9.9.dev1 Requires-Python >=3.11; 1.3.3 Requires-Python >=3.11; 1.4.0 Requires-Python >=3.12; 10.0.0 Requires-Python >=3.11; 10.1.0 Requires-Python >=3.11; 10.2.0 Requires-Python >=3.11; 26.0.0 Requires-Python >=3.11; 26.0.1 Requires-Python >=3.11; 3.0.0 Requires-Python >=3.11; 3.0.0rc0 Requires-Python >=3.11; 3.0.0rc1 Requires-Python >=3.11; 3.0.0rc2 Requires-Python >=3.11; 3.0.1 Requires-Python >=3.11; 3.0.2 Requires-Python >=3.11; 3.0.3 Requires-Python >=3.11; 3.0.4 Requires-Python >=3.11; 3.0.5 Requires-Python >=3.11; 3.0.6 Requires-Python >=3.11; 3.1.0 Requires-Python >=3.11; 3.1.0rc0 Requires-Python >=3.11; 3.1.1 Requires-Python >=3.11; 3.11 Requires-Python >=3.11; 3.11.0 Requires-Python >=3.11; 3.11.0rc1 Requires-Python >=3.11; 3.11.0rc2 Requires-Python >=3.11; 3.11.1 Requires-Python >=3.11; 3.11.2 Requires-Python >=3.11; 3.11.3 Requires-Python >=3.11; 3.11.4 Requires-Python >=3.11; 4.0.0 Requires-Python >=3.11; 4.1.1 Requires-Python >=3.11; 4.1.2 Requires-Python >=3.11; 4.13.0 Requires-Python >=3.11; 4.13.1 Requires-Python >=3.11; 4.13.2 Requires-Python >=3.11; 4.13.3 Requires-Python >=3.11; 4.13.4 Requires-Python >=3.11; 4.13.5 Requires-Python >=3.11; 4.13.6 Requires-Python >=3.11; 4.13.7 Requires-Python >=3.11; 4.14.0 Requires-Python >=3.11; 4.14.2 Requires-Python >=3.11; 4.14.3 Requires-Python >=3.11; 4.14.4 Requires-Python >=3.11; 4.14.5 Requires-Python >=3.11; 4.14.6 Requires-Python >=3.11; 4.14.7 Requires-Python >=3.11; 4.14.8 Requires-Python >=3.11; 4.14.9 Requires-Python >=3.11; 4.2.0 Requires-Python >=3.11; 4.2.1 Requires-Python >=3.11; 4.2.10 Requires-Python >=3.11; 4.2.11 Requires-Python >=3.11; 4.2.12 Requires-Python >=3.11; 4.2.2 Requires-Python >=3.11; 4.2.3 Requires-Python >=3.11; 4.2.4 Requires-Python >=3.11; 4.2.5 Requires-Python >=3.11; 4.2.6 Requires-Python >=3.11; 4.2.7 Requires-Python >=3.11; 4.2.8 Requires-Python >=3.11; 4.2.9 Requires-Python >=3.11; 4.3.0 Requires-Python >=3.11; 4.3.1 Requires-Python >=3.11; 4.66.0 Requires-Python >=3.11; 4.66.1 Requires-Python >=3.11; 4.67.0 Requires-Python >=3.11; 4.68.0 Requires-Python >=3.11; 4.69.0 Requires-Python >=3.11; 4.69.1 Requires-Python >=3.11; 7.2.0 Requires-Python >=3.11; 7.2.1 Requires-Python >=3.11; 7.4.0 Requires-Python >=3.11; 8.0.0 Requires-Python >=3.11; 8.0.1 Requires-Python >=3.11; 8.0.2 Requires-Python >=3.11; 8.0.3 Requires-Python >=3.11; 9.0.0 Requires-Python >=3.11; 9.0.0b1 Requires-Python >=3.11; 9.0.0b2 Requires-Python >=3.11; 9.0.1 Requires-Python >=3.11; 9.0.2 Requires-Python >=3.11; 9.1.0 Requires-Python >=3.11; 9.10.0 Requires-Python >=3.11; 9.10.1 Requires-Python >=3.11; 9.11.0 Requires-Python >=3.12; 9.12.0 Requires-Python >=3.12; 9.13.0 Requires-Python >=3.11; 9.14.0 Requires-Python >=3.11; 9.14.1 Requires-Python >=3.11; 9.15.0 Requires-Python >=3.11; 9.16.0 Requires-Python >=3.11; 9.16.1 Requires-Python >=3.11; 9.17.0 Requires-Python >=3.11; 9.17.1 Requires-Python >=3.11; 9.18.0 Requires-Python >=3.11; 9.18.1 Requires-Python >=3.11; 9.19.1 Requires-Python >=3.11; 9.2.0 Requires-Python >=3.11; 9.3.0 Requires-Python >=3.11; 9.4.0 Requires-Python >=3.11; 9.5.0 Requires-Python >=3.11; 9.6.0 Requires-Python >=3.11; 9.7.0 Requires-Python >=3.11; 9.8.0 Requires-Python >=3.11; 9.9.0 Requires-Python >=3.11
+ERROR: Could not find a version that satisfies the requirement pywin32==306 (from versions: none)
+ERROR: No matching distribution found for pywin32==306
++ python -m pip install numpy==1.26.4 torchdiffeq==0.2.5 torchdyn==1.0.6 zuko==1.2.0 einops scipy pandas matplotlib scikit-learn tqdm seaborn pot torchmetrics==1.6.0
+Requirement already satisfied: numpy==1.26.4 in /opt/conda/lib/python3.10/site-packages (1.26.4)
+Collecting torchdiffeq==0.2.5
+  Downloading torchdiffeq-0.2.5-py3-none-any.whl (32 kB)
+Collecting torchdyn==1.0.6
+  Downloading torchdyn-1.0.6-py3-none-any.whl (58 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 58.1/58.1 kB 13.5 MB/s eta 0:00:00
+Collecting zuko==1.2.0
+  Downloading zuko-1.2.0-py3-none-any.whl (41 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 41.3/41.3 kB 126.5 MB/s eta 0:00:00
+Collecting einops
+  Downloading einops-0.8.2-py3-none-any.whl (65 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 65.6/65.6 kB 32.9 MB/s eta 0:00:00
+Collecting scipy
+  Downloading scipy-1.15.3-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (37.7 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 37.7/37.7 MB 144.0 MB/s eta 0:00:00
+Collecting pandas
+  Downloading pandas-2.3.3-cp310-cp310-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (12.8 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.8/12.8 MB 111.4 MB/s eta 0:00:00
+Collecting matplotlib
+  Downloading matplotlib-3.10.9-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (8.8 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.8/8.8 MB 156.9 MB/s eta 0:00:00
+Collecting scikit-learn
+  Downloading scikit_learn-1.7.2-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (9.7 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.7/9.7 MB 124.2 MB/s eta 0:00:00
+Requirement already satisfied: tqdm in /opt/conda/lib/python3.10/site-packages (4.65.0)
+Collecting seaborn
+  Downloading seaborn-0.13.2-py3-none-any.whl (294 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 294.9/294.9 kB 212.0 MB/s eta 0:00:00
+Collecting pot
+  Downloading pot-0.9.7.post1-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (32.9 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 32.9/32.9 MB 100.1 MB/s eta 0:00:00
+Collecting torchmetrics==1.6.0
+  Downloading torchmetrics-1.6.0-py3-none-any.whl (926 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 926.4/926.4 kB 107.4 MB/s eta 0:00:00
+Requirement already satisfied: torch>=1.5.0 in /opt/conda/lib/python3.10/site-packages (from torchdiffeq==0.2.5) (2.2.2)
+Collecting ipykernel
+  Downloading ipykernel-7.3.0-py3-none-any.whl (120 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 120.6/120.6 kB 189.3 MB/s eta 0:00:00
+Collecting torchsde
+  Downloading torchsde-0.2.6-py3-none-any.whl (61 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 61.2/61.2 kB 58.8 MB/s eta 0:00:00
+Requirement already satisfied: torchvision in /opt/conda/lib/python3.10/site-packages (from torchdyn==1.0.6) (0.17.2)
+Collecting torchcde<0.3.0,>=0.2.3
+  Downloading torchcde-0.2.5-py3-none-any.whl (28 kB)
+Collecting poethepoet<0.11.0,>=0.10.0
+  Downloading poethepoet-0.10.0-py3-none-any.whl (31 kB)
+Collecting ipywidgets
+  Downloading ipywidgets-8.1.9-py3-none-any.whl (140 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 140.1/140.1 kB 193.3 MB/s eta 0:00:00
+Collecting pytorch-lightning
+  Downloading pytorch_lightning-2.6.6-py3-none-any.whl (853 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 853.0/853.0 kB 185.5 MB/s eta 0:00:00
+Collecting lightning-utilities>=0.8.0
+  Downloading lightning_utilities-0.15.3-py3-none-any.whl (31 kB)
+Requirement already satisfied: packaging>17.1 in /opt/conda/lib/python3.10/site-packages (from torchmetrics==1.6.0) (23.2)
+Collecting tzdata>=2022.7
+  Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 348.2/348.2 kB 195.4 MB/s eta 0:00:00
+Collecting python-dateutil>=2.8.2
+  Downloading python_dateutil-3.0.0-py2.py3-none-any.whl (94 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 94.7/94.7 kB 139.2 MB/s eta 0:00:00
+Requirement already satisfied: pytz>=2020.1 in /opt/conda/lib/python3.10/site-packages (from pandas) (2023.3.post1)
+Requirement already satisfied: pillow>=8 in /opt/conda/lib/python3.10/site-packages (from matplotlib) (10.2.0)
+Collecting pyparsing>=3
+  Downloading pyparsing-3.3.3-py3-none-any.whl (126 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 126.4/126.4 kB 92.3 MB/s eta 0:00:00
+Collecting cycler>=0.10
+  Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
+Collecting kiwisolver>=1.3.1
+  Downloading kiwisolver-1.5.1-cp310-cp310-manylinux_2_12_x86_64.manylinux2010_x86_64.whl (1.6 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.6/1.6 MB 154.6 MB/s eta 0:00:00
+Collecting fonttools>=4.22.0
+  Downloading fonttools-4.65.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (5.3 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.3/5.3 MB 169.8 MB/s eta 0:00:00
+Collecting contourpy>=1.0.1
+  Downloading contourpy-1.3.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (325 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 325.0/325.0 kB 135.0 MB/s eta 0:00:00
+Collecting joblib>=1.2.0
+  Downloading joblib-1.6.0-py3-none-any.whl (306 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 306.1/306.1 kB 176.5 MB/s eta 0:00:00
+Collecting threadpoolctl>=3.1.0
+  Downloading threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+Collecting cloudpickle>=3.0
+  Downloading cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+Requirement already satisfied: typing_extensions in /opt/conda/lib/python3.10/site-packages (from lightning-utilities>=0.8.0->torchmetrics==1.6.0) (4.10.0)
+Collecting tomlkit<1.0.0,>=0.6.0
+  Downloading tomlkit-0.15.3-py3-none-any.whl (55 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 55.5/55.5 kB 134.0 MB/s eta 0:00:00
+Collecting pastel<0.3.0,>=0.2.0
+  Downloading pastel-0.2.1-py2.py3-none-any.whl (6.0 kB)
+Requirement already satisfied: six>=1.6 in /opt/conda/lib/python3.10/site-packages (from python-dateutil>=2.8.2->pandas) (1.16.0)
+Requirement already satisfied: filelock in /opt/conda/lib/python3.10/site-packages (from torch>=1.5.0->torchdiffeq==0.2.5) (3.13.1)
+Requirement already satisfied: sympy in /opt/conda/lib/python3.10/site-packages (from torch>=1.5.0->torchdiffeq==0.2.5) (1.12)
+Requirement already satisfied: networkx in /opt/conda/lib/python3.10/site-packages (from torch>=1.5.0->torchdiffeq==0.2.5) (3.2.1)
+Requirement already satisfied: jinja2 in /opt/conda/lib/python3.10/site-packages (from torch>=1.5.0->torchdiffeq==0.2.5) (3.1.3)
+Requirement already satisfied: fsspec in /opt/conda/lib/python3.10/site-packages (from torch>=1.5.0->torchdiffeq==0.2.5) (2024.3.1)
+Collecting trampoline>=0.1.2
+  Downloading trampoline-0.1.2-py3-none-any.whl (5.2 kB)
+Requirement already satisfied: psutil>=5.7 in /opt/conda/lib/python3.10/site-packages (from ipykernel->torchdyn==1.0.6) (5.9.0)
+Requirement already satisfied: ipython>=7.23.1 in /opt/conda/lib/python3.10/site-packages (from ipykernel->torchdyn==1.0.6) (8.20.0)
+Collecting comm>=0.1.1
+  Downloading comm-0.2.3-py3-none-any.whl (7.3 kB)
+Collecting jupyter-core!=6.0.*,>=5.1
+  Downloading jupyter_core-5.9.1-py3-none-any.whl (29 kB)
+Collecting pyzmq>=25
+  Downloading pyzmq-27.3.0-cp310-cp310-manylinux_2_26_x86_64.manylinux_2_28_x86_64.whl (874 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 874.9/874.9 kB 165.6 MB/s eta 0:00:00
+Collecting debugpy>=1.6.5
+  Downloading debugpy-1.8.22-cp310-cp310-manylinux_2_34_x86_64.whl (3.0 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.0/3.0 MB 107.5 MB/s eta 0:00:00
+Collecting tornado>=6.4.1
+  Downloading tornado-6.5.10-cp39-abi3-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (467 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 467.1/467.1 kB 185.0 MB/s eta 0:00:00
+Requirement already satisfied: matplotlib-inline>=0.1 in /opt/conda/lib/python3.10/site-packages (from ipykernel->torchdyn==1.0.6) (0.1.6)
+Requirement already satisfied: traitlets>=5.4.0 in /opt/conda/lib/python3.10/site-packages (from ipykernel->torchdyn==1.0.6) (5.7.1)
+Collecting nest-asyncio2>=1.7.0
+  Downloading nest_asyncio2-1.7.4-py3-none-any.whl (8.5 kB)
+Collecting jupyter-client>=8.9.0
+  Downloading jupyter_client-8.10.0-py3-none-any.whl (110 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 110.2/110.2 kB 191.4 MB/s eta 0:00:00
+Collecting jupyterlab_widgets~=3.0.17
+  Downloading jupyterlab_widgets-3.0.17-py3-none-any.whl (217 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 217.3/217.3 kB 203.4 MB/s eta 0:00:00
+Collecting widgetsnbextension~=4.0.16
+  Downloading widgetsnbextension-4.0.16-py3-none-any.whl (2.2 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.2/2.2 MB 175.0 MB/s eta 0:00:00
+Requirement already satisfied: PyYAML>5.4 in /opt/conda/lib/python3.10/site-packages (from pytorch-lightning->torchdyn==1.0.6) (6.0.1)
+Collecting aiohttp!=4.0.0a0,!=4.0.0a1
+  Downloading aiohttp-3.14.5-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (1.9 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.9/1.9 MB 119.0 MB/s eta 0:00:00
+Requirement already satisfied: exceptiongroup in /opt/conda/lib/python3.10/site-packages (from ipython>=7.23.1->ipykernel->torchdyn==1.0.6) (1.2.0)
+Requirement already satisfied: stack-data in /opt/conda/lib/python3.10/site-packages (from ipython>=7.23.1->ipykernel->torchdyn==1.0.6) (0.2.0)
+Requirement already satisfied: prompt-toolkit<3.1.0,>=3.0.41 in /opt/conda/lib/python3.10/site-packages (from ipython>=7.23.1->ipykernel->torchdyn==1.0.6) (3.0.43)
+Requirement already satisfied: pexpect>4.3 in /opt/conda/lib/python3.10/site-packages (from ipython>=7.23.1->ipykernel->torchdyn==1.0.6) (4.8.0)
+Requirement already satisfied: jedi>=0.16 in /opt/conda/lib/python3.10/site-packages (from ipython>=7.23.1->ipykernel->torchdyn==1.0.6) (0.18.1)
+Requirement already satisfied: decorator in /opt/conda/lib/python3.10/site-packages (from ipython>=7.23.1->ipykernel->torchdyn==1.0.6) (5.1.1)
+Requirement already satisfied: pygments>=2.4.0 in /opt/conda/lib/python3.10/site-packages (from ipython>=7.23.1->ipykernel->torchdyn==1.0.6) (2.15.1)
+Collecting typing_extensions
+  Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.6/45.6 kB 152.2 MB/s eta 0:00:00
+Requirement already satisfied: platformdirs>=2.5 in /opt/conda/lib/python3.10/site-packages (from jupyter-core!=6.0.*,>=5.1->ipykernel->torchdyn==1.0.6) (3.10.0)
+Requirement already satisfied: MarkupSafe>=2.0 in /opt/conda/lib/python3.10/site-packages (from jinja2->torch>=1.5.0->torchdiffeq==0.2.5) (2.1.3)
+Requirement already satisfied: mpmath>=0.19 in /opt/conda/lib/python3.10/site-packages (from sympy->torch>=1.5.0->torchdiffeq==0.2.5) (1.3.0)
+Collecting yarl<2.0,>=1.25.1
+  Downloading yarl-1.25.1-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (118 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 118.1/118.1 kB 169.8 MB/s eta 0:00:00
+Collecting frozenlist>=1.1.1
+  Downloading frozenlist-1.8.0-cp310-cp310-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (219 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 219.5/219.5 kB 160.8 MB/s eta 0:00:00
+Requirement already satisfied: attrs>=17.3.0 in /opt/conda/lib/python3.10/site-packages (from aiohttp!=4.0.0a0,!=4.0.0a1->fsspec->torch>=1.5.0->torchdiffeq==0.2.5) (23.1.0)
+Collecting multidict<8.0,>=4.5
+  Downloading multidict-7.1.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (464 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 464.4/464.4 kB 174.3 MB/s eta 0:00:00
+Collecting propcache>=0.2.0
+  Downloading propcache-0.5.4-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (224 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 224.3/224.3 kB 121.2 MB/s eta 0:00:00
+Collecting async-timeout<6.0,>=4.0
+  Downloading async_timeout-5.0.1-py3-none-any.whl (6.2 kB)
+Collecting aiohappyeyeballs>=2.5.0
+  Downloading aiohappyeyeballs-2.7.1-py3-none-any.whl (15 kB)
+Collecting aiosignal>=1.4.0
+  Downloading aiosignal-1.4.0-py3-none-any.whl (7.5 kB)
+Requirement already satisfied: parso<0.9.0,>=0.8.0 in /opt/conda/lib/python3.10/site-packages (from jedi>=0.16->ipython>=7.23.1->ipykernel->torchdyn==1.0.6) (0.8.3)
+Requirement already satisfied: ptyprocess>=0.5 in /opt/conda/lib/python3.10/site-packages (from pexpect>4.3->ipython>=7.23.1->ipykernel->torchdyn==1.0.6) (0.7.0)
+Requirement already satisfied: wcwidth in /opt/conda/lib/python3.10/site-packages (from prompt-toolkit<3.1.0,>=3.0.41->ipython>=7.23.1->ipykernel->torchdyn==1.0.6) (0.2.5)
+Requirement already satisfied: pure-eval in /opt/conda/lib/python3.10/site-packages (from stack-data->ipython>=7.23.1->ipykernel->torchdyn==1.0.6) (0.2.2)
+Requirement already satisfied: executing in /opt/conda/lib/python3.10/site-packages (from stack-data->ipython>=7.23.1->ipykernel->torchdyn==1.0.6) (0.8.3)
+Requirement already satisfied: asttokens in /opt/conda/lib/python3.10/site-packages (from stack-data->ipython>=7.23.1->ipykernel->torchdyn==1.0.6) (2.0.5)
+Requirement already satisfied: idna>=2.0 in /opt/conda/lib/python3.10/site-packages (from yarl<2.0,>=1.25.1->aiohttp!=4.0.0a0,!=4.0.0a1->fsspec->torch>=1.5.0->torchdiffeq==0.2.5) (3.4)
+Installing collected packages: trampoline, widgetsnbextension, tzdata, typing_extensions, tornado, tomlkit, threadpoolctl, scipy, pyzmq, pyparsing, propcache, pastel, nest-asyncio2, kiwisolver, jupyterlab_widgets, jupyter-core, frozenlist, fonttools, einops, debugpy, cycler, contourpy, comm, cloudpickle, async-timeout, aiohappyeyeballs, python-dateutil, pot, poethepoet, multidict, lightning-utilities, joblib, aiosignal, zuko, yarl, torchsde, torchmetrics, torchdiffeq, scikit-learn, pandas, matplotlib, jupyter-client, torchcde, seaborn, ipywidgets, ipykernel, aiohttp, pytorch-lightning, torchdyn
+  Attempting uninstall: typing_extensions
+    Found existing installation: typing_extensions 4.10.0
+    Not uninstalling typing-extensions at /opt/conda/lib/python3.10/site-packages, outside environment /job/env
+    Can't uninstall 'typing_extensions'. No files were found to uninstall.
+Successfully installed aiohappyeyeballs-2.7.1 aiohttp-3.14.5 aiosignal-1.4.0 async-timeout-5.0.1 cloudpickle-3.1.3 comm-0.2.3 contourpy-1.3.2 cycler-0.12.1 debugpy-1.8.22 einops-0.8.2 fonttools-4.65.0 frozenlist-1.8.0 ipykernel-7.3.0 ipywidgets-8.1.9 joblib-1.6.0 jupyter-client-8.10.0 jupyter-core-5.9.1 jupyterlab_widgets-3.0.17 kiwisolver-1.5.1 lightning-utilities-0.15.3 matplotlib-3.10.9 multidict-7.1.0 nest-asyncio2-1.7.4 pandas-2.3.3 pastel-0.2.1 poethepoet-0.10.0 pot-0.9.7.post1 propcache-0.5.4 pyparsing-3.3.3 python-dateutil-3.0.0 pytorch-lightning-2.6.6 pyzmq-27.3.0 scikit-learn-1.7.2 scipy-1.15.3 seaborn-0.13.2 threadpoolctl-3.8.0 tomlkit-0.15.3 torchcde-0.2.5 torchdiffeq-0.2.5 torchdyn-1.0.6 torchmetrics-1.6.0 torchsde-0.2.6 tornado-6.5.10 trampoline-0.1.2 typing_extensions-4.16.0 tzdata-2026.6 widgetsnbextension-4.0.16 yarl-1.25.1 zuko-1.2.0
++ python -m pip freeze
+aiohappyeyeballs==2.7.1
+aiohttp==3.14.5
+aiosignal==1.4.0
+archspec @ file:///croot/archspec_1709217642129/work
+asttokens @ file:///opt/conda/conda-bld/asttokens_1646925590279/work
+astunparse==1.6.3
+async-timeout==5.0.1
+attrs @ file:///croot/attrs_1695717823297/work
+beautifulsoup4 @ file:///croot/beautifulsoup4-split_1681493039619/work
+boltons @ file:///croot/boltons_1677628692245/work
+Brotli @ file:///tmp/abs_ecyw11_7ze/croots/recipe/brotli-split_1659616059936/work
+certifi @ file:///croot/certifi_1707229174982/work/certifi
+cffi @ file:///croot/cffi_1700254295673/work
+chardet @ file:///home/builder/ci_310/chardet_1640804867535/work
+charset-normalizer @ file:///tmp/build/80754af9/charset-normalizer_1630003229654/work
+click @ file:///croot/click_1698129812380/work
+cloudpickle==3.1.3
+comm==0.2.3
+conda @ file:///croot/conda_1696257509808/work
+conda-build @ file:///croot/conda-build_1710789183177/work
+conda-content-trust @ file:///croot/conda-content-trust_1693490622020/work
+conda-libmamba-solver @ file:///croot/conda-libmamba-solver_1691418897561/work/src
+conda-package-handling @ file:///croot/conda-package-handling_1690999929514/work
+conda_index @ file:///croot/conda-index_1706633791028/work
+conda_package_streaming @ file:///croot/conda-package-streaming_1690987966409/work
+contourpy==1.3.2
+cryptography @ file:///croot/cryptography_1710350347627/work
+cycler==0.12.1
+debugpy==1.8.22
+decorator @ file:///opt/conda/conda-bld/decorator_1643638310831/work
+distro @ file:///croot/distro_1701455004953/work
+dnspython==2.6.1
+einops==0.8.2
+exceptiongroup @ file:///croot/exceptiongroup_1706031385326/work
+executing @ file:///opt/conda/conda-bld/executing_1646925071911/work
+expecttest==0.2.1
+filelock @ file:///croot/filelock_1700591183607/work
+fonttools==4.65.0
+frozenlist==1.8.0
+fsspec==2024.3.1
+gmpy2 @ file:///tmp/build/80754af9/gmpy2_1645455533097/work
+hypothesis==6.99.13
+idna @ file:///croot/idna_1666125576474/work
+ipykernel==7.3.0
+ipython @ file:///croot/ipython_1704833016303/work
+ipywidgets==8.1.9
+jedi @ file:///tmp/build/80754af9/jedi_1644315229345/work
+Jinja2 @ file:///croot/jinja2_1706733616596/work
+joblib==1.6.0
+jsonpatch @ file:///tmp/build/80754af9/jsonpatch_1615747632069/work
+jsonpointer==2.1
+jsonschema @ file:///croot/jsonschema_1699041609003/work
+jsonschema-specifications @ file:///croot/jsonschema-specifications_1699032386549/work
+jupyter_client==8.10.0
+jupyter_core==5.9.1
+jupyterlab_widgets==3.0.17
+kiwisolver==1.5.1
+libarchive-c @ file:///tmp/build/80754af9/python-libarchive-c_1617780486945/work
+libmambapy @ file:///croot/mamba-split_1698782620632/work/libmambapy
+lightning-utilities==0.15.3
+MarkupSafe @ file:///croot/markupsafe_1704205993651/work
+matplotlib==3.10.9
+matplotlib-inline @ file:///opt/conda/conda-bld/matplotlib-inline_1662014470464/work
+menuinst @ file:///croot/menuinst_1706732933928/work
+mkl-fft @ file:///croot/mkl_fft_1695058164594/work
+mkl-random @ file:///croot/mkl_random_1695059800811/work
+mkl-service==2.4.0
+more-itertools @ file:///croot/more-itertools_1700662129964/work
+mpmath @ file:///croot/mpmath_1690848262763/work
+multidict==7.1.0
+nest-asyncio2==1.7.4
+networkx==3.2.1
+numpy @ file:///croot/numpy_and_numpy_base_1708638617955/work/dist/numpy-1.26.4-cp310-cp310-linux_x86_64.whl#sha256=d8cd837ed43e87f77e6efaa08e8de927ca030a1c9c5d04624432d6fb9a74a5ee
+optree==0.11.0
+packaging @ file:///croot/packaging_1710807400464/work
+pandas==2.3.3
+parso @ file:///opt/conda/conda-bld/parso_1641458642106/work
+pastel==0.2.1
+pexpect @ file:///tmp/build/80754af9/pexpect_1605563209008/work
+pillow @ file:///croot/pillow_1707233021655/work
+pkginfo @ file:///croot/pkginfo_1679431160147/work
+platformdirs @ file:///croot/platformdirs_1692205439124/work
+pluggy @ file:///tmp/build/80754af9/pluggy_1648024709248/work
+poethepoet==0.10.0
+POT==0.9.7.post1
+prompt-toolkit @ file:///croot/prompt-toolkit_1704404351921/work
+propcache==0.5.4
+psutil @ file:///opt/conda/conda-bld/psutil_1656431268089/work
+ptyprocess @ file:///tmp/build/80754af9/ptyprocess_1609355006118/work/dist/ptyprocess-0.7.0-py2.py3-none-any.whl
+pure-eval @ file:///opt/conda/conda-bld/pure_eval_1646925070566/work
+pycosat @ file:///croot/pycosat_1696536503704/work
+pycparser @ file:///tmp/build/80754af9/pycparser_1636541352034/work
+Pygments @ file:///croot/pygments_1684279966437/work
+pyOpenSSL @ file:///croot/pyopenssl_1708380408460/work
+pyparsing==3.3.3
+PySocks @ file:///home/builder/ci_310/pysocks_1640793678128/work
+python-dateutil==3.0.0
+python-etcd==0.4.5
+pytorch-lightning==2.6.6
+pytz @ file:///croot/pytz_1695131579487/work
+PyYAML @ file:///croot/pyyaml_1698096049011/work
+pyzmq==27.3.0
+referencing @ file:///croot/referencing_1699012038513/work
+requests @ file:///croot/requests_1707355572290/work
+rpds-py @ file:///croot/rpds-py_1698945930462/work
+ruamel.yaml @ file:///croot/ruamel.yaml_1666304550667/work
+ruamel.yaml.clib @ file:///croot/ruamel.yaml.clib_1666302247304/work
+scikit-learn==1.7.2
+scipy==1.15.3
+seaborn==0.13.2
+six @ file:///tmp/build/80754af9/six_1644875935023/work
+sortedcontainers==2.4.0
+soupsieve @ file:///croot/soupsieve_1696347547217/work
+stack-data @ file:///opt/conda/conda-bld/stack_data_1646927590127/work
+sympy @ file:///croot/sympy_1701397643339/work
+threadpoolctl==3.8.0
+tomli @ file:///opt/conda/conda-bld/tomli_1657175507142/work
+tomlkit==0.15.3
+toolz @ file:///croot/toolz_1667464077321/work
+torch==2.2.2
+torchaudio==2.2.2
+torchcde==0.2.5
+torchdiffeq==0.2.5
+torchdyn==1.0.6
+torchelastic==0.2.2
+torchmetrics==1.6.0
+torchsde==0.2.6
+torchvision==0.17.2
+tornado==6.5.10
+tqdm @ file:///croot/tqdm_1679561862951/work
+traitlets @ file:///croot/traitlets_1671143879854/work
+trampoline==0.1.2
+triton==2.2.0
+truststore @ file:///croot/truststore_1695244293384/work
+types-dataclasses==0.6.6
+typing_extensions==4.16.0
+tzdata==2026.6
+urllib3 @ file:///croot/urllib3_1707770551213/work
+wcwidth @ file:///Users/ktietz/demo/mc3/conda-bld/wcwidth_1629357192024/work
+widgetsnbextension==4.0.16
+yarl==1.25.1
+zstandard @ file:///croot/zstandard_1677013143055/work
+zuko==1.2.0
++ python -u -
+notebook cell 2
+notebook cell 4
+notebook cell 5
+notebook cell 6
+use Transformer as an encoder
+training flow...
+  0%|          | 0/141 [00:00<?, ?it/s]  1%|          | 1/141 [00:00<01:19,  1.76it/s]  9%|▉         | 13/141 [00:00<00:05, 25.39it/s] 18%|█▊        | 26/141 [00:00<00:02, 48.35it/s] 27%|██▋       | 38/141 [00:00<00:01, 64.48it/s] 35%|███▌      | 50/141 [00:00<00:01, 77.06it/s] 44%|████▍     | 62/141 [00:01<00:00, 86.72it/s] 52%|█████▏    | 74/141 [00:01<00:00, 93.82it/s] 61%|██████    | 86/141 [00:01<00:00, 99.35it/s] 70%|███████   | 99/141 [00:01<00:00, 107.47it/s] 79%|███████▉  | 112/141 [00:01<00:00, 111.51it/s] 88%|████████▊ | 124/141 [00:01<00:00, 112.09it/s] 97%|█████████▋| 137/141 [00:01<00:00, 114.92it/s]100%|██████████| 141/141 [00:01<00:00, 79.94it/s] 
+training loss at epoch 1: 1.0675628608000194
+  0%|          | 0/19 [00:00<?, ?it/s]100%|██████████| 19/19 [00:00<00:00, 284.72it/s]
+validation loss at epoch 1: 0.9888160542437905
+  0%|          | 0/141 [00:00<?, ?it/s]  9%|▊         | 12/141 [00:00<00:01, 112.64it/s] 17%|█▋        | 24/141 [00:00<00:01, 116.19it/s] 26%|██▌       | 37/141 [00:00<00:00, 118.18it/s] 35%|███▌      | 50/141 [00:00<00:00, 121.10it/s] 45%|████▍     | 63/141 [00:00<00:00, 120.53it/s] 54%|█████▍    | 76/141 [00:00<00:00, 118.12it/s] 62%|██████▏   | 88/141 [00:00<00:00, 116.81it/s] 72%|███████▏  | 101/141 [00:00<00:00, 120.05it/s] 81%|████████  | 114/141 [00:00<00:00, 121.88it/s] 90%|█████████ | 127/141 [00:01<00:00, 119.25it/s] 99%|█████████▉| 140/141 [00:01<00:00, 119.32it/s]100%|██████████| 141/141 [00:01<00:00, 119.10it/s]
+training loss at epoch 2: 0.833211323893662
+  0%|          | 0/19 [00:00<?, ?it/s]100%|██████████| 19/19 [00:00<00:00, 395.87it/s]
+validation loss at epoch 2: 0.6062700779814469
+  0%|          | 0/141 [00:00<?, ?it/s]  9%|▊         | 12/141 [00:00<00:01, 111.83it/s] 17%|█▋        | 24/141 [00:00<00:01, 113.21it/s] 26%|██▌       | 36/141 [00:00<00:00, 113.40it/s] 34%|███▍      | 48/141 [00:00<00:00, 113.57it/s] 43%|████▎     | 61/141 [00:00<00:00, 116.26it/s] 52%|█████▏    | 74/141 [00:00<00:00, 117.91it/s] 62%|██████▏   | 87/141 [00:00<00:00, 118.50it/s] 71%|███████   | 100/141 [00:00<00:00, 121.08it/s] 80%|████████  | 113/141 [00:00<00:00, 119.86it/s] 89%|████████▊ | 125/141 [00:01<00:00, 117.90it/s] 98%|█████████▊| 138/141 [00:01<00:00, 118.71it/s]100%|██████████| 141/141 [00:01<00:00, 117.52it/s]
+training loss at epoch 3: 0.4578168747272897
+  0%|          | 0/19 [00:00<?, ?it/s]100%|██████████| 19/19 [00:00<00:00, 413.12it/s]
+validation loss at epoch 3: 0.39677925956876653
+  0%|          | 0/141 [00:00<?, ?it/s]  9%|▊         | 12/141 [00:00<00:01, 114.08it/s] 17%|█▋        | 24/141 [00:00<00:01, 114.19it/s] 26%|██▌       | 36/141 [00:00<00:00, 116.69it/s] 34%|███▍      | 48/141 [00:00<00:00, 113.78it/s] 43%|████▎     | 60/141 [00:00<00:00, 112.82it/s] 51%|█████     | 72/141 [00:00<00:00, 113.04it/s] 60%|██████    | 85/141 [00:00<00:00, 115.57it/s] 69%|██████▉   | 97/141 [00:00<00:00, 113.14it/s] 77%|███████▋  | 109/141 [00:00<00:00, 110.84it/s] 87%|████████▋ | 122/141 [00:01<00:00, 115.37it/s] 95%|█████████▌| 134/141 [00:01<00:00, 114.13it/s]100%|██████████| 141/141 [00:01<00:00, 113.95it/s]
+training loss at epoch 4: 0.40090967587968135
+  0%|          | 0/19 [00:00<?, ?it/s]100%|██████████| 19/19 [00:00<00:00, 399.18it/s]
+validation loss at epoch 4: 0.34217279365188197
+  0%|          | 0/141 [00:00<?, ?it/s]  9%|▉         | 13/141 [00:00<00:01, 120.81it/s] 18%|█▊        | 26/141 [00:00<00:00, 116.70it/s] 28%|██▊       | 39/141 [00:00<00:00, 118.51it/s] 36%|███▌      | 51/141 [00:00<00:00, 115.63it/s] 45%|████▌     | 64/141 [00:00<00:00, 117.58it/s] 54%|█████▍    | 76/141 [00:00<00:00, 117.93it/s] 62%|██████▏   | 88/141 [00:00<00:00, 117.91it/s] 72%|███████▏  | 101/141 [00:00<00:00, 118.76it/s] 81%|████████  | 114/141 [00:00<00:00, 119.50it/s] 89%|████████▉ | 126/141 [00:01<00:00, 119.55it/s] 98%|█████████▊| 138/141 [00:01<00:00, 117.22it/s]100%|██████████| 141/141 [00:01<00:00, 118.43it/s]
+training loss at epoch 5: 0.3989654456047302
+  0%|          | 0/19 [00:00<?, ?it/s]100%|██████████| 19/19 [00:00<00:00, 395.75it/s]
+validation loss at epoch 5: 0.3487812280654907
+  0%|          | 0/141 [00:00<?, ?it/s]  9%|▊         | 12/141 [00:00<00:01, 113.27it/s] 18%|█▊        | 25/141 [00:00<00:00, 122.00it/s] 27%|██▋       | 38/141 [00:00<00:00, 117.83it/s] 35%|███▌      | 50/141 [00:00<00:00, 118.63it/s] 45%|████▍     | 63/141 [00:00<00:00, 118.97it/s] 53%|█████▎    | 75/141 [00:00<00:00, 116.92it/s] 62%|██████▏   | 87/141 [00:00<00:00, 117.56it/s] 71%|███████   | 100/141 [00:00<00:00, 118.28it/s] 79%|███████▉  | 112/141 [00:00<00:00, 116.55it/s] 88%|████████▊ | 124/141 [00:01<00:00, 117.55it/s] 96%|█████████▋| 136/141 [00:01<00:00, 116.11it/s]100%|██████████| 141/141 [00:01<00:00, 117.24it/s]
+training loss at epoch 6: 0.37907108611671636
+  0%|          | 0/19 [00:00<?, ?it/s]100%|██████████| 19/19 [00:00<00:00, 400.16it/s]
+validation loss at epoch 6: 0.3460597239042583
+  0%|          | 0/141 [00:00<?, ?it/s]  9%|▉         | 13/141 [00:00<00:01, 119.77it/s] 18%|█▊        | 26/141 [00:00<00:00, 123.93it/s] 28%|██▊       | 39/141 [00:00<00:00, 118.56it/s] 36%|███▌      | 51/141 [00:00<00:00, 116.82it/s] 45%|████▍     | 63/141 [00:00<00:00, 115.09it/s] 53%|█████▎    | 75/141 [00:00<00:00, 113.64it/s] 62%|██████▏   | 87/141 [00:00<00:00, 113.63it/s] 70%|███████   | 99/141 [00:00<00:00, 113.64it/s] 79%|███████▊  | 111/141 [00:00<00:00, 113.66it/s] 87%|████████▋ | 123/141 [00:01<00:00, 113.55it/s] 96%|█████████▋| 136/141 [00:01<00:00, 115.35it/s]100%|██████████| 141/141 [00:01<00:00, 115.12it/s]
+training loss at epoch 7: 0.367162638099481
+  0%|          | 0/19 [00:00<?, ?it/s]100%|██████████| 19/19 [00:00<00:00, 401.89it/s]
+validation loss at epoch 7: 0.3756128361350612
+best model at epoch 4
+saving the results...
+use Transformer as an encoder
+training flow...
+  0%|          | 0/141 [00:00<?, ?it/s]  9%|▊         | 12/141 [00:00<00:01, 116.78it/s] 17%|█▋        | 24/141 [00:00<00:00, 117.84it/s] 26%|██▌       | 36/141 [00:00<00:00, 115.37it/s] 35%|███▍      | 49/141 [00:00<00:00, 119.76it/s] 44%|████▍     | 62/141 [00:00<00:00, 119.70it/s] 52%|█████▏    | 74/141 [00:00<00:00, 116.52it/s] 61%|██████    | 86/141 [00:00<00:00, 115.28it/s] 70%|██████▉   | 98/141 [00:00<00:00, 112.32it/s] 78%|███████▊  | 110/141 [00:00<00:00, 111.96it/s] 87%|████████▋ | 123/141 [00:01<00:00, 114.47it/s] 96%|█████████▋| 136/141 [00:01<00:00, 117.95it/s]100%|██████████| 141/141 [00:01<00:00, 116.24it/s]
+training loss at epoch 1: 1.0404649423369279
+  0%|          | 0/19 [00:00<?, ?it/s]100%|██████████| 19/19 [00:00<00:00, 391.97it/s]
+validation loss at epoch 1: 1.050265566298836
+  0%|          | 0/141 [00:00<?, ?it/s]  9%|▊         | 12/141 [00:00<00:01, 119.80it/s] 18%|█▊        | 25/141 [00:00<00:00, 124.61it/s] 27%|██▋       | 38/141 [00:00<00:00, 119.12it/s] 35%|███▌      | 50/141 [00:00<00:00, 114.90it/s] 44%|████▍     | 62/141 [00:00<00:00, 116.29it/s] 52%|█████▏    | 74/141 [00:00<00:00, 113.93it/s] 61%|██████    | 86/141 [00:00<00:00, 114.87it/s] 70%|██████▉   | 98/141 [00:00<00:00, 112.68it/s] 79%|███████▊  | 111/141 [00:00<00:00, 114.85it/s] 87%|████████▋ | 123/141 [00:01<00:00, 113.91it/s] 96%|█████████▌| 135/141 [00:01<00:00, 113.62it/s]100%|██████████| 141/141 [00:01<00:00, 114.84it/s]
+training loss at epoch 2: 0.8456781375492718
+  0%|          | 0/19 [00:00<?, ?it/s]100%|██████████| 19/19 [00:00<00:00, 411.53it/s]
+validation loss at epoch 2: 0.5071508194270887
+  0%|          | 0/141 [00:00<?, ?it/s]  9%|▊         | 12/141 [00:00<00:01, 113.30it/s] 17%|█▋        | 24/141 [00:00<00:01, 112.46it/s] 26%|██▌       | 36/141 [00:00<00:00, 115.63it/s] 35%|███▍      | 49/141 [00:00<00:00, 118.97it/s] 43%|████▎     | 61/141 [00:00<00:00, 115.93it/s] 52%|█████▏    | 73/141 [00:00<00:00, 114.88it/s] 60%|██████    | 85/141 [00:00<00:00, 114.04it/s] 69%|██████▉   | 97/141 [00:00<00:00, 113.17it/s] 77%|███████▋  | 109/141 [00:00<00:00, 113.47it/s] 86%|████████▌ | 121/141 [00:01<00:00, 114.00it/s] 94%|█████████▍| 133/141 [00:01<00:00, 113.49it/s]100%|██████████| 141/141 [00:01<00:00, 114.21it/s]
+training loss at epoch 3: 0.3707965104081107
+  0%|          | 0/19 [00:00<?, ?it/s]100%|██████████| 19/19 [00:00<00:00, 399.51it/s]
+validation loss at epoch 3: 0.4659418667617597
+  0%|          | 0/141 [00:00<?, ?it/s]  8%|▊         | 11/141 [00:00<00:01, 109.28it/s] 16%|█▋        | 23/141 [00:00<00:01, 110.68it/s] 25%|██▍       | 35/141 [00:00<00:00, 111.93it/s] 33%|███▎      | 47/141 [00:00<00:00, 112.49it/s] 42%|████▏     | 59/141 [00:00<00:00, 111.88it/s] 50%|█████     | 71/141 [00:00<00:00, 109.73it/s] 59%|█████▉    | 83/141 [00:00<00:00, 112.00it/s] 67%|██████▋   | 95/141 [00:00<00:00, 113.67it/s] 76%|███████▌  | 107/141 [00:00<00:00, 113.48it/s] 84%|████████▍ | 119/141 [00:01<00:00, 113.22it/s] 94%|█████████▎| 132/141 [00:01<00:00, 115.58it/s]100%|██████████| 141/141 [00:01<00:00, 113.25it/s]
+training loss at epoch 4: 0.3455793554267139
+  0%|          | 0/19 [00:00<?, ?it/s]100%|██████████| 19/19 [00:00<00:00, 398.40it/s]
+validation loss at epoch 4: 0.497573490205564
+  0%|          | 0/141 [00:00<?, ?it/s]  9%|▊         | 12/141 [00:00<00:01, 112.24it/s] 18%|█▊        | 25/141 [00:00<00:00, 116.76it/s] 26%|██▌       | 37/141 [00:00<00:00, 113.91it/s] 35%|███▍      | 49/141 [00:00<00:00, 113.76it/s] 43%|████▎     | 61/141 [00:00<00:00, 113.58it/s] 52%|█████▏    | 74/141 [00:00<00:00, 115.95it/s] 61%|██████    | 86/141 [00:00<00:00, 115.14it/s] 70%|███████   | 99/141 [00:00<00:00, 116.50it/s] 79%|███████▊  | 111/141 [00:00<00:00, 117.36it/s] 88%|████████▊ | 124/141 [00:01<00:00, 119.86it/s] 97%|█████████▋| 137/141 [00:01<00:00, 120.33it/s]100%|██████████| 141/141 [00:01<00:00, 118.30it/s]
+training loss at epoch 5: 0.3359883352585718
+  0%|          | 0/19 [00:00<?, ?it/s]100%|██████████| 19/19 [00:00<00:00, 411.64it/s]
+validation loss at epoch 5: 0.4496020611963774
+  0%|          | 0/141 [00:00<?, ?it/s]  9%|▊         | 12/141 [00:00<00:01, 111.84it/s] 17%|█▋        | 24/141 [00:00<00:01, 112.74it/s] 26%|██▌       | 36/141 [00:00<00:00, 113.18it/s] 34%|███▍      | 48/141 [00:00<00:00, 113.54it/s] 43%|████▎     | 61/141 [00:00<00:00, 116.28it/s] 52%|█████▏    | 73/141 [00:00<00:00, 115.54it/s] 60%|██████    | 85/141 [00:00<00:00, 114.15it/s] 69%|██████▉   | 97/141 [00:00<00:00, 115.90it/s] 77%|███████▋  | 109/141 [00:00<00:00, 115.16it/s] 86%|████████▌ | 121/141 [00:01<00:00, 114.93it/s] 94%|█████████▍| 133/141 [00:01<00:00, 114.32it/s]100%|██████████| 141/141 [00:01<00:00, 114.52it/s]
+training loss at epoch 6: 0.3291437678726007
+  0%|          | 0/19 [00:00<?, ?it/s]100%|██████████| 19/19 [00:00<00:00, 411.50it/s]
+validation loss at epoch 6: 0.4032119434130819
+  0%|          | 0/141 [00:00<?, ?it/s]  9%|▊         | 12/141 [00:00<00:01, 113.42it/s] 18%|█▊        | 25/141 [00:00<00:00, 117.30it/s] 26%|██▌       | 37/141 [00:00<00:00, 115.70it/s] 35%|███▍      | 49/141 [00:00<00:00, 116.72it/s] 43%|████▎     | 61/141 [00:00<00:00, 115.64it/s] 52%|█████▏    | 74/141 [00:00<00:00, 117.53it/s] 61%|██████    | 86/141 [00:00<00:00, 115.89it/s] 70%|██████▉   | 98/141 [00:00<00:00, 114.95it/s] 78%|███████▊  | 110/141 [00:00<00:00, 114.69it/s] 87%|████████▋ | 122/141 [00:01<00:00, 111.85it/s] 95%|█████████▌| 134/141 [00:01<00:00, 109.74it/s]100%|██████████| 141/141 [00:01<00:00, 113.60it/s]
+training loss at epoch 7: 0.31769691893817686
+  0%|          | 0/19 [00:00<?, ?it/s]100%|██████████| 19/19 [00:00<00:00, 407.65it/s]
+validation loss at epoch 7: 0.4466586771764253
+  0%|          | 0/141 [00:00<?, ?it/s]  9%|▉         | 13/141 [00:00<00:01, 122.53it/s] 18%|█▊        | 26/141 [00:00<00:00, 123.19it/s] 28%|██▊       | 40/141 [00:00<00:00, 126.19it/s] 38%|███▊      | 53/141 [00:00<00:00, 126.45it/s] 48%|████▊     | 67/141 [00:00<00:00, 127.75it/s] 57%|█████▋    | 80/141 [00:00<00:00, 120.39it/s] 66%|██████▌   | 93/141 [00:00<00:00, 118.91it/s] 76%|███████▌  | 107/141 [00:00<00:00, 123.99it/s] 85%|████████▌ | 120/141 [00:00<00:00, 120.86it/s] 94%|█████████▍| 133/141 [00:01<00:00, 115.53it/s]100%|██████████| 141/141 [00:01<00:00, 120.22it/s]
+training loss at epoch 8: 0.3284834789257523
+  0%|          | 0/19 [00:00<?, ?it/s]100%|██████████| 19/19 [00:00<00:00, 396.16it/s]
+validation loss at epoch 8: 0.5230119918522081
+  0%|          | 0/141 [00:00<?, ?it/s]  9%|▊         | 12/141 [00:00<00:01, 113.79it/s] 18%|█▊        | 25/141 [00:00<00:00, 117.38it/s] 27%|██▋       | 38/141 [00:00<00:00, 121.34it/s] 36%|███▌      | 51/141 [00:00<00:00, 115.36it/s] 45%|████▍     | 63/141 [00:00<00:00, 112.89it/s] 54%|█████▍    | 76/141 [00:00<00:00, 116.66it/s] 62%|██████▏   | 88/141 [00:00<00:00, 113.26it/s] 72%|███████▏  | 101/141 [00:00<00:00, 115.99it/s] 80%|████████  | 113/141 [00:00<00:00, 116.77it/s] 89%|████████▊ | 125/141 [00:01<00:00, 115.50it/s] 97%|█████████▋| 137/141 [00:01<00:00, 114.45it/s]100%|██████████| 141/141 [00:01<00:00, 115.36it/s]
+training loss at epoch 9: 0.320494385264444
+  0%|          | 0/19 [00:00<?, ?it/s]100%|██████████| 19/19 [00:00<00:00, 399.05it/s]
+validation loss at epoch 9: 0.513931542634964
+best model at epoch 6
+saving the results...
+use Transformer as an encoder
+training flow...
+  0%|          | 0/141 [00:00<?, ?it/s]  9%|▉         | 13/141 [00:00<00:01, 119.99it/s] 18%|█▊        | 25/141 [00:00<00:01, 113.14it/s] 27%|██▋       | 38/141 [00:00<00:00, 116.16it/s] 35%|███▌      | 50/141 [00:00<00:00, 113.80it/s] 44%|████▍     | 62/141 [00:00<00:00, 110.65it/s] 52%|█████▏    | 74/141 [00:00<00:00, 111.25it/s] 61%|██████    | 86/141 [00:00<00:00, 111.61it/s] 70%|██████▉   | 98/141 [00:00<00:00, 110.61it/s] 79%|███████▊  | 111/141 [00:00<00:00, 115.63it/s] 87%|████████▋ | 123/141 [00:01<00:00, 114.89it/s] 96%|█████████▋| 136/141 [00:01<00:00, 118.18it/s]100%|██████████| 141/141 [00:01<00:00, 114.38it/s]
+training loss at epoch 1: 1.0149898558643693
+  0%|          | 0/19 [00:00<?, ?it/s]100%|██████████| 19/19 [00:00<00:00, 408.46it/s]
+validation loss at epoch 1: 1.0611048779989545
+  0%|          | 0/141 [00:00<?, ?it/s]  8%|▊         | 11/141 [00:00<00:01, 105.73it/s] 16%|█▋        | 23/141 [00:00<00:01, 113.74it/s] 25%|██▍       | 35/141 [00:00<00:00, 116.49it/s] 33%|███▎      | 47/141 [00:00<00:00, 114.42it/s] 42%|████▏     | 59/141 [00:00<00:00, 113.67it/s] 50%|█████     | 71/141 [00:00<00:00, 112.65it/s] 60%|█████▉    | 84/141 [00:00<00:00, 114.99it/s] 68%|██████▊   | 96/141 [00:00<00:00, 112.69it/s] 77%|███████▋  | 108/141 [00:00<00:00, 111.22it/s] 85%|████████▌ | 120/141 [00:01<00:00, 111.33it/s] 94%|█████████▎| 132/141 [00:01<00:00, 111.67it/s]100%|██████████| 141/141 [00:01<00:00, 112.58it/s]
+training loss at epoch 2: 0.7214416377510585
+  0%|          | 0/19 [00:00<?, ?it/s]100%|██████████| 19/19 [00:00<00:00, 418.39it/s]
+validation loss at epoch 2: 0.6265560921869779
+  0%|          | 0/141 [00:00<?, ?it/s]  9%|▉         | 13/141 [00:00<00:01, 126.06it/s] 18%|█▊        | 26/141 [00:00<00:00, 121.25it/s] 28%|██▊       | 39/141 [00:00<00:00, 117.34it/s] 37%|███▋      | 52/141 [00:00<00:00, 120.90it/s] 46%|████▌     | 65/141 [00:00<00:00, 120.06it/s] 55%|█████▌    | 78/141 [00:00<00:00, 119.10it/s] 64%|██████▍   | 90/141 [00:00<00:00, 119.15it/s] 72%|███████▏  | 102/141 [00:00<00:00, 116.92it/s] 81%|████████  | 114/141 [00:00<00:00, 117.79it/s] 89%|████████▉ | 126/141 [00:01<00:00, 118.09it/s] 98%|█████████▊| 138/141 [00:01<00:00, 113.93it/s]100%|██████████| 141/141 [00:01<00:00, 117.48it/s]
+training loss at epoch 3: 0.3505356939549142
+  0%|          | 0/19 [00:00<?, ?it/s]100%|██████████| 19/19 [00:00<00:00, 407.07it/s]
+validation loss at epoch 3: 0.5177059455921775
+  0%|          | 0/141 [00:00<?, ?it/s]  9%|▉         | 13/141 [00:00<00:01, 126.51it/s] 18%|█▊        | 26/141 [00:00<00:00, 121.39it/s] 28%|██▊       | 39/141 [00:00<00:00, 119.80it/s] 36%|███▌      | 51/141 [00:00<00:00, 118.60it/s] 45%|████▌     | 64/141 [00:00<00:00, 119.16it/s] 54%|█████▍    | 76/141 [00:00<00:00, 116.91it/s] 62%|██████▏   | 88/141 [00:00<00:00, 115.86it/s] 71%|███████   | 100/141 [00:00<00:00, 114.72it/s] 80%|████████  | 113/141 [00:00<00:00, 118.59it/s] 89%|████████▊ | 125/141 [00:01<00:00, 117.06it/s] 97%|█████████▋| 137/141 [00:01<00:00, 115.74it/s]100%|██████████| 141/141 [00:01<00:00, 117.28it/s]
+training loss at epoch 4: 0.3053170473228955
+  0%|          | 0/19 [00:00<?, ?it/s]100%|██████████| 19/19 [00:00<00:00, 407.78it/s]
+validation loss at epoch 4: 0.5177914343382183
+  0%|          | 0/141 [00:00<?, ?it/s]  9%|▊         | 12/141 [00:00<00:01, 118.28it/s] 17%|█▋        | 24/141 [00:00<00:01, 113.54it/s] 26%|██▌       | 36/141 [00:00<00:00, 111.90it/s] 34%|███▍      | 48/141 [00:00<00:00, 114.95it/s] 44%|████▍     | 62/141 [00:00<00:00, 121.86it/s] 53%|█████▎    | 75/141 [00:00<00:00, 120.99it/s] 62%|██████▏   | 88/141 [00:00<00:00, 119.19it/s] 71%|███████   | 100/141 [00:00<00:00, 119.23it/s] 79%|███████▉  | 112/141 [00:00<00:00, 117.20it/s] 88%|████████▊ | 124/141 [00:01<00:00, 116.17it/s] 96%|█████████▋| 136/141 [00:01<00:00, 115.06it/s]100%|██████████| 141/141 [00:01<00:00, 117.38it/s]
+training loss at epoch 5: 0.303218995742764
+  0%|          | 0/19 [00:00<?, ?it/s]100%|██████████| 19/19 [00:00<00:00, 385.14it/s]
+validation loss at epoch 5: 0.5115755357240376
+  0%|          | 0/141 [00:00<?, ?it/s]  9%|▉         | 13/141 [00:00<00:01, 119.88it/s] 18%|█▊        | 25/141 [00:00<00:01, 114.36it/s] 26%|██▌       | 37/141 [00:00<00:00, 116.72it/s] 35%|███▌      | 50/141 [00:00<00:00, 121.53it/s] 45%|████▍     | 63/141 [00:00<00:00, 118.56it/s] 53%|█████▎    | 75/141 [00:00<00:00, 119.01it/s] 62%|██████▏   | 87/141 [00:00<00:00, 117.05it/s] 71%|███████   | 100/141 [00:00<00:00, 120.28it/s] 80%|████████  | 113/141 [00:00<00:00, 120.09it/s] 89%|████████▉ | 126/141 [00:01<00:00, 116.70it/s] 98%|█████████▊| 138/141 [00:01<00:00, 113.83it/s]100%|██████████| 141/141 [00:01<00:00, 116.97it/s]
+training loss at epoch 6: 0.29349395410811646
+  0%|          | 0/19 [00:00<?, ?it/s]100%|██████████| 19/19 [00:00<00:00, 421.36it/s]
+validation loss at epoch 6: 0.5433993386594873
+  0%|          | 0/141 [00:00<?, ?it/s]  9%|▉         | 13/141 [00:00<00:01, 125.82it/s] 18%|█▊        | 26/141 [00:00<00:00, 121.89it/s] 28%|██▊       | 39/141 [00:00<00:00, 116.42it/s] 36%|███▌      | 51/141 [00:00<00:00, 114.67it/s] 45%|████▌     | 64/141 [00:00<00:00, 116.47it/s] 55%|█████▍    | 77/141 [00:00<00:00, 117.54it/s] 63%|██████▎   | 89/141 [00:00<00:00, 115.95it/s] 72%|███████▏  | 101/141 [00:00<00:00, 116.67it/s] 80%|████████  | 113/141 [00:00<00:00, 114.75it/s] 89%|████████▊ | 125/141 [00:01<00:00, 113.63it/s] 97%|█████████▋| 137/141 [00:01<00:00, 113.16it/s]100%|██████████| 141/141 [00:01<00:00, 115.34it/s]
+training loss at epoch 7: 0.2922890990549791
+  0%|          | 0/19 [00:00<?, ?it/s]100%|██████████| 19/19 [00:00<00:00, 397.37it/s]
+validation loss at epoch 7: 0.5086881879128908
+  0%|          | 0/141 [00:00<?, ?it/s]  9%|▊         | 12/141 [00:00<00:01, 115.14it/s] 18%|█▊        | 25/141 [00:00<00:00, 119.46it/s] 26%|██▌       | 37/141 [00:00<00:00, 116.06it/s] 35%|███▍      | 49/141 [00:00<00:00, 111.90it/s] 43%|████▎     | 61/141 [00:00<00:00, 111.51it/s] 52%|█████▏    | 73/141 [00:00<00:00, 111.68it/s] 60%|██████    | 85/141 [00:00<00:00, 111.37it/s] 69%|██████▉   | 97/141 [00:00<00:00, 111.82it/s] 77%|███████▋  | 109/141 [00:00<00:00, 113.20it/s] 86%|████████▌ | 121/141 [00:01<00:00, 114.08it/s] 94%|█████████▍| 133/141 [00:01<00:00, 114.39it/s]100%|██████████| 141/141 [00:01<00:00, 112.47it/s]
+training loss at epoch 8: 0.2866425380005059
+  0%|          | 0/19 [00:00<?, ?it/s]100%|██████████| 19/19 [00:00<00:00, 402.26it/s]
+validation loss at epoch 8: 0.5226440335574903
+  0%|          | 0/141 [00:00<?, ?it/s]  9%|▊         | 12/141 [00:00<00:01, 111.54it/s] 17%|█▋        | 24/141 [00:00<00:01, 106.17it/s] 25%|██▍       | 35/141 [00:00<00:01, 102.32it/s] 33%|███▎      | 46/141 [00:00<00:00, 101.30it/s] 40%|████      | 57/141 [00:00<00:00, 100.05it/s] 48%|████▊     | 68/141 [00:00<00:00, 101.65it/s] 57%|█████▋    | 80/141 [00:00<00:00, 107.06it/s] 65%|██████▌   | 92/141 [00:00<00:00, 108.02it/s] 73%|███████▎  | 103/141 [00:00<00:00, 108.26it/s] 82%|████████▏ | 115/141 [00:01<00:00, 110.90it/s] 90%|█████████ | 127/141 [00:01<00:00, 111.08it/s] 99%|█████████▊| 139/141 [00:01<00:00, 109.77it/s]100%|██████████| 141/141 [00:01<00:00, 107.16it/s]
+training loss at epoch 9: 0.2882513594120107
+  0%|          | 0/19 [00:00<?, ?it/s]100%|██████████| 19/19 [00:00<00:00, 377.07it/s]
+validation loss at epoch 9: 0.5198279509418889
+  0%|          | 0/141 [00:00<?, ?it/s]  8%|▊         | 11/141 [00:00<00:01, 105.95it/s] 16%|█▋        | 23/141 [00:00<00:01, 109.94it/s] 25%|██▍       | 35/141 [00:00<00:00, 110.70it/s] 33%|███▎      | 47/141 [00:00<00:00, 111.50it/s] 42%|████▏     | 59/141 [00:00<00:00, 112.40it/s] 50%|█████     | 71/141 [00:00<00:00, 112.36it/s] 59%|█████▉    | 83/141 [00:00<00:00, 112.12it/s] 67%|██████▋   | 95/141 [00:00<00:00, 114.36it/s] 77%|███████▋  | 108/141 [00:00<00:00, 118.22it/s] 85%|████████▌ | 120/141 [00:01<00:00, 116.14it/s] 94%|█████████▍| 133/141 [00:01<00:00, 119.77it/s]100%|██████████| 141/141 [00:01<00:00, 114.51it/s]
+training loss at epoch 10: 0.2862586617892516
+  0%|          | 0/19 [00:00<?, ?it/s]100%|██████████| 19/19 [00:00<00:00, 455.82it/s]
+validation loss at epoch 10: 0.5505537955384505
+best model at epoch 7
+saving the results...
+use Transformer as an encoder
+training flow...
+  0%|          | 0/141 [00:00<?, ?it/s]  9%|▊         | 12/141 [00:00<00:01, 118.57it/s] 17%|█▋        | 24/141 [00:00<00:01, 115.23it/s] 26%|██▌       | 36/141 [00:00<00:00, 114.71it/s] 34%|███▍      | 48/141 [00:00<00:00, 113.98it/s] 43%|████▎     | 61/141 [00:00<00:00, 118.68it/s] 52%|█████▏    | 73/141 [00:00<00:00, 116.69it/s] 60%|██████    | 85/141 [00:00<00:00, 115.25it/s] 69%|██████▉   | 97/141 [00:00<00:00, 114.95it/s] 77%|███████▋  | 109/141 [00:00<00:00, 114.10it/s] 86%|████████▌ | 121/141 [00:01<00:00, 113.51it/s] 94%|█████████▍| 133/141 [00:01<00:00, 113.18it/s]100%|██████████| 141/141 [00:01<00:00, 114.63it/s]
+training loss at epoch 1: 1.0400597880072628
+  0%|          | 0/19 [00:00<?, ?it/s]100%|██████████| 19/19 [00:00<00:00, 428.27it/s]
+validation loss at epoch 1: 0.9979246854782104
+  0%|          | 0/141 [00:00<?, ?it/s]  9%|▊         | 12/141 [00:00<00:01, 112.32it/s] 17%|█▋        | 24/141 [00:00<00:01, 112.30it/s] 26%|██▌       | 37/141 [00:00<00:00, 116.14it/s] 35%|███▍      | 49/141 [00:00<00:00, 117.06it/s] 43%|████▎     | 61/141 [00:00<00:00, 115.44it/s] 52%|█████▏    | 73/141 [00:00<00:00, 114.91it/s] 60%|██████    | 85/141 [00:00<00:00, 114.92it/s] 69%|██████▉   | 97/141 [00:00<00:00, 113.88it/s] 78%|███████▊  | 110/141 [00:00<00:00, 117.05it/s] 87%|████████▋ | 122/141 [00:01<00:00, 116.15it/s] 95%|█████████▌| 134/141 [00:01<00:00, 114.93it/s]100%|██████████| 141/141 [00:01<00:00, 115.09it/s]
+training loss at epoch 2: 0.6847500238858216
+  0%|          | 0/19 [00:00<?, ?it/s]100%|██████████| 19/19 [00:00<00:00, 395.02it/s]
+validation loss at epoch 2: 0.4286049651472192
+  0%|          | 0/141 [00:00<?, ?it/s]  9%|▊         | 12/141 [00:00<00:01, 118.60it/s] 17%|█▋        | 24/141 [00:00<00:01, 114.25it/s] 26%|██▌       | 37/141 [00:00<00:00, 120.44it/s] 35%|███▌      | 50/141 [00:00<00:00, 116.83it/s] 44%|████▍     | 62/141 [00:00<00:00, 117.58it/s] 52%|█████▏    | 74/141 [00:00<00:00, 117.60it/s] 61%|██████    | 86/141 [00:00<00:00, 115.84it/s] 70%|██████▉   | 98/141 [00:00<00:00, 114.65it/s] 78%|███████▊  | 110/141 [00:00<00:00, 113.48it/s] 87%|████████▋ | 122/141 [00:01<00:00, 114.95it/s] 95%|█████████▌| 134/141 [00:01<00:00, 116.23it/s]100%|██████████| 141/141 [00:01<00:00, 115.95it/s]
+training loss at epoch 3: 0.42921033290261074
+  0%|          | 0/19 [00:00<?, ?it/s]100%|██████████| 19/19 [00:00<00:00, 386.17it/s]
+validation loss at epoch 3: 0.405170528512252
+  0%|          | 0/141 [00:00<?, ?it/s]  9%|▊         | 12/141 [00:00<00:01, 110.93it/s] 17%|█▋        | 24/141 [00:00<00:01, 110.10it/s] 26%|██▌       | 36/141 [00:00<00:00, 111.79it/s] 34%|███▍      | 48/141 [00:00<00:00, 110.28it/s] 43%|████▎     | 61/141 [00:00<00:00, 116.98it/s] 52%|█████▏    | 73/141 [00:00<00:00, 114.20it/s] 60%|██████    | 85/141 [00:00<00:00, 112.83it/s] 69%|██████▉   | 97/141 [00:00<00:00, 110.88it/s] 77%|███████▋  | 109/141 [00:00<00:00, 108.96it/s] 85%|████████▌ | 120/141 [00:01<00:00, 106.80it/s] 93%|█████████▎| 131/141 [00:01<00:00, 107.20it/s]100%|██████████| 141/141 [00:01<00:00, 110.34it/s]
+training loss at epoch 4: 0.3997073086863714
+  0%|          | 0/19 [00:00<?, ?it/s]100%|██████████| 19/19 [00:00<00:00, 397.28it/s]
+validation loss at epoch 4: 0.3928569147461339
+  0%|          | 0/141 [00:00<?, ?it/s]  9%|▉         | 13/141 [00:00<00:01, 120.46it/s] 18%|█▊        | 26/141 [00:00<00:00, 118.65it/s] 27%|██▋       | 38/141 [00:00<00:00, 110.27it/s] 35%|███▌      | 50/141 [00:00<00:00, 108.12it/s] 44%|████▍     | 62/141 [00:00<00:00, 108.68it/s] 52%|█████▏    | 74/141 [00:00<00:00, 110.35it/s] 61%|██████    | 86/141 [00:00<00:00, 110.49it/s] 70%|██████▉   | 98/141 [00:00<00:00, 110.19it/s] 78%|███████▊  | 110/141 [00:00<00:00, 110.58it/s] 87%|████████▋ | 122/141 [00:01<00:00, 110.84it/s] 95%|█████████▌| 134/141 [00:01<00:00, 112.79it/s]100%|██████████| 141/141 [00:01<00:00, 110.79it/s]
+training loss at epoch 5: 0.38944009654488126
+  0%|          | 0/19 [00:00<?, ?it/s]100%|██████████| 19/19 [00:00<00:00, 382.36it/s]
+validation loss at epoch 5: 0.43440877763848557
+  0%|          | 0/141 [00:00<?, ?it/s]  8%|▊         | 11/141 [00:00<00:01, 109.29it/s] 16%|█▌        | 22/141 [00:00<00:01, 109.69it/s] 25%|██▍       | 35/141 [00:00<00:00, 115.57it/s] 33%|███▎      | 47/141 [00:00<00:00, 116.37it/s] 42%|████▏     | 59/141 [00:00<00:00, 116.80it/s] 50%|█████     | 71/141 [00:00<00:00, 112.31it/s] 59%|█████▉    | 83/141 [00:00<00:00, 109.54it/s] 67%|██████▋   | 94/141 [00:00<00:00, 107.43it/s] 74%|███████▍  | 105/141 [00:00<00:00, 106.28it/s] 82%|████████▏ | 116/141 [00:01<00:00, 104.51it/s] 90%|█████████ | 127/141 [00:01<00:00, 103.12it/s] 98%|█████████▊| 138/141 [00:01<00:00, 105.01it/s]100%|██████████| 141/141 [00:01<00:00, 108.40it/s]
+training loss at epoch 6: 0.3827141248588021
+  0%|          | 0/19 [00:00<?, ?it/s]100%|██████████| 19/19 [00:00<00:00, 406.17it/s]
+validation loss at epoch 6: 0.4195277345807929
+  0%|          | 0/141 [00:00<?, ?it/s]  8%|▊         | 11/141 [00:00<00:01, 103.09it/s] 16%|█▌        | 22/141 [00:00<00:01, 100.70it/s] 23%|██▎       | 33/141 [00:00<00:01, 103.53it/s] 32%|███▏      | 45/141 [00:00<00:00, 109.76it/s] 40%|████      | 57/141 [00:00<00:00, 108.56it/s] 48%|████▊     | 68/141 [00:00<00:00, 107.96it/s] 57%|█████▋    | 80/141 [00:00<00:00, 110.30it/s] 65%|██████▌   | 92/141 [00:00<00:00, 110.00it/s] 74%|███████▍  | 104/141 [00:00<00:00, 110.69it/s] 82%|████████▏ | 116/141 [00:01<00:00, 112.01it/s] 91%|█████████ | 128/141 [00:01<00:00, 114.34it/s] 99%|█████████▉| 140/141 [00:01<00:00, 112.17it/s]100%|██████████| 141/141 [00:01<00:00, 110.01it/s]
+training loss at epoch 7: 0.37865394565230565
+  0%|          | 0/19 [00:00<?, ?it/s]100%|██████████| 19/19 [00:00<00:00, 398.33it/s]
+validation loss at epoch 7: 0.4020924787772329
+best model at epoch 4
+saving the results...
+use Transformer as an encoder
+training flow...
+  0%|          | 0/141 [00:00<?, ?it/s]  7%|▋         | 10/141 [00:00<00:01, 99.74it/s] 15%|█▍        | 21/141 [00:00<00:01, 101.07it/s] 23%|██▎       | 32/141 [00:00<00:01, 103.80it/s] 30%|███       | 43/141 [00:00<00:00, 105.74it/s] 38%|███▊      | 54/141 [00:00<00:00, 106.38it/s] 46%|████▌     | 65/141 [00:00<00:00, 106.70it/s] 55%|█████▍    | 77/141 [00:00<00:00, 109.99it/s] 63%|██████▎   | 89/141 [00:00<00:00, 111.30it/s] 72%|███████▏  | 101/141 [00:00<00:00, 109.09it/s] 80%|████████  | 113/141 [00:01<00:00, 111.23it/s] 89%|████████▊ | 125/141 [00:01<00:00, 110.64it/s] 97%|█████████▋| 137/141 [00:01<00:00, 112.14it/s]100%|██████████| 141/141 [00:01<00:00, 109.58it/s]
+training loss at epoch 1: 1.0927945193669475
+  0%|          | 0/19 [00:00<?, ?it/s]100%|██████████| 19/19 [00:00<00:00, 372.11it/s]
+validation loss at epoch 1: 1.0713897347450256
+  0%|          | 0/141 [00:00<?, ?it/s]  9%|▊         | 12/141 [00:00<00:01, 110.09it/s] 17%|█▋        | 24/141 [00:00<00:01, 107.79it/s] 26%|██▌       | 36/141 [00:00<00:00, 110.30it/s] 34%|███▍      | 48/141 [00:00<00:00, 110.28it/s] 43%|████▎     | 60/141 [00:00<00:00, 110.79it/s] 51%|█████     | 72/141 [00:00<00:00, 112.25it/s] 60%|█████▉    | 84/141 [00:00<00:00, 113.17it/s] 68%|██████▊   | 96/141 [00:00<00:00, 113.02it/s] 77%|███████▋  | 108/141 [00:00<00:00, 112.67it/s] 85%|████████▌ | 120/141 [00:01<00:00, 112.47it/s] 94%|█████████▎| 132/141 [00:01<00:00, 111.28it/s]100%|██████████| 141/141 [00:01<00:00, 112.67it/s]
+training loss at epoch 2: 0.805296094916391
+  0%|          | 0/19 [00:00<?, ?it/s]100%|██████████| 19/19 [00:00<00:00, 380.36it/s]
+validation loss at epoch 2: 0.4832340259301035
+  0%|          | 0/141 [00:00<?, ?it/s]  9%|▊         | 12/141 [00:00<00:01, 115.10it/s] 17%|█▋        | 24/141 [00:00<00:01, 114.69it/s] 26%|██▌       | 36/141 [00:00<00:00, 113.17it/s] 34%|███▍      | 48/141 [00:00<00:00, 113.27it/s] 43%|████▎     | 60/141 [00:00<00:00, 112.34it/s] 52%|█████▏    | 73/141 [00:00<00:00, 115.29it/s] 60%|██████    | 85/141 [00:00<00:00, 114.37it/s] 69%|██████▉   | 97/141 [00:00<00:00, 115.50it/s] 77%|███████▋  | 109/141 [00:00<00:00, 115.96it/s] 86%|████████▌ | 121/141 [00:01<00:00, 112.15it/s] 94%|█████████▍| 133/141 [00:01<00:00, 111.69it/s]100%|██████████| 141/141 [00:01<00:00, 113.13it/s]
+training loss at epoch 3: 0.48496958867032475
+  0%|          | 0/19 [00:00<?, ?it/s]100%|██████████| 19/19 [00:00<00:00, 403.24it/s]
+validation loss at epoch 3: 0.4411309235974362
+  0%|          | 0/141 [00:00<?, ?it/s]  9%|▊         | 12/141 [00:00<00:01, 112.79it/s] 17%|█▋        | 24/141 [00:00<00:01, 113.39it/s] 26%|██▌       | 36/141 [00:00<00:00, 110.50it/s] 34%|███▍      | 48/141 [00:00<00:00, 105.91it/s] 43%|████▎     | 60/141 [00:00<00:00, 107.46it/s] 51%|█████     | 72/141 [00:00<00:00, 109.08it/s] 60%|█████▉    | 84/141 [00:00<00:00, 109.46it/s] 68%|██████▊   | 96/141 [00:00<00:00, 110.42it/s] 77%|███████▋  | 108/141 [00:00<00:00, 112.84it/s] 85%|████████▌ | 120/141 [00:01<00:00, 114.32it/s] 94%|█████████▎| 132/141 [00:01<00:00, 115.70it/s]100%|██████████| 141/141 [00:01<00:00, 112.02it/s]
+training loss at epoch 4: 0.4584942715810546
+  0%|          | 0/19 [00:00<?, ?it/s]100%|██████████| 19/19 [00:00<00:00, 410.16it/s]
+validation loss at epoch 4: 0.4453613334580472
+  0%|          | 0/141 [00:00<?, ?it/s]  9%|▊         | 12/141 [00:00<00:01, 110.93it/s] 17%|█▋        | 24/141 [00:00<00:01, 112.08it/s] 26%|██▌       | 36/141 [00:00<00:00, 107.63it/s] 35%|███▍      | 49/141 [00:00<00:00, 112.26it/s] 43%|████▎     | 61/141 [00:00<00:00, 111.82it/s] 52%|█████▏    | 73/141 [00:00<00:00, 108.71it/s] 60%|█████▉    | 84/141 [00:00<00:00, 109.07it/s] 67%|██████▋   | 95/141 [00:00<00:00, 106.65it/s] 75%|███████▌  | 106/141 [00:00<00:00, 106.09it/s] 83%|████████▎ | 117/141 [00:01<00:00, 105.93it/s] 91%|█████████ | 128/141 [00:01<00:00, 105.86it/s] 99%|█████████▊| 139/141 [00:01<00:00, 106.20it/s]100%|██████████| 141/141 [00:01<00:00, 107.91it/s]
+training loss at epoch 5: 0.44581770241683255
+  0%|          | 0/19 [00:00<?, ?it/s]100%|██████████| 19/19 [00:00<00:00, 391.89it/s]
+validation loss at epoch 5: 0.43508175486012507
+  0%|          | 0/141 [00:00<?, ?it/s]  9%|▉         | 13/141 [00:00<00:01, 126.63it/s] 18%|█▊        | 26/141 [00:00<00:00, 124.50it/s] 28%|██▊       | 39/141 [00:00<00:00, 114.73it/s] 36%|███▌      | 51/141 [00:00<00:00, 113.13it/s] 45%|████▍     | 63/141 [00:00<00:00, 112.26it/s] 53%|█████▎    | 75/141 [00:00<00:00, 112.13it/s] 62%|██████▏   | 87/141 [00:00<00:00, 108.69it/s] 70%|███████   | 99/141 [00:00<00:00, 110.87it/s] 79%|███████▊  | 111/141 [00:00<00:00, 110.19it/s] 87%|████████▋ | 123/141 [00:01<00:00, 110.86it/s] 96%|█████████▌| 135/141 [00:01<00:00, 107.79it/s]100%|██████████| 141/141 [00:01<00:00, 111.90it/s]
+training loss at epoch 6: 0.44197044875604885
+  0%|          | 0/19 [00:00<?, ?it/s]100%|██████████| 19/19 [00:00<00:00, 387.63it/s]
+validation loss at epoch 6: 0.4889142638758609
+  0%|          | 0/141 [00:00<?, ?it/s]  8%|▊         | 11/141 [00:00<00:01, 104.67it/s] 16%|█▌        | 22/141 [00:00<00:01, 104.63it/s] 23%|██▎       | 33/141 [00:00<00:01, 104.50it/s] 32%|███▏      | 45/141 [00:00<00:00, 108.22it/s] 40%|████      | 57/141 [00:00<00:00, 109.38it/s] 49%|████▉     | 69/141 [00:00<00:00, 110.09it/s] 58%|█████▊    | 82/141 [00:00<00:00, 112.89it/s] 67%|██████▋   | 94/141 [00:00<00:00, 110.98it/s] 75%|███████▌  | 106/141 [00:00<00:00, 111.25it/s] 84%|████████▎ | 118/141 [00:01<00:00, 111.26it/s] 93%|█████████▎| 131/141 [00:01<00:00, 116.17it/s]100%|██████████| 141/141 [00:01<00:00, 110.82it/s]
+training loss at epoch 7: 0.4313891999264981
+  0%|          | 0/19 [00:00<?, ?it/s]100%|██████████| 19/19 [00:00<00:00, 399.03it/s]
+validation loss at epoch 7: 0.45924410223960876
+  0%|          | 0/141 [00:00<?, ?it/s]  9%|▊         | 12/141 [00:00<00:01, 117.89it/s] 17%|█▋        | 24/141 [00:00<00:01, 111.21it/s] 26%|██▌       | 36/141 [00:00<00:00, 110.17it/s] 34%|███▍      | 48/141 [00:00<00:00, 108.15it/s] 43%|████▎     | 60/141 [00:00<00:00, 109.37it/s] 50%|█████     | 71/141 [00:00<00:00, 108.46it/s] 59%|█████▉    | 83/141 [00:00<00:00, 111.88it/s] 67%|██████▋   | 95/141 [00:00<00:00, 112.25it/s] 76%|███████▌  | 107/141 [00:00<00:00, 111.11it/s] 84%|████████▍ | 119/141 [00:01<00:00, 110.77it/s] 93%|█████████▎| 131/141 [00:01<00:00, 110.83it/s]100%|██████████| 141/141 [00:01<00:00, 111.62it/s]
+training loss at epoch 8: 0.43088041763779117
+  0%|          | 0/19 [00:00<?, ?it/s]100%|██████████| 19/19 [00:00<00:00, 383.06it/s]
+validation loss at epoch 8: 0.45904929700650665
+best model at epoch 5
+saving the results...
+notebook cell 7
+notebook cell 8
+use Transformer as an encoder
+computing empirical coverage by solving reverse flow ODE...
+  0%|          | 0/77 [00:00<?, ?it/s] 74%|███████▍  | 57/77 [00:00<00:00, 567.60it/s]100%|██████████| 77/77 [00:00<00:00, 567.18it/s]
+empirical coverage: 0.948051929473877
+estimating the region size...
+  0%|          | 0/77 [00:00<?, ?it/s] 74%|███████▍  | 57/77 [00:00<00:00, 564.97it/s]100%|██████████| 77/77 [00:00<00:00, 564.50it/s]
+  0%|          | 0/77 [00:00<?, ?it/s]  1%|▏         | 1/77 [00:00<00:52,  1.45it/s]  3%|▎         | 2/77 [00:01<00:35,  2.10it/s]  4%|▍         | 3/77 [00:01<00:30,  2.45it/s]  5%|▌         | 4/77 [00:01<00:27,  2.67it/s]  6%|▋         | 5/77 [00:01<00:25,  2.81it/s]  8%|▊         | 6/77 [00:02<00:24,  2.86it/s]  9%|▉         | 7/77 [00:02<00:24,  2.91it/s] 10%|█         | 8/77 [00:02<00:23,  2.94it/s] 12%|█▏        | 9/77 [00:03<00:22,  2.97it/s] 13%|█▎        | 10/77 [00:03<00:22,  3.00it/s] 14%|█▍        | 11/77 [00:03<00:21,  3.01it/s] 16%|█▌        | 12/77 [00:04<00:21,  3.05it/s] 17%|█▋        | 13/77 [00:04<00:21,  3.03it/s] 18%|█▊        | 14/77 [00:04<00:20,  3.01it/s] 19%|█▉        | 15/77 [00:05<00:20,  3.03it/s] 21%|██        | 16/77 [00:05<00:19,  3.09it/s] 22%|██▏       | 17/77 [00:05<00:19,  3.13it/s] 23%|██▎       | 18/77 [00:06<00:18,  3.16it/s] 25%|██▍       | 19/77 [00:06<00:18,  3.08it/s] 26%|██▌       | 20/77 [00:06<00:18,  3.08it/s] 27%|██▋       | 21/77 [00:07<00:18,  3.09it/s] 29%|██▊       | 22/77 [00:07<00:17,  3.07it/s] 30%|██▉       | 23/77 [00:07<00:17,  3.10it/s] 31%|███       | 24/77 [00:08<00:17,  3.08it/s] 32%|███▏      | 25/77 [00:08<00:17,  2.98it/s] 34%|███▍      | 26/77 [00:08<00:17,  2.90it/s] 35%|███▌      | 27/77 [00:09<00:17,  2.89it/s] 36%|███▋      | 28/77 [00:09<00:16,  2.91it/s] 38%|███▊      | 29/77 [00:09<00:16,  2.95it/s] 39%|███▉      | 30/77 [00:10<00:15,  3.02it/s] 40%|████      | 31/77 [00:10<00:14,  3.07it/s] 42%|████▏     | 32/77 [00:10<00:14,  3.10it/s] 43%|████▎     | 33/77 [00:11<00:14,  3.11it/s] 44%|████▍     | 34/77 [00:11<00:13,  3.12it/s] 45%|████▌     | 35/77 [00:11<00:13,  3.10it/s] 47%|████▋     | 36/77 [00:12<00:13,  3.07it/s] 48%|████▊     | 37/77 [00:12<00:13,  3.03it/s] 49%|████▉     | 38/77 [00:12<00:12,  3.01it/s] 51%|█████     | 39/77 [00:13<00:12,  3.02it/s] 52%|█████▏    | 40/77 [00:13<00:12,  3.04it/s] 53%|█████▎    | 41/77 [00:13<00:11,  3.04it/s] 55%|█████▍    | 42/77 [00:14<00:11,  3.10it/s] 56%|█████▌    | 43/77 [00:14<00:10,  3.09it/s] 57%|█████▋    | 44/77 [00:14<00:10,  3.09it/s] 58%|█████▊    | 45/77 [00:15<00:10,  3.07it/s] 60%|█████▉    | 46/77 [00:15<00:09,  3.11it/s] 61%|██████    | 47/77 [00:15<00:09,  3.14it/s] 62%|██████▏   | 48/77 [00:16<00:09,  3.18it/s] 64%|██████▎   | 49/77 [00:16<00:08,  3.19it/s] 65%|██████▍   | 50/77 [00:16<00:08,  3.21it/s] 66%|██████▌   | 51/77 [00:16<00:08,  3.20it/s] 68%|██████▊   | 52/77 [00:17<00:07,  3.22it/s] 69%|██████▉   | 53/77 [00:17<00:07,  3.22it/s] 70%|███████   | 54/77 [00:17<00:07,  3.24it/s] 71%|███████▏  | 55/77 [00:18<00:06,  3.26it/s] 73%|███████▎  | 56/77 [00:18<00:06,  3.23it/s] 74%|███████▍  | 57/77 [00:18<00:06,  3.12it/s] 75%|███████▌  | 58/77 [00:19<00:06,  3.08it/s] 77%|███████▋  | 59/77 [00:19<00:05,  3.06it/s] 78%|███████▊  | 60/77 [00:19<00:05,  3.03it/s] 79%|███████▉  | 61/77 [00:20<00:05,  3.03it/s] 81%|████████  | 62/77 [00:20<00:05,  3.00it/s] 82%|████████▏ | 63/77 [00:20<00:04,  2.96it/s] 83%|████████▎ | 64/77 [00:21<00:04,  2.97it/s] 84%|████████▍ | 65/77 [00:21<00:03,  3.04it/s] 86%|████████▌ | 66/77 [00:21<00:03,  3.00it/s] 87%|████████▋ | 67/77 [00:22<00:03,  3.05it/s] 88%|████████▊ | 68/77 [00:22<00:02,  3.10it/s] 90%|████████▉ | 69/77 [00:22<00:02,  3.14it/s] 91%|█████████ | 70/77 [00:23<00:02,  3.12it/s] 92%|█████████▏| 71/77 [00:23<00:01,  3.11it/s] 94%|█████████▎| 72/77 [00:23<00:01,  3.11it/s] 95%|█████████▍| 73/77 [00:24<00:01,  3.15it/s] 96%|█████████▌| 74/77 [00:24<00:00,  3.18it/s] 97%|█████████▋| 75/77 [00:24<00:00,  2.99it/s] 99%|█████████▊| 76/77 [00:25<00:00,  3.02it/s]100%|██████████| 77/77 [00:25<00:00,  2.98it/s]100%|██████████| 77/77 [00:25<00:00,  3.03it/s]
+base region size: 18.82274055480957
+estimated avg region size: 0.9427887797355652
+use Transformer as an encoder
+computing empirical coverage by solving reverse flow ODE...
+  0%|          | 0/77 [00:00<?, ?it/s] 75%|███████▌  | 58/77 [00:00<00:00, 570.98it/s]100%|██████████| 77/77 [00:00<00:00, 570.52it/s]
+empirical coverage: 0.9740259647369385
+estimating the region size...
+  0%|          | 0/77 [00:00<?, ?it/s] 75%|███████▌  | 58/77 [00:00<00:00, 573.96it/s]100%|██████████| 77/77 [00:00<00:00, 568.74it/s]
+  0%|          | 0/77 [00:00<?, ?it/s]  1%|▏         | 1/77 [00:00<00:24,  3.17it/s]  3%|▎         | 2/77 [00:00<00:23,  3.17it/s]  4%|▍         | 3/77 [00:00<00:23,  3.15it/s]  5%|▌         | 4/77 [00:01<00:23,  3.11it/s]  6%|▋         | 5/77 [00:01<00:23,  3.08it/s]  8%|▊         | 6/77 [00:01<00:22,  3.10it/s]  9%|▉         | 7/77 [00:02<00:22,  3.12it/s] 10%|█         | 8/77 [00:02<00:21,  3.15it/s] 12%|█▏        | 9/77 [00:02<00:21,  3.12it/s] 13%|█▎        | 10/77 [00:03<00:21,  3.13it/s] 14%|█▍        | 11/77 [00:03<00:21,  3.12it/s] 16%|█▌        | 12/77 [00:03<00:20,  3.11it/s] 17%|█▋        | 13/77 [00:04<00:20,  3.11it/s] 18%|█▊        | 14/77 [00:04<00:20,  3.10it/s] 19%|█▉        | 15/77 [00:04<00:20,  3.08it/s] 21%|██        | 16/77 [00:05<00:19,  3.07it/s] 22%|██▏       | 17/77 [00:05<00:19,  3.09it/s] 23%|██▎       | 18/77 [00:05<00:19,  3.09it/s] 25%|██▍       | 19/77 [00:06<00:18,  3.06it/s] 26%|██▌       | 20/77 [00:06<00:18,  3.04it/s] 27%|██▋       | 21/77 [00:06<00:18,  3.00it/s] 29%|██▊       | 22/77 [00:07<00:18,  2.96it/s] 30%|██▉       | 23/77 [00:07<00:18,  2.94it/s] 31%|███       | 24/77 [00:07<00:18,  2.93it/s] 32%|███▏      | 25/77 [00:08<00:17,  2.92it/s] 34%|███▍      | 26/77 [00:08<00:17,  2.93it/s] 35%|███▌      | 27/77 [00:08<00:17,  2.92it/s] 36%|███▋      | 28/77 [00:09<00:16,  2.93it/s] 38%|███▊      | 29/77 [00:09<00:16,  3.00it/s] 39%|███▉      | 30/77 [00:09<00:15,  2.99it/s] 40%|████      | 31/77 [00:10<00:15,  2.98it/s] 42%|████▏     | 32/77 [00:10<00:15,  2.99it/s] 43%|████▎     | 33/77 [00:10<00:14,  3.03it/s] 44%|████▍     | 34/77 [00:11<00:14,  3.04it/s] 45%|████▌     | 35/77 [00:11<00:13,  3.02it/s] 47%|████▋     | 36/77 [00:11<00:13,  3.08it/s] 48%|████▊     | 37/77 [00:12<00:12,  3.11it/s] 49%|████▉     | 38/77 [00:12<00:12,  3.12it/s] 51%|█████     | 39/77 [00:12<00:12,  3.08it/s] 52%|█████▏    | 40/77 [00:13<00:12,  3.04it/s] 53%|█████▎    | 41/77 [00:13<00:11,  3.04it/s] 55%|█████▍    | 42/77 [00:13<00:11,  3.07it/s] 56%|█████▌    | 43/77 [00:14<00:11,  3.07it/s] 57%|█████▋    | 44/77 [00:14<00:10,  3.07it/s] 58%|█████▊    | 45/77 [00:14<00:10,  3.07it/s] 60%|█████▉    | 46/77 [00:15<00:10,  3.05it/s] 61%|██████    | 47/77 [00:15<00:09,  3.02it/s] 62%|██████▏   | 48/77 [00:15<00:09,  3.04it/s] 64%|██████▎   | 49/77 [00:16<00:09,  3.05it/s] 65%|██████▍   | 50/77 [00:16<00:08,  3.06it/s] 66%|██████▌   | 51/77 [00:16<00:08,  3.04it/s] 68%|██████▊   | 52/77 [00:17<00:08,  3.03it/s] 69%|██████▉   | 53/77 [00:17<00:07,  3.04it/s] 70%|███████   | 54/77 [00:17<00:07,  3.11it/s] 71%|███████▏  | 55/77 [00:18<00:07,  3.11it/s] 73%|███████▎  | 56/77 [00:18<00:06,  3.09it/s] 74%|███████▍  | 57/77 [00:18<00:06,  3.07it/s] 75%|███████▌  | 58/77 [00:19<00:06,  3.09it/s] 77%|███████▋  | 59/77 [00:19<00:05,  3.08it/s] 78%|███████▊  | 60/77 [00:19<00:05,  3.07it/s] 79%|███████▉  | 61/77 [00:19<00:05,  3.11it/s] 81%|████████  | 62/77 [00:20<00:04,  3.13it/s] 82%|████████▏ | 63/77 [00:20<00:04,  3.15it/s] 83%|████████▎ | 64/77 [00:20<00:04,  3.18it/s] 84%|████████▍ | 65/77 [00:21<00:03,  3.20it/s] 86%|████████▌ | 66/77 [00:21<00:03,  3.18it/s] 87%|████████▋ | 67/77 [00:21<00:03,  3.07it/s] 88%|████████▊ | 68/77 [00:22<00:02,  3.12it/s] 90%|████████▉ | 69/77 [00:22<00:02,  3.12it/s] 91%|█████████ | 70/77 [00:22<00:02,  3.13it/s] 92%|█████████▏| 71/77 [00:23<00:01,  3.11it/s] 94%|█████████▎| 72/77 [00:23<00:01,  3.12it/s] 95%|█████████▍| 73/77 [00:23<00:01,  3.12it/s] 96%|█████████▌| 74/77 [00:24<00:00,  3.13it/s] 97%|█████████▋| 75/77 [00:24<00:00,  3.13it/s] 99%|█████████▊| 76/77 [00:24<00:00,  3.12it/s]100%|██████████| 77/77 [00:25<00:00,  3.12it/s]100%|██████████| 77/77 [00:25<00:00,  3.07it/s]
+base region size: 18.82274055480957
+estimated avg region size: 1.0614607334136963
+use Transformer as an encoder
+computing empirical coverage by solving reverse flow ODE...
+  0%|          | 0/77 [00:00<?, ?it/s] 73%|███████▎  | 56/77 [00:00<00:00, 557.33it/s]100%|██████████| 77/77 [00:00<00:00, 557.92it/s]
+empirical coverage: 0.9740259647369385
+estimating the region size...
+  0%|          | 0/77 [00:00<?, ?it/s] 74%|███████▍  | 57/77 [00:00<00:00, 560.72it/s]100%|██████████| 77/77 [00:00<00:00, 559.48it/s]
+  0%|          | 0/77 [00:00<?, ?it/s]  1%|▏         | 1/77 [00:00<00:24,  3.06it/s]  3%|▎         | 2/77 [00:00<00:24,  3.05it/s]  4%|▍         | 3/77 [00:00<00:24,  3.00it/s]  5%|▌         | 4/77 [00:01<00:24,  3.01it/s]  6%|▋         | 5/77 [00:01<00:23,  3.04it/s]  8%|▊         | 6/77 [00:01<00:23,  3.04it/s]  9%|▉         | 7/77 [00:02<00:22,  3.06it/s] 10%|█         | 8/77 [00:02<00:22,  3.06it/s] 12%|█▏        | 9/77 [00:02<00:22,  3.06it/s] 13%|█▎        | 10/77 [00:03<00:22,  3.04it/s] 14%|█▍        | 11/77 [00:03<00:21,  3.07it/s] 16%|█▌        | 12/77 [00:03<00:20,  3.11it/s] 17%|█▋        | 13/77 [00:04<00:20,  3.13it/s] 18%|█▊        | 14/77 [00:04<00:20,  3.13it/s] 19%|█▉        | 15/77 [00:04<00:19,  3.12it/s] 21%|██        | 16/77 [00:05<00:19,  3.12it/s] 22%|██▏       | 17/77 [00:05<00:19,  3.09it/s] 23%|██▎       | 18/77 [00:05<00:19,  3.09it/s] 25%|██▍       | 19/77 [00:06<00:18,  3.08it/s] 26%|██▌       | 20/77 [00:06<00:18,  3.09it/s] 27%|██▋       | 21/77 [00:06<00:18,  3.10it/s] 29%|██▊       | 22/77 [00:07<00:17,  3.10it/s] 30%|██▉       | 23/77 [00:07<00:17,  3.10it/s] 31%|███       | 24/77 [00:07<00:17,  3.10it/s] 32%|███▏      | 25/77 [00:08<00:16,  3.09it/s] 34%|███▍      | 26/77 [00:08<00:16,  3.08it/s] 35%|███▌      | 27/77 [00:08<00:16,  3.07it/s] 36%|███▋      | 28/77 [00:09<00:16,  3.05it/s] 38%|███▊      | 29/77 [00:09<00:15,  3.05it/s] 39%|███▉      | 30/77 [00:09<00:15,  3.07it/s] 40%|████      | 31/77 [00:10<00:16,  2.82it/s] 42%|████▏     | 32/77 [00:10<00:15,  2.88it/s] 43%|████▎     | 33/77 [00:10<00:15,  2.91it/s] 44%|████▍     | 34/77 [00:11<00:14,  2.93it/s] 45%|████▌     | 35/77 [00:11<00:13,  3.00it/s] 47%|████▋     | 36/77 [00:11<00:13,  3.07it/s] 48%|████▊     | 37/77 [00:12<00:12,  3.10it/s] 49%|████▉     | 38/77 [00:12<00:12,  3.16it/s] 51%|█████     | 39/77 [00:12<00:11,  3.18it/s] 52%|█████▏    | 40/77 [00:13<00:11,  3.22it/s] 53%|█████▎    | 41/77 [00:13<00:11,  3.22it/s] 55%|█████▍    | 42/77 [00:13<00:10,  3.24it/s] 56%|█████▌    | 43/77 [00:13<00:10,  3.24it/s] 57%|█████▋    | 44/77 [00:14<00:10,  3.12it/s] 58%|█████▊    | 45/77 [00:14<00:10,  3.16it/s] 60%|█████▉    | 46/77 [00:14<00:09,  3.21it/s] 61%|██████    | 47/77 [00:15<00:09,  3.21it/s] 62%|██████▏   | 48/77 [00:15<00:08,  3.23it/s] 64%|██████▎   | 49/77 [00:15<00:08,  3.22it/s] 65%|██████▍   | 50/77 [00:16<00:08,  3.24it/s] 66%|██████▌   | 51/77 [00:16<00:08,  3.25it/s] 68%|██████▊   | 52/77 [00:16<00:07,  3.22it/s] 69%|██████▉   | 53/77 [00:17<00:07,  3.23it/s] 70%|███████   | 54/77 [00:17<00:07,  3.15it/s] 71%|███████▏  | 55/77 [00:17<00:07,  3.11it/s] 73%|███████▎  | 56/77 [00:18<00:06,  3.09it/s] 74%|███████▍  | 57/77 [00:18<00:06,  3.14it/s] 75%|███████▌  | 58/77 [00:18<00:05,  3.18it/s] 77%|███████▋  | 59/77 [00:18<00:05,  3.22it/s] 78%|███████▊  | 60/77 [00:19<00:05,  3.24it/s] 79%|███████▉  | 61/77 [00:19<00:04,  3.26it/s] 81%|████████  | 62/77 [00:19<00:04,  3.26it/s] 82%|████████▏ | 63/77 [00:20<00:04,  3.23it/s] 83%|████████▎ | 64/77 [00:20<00:04,  3.20it/s] 84%|████████▍ | 65/77 [00:20<00:03,  3.23it/s] 86%|████████▌ | 66/77 [00:21<00:03,  3.21it/s] 87%|████████▋ | 67/77 [00:21<00:03,  3.19it/s] 88%|████████▊ | 68/77 [00:21<00:02,  3.18it/s] 90%|████████▉ | 69/77 [00:22<00:02,  3.21it/s] 91%|█████████ | 70/77 [00:22<00:02,  3.23it/s] 92%|█████████▏| 71/77 [00:22<00:01,  3.23it/s] 94%|█████████▎| 72/77 [00:22<00:01,  3.26it/s] 95%|█████████▍| 73/77 [00:23<00:01,  3.24it/s] 96%|█████████▌| 74/77 [00:23<00:00,  3.26it/s] 97%|█████████▋| 75/77 [00:23<00:00,  3.23it/s] 99%|█████████▊| 76/77 [00:24<00:00,  3.24it/s]100%|██████████| 77/77 [00:24<00:00,  3.25it/s]100%|██████████| 77/77 [00:24<00:00,  3.14it/s]
+base region size: 18.82274055480957
+estimated avg region size: 0.9547885060310364
+use Transformer as an encoder
+computing empirical coverage by solving reverse flow ODE...
+  0%|          | 0/77 [00:00<?, ?it/s] 75%|███████▌  | 58/77 [00:00<00:00, 572.95it/s]100%|██████████| 77/77 [00:00<00:00, 573.38it/s]
+empirical coverage: 0.9090909361839294
+estimating the region size...
+  0%|          | 0/77 [00:00<?, ?it/s] 74%|███████▍  | 57/77 [00:00<00:00, 567.21it/s]100%|██████████| 77/77 [00:00<00:00, 567.27it/s]
+  0%|          | 0/77 [00:00<?, ?it/s]  1%|▏         | 1/77 [00:00<00:23,  3.27it/s]  3%|▎         | 2/77 [00:00<00:22,  3.26it/s]  4%|▍         | 3/77 [00:00<00:22,  3.27it/s]  5%|▌         | 4/77 [00:01<00:22,  3.30it/s]  6%|▋         | 5/77 [00:01<00:21,  3.29it/s]  8%|▊         | 6/77 [00:01<00:21,  3.25it/s]  9%|▉         | 7/77 [00:02<00:21,  3.22it/s] 10%|█         | 8/77 [00:02<00:21,  3.20it/s] 12%|█▏        | 9/77 [00:02<00:21,  3.17it/s] 13%|█▎        | 10/77 [00:03<00:21,  3.11it/s] 14%|█▍        | 11/77 [00:03<00:21,  3.06it/s] 16%|█▌        | 12/77 [00:03<00:21,  3.08it/s] 17%|█▋        | 13/77 [00:04<00:20,  3.12it/s] 18%|█▊        | 14/77 [00:04<00:20,  3.13it/s] 19%|█▉        | 15/77 [00:04<00:19,  3.15it/s] 21%|██        | 16/77 [00:05<00:19,  3.17it/s] 22%|██▏       | 17/77 [00:05<00:18,  3.17it/s] 23%|██▎       | 18/77 [00:05<00:18,  3.19it/s] 25%|██▍       | 19/77 [00:05<00:18,  3.16it/s] 26%|██▌       | 20/77 [00:06<00:18,  3.15it/s] 27%|██▋       | 21/77 [00:06<00:17,  3.16it/s] 29%|██▊       | 22/77 [00:06<00:17,  3.15it/s] 30%|██▉       | 23/77 [00:07<00:17,  3.11it/s] 31%|███       | 24/77 [00:07<00:17,  3.12it/s] 32%|███▏      | 25/77 [00:07<00:16,  3.12it/s] 34%|███▍      | 26/77 [00:08<00:16,  3.09it/s] 35%|███▌      | 27/77 [00:08<00:16,  3.08it/s] 36%|███▋      | 28/77 [00:08<00:15,  3.08it/s] 38%|███▊      | 29/77 [00:09<00:15,  3.13it/s] 39%|███▉      | 30/77 [00:09<00:15,  3.12it/s] 40%|████      | 31/77 [00:09<00:14,  3.11it/s] 42%|████▏     | 32/77 [00:10<00:14,  3.12it/s] 43%|████▎     | 33/77 [00:10<00:14,  2.96it/s] 44%|████▍     | 34/77 [00:11<00:17,  2.45it/s] 45%|████▌     | 35/77 [00:11<00:17,  2.40it/s] 47%|████▋     | 36/77 [00:11<00:16,  2.43it/s] 48%|████▊     | 37/77 [00:12<00:16,  2.50it/s] 49%|████▉     | 38/77 [00:12<00:14,  2.63it/s] 51%|█████     | 39/77 [00:12<00:13,  2.74it/s] 52%|█████▏    | 40/77 [00:13<00:13,  2.82it/s] 53%|█████▎    | 41/77 [00:13<00:12,  2.90it/s] 55%|█████▍    | 42/77 [00:13<00:12,  2.91it/s] 56%|█████▌    | 43/77 [00:14<00:11,  2.91it/s] 57%|█████▋    | 44/77 [00:14<00:11,  2.91it/s] 58%|█████▊    | 45/77 [00:15<00:11,  2.89it/s] 60%|█████▉    | 46/77 [00:15<00:10,  2.89it/s] 61%|██████    | 47/77 [00:15<00:10,  2.90it/s] 62%|██████▏   | 48/77 [00:16<00:10,  2.85it/s] 64%|██████▎   | 49/77 [00:16<00:09,  2.85it/s] 65%|██████▍   | 50/77 [00:16<00:09,  2.87it/s] 66%|██████▌   | 51/77 [00:17<00:09,  2.88it/s] 68%|██████▊   | 52/77 [00:17<00:08,  2.89it/s] 69%|██████▉   | 53/77 [00:17<00:08,  2.88it/s] 70%|███████   | 54/77 [00:18<00:07,  2.89it/s] 71%|███████▏  | 55/77 [00:18<00:07,  2.84it/s] 73%|███████▎  | 56/77 [00:18<00:07,  2.82it/s] 74%|███████▍  | 57/77 [00:19<00:07,  2.78it/s] 75%|███████▌  | 58/77 [00:19<00:06,  2.82it/s] 77%|███████▋  | 59/77 [00:19<00:06,  2.85it/s] 78%|███████▊  | 60/77 [00:20<00:05,  2.89it/s] 79%|███████▉  | 61/77 [00:20<00:05,  2.86it/s] 81%|████████  | 62/77 [00:20<00:05,  2.87it/s] 82%|████████▏ | 63/77 [00:21<00:04,  2.91it/s] 83%|████████▎ | 64/77 [00:21<00:04,  2.95it/s] 84%|████████▍ | 65/77 [00:21<00:04,  2.96it/s] 86%|████████▌ | 66/77 [00:22<00:03,  2.98it/s] 87%|████████▋ | 67/77 [00:22<00:03,  2.98it/s] 88%|████████▊ | 68/77 [00:22<00:03,  2.99it/s] 90%|████████▉ | 69/77 [00:23<00:02,  2.96it/s] 91%|█████████ | 70/77 [00:23<00:02,  2.95it/s] 92%|█████████▏| 71/77 [00:23<00:02,  3.00it/s] 94%|█████████▎| 72/77 [00:24<00:01,  3.03it/s] 95%|█████████▍| 73/77 [00:24<00:01,  3.06it/s] 96%|█████████▌| 74/77 [00:24<00:00,  3.02it/s] 97%|█████████▋| 75/77 [00:25<00:00,  3.05it/s] 99%|█████████▊| 76/77 [00:25<00:00,  3.12it/s]100%|██████████| 77/77 [00:25<00:00,  3.10it/s]100%|██████████| 77/77 [00:25<00:00,  2.97it/s]
+base region size: 18.82274055480957
+estimated avg region size: 0.8990354537963867
+use Transformer as an encoder
+computing empirical coverage by solving reverse flow ODE...
+  0%|          | 0/77 [00:00<?, ?it/s] 73%|███████▎  | 56/77 [00:00<00:00, 551.57it/s]100%|██████████| 77/77 [00:00<00:00, 554.44it/s]
+empirical coverage: 0.9220778942108154
+estimating the region size...
+  0%|          | 0/77 [00:00<?, ?it/s] 73%|███████▎  | 56/77 [00:00<00:00, 550.93it/s]100%|██████████| 77/77 [00:00<00:00, 549.46it/s]
+  0%|          | 0/77 [00:00<?, ?it/s]  1%|▏         | 1/77 [00:00<00:25,  3.01it/s]  3%|▎         | 2/77 [00:00<00:25,  2.99it/s]  4%|▍         | 3/77 [00:01<00:24,  3.00it/s]  5%|▌         | 4/77 [00:01<00:24,  2.99it/s]  6%|▋         | 5/77 [00:01<00:23,  3.00it/s]  8%|▊         | 6/77 [00:02<00:23,  3.00it/s]  9%|▉         | 7/77 [00:02<00:23,  3.02it/s] 10%|█         | 8/77 [00:02<00:23,  2.99it/s] 12%|█▏        | 9/77 [00:03<00:22,  2.97it/s] 13%|█▎        | 10/77 [00:03<00:22,  2.99it/s] 14%|█▍        | 11/77 [00:03<00:21,  3.04it/s] 16%|█▌        | 12/77 [00:03<00:21,  3.06it/s] 17%|█▋        | 13/77 [00:04<00:21,  3.01it/s] 18%|█▊        | 14/77 [00:04<00:20,  3.00it/s] 19%|█▉        | 15/77 [00:05<00:21,  2.95it/s] 21%|██        | 16/77 [00:05<00:20,  2.92it/s] 22%|██▏       | 17/77 [00:05<00:20,  2.95it/s] 23%|██▎       | 18/77 [00:06<00:19,  2.96it/s] 25%|██▍       | 19/77 [00:06<00:19,  2.97it/s] 26%|██▌       | 20/77 [00:06<00:18,  3.05it/s] 27%|██▋       | 21/77 [00:06<00:18,  3.05it/s] 29%|██▊       | 22/77 [00:07<00:17,  3.07it/s] 30%|██▉       | 23/77 [00:07<00:17,  3.06it/s] 31%|███       | 24/77 [00:07<00:17,  3.05it/s] 32%|███▏      | 25/77 [00:08<00:16,  3.06it/s] 34%|███▍      | 26/77 [00:08<00:16,  3.05it/s] 35%|███▌      | 27/77 [00:08<00:16,  3.04it/s] 36%|███▋      | 28/77 [00:09<00:16,  3.06it/s] 38%|███▊      | 29/77 [00:09<00:15,  3.08it/s] 39%|███▉      | 30/77 [00:09<00:15,  3.12it/s] 40%|████      | 31/77 [00:10<00:14,  3.11it/s] 42%|████▏     | 32/77 [00:10<00:14,  3.09it/s] 43%|████▎     | 33/77 [00:10<00:14,  3.10it/s] 44%|████▍     | 34/77 [00:11<00:13,  3.13it/s] 45%|████▌     | 35/77 [00:11<00:13,  3.10it/s] 47%|████▋     | 36/77 [00:11<00:13,  3.11it/s] 48%|████▊     | 37/77 [00:12<00:12,  3.10it/s] 49%|████▉     | 38/77 [00:12<00:12,  3.06it/s] 51%|█████     | 39/77 [00:12<00:12,  3.00it/s] 52%|█████▏    | 40/77 [00:13<00:12,  3.00it/s] 53%|█████▎    | 41/77 [00:13<00:12,  2.98it/s] 55%|█████▍    | 42/77 [00:13<00:11,  3.03it/s] 56%|█████▌    | 43/77 [00:14<00:11,  3.02it/s] 57%|█████▋    | 44/77 [00:14<00:11,  2.94it/s] 58%|█████▊    | 45/77 [00:14<00:10,  2.94it/s] 60%|█████▉    | 46/77 [00:15<00:10,  2.94it/s] 61%|██████    | 47/77 [00:15<00:10,  2.96it/s] 62%|██████▏   | 48/77 [00:15<00:09,  2.99it/s] 64%|██████▎   | 49/77 [00:16<00:09,  2.98it/s] 65%|██████▍   | 50/77 [00:16<00:09,  3.00it/s] 66%|██████▌   | 51/77 [00:16<00:08,  3.04it/s] 68%|██████▊   | 52/77 [00:17<00:08,  3.07it/s] 69%|██████▉   | 53/77 [00:17<00:07,  3.08it/s] 70%|███████   | 54/77 [00:17<00:07,  3.10it/s] 71%|███████▏  | 55/77 [00:18<00:07,  3.09it/s] 73%|███████▎  | 56/77 [00:18<00:06,  3.09it/s] 74%|███████▍  | 57/77 [00:18<00:06,  3.01it/s] 75%|███████▌  | 58/77 [00:19<00:06,  2.96it/s] 77%|███████▋  | 59/77 [00:19<00:06,  2.98it/s] 78%|███████▊  | 60/77 [00:19<00:05,  2.99it/s] 79%|███████▉  | 61/77 [00:20<00:05,  2.99it/s] 81%|████████  | 62/77 [00:20<00:05,  2.94it/s] 82%|████████▏ | 63/77 [00:20<00:04,  2.91it/s] 83%|████████▎ | 64/77 [00:21<00:04,  2.94it/s] 84%|████████▍ | 65/77 [00:21<00:04,  2.95it/s] 86%|████████▌ | 66/77 [00:21<00:03,  3.00it/s] 87%|████████▋ | 67/77 [00:22<00:03,  3.02it/s] 88%|████████▊ | 68/77 [00:22<00:02,  3.04it/s] 90%|████████▉ | 69/77 [00:22<00:02,  3.06it/s] 91%|█████████ | 70/77 [00:23<00:02,  3.07it/s] 92%|█████████▏| 71/77 [00:23<00:01,  3.05it/s] 94%|█████████▎| 72/77 [00:23<00:01,  3.07it/s] 95%|█████████▍| 73/77 [00:24<00:01,  3.00it/s] 96%|█████████▌| 74/77 [00:24<00:01,  2.77it/s] 97%|█████████▋| 75/77 [00:25<00:00,  2.64it/s] 99%|█████████▊| 76/77 [00:25<00:00,  2.67it/s]100%|██████████| 77/77 [00:25<00:00,  2.74it/s]100%|██████████| 77/77 [00:25<00:00,  2.99it/s]
+base region size: 18.82274055480957
+estimated avg region size: 1.0928285121917725
+notebook cell 9
+avg coverage: 0.9454545378684998
+std coverage: 0.02648840616541964
+avg size: 0.9901803731918335
+std size: 0.07405872642993927
+fold 0 [0.948051929473877, 0.9427887797355652]
+fold 1 [0.9740259647369385, 1.0614607334136963]
+fold 2 [0.9740259647369385, 0.9547885060310364]
+fold 3 [0.9090909361839294, 0.8990354537963867]
+fold 4 [0.9220778942108154, 1.0928285121917725]
+measured {"coverage": 0.9454545378684998, "size": 0.9901803970336914}
+1795818783.179121451
+

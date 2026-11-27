@@ -1,0 +1,32 @@
+{
+  "id": "Uv3efQiPBZ",
+  "outcome": "partially reproduced",
+  "claimed": {
+    "coverage": 0.951,
+    "size": 0.88,
+    "baseline_coverage": 0.953,
+    "baseline_size": 1.31
+  },
+  "measured": {
+    "coverage": 0.9454545378684998,
+    "size": 0.9901803970336914
+  },
+  "within_tolerance": {
+    "coverage": true,
+    "size": false
+  },
+  "directions": [],
+  "seconds": 354.0149999999994,
+  "cost_estimate_usd": 0.08881,
+  "log": "Uv3efQiPBZ-ad32cf262b.log",
+  "run_history": [
+    "Uv3efQiPBZ-ad32cf262b"
+  ],
+  "deviations": [
+    "The public FCP code provides the five paired predictions and FCP evaluator. No matching MultiDimSPCI run or per-fold results were identified in this release."
+  ],
+  "unmeasured": [
+    "baseline_coverage",
+    "baseline_size"
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "id": "QUj0KuCumD",
+  "outcome": "partially reproduced",
+  "claimed": {
+    "MixLinear/96": 0.351,
+    "MixLinear/192": 0.395,
+    "MixLinear/336": 0.411,
+    "MixLinear/720": 0.423,
+    "SparseTSF/96": 0.362,
+    "SparseTSF/192": 0.403,
+    "SparseTSF/336": 0.434,
+    "SparseTSF/720": 0.426,
+    "MixLinear/params": 176,
+    "SparseTSF/params": 925
+  },
+  "measured": {
+    "SparseTSF/params": 925,
+    "SparseTSF/720": 0.426440954208374,
+    "MixLinear/96": 0.3514505624771118,
+    "MixLinear/192": 0.3953419029712677,
+    "MixLinear/336": 0.4107579290866852,
+    "MixLinear/720": 0.42340731620788574,
+    "SparseTSF/96": 0.3622725307941437,
+    "SparseTSF/192": 0.40382108092308044,
+    "SparseTSF/336": 0.4345245659351349,
+    "MixLinear/params": 195
+  },
+  "within_tolerance": {
+    "SparseTSF/params": true,
+    "SparseTSF/720": true,
+    "MixLinear/96": true,
+    "MixLinear/192": true,
+    "MixLinear/336": true,
+    "MixLinear/720": true,
+    "SparseTSF/96": true,
+    "SparseTSF/192": true,
+    "SparseTSF/336": true,
+    "MixLinear/params": false
+  },
+  "directions": [
+    true
+  ],
+  "seconds": 1031.4060000000027,
+  "cost_estimate_usd": 0.265315,
+  "log": "QUj0KuCumD-f5431d458f.log",
+  "run_history": [
+    "QUj0KuCumD-9938df98cb",
+    "QUj0KuCumD-0b05eef941",
+    "QUj0KuCumD-f5431d458f"
+  ],
+  "deviations": [
+    "Before the first training batch, current pandas interpreted the positional parameter in Series.apply as an argument iterable. Use pandas 1.5.3 with NumPy 1.26.4, the same PyTorch version from its official image, without altering the released loader or selected columns.",
+    "The 720-step SparseTSF fit was blocked by the audit parameter counter requesting an absent d_model. Its linear branch does not use this field. Instantiate that branch with it present, run only the unfinished fit and join the two logs by model and horizon."
+  ]
+}

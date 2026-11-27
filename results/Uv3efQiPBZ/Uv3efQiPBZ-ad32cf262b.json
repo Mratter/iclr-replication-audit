@@ -1,0 +1,16 @@
+{
+  "app_id": "ap-FHE9ZPxK6nxll7W0cURFcG",
+  "id": "Uv3efQiPBZ",
+  "purpose": "Uv3efQiPBZ-ad32cf262b",
+  "requested_utc": "2026-11-27T22:27:08.471577+00:00",
+  "seconds_limit": 2500,
+  "cores": 1,
+  "gib": 7,
+  "bound_usd": "0.66",
+  "unit_rate_usd_s": "0.00025011",
+  "sandbox_id": "sb-SxWzWmdG2WYwsSHYGmIYhB",
+  "exit_code": 0,
+  "client_elapsed_s": 354.0149999999994,
+  "finished_utc": "2026-11-27T22:33:03.103568+00:00",
+  "gross_cost_estimate_usd": "0.088810"
+}

@@ -1,0 +1,70 @@
+1795818859.695951198
+raw_log_bytes=3032
++ set -eu
++ mkdir -p /job/home /job/tmp
++ cd /job
++ export HOME=/job/home TMPDIR=/job/tmp HF_HOME=/job/home/hf MPLCONFIGDIR=/job/home/mpl MPLBACKEND=Agg
++ HOME=/job/home
++ TMPDIR=/job/tmp
++ HF_HOME=/job/home/hf
++ MPLCONFIGDIR=/job/home/mpl
++ MPLBACKEND=Agg
++ export WANDB_MODE=disabled GIT_TERMINAL_PROMPT=0 GIT_LFS_SKIP_SMUDGE=1
++ WANDB_MODE=disabled
++ GIT_TERMINAL_PROMPT=0
++ GIT_LFS_SKIP_SMUDGE=1
++ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PIP_DISABLE_PIP_VERSION_CHECK=1
++ OMP_NUM_THREADS=1
++ OPENBLAS_NUM_THREADS=1
++ MKL_NUM_THREADS=1
++ PIP_DISABLE_PIP_VERSION_CHECK=1
++ date -u
+Fri Nov 27 22:34:19 UTC 2026
++ uname -a
+Linux modal 4.19.0-gvisor #1 SMP Sun Jan 10 15:06:54 PST 2016 x86_64 GNU/Linux
++ python --version
+Python 3.11.18
++ git init release
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: is subject to change. To configure the initial branch name to use in all
+hint: of your new repositories, which will suppress this warning, call:
+hint: 
+hint: 	git config --global init.defaultBranch <name>
+hint: 
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint: 
+hint: 	git branch -m <name>
+Initialized empty Git repository in /job/release/.git/
++ cd release
++ git remote add origin https://github.com/IloneM/ANaGRAM
++ git fetch --depth=1 --filter=blob:none origin ab2a717f5f92b4688b93dcf821388c29ee4f5b9e
+From https://github.com/IloneM/ANaGRAM
+ * branch            ab2a717f5f92b4688b93dcf821388c29ee4f5b9e -> FETCH_HEAD
++ git checkout --detach FETCH_HEAD
+HEAD is now at ab2a717 Deleting unused files
++ git rev-parse HEAD
+ab2a717f5f92b4688b93dcf821388c29ee4f5b9e
++ python -m venv /job/env
++ export PATH=/job/env/bin:/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++ PATH=/job/env/bin:/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++ git submodule update --init --depth 1 --recursive
+Submodule 'Natural-Gradient-PINNs-ICML23' (git@github.com:IloneM/Natural-Gradient-PINNs-ICML23.git) registered for path 'Natural-Gradient-PINNs-ICML23'
+Cloning into '/job/release/Natural-Gradient-PINNs-ICML23'...
+Host key verification failed.
+fatal: Could not read from remote repository.
+
+Please make sure you have the correct access rights
+and the repository exists.
+fatal: clone of 'git@github.com:IloneM/Natural-Gradient-PINNs-ICML23.git' into submodule path '/job/release/Natural-Gradient-PINNs-ICML23' failed
+Failed to clone 'Natural-Gradient-PINNs-ICML23'. Retry scheduled
+Cloning into '/job/release/Natural-Gradient-PINNs-ICML23'...
+Host key verification failed.
+fatal: Could not read from remote repository.
+
+Please make sure you have the correct access rights
+and the repository exists.
+fatal: clone of 'git@github.com:IloneM/Natural-Gradient-PINNs-ICML23.git' into submodule path '/job/release/Natural-Gradient-PINNs-ICML23' failed
+Failed to clone 'Natural-Gradient-PINNs-ICML23' a second time, aborting
+1795818864.038829282
+

@@ -6,6 +6,7 @@ git checkout --detach FETCH_HEAD
 git rev-parse HEAD
 python -m venv /job/env
 export PATH=/job/env/bin:$PATH
+git config --global url.https://github.com/.insteadOf git@github.com:
 git submodule update --init --depth 1 --recursive
 git submodule status
 python -m pip install 'numpy<2' 'jax[cpu]==0.4.35' 'optax==0.2.4' 'tensorflow-cpu==2.17.1' 'matplotlib<3.10' scipy

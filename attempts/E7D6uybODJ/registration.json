@@ -1,0 +1,28 @@
+{
+  "id": "E7D6uybODJ",
+  "area": "graph",
+  "repo": "barahona-research-group/MCbiF",
+  "revision": "7ff7d1df8ffe4ccc147c3d9be9dbdab1ea327c8b",
+  "source": "https://proceedings.iclr.cc/paper_files/paper/2026/file/b02e18cfaa6475b0e4faea05270b96b1-Paper-Conference.pdf",
+  "published": {
+    "Partitions": 0.078,
+    "HF0": 0.147,
+    "HF1": 0.486,
+    "HF0 & HF1 Stacked": 0.539,
+    "NCE": 0.392,
+    "ARI": 0.166,
+    "MOD": 0.413
+  },
+  "tolerance": {
+    "Partitions": 0.0039000000000000003,
+    "HF0": 0.00735,
+    "HF1": 0.024300000000000002,
+    "HF0 & HF1 Stacked": 0.02695,
+    "NCE": 0.019600000000000003,
+    "ARI": 0.0083,
+    "MOD": 0.02065
+  },
+  "claim": "Table 1, held-out regression R squared on Sankey crossing counts for 20,000 size-5, length-20 trajectories. Compare seven feature sets and the advantage of stacked HF over all six alternatives.",
+  "data": "Use released feature arrays. Regenerate missing partitions and labels with notebook seed 42, Stage 2 Crossing when positive and Stage 1 Crossing otherwise. Check the first, last, and intermediate regenerated NCE matrices against saved rows. Preserve both stratified splits and exclude zero crossings and outside-percentile observations per the release. If after 50 warm crossing labels even the fastest measured block of ten projects above four hours on one core, stop before regression. Never extrapolate an R squared.",
+  "command": "cloud.sh in this directory"
+}

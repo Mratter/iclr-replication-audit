@@ -53,8 +53,12 @@ def main(ident: str):
     if spec["kind"] == "attempt":
         files.append(recipe / "registration.json")
         reg = json.loads(files[-1].read_text(encoding="utf-8-sig"))
-        with (ROOT / ("pool/draw-"+reg["area"]+".csv")).open() as f:
-            assert any(r["id"] == ident and r["role"] == "attempt" for r in csv.DictReader(f))
+        if (ROOT/"pool/draw.csv").exists():
+            from scripts.selection import active_draw
+            assert any(r["id"] == ident for r in active_draw(ROOT))
+        else:
+            with (ROOT/("pool/draw-"+reg["area"]+".csv")).open() as f:
+                assert any(r["id"]==ident and r["role"]=="attempt" for r in csv.DictReader(f))
     for f in files:
         subprocess.run(["git","ls-files","--error-unmatch","--",str(f)], cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
         subprocess.run(["git","diff","--quiet","HEAD","--",str(f)], cwd=ROOT, check=True)

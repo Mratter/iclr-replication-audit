@@ -7,6 +7,7 @@ from decimal import Decimal
 from pathlib import Path
 
 from frame import AREAS, ROOT, rank
+from selection import active_draw
 
 OUTCOMES = ("reproduced", "partially reproduced", "not reproduced", "could not run")
 LEDGER = Path("E:/Flagships/_orchestrator/modal-ledger.csv")
@@ -114,10 +115,11 @@ def main():
     else:
         assert not draw_path.exists(), "draw exists while the pool is open"
 
+    attempted = active_draw(ROOT) if complete else draw
     outcomes = dict.fromkeys(OUTCOMES, 0)
     for file in sorted((ROOT / "results").glob("*/outcome.json")):
         attempt = json.loads(file.read_text(encoding="utf-8"))
-        assert any(r["id"] == file.parent.name and r["role"] == "attempt" and status[r["area"]]["closed"] for r in draw)
+        assert any(r["id"] == file.parent.name and r["role"] == "attempt" and status[r["area"]]["closed"] for r in attempted)
         assert any(file.parent.glob("*.log")), file
         outcomes[attempt["outcome"]] += 1
     with LEDGER.open(encoding="utf-8-sig", newline="") as stream:

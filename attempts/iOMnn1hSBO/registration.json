@@ -1,0 +1,20 @@
+{
+  "id": "iOMnn1hSBO",
+  "area": "uncertainty",
+  "repo": "cmpatino/utility_driven_prediction",
+  "revision": "f584ba664bdf9b965e91bfc363dc0dc40a602be5",
+  "source": "https://proceedings.iclr.cc/paper_files/paper/2025/file/0c6b452f1bbfb6905f6bac957d73b321-Paper-Conference.pdf",
+  "published": {
+    "base": 29.146,
+    "penalized": 6.915,
+    "ratio_method": 4.442
+  },
+  "tolerance": {
+    "base": 1.4573,
+    "penalized": 0.34575,
+    "ratio_method": 0.2221
+  },
+  "claim": "Table 4. On CIFAR100 the sum of penalties drops from base to penalized conformal and again with the separable ratio method. The third quantity is a loss, not a quotient of the previous two.",
+  "data": "Use init_scores_cifar and the released alpha=0.1, lambda in {0,0.01}, default random seed 42. Run the release config initially. For Table 4 isolate the Cumulative and NeymanPearson methods and set n_trials=10. Compute within-trial test means and then their median.",
+  "command": "cloud.sh in this directory"
+}

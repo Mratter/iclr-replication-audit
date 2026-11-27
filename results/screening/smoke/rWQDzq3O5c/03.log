@@ -1,0 +1,14 @@
+Resolved 20 packages in 25.15s
+Downloading torch (2.3GiB)
+Downloading networkx (2.0MiB)
+Downloading pillow (6.9MiB)
+ Downloaded networkx
+Downloading sympy (5.9MiB)
+Downloading numpy (12.0MiB)
+error: Failed to download `pillow==13.0.0`
+  cause: Request failed after 4 retries in 127.3s
+  cause: Failed to fetch: `https://files.pythonhosted.org/packages/7d/f6/6e2d96413e4c9dbec12ea584d9e646d602877d4cce3ea669099f959deac6/pillow-13.0.0-cp311-cp311-win_amd64.whl`
+  cause: error sending request for url (https://files.pythonhosted.org/packages/7d/f6/6e2d96413e4c9dbec12ea584d9e646d602877d4cce3ea669099f959deac6/pillow-13.0.0-cp311-cp311-win_amd64.whl)
+  cause: operation timed out
+
+hint: `pillow` (v13.0.0) was included because `matplotlib` (v3.11.2) depends on `pillow`

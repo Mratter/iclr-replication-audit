@@ -1,0 +1,23 @@
+{
+  "command": [
+    "uv",
+    "pip",
+    "install",
+    "--python",
+    ".venv/Scripts/python.exe",
+    "--index-url",
+    "https://pypi.org/simple",
+    "--index",
+    "https://download.pytorch.org/whl/cu124",
+    "--index-strategy",
+    "unsafe-best-match",
+    "torch==2.5.1+cu124",
+    "matplotlib",
+    "numpy"
+  ],
+  "cwd": ".work\\smoke\\rWQDzq3O5c\\release",
+  "timeout_s": 291.96,
+  "utc": "2026-11-27T20:06:43.368102+00:00",
+  "seconds": 216.955,
+  "exit_code": 2
+}

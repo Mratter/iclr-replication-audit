@@ -1,0 +1,14 @@
+Resolved 34 packages in 4.87s
+Downloading torch (2.7GiB)
+Downloading networkx (2.0MiB)
+Downloading torchvision (5.9MiB)
+Downloading sympy (6.0MiB)
+ Downloaded networkx
+ Downloaded torchvision
+Downloading pillow (6.9MiB)
+Downloading scipy (35.0MiB)
+ Downloaded sympy
+Downloading numpy (12.0MiB)
+ Downloaded pillow
+Downloading pandas (10.3MiB)
+SUCCESS: The process with PID 41144 (child process of PID 44256) has been terminated.

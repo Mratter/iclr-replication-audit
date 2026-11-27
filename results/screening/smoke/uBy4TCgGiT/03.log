@@ -1,0 +1,10 @@
+Resolved 34 packages in 58.15s
+Downloading torch (2.7GiB)
+Downloading networkx (2.0MiB)
+Downloading sympy (6.0MiB)
+Downloading torchvision (5.9MiB)
+error: Failed to download `networkx==3.7`
+  cause: Failed to write to the distribution cache
+  cause: failed to rename file from E:\Flagships\audit\.work\smoke\uBy4TCgGiT\cache\.tmpCvBhkE to E:\Flagships\audit\.work\smoke\uBy4TCgGiT\cache\archive-v0\yny7l__aNHXqrcXS: Access is denied. (os error 5)
+
+hint: `networkx` (v3.7) was included because `torch` (v2.8.0+cu126) depends on `networkx`

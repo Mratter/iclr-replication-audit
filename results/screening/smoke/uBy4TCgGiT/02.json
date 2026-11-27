@@ -1,0 +1,14 @@
+{
+  "command": [
+    "uv",
+    "venv",
+    "--python",
+    "C:/Users/Alireza/AppData/Local/Programs/Python/Python312/python.exe",
+    ".venv"
+  ],
+  "cwd": ".work\\smoke\\uBy4TCgGiT\\release",
+  "timeout_s": 293.327,
+  "utc": "2026-11-27T20:14:43.535216+00:00",
+  "seconds": 2.315,
+  "exit_code": 0
+}

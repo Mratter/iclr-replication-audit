@@ -25,3 +25,7 @@ No paper code has run. The attempt counts are 0 reproduced, 0 partially reproduc
 1. Revisit the first unresolved review in each area. For Conformal Fairness, match the RAPS parameters and author outputs to Figure 1. For CPiRi, verify which benchmarks the headline counts. For CorreGen, check the Scene15 mismatch permutations and five-seed workload against ROLL. For FlashRNN, bound the H100 run using both the released and described timing procedures.
 2. Continue screening in seeded order. Freeze the draw and ordered reserves when each area has eight eligible papers or its queue is exhausted. Record any shortfall.
 3. Once the draw is frozen, move to M1 and build the first selected paper's isolated one-command reproduction. Commit its target and command before executing the release.
+
+### Continued screening, 27 November
+
+The owner set a three-minute active review and a bounded smoke test for execution questions. The amendment preceded the first smoke test. A second amendment handles duplicate oral entries in the program. There are 67 reviews, with six eligible, 50 excluded and 11 pending. No draw or reproduction has started. Eight repositories have screening command logs. For COMPASS, a wheel-cache write failed, and a retry exhausted the setup time. The ledger shows zero spent or reserved. Next, resolve the open eligibility tests, complete the seeded strata and freeze the draw, then register and execute the first selected claim.

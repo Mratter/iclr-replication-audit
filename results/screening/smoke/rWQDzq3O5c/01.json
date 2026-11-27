@@ -1,0 +1,17 @@
+{
+  "command": [
+    "git",
+    "-c",
+    "credential.helper=",
+    "clone",
+    "--depth",
+    "1",
+    "https://github.com/chengxiang/LinearGraphTransformer",
+    "release"
+  ],
+  "cwd": ".work\\smoke\\rWQDzq3O5c",
+  "timeout_s": 300,
+  "utc": "2026-11-27T20:04:58.393523+00:00",
+  "seconds": 7.878,
+  "exit_code": 0
+}

@@ -6,35 +6,36 @@
     "outside main conference": 237
   },
   "queue": 441,
-  "reviewed": 46,
+  "reviewed": 67,
   "review_decisions": {
-    "excluded": 37,
-    "eligible": 2,
-    "pending": 7
+    "excluded": 50,
+    "eligible": 6,
+    "pending": 11
   },
-  "unscreened": 395,
+  "unscreened": 374,
   "screening": {
     "uncertainty": {
       "queue": 42,
-      "excluded": 16,
+      "excluded": 18,
       "eligible": 1,
-      "pending": 3,
+      "pending": 1,
       "unscreened": 22,
       "closed": false
     },
     "structured": {
       "queue": 76,
-      "excluded": 10,
-      "pending": 1,
-      "eligible": 1,
-      "unscreened": 64,
+      "excluded": 13,
+      "pending": 4,
+      "eligible": 3,
+      "unscreened": 56,
       "closed": false
     },
     "graph": {
       "queue": 135,
-      "excluded": 5,
-      "pending": 2,
-      "unscreened": 128,
+      "excluded": 13,
+      "pending": 5,
+      "eligible": 2,
+      "unscreened": 115,
       "closed": false
     },
     "statistical": {

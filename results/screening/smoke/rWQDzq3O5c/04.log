@@ -1,0 +1,6 @@
+Resolved 20 packages in 15.48s
+Downloading sympy (5.9MiB)
+Downloading numpy (12.0MiB)
+Downloading torch (2.3GiB)
+Downloading pillow (6.9MiB)
+SUCCESS: The process with PID 37340 (child process of PID 44464) has been terminated.

@@ -1,0 +1,24 @@
+{
+  "command": [
+    "uv",
+    "pip",
+    "install",
+    "--python",
+    ".venv/Scripts/python.exe",
+    "--index-url",
+    "https://pypi.org/simple",
+    "--index",
+    "https://download.pytorch.org/whl/cu126",
+    "--index-strategy",
+    "unsafe-best-match",
+    "torch==2.8.0+cu126",
+    "torchvision==0.23.0+cu126",
+    "-r",
+    "requirements-2d.txt"
+  ],
+  "cwd": ".work\\smoke\\uBy4TCgGiT\\release",
+  "timeout_s": 291.012,
+  "utc": "2026-11-27T20:14:52.197139+00:00",
+  "seconds": 89.78,
+  "exit_code": 2
+}

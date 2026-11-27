@@ -8,8 +8,8 @@ python -m venv /job/env
 export PATH=/job/env/bin:$PATH
 python -m pip install gdown pandas numpy networkx pybind11 rdkit ogb openai
 python -m pip install graph-walker || echo "optional graph-walker install exit $?"
-gdown --id 1NjULkBbM3kS15Q_1YVcPmTQ-DWiNJM9r -O dataset.zip
-gdown --id 1UCwDj-3Tod_sKVFrWzsQ_l7crOajTFv_ -O results.zip
+gdown 1NjULkBbM3kS15Q_1YVcPmTQ-DWiNJM9r -O dataset.zip
+gdown 1UCwDj-3Tod_sKVFrWzsQ_l7crOajTFv_ -O results.zip
 unzip -qo dataset.zip
 unzip -qo results.zip
 cd reproduce

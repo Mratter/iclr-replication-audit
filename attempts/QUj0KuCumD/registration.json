@@ -1,0 +1,34 @@
+{
+  "id": "QUj0KuCumD",
+  "area": "structured",
+  "repo": "aitianma/MixLinear",
+  "revision": "42dbb98a5bbe64c13bc75b3cc07a9dc4acf20106",
+  "source": "https://proceedings.iclr.cc/paper_files/paper/2026/file/7db2348b5bfeca620aa7327df815adcc-Paper-Conference.pdf",
+  "published": {
+    "MixLinear/96": 0.351,
+    "MixLinear/192": 0.395,
+    "MixLinear/336": 0.411,
+    "MixLinear/720": 0.423,
+    "SparseTSF/96": 0.362,
+    "SparseTSF/192": 0.403,
+    "SparseTSF/336": 0.434,
+    "SparseTSF/720": 0.426,
+    "MixLinear/params": 176,
+    "SparseTSF/params": 925
+  },
+  "tolerance": {
+    "MixLinear/96": 0.01755,
+    "MixLinear/192": 0.019750000000000004,
+    "MixLinear/336": 0.02055,
+    "MixLinear/720": 0.021150000000000002,
+    "SparseTSF/96": 0.0181,
+    "SparseTSF/192": 0.02015,
+    "SparseTSF/336": 0.0217,
+    "SparseTSF/720": 0.0213,
+    "MixLinear/params": 8.8,
+    "SparseTSF/params": 46.25
+  },
+  "claim": "Tables 1 and 5, ETTh1 multivariate forecasts. Lower MixLinear MSE at every horizon with fewer parameters at 720.",
+  "data": "ETDataset ETTh1, hash checked on Modal. Released single-run seed 2023, chronological split, training-set scaler. Record both implementations at horizon 720 with PyTorch numel. Use one GPU and serialize released commands, setting device 0 and zero loader workers.",
+  "command": "cloud.sh in this directory"
+}

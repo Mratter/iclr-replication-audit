@@ -8,5 +8,9 @@
   "gib": 14,
   "bound_usd": "0.42",
   "unit_rate_usd_s": "0.00017222",
-  "sandbox_id": "sb-01M8FETCG60Z02RA0FM2S2PEV3"
+  "sandbox_id": "sb-01M8FETCG60Z02RA0FM2S2PEV3",
+  "exit_code": 0,
+  "client_elapsed_s": 1375.2810000000027,
+  "finished_utc": "2026-11-27T21:56:06.015796+00:00",
+  "gross_cost_estimate_usd": "0.236995"
 }

@@ -22,7 +22,21 @@ def adjudicate(ident):
     content = log.read_text(encoding="utf-8")
     target = spec["published"]
     notes = []
-    if ident == "Bt1vnCnAVS":
+    if ident == "WGqibe5H3W":
+        fields = {"coverage": "coverage", "pi width": "pi_width", "winkler": "winkler"}
+        measured = {fields[k]: float(v) for k, v in re.findall(
+            r"Average test (coverage|pi width|winkler):\s*([-+0-9.eE]+)", content)}
+        target = spec["published"]["ResCP"]
+        tol = {k: .01 if k == "coverage" else abs(v)*.05 for k,v in target.items()}
+        directions = []
+        notes = ["Released environment and source, Modal CPU and seed 0. No matched SCP entry point was found. The published seed count is unspecified."]
+    elif ident == "aJ3tiX1Tu4":
+        fields = {"coverage gap": "coverage_gap", "size reduction": "size_reduction"}
+        measured = {fields[k]: float(v) for k,v in re.findall(r"^(coverage gap|size reduction):([-+0-9.eE]+)\s*$", content, re.M)}
+        tol = spec["tolerance"]
+        directions = [measured["size_reduction"] > 0]
+        notes = ["Reanalysis of the 60 released split records on CPU."]
+    elif ident == "Bt1vnCnAVS":
         measured = {}
         for key, raw in re.findall(r"^times (\S+) (\[.*\])$",content,re.M):
             values=json.loads(raw)
@@ -53,8 +67,14 @@ def adjudicate(ident):
                 directions=directions,seconds=sum(r["client_elapsed_s"] for r in runs),
                 cost_estimate_usd=sum(float(r["gross_cost_estimate_usd"]) for r in runs),
                 log=log.name,run_history=[r["purpose"] for r in runs],deviations=notes)
+    if ident == "WGqibe5H3W":
+        result.update(claimed=spec["published"], measured={"ResCP": measured, "SCP": None},
+                      outcome="partially reproduced" if any(within.values()) else "not reproduced")
+        historical = [json.loads(line) for line in (out/"commands.jsonl").read_text().splitlines()]
+        result["seconds"] += sum(r["seconds"] for r in historical)
+        result["local_setup_seconds"] = sum(r["seconds"] for r in historical)
     (out/"outcome.json").write_text(json.dumps(result,indent=2)+"\n")
-    print(ident,outcome,measured)
+    print(ident,result["outcome"],measured)
 
 
 if __name__=="__main__":

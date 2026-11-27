@@ -1,0 +1,41 @@
+{
+  "id": "WGqibe5H3W",
+  "outcome": "partially reproduced",
+  "claimed": {
+    "ResCP": {
+      "coverage": 0.9074,
+      "pi_width": 62.25,
+      "winkler": 104.24
+    },
+    "SCP": {
+      "coverage": 0.9037,
+      "pi_width": 79.15,
+      "winkler": 171.41
+    }
+  },
+  "measured": {
+    "ResCP": {
+      "coverage": 0.9015481472015381,
+      "pi_width": 59.4148,
+      "winkler": 104.7761
+    },
+    "SCP": null
+  },
+  "within_tolerance": {
+    "coverage": true,
+    "pi_width": true,
+    "winkler": true
+  },
+  "directions": [],
+  "seconds": 2996.521999999997,
+  "cost_estimate_usd": 0.279055,
+  "log": "WGqibe5H3W-6167a46edf.log",
+  "run_history": [
+    "WGqibe5H3W-54bbdd1b5c",
+    "WGqibe5H3W-6167a46edf"
+  ],
+  "deviations": [
+    "Released environment and source, Modal CPU and seed 0. No matched SCP entry point was found. The published seed count is unspecified."
+  ],
+  "local_setup_seconds": 1303.428
+}

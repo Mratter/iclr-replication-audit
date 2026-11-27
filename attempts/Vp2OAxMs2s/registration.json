@@ -1,0 +1,22 @@
+{
+  "id": "Vp2OAxMs2s",
+  "area": "structured",
+  "repo": "DurstewitzLab/HierarchicalDSR",
+  "revision": "e27c294fcf2157d603e7f188330fc78eea087988",
+  "source": "https://proceedings.iclr.cc/paper_files/paper/2025/file/d4c961804d08e55d898cce944206d455-Paper-Conference.pdf",
+  "published": {
+    "hierarchical/Dstsp": 0.394,
+    "hierarchical/DH": 0.097,
+    "ensemble/Dstsp": 1.82,
+    "ensemble/DH": 0.118
+  },
+  "tolerance": {
+    "hierarchical/Dstsp": 0.019700000000000002,
+    "hierarchical/DH": 0.00485,
+    "ensemble/Dstsp": 0.09100000000000001,
+    "ensemble/DH": 0.0059
+  },
+  "claim": "Table 1, Lorenz-63. Ten runs of hierarchical shPLRNN and independent shPLRNN ensemble; medians over subjects. Both discrepancy measures should improve.",
+  "data": "The public Lorenz tensors represent 64 subjects with three varying parameters. The full registered release has 5000 epochs of 50 batches and ten initializations per arm. Check rate after the first five post-startup full epochs. If the fastest measured epoch implies over four GPU-hours for ten runs of even the first arm, stop and record the resource shortfall. Shortened optimization is not a substitute for the table.",
+  "command": "cloud.sh in this directory"
+}

@@ -1,0 +1,34 @@
+{
+  "id": "o1IiiNIoaA",
+  "area": "statistical",
+  "repo": "IloneM/ANaGRAM",
+  "revision": "ab2a717f5f92b4688b93dcf821388c29ee4f5b9e",
+  "source": "https://proceedings.iclr.cc/paper_files/paper/2025/file/38b445e98823a02479582302ee3aa8e4-Paper-Conference.pdf",
+  "published": {
+    "anagram": 2.42e-09,
+    "adam": 0.00205,
+    "engd": 1.31e-06,
+    "sgd": 0.0425,
+    "lbfgs": 0.0115,
+    "seconds/anagram": 125,
+    "seconds/adam": 244,
+    "seconds/engd": 188,
+    "seconds/sgd": 413,
+    "seconds/lbfgs": 195
+  },
+  "tolerance": {
+    "anagram": 1.21e-10,
+    "adam": 0.00010250000000000001,
+    "engd": 6.55e-08,
+    "sgd": 0.002125,
+    "lbfgs": 0.000575,
+    "seconds/anagram": 6.25,
+    "seconds/adam": 12.200000000000001,
+    "seconds/engd": 9.4,
+    "seconds/sgd": 20.650000000000002,
+    "seconds/lbfgs": 9.75
+  },
+  "claim": "2D Laplace. Figure 1 and Appendix Table 1, terminal median absolute L2 errors over ten initializations. Report elapsed optimization time per seed using the authors\u2019 timer, with single-core CPU hardware as a limitation.",
+  "data": "Release scripts, all ten seeds, 900 interior and 120 boundary training points, float64. Use identical published update counts; final diagnostics at update 2000 or 20000. Timing target is reported full CPU run time; use median run time and document the unspecified time aggregation.",
+  "command": "cloud.sh in this directory"
+}

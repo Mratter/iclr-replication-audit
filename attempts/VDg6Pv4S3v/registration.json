@@ -1,0 +1,22 @@
+{
+  "id": "VDg6Pv4S3v",
+  "area": "statistical",
+  "repo": "luo-huan-123/BTTA-DG",
+  "revision": "5932d026bbd8a7de106d31a6d264f4f4924537e4",
+  "source": "https://proceedings.iclr.cc/paper_files/paper/2026/file/36eeec256f89eba9ed60cbca73ea92ed-Paper-Conference.pdf",
+  "published": {
+    "BTTA-DG": 0.787,
+    "OTTA": 0.7758
+  },
+  "tolerance": {
+    "BTTA-DG": 0.01,
+    "OTTA": 0.01
+  },
+  "claim": "Table 2 BNCI2014001. Nine-subject mean cross-subject accuracy of BTTA-DG versus OTTA.",
+  "data": "MOABB BNCI2014001 original sessions and preprocessing. Use authors\u2019 9 held-out subjects, 10 models and 100 epochs. Report a mean only after all nine subjects. Retain evidence for any training or runtime stop.",
+  "command": "cloud.sh in this directory",
+  "allowed_missing": [
+    "OTTA"
+  ],
+  "missing_reason": "The release includes the adaptation and pretraining entries for BTTA-DG only. The table supplies the OTTA figure without its per-subject evaluation pipeline."
+}

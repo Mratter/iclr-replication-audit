@@ -1,0 +1,25 @@
+{
+  "paper_id": "WGqibe5H3W",
+  "area": "uncertainty",
+  "rank": 1,
+  "repo": "https://github.com/RobertoNeglia/reservoir-conformal-prediction",
+  "revision": "1d8e560b77890ee1fc7acad591d33b7b3e4b694f",
+  "source": "https://proceedings.iclr.cc/paper_files/paper/2026/file/f54c9fc57aa6e1c72400cc127917fcf8-Paper-Conference.pdf",
+  "claim": "For Solar with the RNN forecaster, ResCP makes narrower intervals and reduces the Winkler score relative to vanilla split conformal prediction while maintaining approximately nominal coverage.",
+  "scope": "The Solar/RNN row of Table 1 at alpha 0.1, with the authors' frozen 40/40/20 split and fitted base-model residuals. This is a post-hoc calibration reproduction conditional on the authors' point forecasts.",
+  "table": "Table 1, first dataset and forecaster, page 8",
+  "published": {
+    "ResCP": {"coverage": 0.9074, "pi_width": 62.25, "winkler": 104.24},
+    "SCP": {"coverage": 0.9037, "pi_width": 79.15, "winkler": 171.41}
+  },
+  "conversion": "Table delta-coverage is signed percentage points. Absolute coverage = 0.9 + delta/100. Published ResCP delta 0.74, width 62.25, Winkler 104.24. Source spreads 0.24 pp, 0.75 and 0.79. Published SCP delta 0.37, width 79.15, Winkler 171.41. Lower width and Winkler must both hold.",
+  "seeds": "The paper reports spreads but we did not locate the number of random initializations. Use configurable seed 0 for the first run and record the aggregation limitation. A single seed cannot establish agreement across the authors' runs.",
+  "data": "data/solar and reservoir_conformal_prediction/logs/base/solar/rnn/2025-07-16/17-55-58 at the pinned Git tree",
+  "cwd": "reservoir_conformal_prediction",
+  "argv": ["run_RExCP_sampling.py","src_dir=/job/release/reservoir_conformal_prediction/logs/base/solar/rnn/2025-07-16/17-55-58","dataset=solar","add_exogenous=False","conformal_predictor=rexcp_sampling_solar_rnn","sampler=solar_rnn","+seed=0"],
+  "entry": "python -B scripts/reproduce.py WGqibe5H3W",
+  "resource_seconds": 14400,
+  "modal_usd": 0,
+  "baseline": "Use the author's SCP entry point if available. The pinned tree contains the ResCP and ResCQR drivers only. If no matched baseline implementation can be established, retain null measured baseline fields and cap agreement at partial. Author-reported SCP values cannot count as measurements.",
+  "recovery": "Start with the released Linux environment.yaml in a clean prefix. If that setup fails, use a runtime-only environment with the same PyTorch and PyG versions and CPU wheels where needed. Keep the paper source unchanged. If the release executes but the metrics disagree, diagnose seeds, split, preprocessing, units and hardware before classifying under the protocol."
+}

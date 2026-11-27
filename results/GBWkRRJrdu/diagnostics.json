@@ -1,0 +1,5 @@
+{
+  "dataset": "Synthetic five-character ALOHA, known optimum 5. No preprocessing or test split; best observed score across the history.",
+  "seeds": "Matched all five seeds and four solver commands in the release README. try_aloha.py explicitly seeds torch. Its initial population uses numpy.random.choice without a separate NumPy seed in that script. The POLI dependency may set global RNG state; the source alone does not establish whether the initial populations varied.",
+  "directions": "GenBO achieved lower average regret than CbAS and random mutation. The VSD relationship reversed. Caller explicitly requested the default CPU, ten rounds and batches of eight. Source conclusions apply to these five runs."
+}

@@ -1,17 +1,18 @@
+if ! command -v git >/dev/null; then apt-get update -qq && apt-get install -y -qq git curl; fi
 git init release
 cd release
 git remote add origin https://github.com/aitianma/MixLinear
 git fetch --depth=1 --filter=blob:none origin 42dbb98a5bbe64c13bc75b3cc07a9dc4acf20106
 git checkout --detach FETCH_HEAD
 git rev-parse HEAD
-python -m venv /job/env
+python -m venv --system-site-packages /job/env
 export PATH=/job/env/bin:$PATH
 mkdir -p dataset
 curl -fsSL https://raw.githubusercontent.com/zhouhaoyi/ETDataset/HEAD/ETT-small/ETTh1.csv -o dataset/ETTh1.csv
 echo 'f18de3ad269cef59bb07b5438d79bb3042d3be49bdeecf01c1cd6d29695ee066  dataset/ETTh1.csv' | sha256sum -c -
 git clone --filter=blob:none --no-checkout https://github.com/lss-1138/SparseTSF /job/baseline
 git -C /job/baseline checkout --detach 956823c43739ffd95f89d0c2b3c73897a37a1c07
-python -m pip install torch==2.5.1 --index-url https://download.pytorch.org/whl/cu124
+python -m pip install numpy==1.26.4 pandas==1.5.3
 python -m pip install -r requirements.txt
 python -m pip freeze
 export PYTHONUNBUFFERED=1

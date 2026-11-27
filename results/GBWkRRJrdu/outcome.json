@@ -1,0 +1,32 @@
+{
+  "id": "GBWkRRJrdu",
+  "outcome": "not reproduced",
+  "claimed": {
+    "genbo": 0.2,
+    "randmut": 3.8,
+    "cbas": 2.2,
+    "vsd": 0.0
+  },
+  "measured": {
+    "genbo": 0.0,
+    "randmut": 3.6,
+    "vsd": 0.4,
+    "cbas": 1.2
+  },
+  "within_tolerance": {
+    "genbo": false,
+    "randmut": false,
+    "vsd": false,
+    "cbas": false
+  },
+  "directions": [
+    false
+  ],
+  "seconds": 1315.8899999999994,
+  "cost_estimate_usd": 0.15644,
+  "log": "GBWkRRJrdu-c942ed0748.log",
+  "run_history": [
+    "GBWkRRJrdu-c942ed0748"
+  ],
+  "deviations": []
+}

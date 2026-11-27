@@ -1,0 +1,16 @@
+{
+  "app_id": "ap-Y9Lw5GAP6ZpRAVAoGpScAS",
+  "id": "GBWkRRJrdu",
+  "purpose": "GBWkRRJrdu-c942ed0748",
+  "requested_utc": "2026-11-27T21:53:15.774852+00:00",
+  "seconds_limit": 2100,
+  "cores": 2,
+  "gib": 6,
+  "bound_usd": "0.27",
+  "unit_rate_usd_s": "0.00011886",
+  "sandbox_id": "sb-01M8FG06138TC2M66ST2BVV303",
+  "exit_code": 0,
+  "client_elapsed_s": 1315.8899999999994,
+  "finished_utc": "2026-11-27T22:15:14.806302+00:00",
+  "gross_cost_estimate_usd": "0.156440"
+}

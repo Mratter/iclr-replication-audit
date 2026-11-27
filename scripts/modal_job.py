@@ -1,0 +1,122 @@
+"""Run a committed recipe inside a time-limited Modal CPU sandbox."""
+import csv
+import datetime as dt
+import json
+import math
+import os
+import shlex
+import shutil
+import subprocess
+import time
+import uuid
+from decimal import Decimal
+from pathlib import Path
+
+import modal
+
+ROOT = Path(__file__).resolve().parents[1]
+LEDGER = Path("E:/Flagships/_orchestrator/modal-ledger.csv")
+app = modal.App("replication-audit")
+D = Decimal
+# Non-preemptible Sandbox CPU and GiB prices, https://modal.com/pricing
+CPU = D("0.00003942")
+MEM = D("0.00000667")
+
+
+def stamp():
+    return dt.datetime.now(dt.timezone.utc).isoformat()
+
+
+def ledger_entry(purpose, ident, seconds, amount, state):
+    with LEDGER.open("r", encoding="utf-8-sig", newline="") as f:
+        rows = [r for r in csv.DictReader(f) if r["project"].strip().lower() == "audit"]
+    active = {}
+    for r in rows:
+        active[r["purpose"]] = D(r["usd_estimate"])
+    if state == "reserved":
+        if sum(active.values()) + amount > 5:
+            raise RuntimeError("Project budget exhausted")
+        if sum(v for k,v in active.items() if k.startswith(ident+"-")) + amount > 1:
+            raise RuntimeError("Paper budget exhausted")
+    with LEDGER.open("a", encoding="utf-8", newline="") as f:
+        csv.writer(f).writerow([stamp(), "audit", purpose, "CPU", seconds, str(amount), state])
+
+
+@app.local_entrypoint()
+def main(ident: str):
+    recipe = ROOT / "attempts" / ident
+    if recipe.parent != ROOT / "attempts":
+        raise ValueError(ident)
+    files = [recipe / "cloud.json", recipe / "cloud.sh"]
+    spec = json.loads(files[0].read_text())
+    if spec["kind"] == "attempt":
+        files.append(recipe / "registration.json")
+        reg = json.loads(files[-1].read_text(encoding="utf-8-sig"))
+        with (ROOT / ("pool/draw-"+reg["area"]+".csv")).open() as f:
+            assert any(r["id"] == ident and r["role"] == "attempt" for r in csv.DictReader(f))
+    for f in files:
+        subprocess.run(["git","ls-files","--error-unmatch","--",str(f)], cwd=ROOT, check=True, stdout=subprocess.DEVNULL)
+        subprocess.run(["git","diff","--quiet","HEAD","--",str(f)], cwd=ROOT, check=True)
+    if shutil.disk_usage(ROOT).free < 15 * 1024**3:
+        raise RuntimeError("E: has less than 15 GiB free")
+    sec, cores, gib = spec["seconds"], spec["cores"], spec["gib"]
+    assert 0 < sec <= 14400 and 0 < cores <= 4 and 0 < gib <= 16
+    rate = D(str(cores))*CPU + D(str(gib))*MEM
+    # Allow 60s for startup and a cent for log and request egress.
+    bound = ((sec+60)*rate + D(".01")).quantize(D(".01"), rounding="ROUND_UP")
+    purpose = ident+"-"+uuid.uuid4().hex[:10]
+    out = ROOT / "results"
+    if spec["kind"] == "smoke":
+        out = out / "screening" / "smoke"
+    out = out / ident
+    out.mkdir(parents=True, exist_ok=True)
+    if (out/"outcome.json").exists():
+        raise RuntimeError("Attempt already adjudicated")
+    script = files[1].read_text(encoding="utf-8")
+    setup = """set -eu
+mkdir -p /job/home /job/tmp
+cd /job
+export HOME=/job/home TMPDIR=/job/tmp HF_HOME=/job/home/hf MPLCONFIGDIR=/job/home/mpl MPLBACKEND=Agg
+export WANDB_MODE=disabled GIT_TERMINAL_PROMPT=0 GIT_LFS_SKIP_SMUDGE=1
+export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PIP_DISABLE_PIP_VERSION_CHECK=1
+date -u; uname -a; python --version
+"""
+    # Keep author output in the sandbox, and bound the bytes returned here.
+    command = ("date +%s.%N; bash -exc " + shlex.quote(setup+script)
+               + " > /tmp/audit.log 2>&1; rc=$?; n=$(wc -c </tmp/audit.log); "
+               + 'echo "raw_log_bytes=$n"; if [ "$n" -le 393216 ]; then cat /tmp/audit.log; '
+               + "else head -c 131072 /tmp/audit.log; echo '[middle omitted]'; tail -c 262144 /tmp/audit.log; fi; "
+               + 'date +%s.%N; exit "$rc"')
+    record = dict(id=ident, purpose=purpose, requested_utc=stamp(), seconds_limit=sec,
+                  cores=cores, gib=gib, bound_usd=str(bound), unit_rate_usd_s=str(rate))
+    journal = out/(purpose+".json")
+    def save():
+        journal.write_text(json.dumps(record,indent=2)+"\n")
+    # Serial accounting on this machine, including concurrent launchers.
+    import msvcrt
+    with (ROOT/".work"/"audit-ledger.lock").open("a+b") as lock:
+        lock.seek(0)
+        msvcrt.locking(lock.fileno(),msvcrt.LK_LOCK,1)
+        ledger_entry(purpose,ident,sec,bound,"reserved")
+    save()
+    start = time.monotonic()
+    box = modal.Sandbox.create("bash","-c",command, app=app,
+             image=modal.Image.from_registry("python:3.11-bookworm"),
+             timeout=sec, cpu=(cores,cores), memory=(gib*1024,gib*1024))
+    record["sandbox_id"] = box.object_id
+    save()
+    box.wait(raise_on_termination=False)
+    wall = time.monotonic()-start
+    stdout, stderr = box.stdout.read(), box.stderr.read()
+    (out/(purpose+".log")).write_text(stdout+"\n"+stderr,encoding="utf-8")
+    record.update(exit_code=box.returncode, client_elapsed_s=wall, finished_utc=stamp())
+    # Client wall time includes provisioning. This is a gross compute estimate.
+    # Use the full reservation if provisioning outlasts the startup allowance.
+    actual = min(bound, (D(math.ceil(wall))*rate+D(".00002")).quantize(D(".000001"),rounding="ROUND_UP"))
+    record["gross_cost_estimate_usd"] = str(actual)
+    save()
+    with (ROOT/".work"/"audit-ledger.lock").open("a+b") as lock:
+        lock.seek(0)
+        msvcrt.locking(lock.fileno(),msvcrt.LK_LOCK,1)
+        ledger_entry(purpose,ident,math.ceil(wall),actual,"actual")
+    print(purpose, "exit",box.returncode, "seconds",round(wall,2), "estimated USD",actual)

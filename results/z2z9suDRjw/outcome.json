@@ -1,0 +1,72 @@
+{
+  "id": "z2z9suDRjw",
+  "outcome": "partially reproduced",
+  "claimed": {
+    "single/tsp": 0.3,
+    "single/cvrp": 2.34,
+    "single/cvrptw": 2.61,
+    "single/op": -0.04,
+    "single/kp": 0.1,
+    "single/mvc": 0.23,
+    "single/upms": 2.82,
+    "single/jssp": 2.73,
+    "multi/tsp": 0.91,
+    "multi/cvrp": 3.16,
+    "multi/cvrptw": 3.82,
+    "multi/op": 0.43,
+    "multi/kp": 0.12,
+    "multi/mvc": 0.37,
+    "multi/upms": 3.84,
+    "multi/jssp": 4.13,
+    "single_best_vs_all_methods": 7
+  },
+  "measured": {
+    "single/tsp": 0.19547,
+    "multi/tsp": 0.52663,
+    "single/cvrp": 2.26898,
+    "multi/cvrp": 3.14094,
+    "single/cvrptw": 2.69318,
+    "multi/cvrptw": 2.92016,
+    "single/op": -0.35314,
+    "multi/op": 0.25202,
+    "single/kp": 0.12532,
+    "multi/kp": 0.13624,
+    "single/mvc": 0.23689,
+    "multi/mvc": 0.36095,
+    "single/upms": 1.36407,
+    "multi/upms": 2.07722,
+    "single/jssp": 2.79992,
+    "multi/jssp": 3.45451
+  },
+  "within_tolerance": {
+    "single/tsp": false,
+    "multi/tsp": false,
+    "single/cvrp": true,
+    "multi/cvrp": true,
+    "single/cvrptw": true,
+    "multi/cvrptw": false,
+    "single/op": false,
+    "multi/op": false,
+    "single/kp": false,
+    "multi/kp": false,
+    "single/mvc": true,
+    "multi/mvc": true,
+    "single/upms": false,
+    "multi/upms": false,
+    "single/jssp": true,
+    "multi/jssp": false
+  },
+  "directions": [],
+  "seconds": 552.4689999999973,
+  "cost_estimate_usd": 0.138331,
+  "log": "z2z9suDRjw-21fb3edf1b.log",
+  "run_history": [
+    "z2z9suDRjw-21fb3edf1b"
+  ],
+  "deviations": [
+    "The released checkpoints cover both GOAL arms. Independently rerunning all external comparator methods from Table 1 is outside this attempt. The published count is retained as unmeasured."
+  ],
+  "unmeasured": [
+    "single_best_vs_all_methods"
+  ]
+}

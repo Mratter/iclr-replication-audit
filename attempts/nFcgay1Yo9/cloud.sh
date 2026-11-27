@@ -8,8 +8,11 @@ python -m venv /job/env
 export PATH=/job/env/bin:$PATH
 python -m pip install 'numpy<2' 'scikit-learn==1.4.2' 'scipy<1.14'
 python -c 'from core.data_utils.load import load_data; load_data("cora")' || echo "released loader exit $?"
-curl -fsSL --retry 2 https://linqs-data.soe.ucsc.edu/public/lbc/cora.tgz -o /job/cora.tgz
-tar -xzOf /job/cora.tgz cora/cora.content > /job/cora.content
+if curl -fsSL --retry 2 https://linqs-data.soe.ucsc.edu/public/lbc/cora.tgz -o /job/cora.tgz; then
+ tar -xzOf /job/cora.tgz cora/cora.content > /job/cora.content
+else
+ curl -fsSL https://raw.githubusercontent.com/tkipf/pygcn/master/data/cora/cora.content -o /job/cora.content
+fi
 sha256sum /job/cora.content
 python - <<'PY'
 import ast,hashlib,json

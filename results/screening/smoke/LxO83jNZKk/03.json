@@ -1,0 +1,28 @@
+{
+  "command": [
+    "uv",
+    "pip",
+    "install",
+    "--python",
+    ".venv/Scripts/python.exe",
+    "--index-url",
+    "https://pypi.org/simple",
+    "--index",
+    "https://download.pytorch.org/whl/cu124",
+    "--index-strategy",
+    "unsafe-best-match",
+    "torch==2.5.1+cu124",
+    "torchvision==0.20.1+cu124",
+    "tqdm",
+    "matplotlib",
+    "scikit-learn",
+    "numpy",
+    "pandas"
+  ],
+  "cwd": ".work\\smoke\\LxO83jNZKk\\release",
+  "timeout_s": 63.727000000000004,
+  "utc": "2026-11-27T20:09:48.409717+00:00",
+  "timed_out": true,
+  "seconds": 69.262,
+  "exit_code": 1
+}

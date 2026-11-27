@@ -1,0 +1,14 @@
+{
+  "command": [
+    "uv",
+    "venv",
+    "--python",
+    "C:/Users/Alireza/AppData/Roaming/uv/python/cpython-3.11.15-windows-x86_64-none/python.exe",
+    ".venv"
+  ],
+  "cwd": ".work\\smoke\\7QtKdabBP9\\release",
+  "timeout_s": 278.38,
+  "utc": "2026-11-27T20:05:53.583748+00:00",
+  "seconds": 0.143,
+  "exit_code": 0
+}

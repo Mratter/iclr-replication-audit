@@ -1,0 +1,6 @@
+Downloading cpython-3.10.21-windows-x86_64-none (download) (20.9MiB)
+Downloading cpython-3.10.21-windows-x86_64-none (download) (20.9MiB)
+ Downloaded cpython-3.10.21-windows-x86_64-none (download)
+Using CPython 3.10.21
+Creating virtual environment at: .venv
+Activate with: .venv\Scripts\activate

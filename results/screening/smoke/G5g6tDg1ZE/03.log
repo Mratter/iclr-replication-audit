@@ -1,0 +1,2 @@
+error: No solution found when resolving dependencies
+  cause: Because you require scipy==1.7.2 and scipy>=1.12.0,<1.13.dev0, we can conclude that your requirements are unsatisfiable.

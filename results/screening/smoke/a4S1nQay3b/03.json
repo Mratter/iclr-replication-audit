@@ -1,0 +1,25 @@
+{
+  "command": [
+    "uv",
+    "pip",
+    "install",
+    "--python",
+    ".venv/Scripts/python.exe",
+    "--only-binary",
+    ":all:",
+    "--index-url",
+    "https://pypi.org/simple",
+    "--index",
+    "https://download.pytorch.org/whl/cu126",
+    "--index-strategy",
+    "unsafe-best-match",
+    "-r",
+    "requirements.txt"
+  ],
+  "cwd": ".work\\smoke\\a4S1nQay3b\\release",
+  "timeout_s": 248.686,
+  "utc": "2026-11-27T19:54:19.245954+00:00",
+  "timed_out": true,
+  "seconds": 248.893,
+  "exit_code": 1
+}

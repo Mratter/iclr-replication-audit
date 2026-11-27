@@ -1,0 +1,12 @@
+Resolved 17 packages in 25.04s
+Downloading networkx (2.0MiB)
+Downloading numpy (12.0MiB)
+Downloading torch (2.7GiB)
+ Downloaded networkx
+Downloading sympy (6.0MiB)
+Downloading scipy (36.8MiB)
+ Downloaded sympy
+Downloading scikit-learn (7.6MiB)
+ Downloaded numpy
+ Downloaded scikit-learn
+SUCCESS: The process with PID 32856 (child process of PID 35548) has been terminated.

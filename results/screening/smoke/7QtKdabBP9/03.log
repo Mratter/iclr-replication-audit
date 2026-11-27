@@ -1,0 +1,20 @@
+Resolved 38 packages in 9.09s
+Downloading torch (120.8MiB)
+Downloading pandas (10.5MiB)
+Downloading scipy (34.9MiB)
+Downloading numpy (12.0MiB)
+ Downloaded pandas
+ Downloaded numpy
+Downloading matplotlib (8.9MiB)
+Downloading scikit-learn (7.9MiB)
+ Downloaded scikit-learn
+ Downloaded matplotlib
+Downloading pillow (6.9MiB)
+Downloading sympy (6.0MiB)
+ Downloaded pillow
+ Downloaded sympy
+Downloading networkx (2.0MiB)
+ Downloaded networkx
+Downloading fonttools (1.8MiB)
+ Downloaded fonttools
+SUCCESS: The process with PID 26416 (child process of PID 17748) has been terminated.

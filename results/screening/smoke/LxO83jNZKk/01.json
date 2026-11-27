@@ -1,0 +1,17 @@
+{
+  "command": [
+    "git",
+    "-c",
+    "credential.helper=",
+    "clone",
+    "--depth",
+    "1",
+    "https://github.com/wire-wqz/ConCM",
+    "release"
+  ],
+  "cwd": ".work\\smoke\\LxO83jNZKk",
+  "timeout_s": 300,
+  "utc": "2026-11-27T20:04:58.439043+00:00",
+  "seconds": 50.761,
+  "exit_code": 0
+}

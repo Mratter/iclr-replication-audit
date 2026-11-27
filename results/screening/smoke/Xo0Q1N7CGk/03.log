@@ -1,0 +1,6 @@
+Resolved 72 packages in 25.90s
+Downloading opencv-python (45.7MiB)
+Downloading tensorflow-cpu (316.3MiB)
+Downloading torch (216.0MiB)
+Downloading jaxlib (49.5MiB)
+SUCCESS: The process with PID 34192 (child process of PID 34580) has been terminated.

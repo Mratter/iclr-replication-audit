@@ -1,0 +1,17 @@
+{
+  "command": [
+    "git",
+    "-c",
+    "credential.helper=",
+    "clone",
+    "--depth",
+    "1",
+    "https://github.com/XLearning-SCU/2026-ICLR-CorreGen",
+    "release"
+  ],
+  "cwd": ".work\\smoke\\a4S1nQay3b",
+  "timeout_s": 300,
+  "utc": "2026-11-27T19:52:50.703621+00:00",
+  "seconds": 51.196,
+  "exit_code": 0
+}

@@ -1,0 +1,8 @@
+Resolved 31 packages in 28.95s
+Downloading torch (2.3GiB)
+Downloading networkx (1.6MiB)
+Downloading sympy (5.9MiB)
+ Downloaded networkx
+Downloading torchvision (5.9MiB)
+Downloading numpy (12.3MiB)
+SUCCESS: The process with PID 33280 (child process of PID 31512) has been terminated.

@@ -1,0 +1,21 @@
+{
+  "command": [
+    "uv",
+    "pip",
+    "install",
+    "--python",
+    ".venv/Scripts/python.exe",
+    "--only-binary",
+    ":all:",
+    "--index-url",
+    "https://pypi.org/simple",
+    "-r",
+    "requirements.txt"
+  ],
+  "cwd": ".work\\smoke\\Xo0Q1N7CGk\\release",
+  "timeout_s": 197.231,
+  "utc": "2026-11-27T19:55:00.115583+00:00",
+  "timed_out": true,
+  "seconds": 197.463,
+  "exit_code": 1
+}

@@ -1,0 +1,17 @@
+{
+  "command": [
+    "git",
+    "-c",
+    "credential.helper=",
+    "clone",
+    "--depth",
+    "1",
+    "https://github.com/adis98/Harpoon",
+    "release"
+  ],
+  "cwd": ".work\\smoke\\G5g6tDg1ZE",
+  "timeout_s": 300,
+  "utc": "2026-11-27T20:04:58.418604+00:00",
+  "seconds": 11.196,
+  "exit_code": 0
+}

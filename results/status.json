@@ -8,22 +8,30 @@
   "screening": {
     "uncertainty": {
       "queue": 42,
-      "unscreened": 42,
+      "excluded": 1,
+      "eligible": 1,
+      "pending": 3,
+      "unscreened": 37,
       "closed": false
     },
     "structured": {
       "queue": 76,
-      "unscreened": 76,
+      "excluded": 1,
+      "pending": 3,
+      "unscreened": 72,
       "closed": false
     },
     "graph": {
       "queue": 135,
-      "unscreened": 135,
+      "pending": 2,
+      "unscreened": 133,
       "closed": false
     },
     "statistical": {
       "queue": 188,
-      "unscreened": 188,
+      "excluded": 1,
+      "pending": 3,
+      "unscreened": 184,
       "closed": false
     }
   },

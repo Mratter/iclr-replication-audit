@@ -1,0 +1,17 @@
+{
+  "source": "https://raw.githubusercontent.com/KiljaeL/LOO-StabCP/3b376827c77369dd3079c14734c6282c16901890/result/results_synthetic.csv",
+  "sha256": "d8d70a5e873c1bebd64d926a440ec1e30e50599614ebbcaf7cb5035fa4491181",
+  "statistic": "Figure 1 median log10(seconds), back-transformed to seconds",
+  "published_seconds": {
+    "Linear/RLM/LOO-StabCP": 0.03872704473555498,
+    "Linear/RLM/RO-StabCP": 3.608905666376514,
+    "Linear/SGD/LOO-StabCP": 0.009618370564852922,
+    "Linear/SGD/RO-StabCP": 0.8911268640797675,
+    "Nonlinear/RLM/LOO-StabCP": 0.02996217087798811,
+    "Nonlinear/RLM/RO-StabCP": 2.5619437066387034,
+    "Nonlinear/SGD/LOO-StabCP": 0.005890487610112781,
+    "Nonlinear/SGD/RO-StabCP": 0.4145464793960531
+  },
+  "published_pair_total_seconds": 739.9903216362,
+  "published_suite_total_seconds": 37078.4896364212
+}

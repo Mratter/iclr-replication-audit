@@ -1,0 +1,40 @@
+{
+  "id": "OIvg3MqWX2",
+  "area": "graph",
+  "repo": "Utah-Math-Data-Science/UnitSphere",
+  "revision": "c54be6c4c377d1383225ed73de1d59e62aa58a54",
+  "source": "https://proceedings.iclr.cc/paper_files/paper/2025/file/59ac7b4faef41e5c49d4fee24f3e8fbb-Paper-Conference.pdf",
+  "published": {
+    "mpnn/radius": 0.657,
+    "mpnn/knn": 0.213,
+    "mpnn/voronoi": 0.281,
+    "empnn/unitsphere": 0.068,
+    "dimenet/radius": 0.281,
+    "dimenet/knn": 0.281,
+    "dimenet/voronoi": 0.292,
+    "spherenet/radius": 0.661,
+    "spherenet/knn": 0.45,
+    "spherenet/voronoi": 0.494,
+    "comenet/radius": 0.885,
+    "comenet/knn": 0.502,
+    "comenet/voronoi": 0.816
+  },
+  "tolerance": {
+    "mpnn/radius": 0.032850000000000004,
+    "mpnn/knn": 0.01065,
+    "mpnn/voronoi": 0.014050000000000002,
+    "empnn/unitsphere": 0.0034000000000000002,
+    "dimenet/radius": 0.014050000000000002,
+    "dimenet/knn": 0.014050000000000002,
+    "dimenet/voronoi": 0.0146,
+    "spherenet/radius": 0.03305,
+    "spherenet/knn": 0.022500000000000003,
+    "spherenet/voronoi": 0.0247,
+    "comenet/radius": 0.044250000000000005,
+    "comenet/knn": 0.0251,
+    "comenet/voronoi": 0.0408
+  },
+  "claim": "Table 2. NestedSquares single-layer test MSE for all 13 reported architecture and graph combinations, averaged over ten trials. SCHull gives the lowest test MSE.",
+  "data": "Original eight-node nested-square generation and 6/2/2 split, 100 Adam epochs, ten trials, best validation loss, test MSE. Preserve released k=4 on the first shape and k=3 on the second. The MPNN ignores the notebook cutoff loop variable; use the first replicate of the ten-trial batch. For distance-sensitive models preselect cutoff 5, the first notebook setting. The paper does not list the per-model cutoff. Capture returned unrounded MSEs. Preserve any ten-trial cells completed before the time limit.",
+  "command": "cloud.sh in this directory"
+}

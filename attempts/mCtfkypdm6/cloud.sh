@@ -10,7 +10,7 @@ export HF_HUB_DISABLE_TELEMETRY=1
 if ! timeout 65 python -m pip install -r requirements.txt; then
  python -m pip install 'numpy<2' pandas scipy scikit-learn torch==2.4.1 'transformers<4.50' 'sentence-transformers==3.4.1' 'spacy>=3.7,<3.8' python-igraph==0.11.8 openai tqdm pyarrow huggingface-hub
 fi
-python -m pip install 'httpx==0.27.2' 'openai==1.54.5' 'click==8.1.8' 'typer==0.9.4' 'spacy==3.7.5' 'weasel<0.5'
+python -m pip install pyarrow 'httpx==0.27.2' 'openai==1.54.5' 'click==8.1.8' 'typer==0.9.4' 'spacy==3.7.5' 'weasel<0.5'
 python -m pip install 'https://github.com/explosion/spacy-models/releases/download/en_core_web_trf-3.7.3/en_core_web_trf-3.7.3-py3-none-any.whl'
 python - <<'PY'
 from huggingface_hub import snapshot_download,HfApi

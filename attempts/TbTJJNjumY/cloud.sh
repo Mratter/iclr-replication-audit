@@ -12,7 +12,7 @@ mkdir -p TSP/data/test_set TSP/Test_All/result
 gdown --retries 2 1TQmRcND4C384IymYYsiwsTJ2kpvDFTjr -O TSP/data/test_set/MCTS_tsp1000_test_concorde.txt
 gdown --retries 2 1nT2_JkghMjasHpZY2i_dhrGnhvbOlxTV -O TSP/Test_All/result/checkpoint-tsp1k.pt
 sha256sum TSP/data/test_set/* TSP/Test_All/result/checkpoint-tsp1k.pt
-python -u - <<'PY'
+cat > /job/release/audit_tsp.py <<'PY'
 import importlib,sys,json
 from pathlib import Path
 release=Path.cwd();sys.path.insert(0,str(release))
@@ -27,3 +27,4 @@ for budget in (0,10,50,100):
 print('measured',json.dumps(m))
 print('direction',int(m['greedy/cost']>m['prc10/cost']>m['prc50/cost']>m['prc100/cost']))
 PY
+python -u /job/release/audit_tsp.py

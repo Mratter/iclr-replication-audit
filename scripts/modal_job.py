@@ -104,7 +104,7 @@ date -u; uname -a; python --version
     save()
     start = time.monotonic()
     box = modal.Sandbox.create("bash","-c",command, app=app,
-             image=modal.Image.from_registry("python:3.11-bookworm"),
+             image=modal.Image.from_registry(spec.get("image", "python:3.11-bookworm")),
              timeout=sec, gpu=gpu, cpu=(cores,cores), memory=(gib*1024,gib*1024))
     record["sandbox_id"] = box.object_id
     save()
@@ -118,8 +118,5 @@ date -u; uname -a; python --version
     actual = min(bound, (D(math.ceil(wall))*rate+D(".00002")).quantize(D(".000001"),rounding="ROUND_UP"))
     record["gross_cost_estimate_usd"] = str(actual)
     save()
-    with (ROOT/".work"/"audit-ledger.lock").open("a+b") as lock:
-        lock.seek(0)
-        msvcrt.locking(lock.fileno(),msvcrt.LK_LOCK,1)
-        ledger_entry(purpose,ident,math.ceil(wall),actual,"actual",gpu)
+    # billing.py appends the provider amount. Keep the reservation until that row arrives.
     print(purpose, "exit",box.returncode, "seconds",round(wall,2), "estimated USD",actual)

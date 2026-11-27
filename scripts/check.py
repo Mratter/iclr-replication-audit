@@ -16,6 +16,8 @@ MODAL_CAP = Decimal("5")
 def costs(ledger):
     actual = Decimal(0)
     pending = {}
+    billed = {}
+    bounds = {}
     for row in ledger:
         amount = Decimal(row["usd_estimate"])
         assert amount.is_finite() and amount >= 0, row["purpose"]
@@ -23,10 +25,16 @@ def costs(ledger):
         assert purpose
         if row["status"] == "reserved":
             assert purpose not in pending and amount <= 1, purpose
-            pending[purpose] = amount
+            assert purpose not in bounds, purpose
+            bounds[purpose] = pending[purpose] = amount
+        elif row["status"] == "reconciled":
+            assert purpose in billed and amount <= bounds[purpose], purpose
+            actual += amount - billed[purpose]
+            billed[purpose] = amount
         else:
             assert row["status"] == "actual" and purpose in pending, purpose
             assert amount <= pending.pop(purpose), purpose
+            billed[purpose] = amount
             actual += amount
         assert actual + sum(pending.values()) <= MODAL_CAP, "project cap exceeded"
     return actual, sum(pending.values(), Decimal(0))

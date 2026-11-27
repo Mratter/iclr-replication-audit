@@ -1,0 +1,12 @@
+{
+  "app_id": "ap-uYWzKX1aU53Fl4h6WxcQcN",
+  "id": "WGqibe5H3W",
+  "purpose": "WGqibe5H3W-6167a46edf",
+  "requested_utc": "2026-11-27T21:33:08.822023+00:00",
+  "seconds_limit": 2300,
+  "cores": 2,
+  "gib": 14,
+  "bound_usd": "0.42",
+  "unit_rate_usd_s": "0.00017222",
+  "sandbox_id": "sb-01M8FETCG60Z02RA0FM2S2PEV3"
+}

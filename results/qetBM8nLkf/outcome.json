@@ -1,0 +1,26 @@
+{
+  "id": "qetBM8nLkf",
+  "outcome": "reproduced",
+  "claimed": {
+    "ROCKET": 3.4706
+  },
+  "measured": {
+    "ROCKET": 3.5588235294117645
+  },
+  "within_tolerance": {
+    "ROCKET": true
+  },
+  "directions": [
+    true
+  ],
+  "seconds": 60.765999999995984,
+  "cost_estimate_usd": 0.003667,
+  "log": "qetBM8nLkf-7ddb70af9f.log",
+  "run_history": [
+    "qetBM8nLkf-98b434e0d7",
+    "qetBM8nLkf-7ddb70af9f"
+  ],
+  "deviations": [
+    "Rank reanalysis on released per-dataset scores. Missing classifiers tied below observed F1; see the registered sensitivity analysis."
+  ]
+}

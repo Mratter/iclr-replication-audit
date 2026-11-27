@@ -11,5 +11,6 @@
   "exit_code": 0,
   "client_elapsed_s": 17.593000000000757,
   "finished_utc": "2026-11-27T21:23:02.815600+00:00",
-  "gross_cost_estimate_usd": "0.001090"
+  "gross_cost_estimate_usd": "0.001090",
+  "app_id": "ap-8F2G6ltvI9eKcTOzxGNua9"
 }

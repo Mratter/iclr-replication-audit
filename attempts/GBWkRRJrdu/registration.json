@@ -1,0 +1,22 @@
+{
+  "id": "GBWkRRJrdu",
+  "area": "statistical",
+  "repo": "csiro-funml/generativebo",
+  "revision": "f28a6f216ba531ecd31c141f1f9a3a310a917bf5",
+  "source": "https://proceedings.iclr.cc/paper_files/paper/2026/file/cd5dbc3c149723c417c2dc2d0f575cd7-Paper-Conference.pdf",
+  "published": {
+    "genbo": 0.2,
+    "randmut": 3.8,
+    "cbas": 2.2,
+    "vsd": 0.0
+  },
+  "tolerance": {
+    "genbo": 0.01,
+    "randmut": 0.19,
+    "cbas": 0.11,
+    "vsd": 0.005
+  },
+  "claim": "Table 4, ALOHA. Five-seed mean final simple regret; GenBO improves on random mutation and CbAS but not VSD. Freeze these three pairwise relationships.",
+  "data": "POLI ALOHA, target score 5. Five documented seeds, ten optimization rounds, 64 initial strings, batch eight. Published Table 4 was checked by layout-preserving extraction on page 26.",
+  "command": "cloud.sh in this directory"
+}

@@ -15,6 +15,23 @@ mkdir -p "$MNE_DATA"
 python -u - <<'PY'
 from download_data import dataset_to_file
 dataset_to_file('BNCI2014001',True)
+from pathlib import Path
+p=Path('pretrain_SincAdaptNet.py')
+source=p.read_text().replace("{'data': data_name, 'idt': subj", "{'method': '', 'data': data_name, 'idt': subj")
+# The released target has one class label per predicted time point.
+source=source.replace('y.repeat_interleave(L)','y.repeat_interleave(x_crop.shape[-1])')
+source=source.replace('for ep in range(epochs):','durations=[]\n            for ep in range(epochs):\n                epoch_start=time.monotonic()')
+pos='                if acc > best_acc:'
+observe='''                torch.cuda.synchronize()
+                durations.append(time.monotonic()-epoch_start)
+                if len(durations)<=6: print("training epoch seconds",ep,durations[-1],flush=True)
+                if len(durations)==6:
+                    projected=min(durations[1:])*9*kfolds*epochs
+                    print("full cohort fastest warm projection seconds",projected,flush=True)
+                    if projected>14400:raise SystemExit(43)
+'''
+assert pos in source
+p.write_text(source.replace(pos,observe+pos))
 from pretrain_SincAdaptNet import train_and_save
 train_and_save('BNCI2014001')
 PY

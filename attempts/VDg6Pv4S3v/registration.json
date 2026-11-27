@@ -18,5 +18,6 @@
   "allowed_missing": [
     "OTTA"
   ],
-  "missing_reason": "The release includes the adaptation and pretraining entries for BTTA-DG only. The table supplies the OTTA figure without its per-subject evaluation pipeline."
+  "missing_reason": "The release includes the adaptation and pretraining entries for BTTA-DG only. The table supplies the OTTA figure without its per-subject evaluation pipeline.",
+  "recovery": "After the release attempted the nine-subject cohort, supply the empty method string used by its own non-continual evaluator. Match the per-timepoint class labels to the actual crop for the cross-entropy operation. Time six full training epochs and stop if even the fastest of the five warm epochs implies over four GPU-hours for 9 subjects, 10 folds and 100 epochs. No shorter cohort is a completed mean."
 }

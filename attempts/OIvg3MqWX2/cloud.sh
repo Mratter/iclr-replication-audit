@@ -18,7 +18,7 @@ if ! timeout 80 python -m pip install -r requirements.txt; then
  python -m pip install 'numpy<2' 'setuptools<81' wheel
  python -m pip install torch==1.13.1+cu116 --extra-index-url https://download.pytorch.org/whl/cu116
  python -m pip install torch_scatter torch_sparse torch_cluster torch_spline_conv --only-binary=:all: -f https://data.pyg.org/whl/torch-1.13.0+cu116.html
- python -m pip install 'torch_geometric==2.2.0' 'e3nn<0.6' ogb ase sympy networkx matplotlib scipy pandas tqdm scikit-learn hydra-core tensorboard plotly
+ python -m pip install 'torch_geometric==2.2.0' 'e3nn==0.5.1' ogb ase sympy networkx matplotlib scipy pandas tqdm scikit-learn hydra-core tensorboard plotly
 fi
 ln -s /job/release /job/UnitSphere
 python -u - <<'PY'

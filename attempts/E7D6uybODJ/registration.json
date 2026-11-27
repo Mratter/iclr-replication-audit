@@ -24,5 +24,6 @@
   },
   "claim": "Table 1, held-out regression R squared on Sankey crossing counts for 20,000 size-5, length-20 trajectories. Compare seven feature sets and the advantage of stacked HF over all six alternatives.",
   "data": "Use released feature arrays. Regenerate missing partitions and labels with notebook seed 42, Stage 2 Crossing when positive and Stage 1 Crossing otherwise. Check the first, last, and intermediate regenerated NCE matrices against saved rows. Preserve both stratified splits and exclude zero crossings and outside-percentile observations per the release. If after 50 warm crossing labels even the fastest measured block of ten projects above four hours on one core, stop before regression. Never extrapolate an R squared.",
-  "command": "cloud.sh in this directory"
+  "command": "cloud.sh in this directory",
+  "recovery": "Original one-core measurement projected 7345.9 seconds from its fastest warm block, more than the 3500-second reservation but under four core-hours. Stopped that job before its timeout. Compute the same 20,000 independent labels in input order on three cores. The layout optimizer uses global unseeded NumPy draws, so assign layout seed 42 + row index before each call. The author trajectory generator still consumes exactly its original seed-42 stream. Report this as a source of uncertainty in regenerated labels."
 }

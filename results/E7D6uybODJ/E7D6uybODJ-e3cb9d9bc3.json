@@ -1,0 +1,17 @@
+{
+  "app_id": "ap-T0yDi75qzHiCxObwoqF19s",
+  "id": "E7D6uybODJ",
+  "purpose": "E7D6uybODJ-e3cb9d9bc3",
+  "requested_utc": "2026-11-27T22:51:46.064387+00:00",
+  "seconds_limit": 3500,
+  "cores": 1,
+  "gib": 5,
+  "bound_usd": "0.27",
+  "unit_rate_usd_s": "0.00007277",
+  "sandbox_id": "sb-01M8FKABDH3W27V99WK3QEG6J6",
+  "exit_code": 143,
+  "finished_utc": "2026-11-27T23:10:22+00:00",
+  "client_elapsed_s": 1115.935613,
+  "gross_cost_estimate_usd": "0.081207",
+  "log_recovery": "Read provider stream with replacement only at the byte-truncated Unicode boundary. One-core process stopped after profiling projected more seconds than the container reservation."
+}

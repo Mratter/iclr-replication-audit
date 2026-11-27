@@ -26,25 +26,27 @@ p=sampling.all_partitions(range(5))
 counts=np.array([len(p[k]) for k in range(1,4)])
 rng=np.random.default_rng(42)
 nce=np.load('results/features/N5_M20_nce.npy',mmap_mode='r')
-features=[]; labels=[]; blocks=[]
+import multiprocessing as mp
+import contextlib,os
+def label(row):
+ i,part=row
+ # The released OmicsSankey helper uses global NumPy draws for the layouts.
+ np.random.seed(42+i)
+ with open(os.devnull,'w') as sink,contextlib.redirect_stdout(sink),contextlib.redirect_stderr(sink):
+  stats=sankey_crossing.compute_omics_sankey(sankey_crossing.compute_sankey(part))
+ second=int(stats['Stage 2 Crossing'])
+ return second if second>0 else int(stats['Stage 1 Crossing'])
 assert len(nce)==20000
-for i in range(20000):
-    part=sampling.sample_trajectory(counts,5,20,p,rng)
-    if i in (0,1,25,999,19999):
-        np.testing.assert_allclose(nce_ttprime(part),nce[i],equal_nan=True)
-        print('verified feature row',i,flush=True)
-    if i%10==0: start=time.monotonic()
-    stats=sankey_crossing.compute_omics_sankey(sankey_crossing.compute_sankey(part))
-    second=int(stats['Stage 2 Crossing'])
-    labels.append(second if second>0 else int(stats['Stage 1 Crossing']))
-    features.append(part)
-    if i%10==9 and i<60:
-        blocks.append(time.monotonic()-start)
-        print('ten label seconds',blocks[-1],flush=True)
-    if i==59:
-        projected=min(blocks[1:])*2000
-        print('fastest warm block projected seconds',projected,flush=True)
-        if projected>14400: raise SystemExit(43)
+features=[sampling.sample_trajectory(counts,5,20,p,rng) for _ in range(20000)]
+for i in (0,1,25,999,19999):
+ np.testing.assert_allclose(nce_ttprime(features[i]),nce[i],equal_nan=True)
+ print('verified feature row',i,flush=True)
+with mp.get_context('fork').Pool(3) as pool:
+ labels=[]
+ for v in pool.imap(label,enumerate(features),chunksize=8):
+  labels.append(v)
+  if len(labels)%1000==0:print('completed crossing labels',len(labels),flush=True)
+assert len(labels)==20000
 np.save('data/N5_M20_partitions.npy',np.array(features))
 np.save('data/N5_M20_y_crossing.npy',np.array(labels))
 cells=json.loads(Path('sankey_task_evaluation.ipynb').read_text())['cells']

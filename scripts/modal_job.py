@@ -44,15 +44,20 @@ def ledger_entry(purpose, ident, seconds, amount, state, gpu):
 
 
 @app.local_entrypoint()
-def main(ident: str):
-    recipe = ROOT / "attempts" / ident
-    if recipe.parent != ROOT / "attempts":
+def main(ident: str, extension: bool = False):
+    root = ROOT / ("extensions" if extension else "attempts")
+    recipe = root / ident
+    if recipe.parent != root:
         raise ValueError(ident)
     files = [recipe / "cloud.json", recipe / "cloud.sh"]
     spec = json.loads(files[0].read_text())
-    if spec["kind"] == "attempt":
+    if spec["kind"] in ("attempt", "extension"):
         files.append(recipe / "registration.json")
         reg = json.loads(files[-1].read_text(encoding="utf-8-sig"))
+        if extension:
+            choice = ROOT / "results/meta/deep-dive-selection.json"
+            files.append(choice)
+            assert spec["kind"] == "extension" and ident in json.loads(choice.read_text())["selected"]
         if (ROOT/"pool/draw.csv").exists():
             from scripts.selection import active_draw
             assert any(r["id"] == ident for r in active_draw(ROOT))
@@ -71,10 +76,12 @@ def main(ident: str):
     rate = D(str(cores))*CPU + D(str(gib))*MEM + (T4 if gpu else 0)
     # Allow 60s for startup and a cent for log and request egress.
     bound = ((sec+60)*rate + D(".01")).quantize(D(".01"), rounding="ROUND_UP")
-    purpose = ident+"-"+uuid.uuid4().hex[:10]
+    purpose = ident+("-extension-" if extension else "-")+uuid.uuid4().hex[:10]
     out = ROOT / "results"
     if spec["kind"] == "smoke":
         out = out / "screening" / "smoke"
+    elif extension:
+        out = out / "deep-dives"
     out = out / ident
     out.mkdir(parents=True, exist_ok=True)
     if (out/"outcome.json").exists():
@@ -89,11 +96,22 @@ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PIP_DISABLE_PI
 date -u; uname -a; python --version
 """
     # Keep author output in the sandbox, and bound the bytes returned here.
+    export_log = """import os, sys
+with open('/tmp/audit.log','rb') as stream:
+    size=os.fstat(stream.fileno()).st_size
+    print('raw_log_bytes='+str(size),flush=True)
+    if size<=393216:
+        chunks=[stream.read()]
+    else:
+        head=stream.read(131072)
+        stream.seek(-262144,2)
+        chunks=[head,b'\\n[middle omitted]\\n',stream.read()]
+    for chunk in chunks:
+        sys.stdout.buffer.write(chunk.decode('utf-8','replace').encode('utf-8'))
+"""
     command = (f"exec 3>&1; date +%s.%N; timeout -k 2 {sec-8}s bash -exc " + shlex.quote(setup+script)
-               + " > /tmp/audit.log 2>&1; rc=$?; n=$(wc -c </tmp/audit.log); "
-               + 'echo "raw_log_bytes=$n"; if [ "$n" -le 393216 ]; then cat /tmp/audit.log; '
-               + "else head -c 131072 /tmp/audit.log; echo '[middle omitted]'; tail -c 262144 /tmp/audit.log; fi; "
-               + 'date +%s.%N; exit "$rc"')
+               + " > /tmp/audit.log 2>&1; rc=$?; python -c " + shlex.quote(export_log)
+               + '; date +%s.%N; exit "$rc"')
     record = dict(app_id=app.app_id, id=ident, purpose=purpose, requested_utc=stamp(), seconds_limit=sec,
                   cores=cores, gib=gib, bound_usd=str(bound), unit_rate_usd_s=str(rate))
     journal = out/(purpose+".json")

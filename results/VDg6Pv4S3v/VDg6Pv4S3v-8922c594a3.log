@@ -1,0 +1,1367 @@
+1795820735.405374191
+raw_log_bytes=171988
++ set -eu
++ mkdir -p /job/home /job/tmp
++ cd /job
++ export HOME=/job/home TMPDIR=/job/tmp HF_HOME=/job/home/hf MPLCONFIGDIR=/job/home/mpl MPLBACKEND=Agg
++ HOME=/job/home
++ TMPDIR=/job/tmp
++ HF_HOME=/job/home/hf
++ MPLCONFIGDIR=/job/home/mpl
++ MPLBACKEND=Agg
++ export WANDB_MODE=disabled GIT_TERMINAL_PROMPT=0 GIT_LFS_SKIP_SMUDGE=1
++ WANDB_MODE=disabled
++ GIT_TERMINAL_PROMPT=0
++ GIT_LFS_SKIP_SMUDGE=1
++ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PIP_DISABLE_PIP_VERSION_CHECK=1
++ OMP_NUM_THREADS=1
++ OPENBLAS_NUM_THREADS=1
++ MKL_NUM_THREADS=1
++ PIP_DISABLE_PIP_VERSION_CHECK=1
++ date -u
+Fri Nov 27 23:05:35 UTC 2026
++ uname -a
+Linux modal 4.19.0-gvisor #1 SMP Sun Jan 10 15:06:54 PST 2016 x86_64 x86_64 x86_64 GNU/Linux
++ python --version
+Python 3.10.14
++ command -v git
++ apt-get update -qq
++ apt-get install -y -qq git
+debconf: delaying package configuration, since apt-utils is not installed
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6643 files and directories currently installed.)
+Preparing to unpack .../perl-base_5.34.0-3ubuntu1.10_amd64.deb ...
+Unpacking perl-base (5.34.0-3ubuntu1.10) over (5.34.0-3ubuntu1.3) ...
+Setting up perl-base (5.34.0-3ubuntu1.10) ...
+Selecting previously unselected package perl-modules-5.34.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6643 files and directories currently installed.)
+Preparing to unpack .../00-perl-modules-5.34_5.34.0-3ubuntu1.10_all.deb ...
+Unpacking perl-modules-5.34 (5.34.0-3ubuntu1.10) ...
+Selecting previously unselected package libgdbm6:amd64.
+Preparing to unpack .../01-libgdbm6_1.23-1_amd64.deb ...
+Unpacking libgdbm6:amd64 (1.23-1) ...
+Selecting previously unselected package libgdbm-compat4:amd64.
+Preparing to unpack .../02-libgdbm-compat4_1.23-1_amd64.deb ...
+Unpacking libgdbm-compat4:amd64 (1.23-1) ...
+Selecting previously unselected package libperl5.34:amd64.
+Preparing to unpack .../03-libperl5.34_5.34.0-3ubuntu1.10_amd64.deb ...
+Unpacking libperl5.34:amd64 (5.34.0-3ubuntu1.10) ...
+Selecting previously unselected package perl.
+Preparing to unpack .../04-perl_5.34.0-3ubuntu1.10_amd64.deb ...
+Unpacking perl (5.34.0-3ubuntu1.10) ...
+Selecting previously unselected package less.
+Preparing to unpack .../05-less_590-1ubuntu0.22.04.3_amd64.deb ...
+Unpacking less (590-1ubuntu0.22.04.3) ...
+Selecting previously unselected package libmd0:amd64.
+Preparing to unpack .../06-libmd0_1.0.4-1build1_amd64.deb ...
+Unpacking libmd0:amd64 (1.0.4-1build1) ...
+Selecting previously unselected package libbsd0:amd64.
+Preparing to unpack .../07-libbsd0_0.11.5-1_amd64.deb ...
+Unpacking libbsd0:amd64 (0.11.5-1) ...
+Selecting previously unselected package libexpat1:amd64.
+Preparing to unpack .../08-libexpat1_2.4.7-1ubuntu0.10_amd64.deb ...
+Unpacking libexpat1:amd64 (2.4.7-1ubuntu0.10) ...
+Selecting previously unselected package netbase.
+Preparing to unpack .../09-netbase_6.3_all.deb ...
+Unpacking netbase (6.3) ...
+Selecting previously unselected package libcbor0.8:amd64.
+Preparing to unpack .../10-libcbor0.8_0.8.0-2ubuntu1_amd64.deb ...
+Unpacking libcbor0.8:amd64 (0.8.0-2ubuntu1) ...
+Selecting previously unselected package libedit2:amd64.
+Preparing to unpack .../11-libedit2_3.1-20210910-1build1_amd64.deb ...
+Unpacking libedit2:amd64 (3.1-20210910-1build1) ...
+Selecting previously unselected package libfido2-1:amd64.
+Preparing to unpack .../12-libfido2-1_1.10.0-1_amd64.deb ...
+Unpacking libfido2-1:amd64 (1.10.0-1) ...
+Selecting previously unselected package libnghttp2-14:amd64.
+Preparing to unpack .../13-libnghttp2-14_1.43.0-1ubuntu0.4_amd64.deb ...
+Unpacking libnghttp2-14:amd64 (1.43.0-1ubuntu0.4) ...
+Selecting previously unselected package libpsl5:amd64.
+Preparing to unpack .../14-libpsl5_0.21.0-1.2build2_amd64.deb ...
+Unpacking libpsl5:amd64 (0.21.0-1.2build2) ...
+Selecting previously unselected package libxau6:amd64.
+Preparing to unpack .../15-libxau6_1%3a1.0.9-1build5_amd64.deb ...
+Unpacking libxau6:amd64 (1:1.0.9-1build5) ...
+Selecting previously unselected package libxdmcp6:amd64.
+Preparing to unpack .../16-libxdmcp6_1%3a1.1.3-0ubuntu5_amd64.deb ...
+Unpacking libxdmcp6:amd64 (1:1.1.3-0ubuntu5) ...
+Selecting previously unselected package libxcb1:amd64.
+Preparing to unpack .../17-libxcb1_1.14-3ubuntu3_amd64.deb ...
+Unpacking libxcb1:amd64 (1.14-3ubuntu3) ...
+Selecting previously unselected package libx11-data.
+Preparing to unpack .../18-libx11-data_2%3a1.7.5-1ubuntu0.4_all.deb ...
+Unpacking libx11-data (2:1.7.5-1ubuntu0.4) ...
+Selecting previously unselected package libx11-6:amd64.
+Preparing to unpack .../19-libx11-6_2%3a1.7.5-1ubuntu0.4_amd64.deb ...
+Unpacking libx11-6:amd64 (2:1.7.5-1ubuntu0.4) ...
+Selecting previously unselected package libxext6:amd64.
+Preparing to unpack .../20-libxext6_2%3a1.3.4-1build1_amd64.deb ...
+Unpacking libxext6:amd64 (2:1.3.4-1build1) ...
+Selecting previously unselected package libxmuu1:amd64.
+Preparing to unpack .../21-libxmuu1_2%3a1.1.3-3_amd64.deb ...
+Unpacking libxmuu1:amd64 (2:1.1.3-3) ...
+Selecting previously unselected package openssh-client.
+Preparing to unpack .../22-openssh-client_1%3a8.9p1-3ubuntu0.18_amd64.deb ...
+Unpacking openssh-client (1:8.9p1-3ubuntu0.18) ...
+Selecting previously unselected package publicsuffix.
+Preparing to unpack .../23-publicsuffix_20211207.1025-1_all.deb ...
+Unpacking publicsuffix (20211207.1025-1) ...
+Selecting previously unselected package xauth.
+Preparing to unpack .../24-xauth_1%3a1.1-1build2_amd64.deb ...
+Unpacking xauth (1:1.1-1build2) ...
+Selecting previously unselected package libbrotli1:amd64.
+Preparing to unpack .../25-libbrotli1_1.0.9-2ubuntu0.1_amd64.deb ...
+Unpacking libbrotli1:amd64 (1.0.9-2ubuntu0.1) ...
+Selecting previously unselected package libsasl2-modules-db:amd64.
+Preparing to unpack .../26-libsasl2-modules-db_2.1.27+dfsg2-3ubuntu1.2_amd64.deb ...
+Unpacking libsasl2-modules-db:amd64 (2.1.27+dfsg2-3ubuntu1.2) ...
+Selecting previously unselected package libsasl2-2:amd64.
+Preparing to unpack .../27-libsasl2-2_2.1.27+dfsg2-3ubuntu1.2_amd64.deb ...
+Unpacking libsasl2-2:amd64 (2.1.27+dfsg2-3ubuntu1.2) ...
+Selecting previously unselected package libldap-2.5-0:amd64.
+Preparing to unpack .../28-libldap-2.5-0_2.5.20+dfsg-0ubuntu0.22.04.1_amd64.deb ...
+Unpacking libldap-2.5-0:amd64 (2.5.20+dfsg-0ubuntu0.22.04.1) ...
+Selecting previously unselected package librtmp1:amd64.
+Preparing to unpack .../29-librtmp1_2.4+20151223.gitfa8646d.1-2build4_amd64.deb ...
+Unpacking librtmp1:amd64 (2.4+20151223.gitfa8646d.1-2build4) ...
+Selecting previously unselected package libssh-4:amd64.
+Preparing to unpack .../30-libssh-4_0.9.6-2ubuntu0.22.04.9_amd64.deb ...
+Unpacking libssh-4:amd64 (0.9.6-2ubuntu0.22.04.9) ...
+Selecting previously unselected package libcurl3-gnutls:amd64.
+Preparing to unpack .../31-libcurl3-gnutls_7.81.0-1ubuntu1.30_amd64.deb ...
+Unpacking libcurl3-gnutls:amd64 (7.81.0-1ubuntu1.30) ...
+Selecting previously unselected package liberror-perl.
+Preparing to unpack .../32-liberror-perl_0.17029-1_all.deb ...
+Unpacking liberror-perl (0.17029-1) ...
+Selecting previously unselected package git-man.
+Preparing to unpack .../33-git-man_1%3a2.34.1-1ubuntu1.18_all.deb ...
+Unpacking git-man (1:2.34.1-1ubuntu1.18) ...
+Selecting previously unselected package git.
+Preparing to unpack .../34-git_1%3a2.34.1-1ubuntu1.18_amd64.deb ...
+Unpacking git (1:2.34.1-1ubuntu1.18) ...
+Selecting previously unselected package libldap-common.
+Preparing to unpack .../35-libldap-common_2.5.20+dfsg-0ubuntu0.22.04.1_all.deb ...
+Unpacking libldap-common (2.5.20+dfsg-0ubuntu0.22.04.1) ...
+Selecting previously unselected package libsasl2-modules:amd64.
+Preparing to unpack .../36-libsasl2-modules_2.1.27+dfsg2-3ubuntu1.2_amd64.deb ...
+Unpacking libsasl2-modules:amd64 (2.1.27+dfsg2-3ubuntu1.2) ...
+Selecting previously unselected package patch.
+Preparing to unpack .../37-patch_2.7.6-7build2_amd64.deb ...
+Unpacking patch (2.7.6-7build2) ...
+Setting up libexpat1:amd64 (2.4.7-1ubuntu0.10) ...
+Setting up libxau6:amd64 (1:1.0.9-1build5) ...
+Setting up libpsl5:amd64 (0.21.0-1.2build2) ...
+Setting up libcbor0.8:amd64 (0.8.0-2ubuntu1) ...
+Setting up libbrotli1:amd64 (1.0.9-2ubuntu0.1) ...
+Setting up libsasl2-modules:amd64 (2.1.27+dfsg2-3ubuntu1.2) ...
+Setting up libnghttp2-14:amd64 (1.43.0-1ubuntu0.4) ...
+Setting up less (590-1ubuntu0.22.04.3) ...
+Setting up perl-modules-5.34 (5.34.0-3ubuntu1.10) ...
+Setting up libldap-common (2.5.20+dfsg-0ubuntu0.22.04.1) ...
+Setting up libsasl2-modules-db:amd64 (2.1.27+dfsg2-3ubuntu1.2) ...
+Setting up libx11-data (2:1.7.5-1ubuntu0.4) ...
+Setting up librtmp1:amd64 (2.4+20151223.gitfa8646d.1-2build4) ...
+Setting up patch (2.7.6-7build2) ...
+Setting up libsasl2-2:amd64 (2.1.27+dfsg2-3ubuntu1.2) ...
+Setting up libssh-4:amd64 (0.9.6-2ubuntu0.22.04.9) ...
+Setting up libmd0:amd64 (1.0.4-1build1) ...
+Setting up git-man (1:2.34.1-1ubuntu1.18) ...
+Setting up netbase (6.3) ...
+Setting up libfido2-1:amd64 (1.10.0-1) ...
+Setting up libbsd0:amd64 (0.11.5-1) ...
+Setting up publicsuffix (20211207.1025-1) ...
+Setting up libgdbm6:amd64 (1.23-1) ...
+Setting up libxdmcp6:amd64 (1:1.1.3-0ubuntu5) ...
+Setting up libxcb1:amd64 (1.14-3ubuntu3) ...
+Setting up libedit2:amd64 (3.1-20210910-1build1) ...
+Setting up libldap-2.5-0:amd64 (2.5.20+dfsg-0ubuntu0.22.04.1) ...
+Setting up libgdbm-compat4:amd64 (1.23-1) ...
+Setting up libx11-6:amd64 (2:1.7.5-1ubuntu0.4) ...
+Setting up libxmuu1:amd64 (2:1.1.3-3) ...
+Setting up libperl5.34:amd64 (5.34.0-3ubuntu1.10) ...
+Setting up openssh-client (1:8.9p1-3ubuntu0.18) ...
+update-alternatives: using /usr/bin/ssh to provide /usr/bin/rsh (rsh) in auto mode
+update-alternatives: warning: skip creation of /usr/share/man/man1/rsh.1.gz because associated file /usr/share/man/man1/ssh.1.gz (of link group rsh) doesn't exist
+update-alternatives: using /usr/bin/slogin to provide /usr/bin/rlogin (rlogin) in auto mode
+update-alternatives: warning: skip creation of /usr/share/man/man1/rlogin.1.gz because associated file /usr/share/man/man1/slogin.1.gz (of link group rlogin) doesn't exist
+update-alternatives: using /usr/bin/scp to provide /usr/bin/rcp (rcp) in auto mode
+update-alternatives: warning: skip creation of /usr/share/man/man1/rcp.1.gz because associated file /usr/share/man/man1/scp.1.gz (of link group rcp) doesn't exist
+Setting up libxext6:amd64 (2:1.3.4-1build1) ...
+Setting up libcurl3-gnutls:amd64 (7.81.0-1ubuntu1.30) ...
+Setting up perl (5.34.0-3ubuntu1.10) ...
+Setting up xauth (1:1.1-1build2) ...
+Setting up liberror-perl (0.17029-1) ...
+Setting up git (1:2.34.1-1ubuntu1.18) ...
+Processing triggers for libc-bin (2.35-0ubuntu3.8) ...
++ git init release
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: is subject to change. To configure the initial branch name to use in all
+hint: of your new repositories, which will suppress this warning, call:
+hint: 
+hint: 	git config --global init.defaultBranch <name>
+hint: 
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint: 
+hint: 	git branch -m <name>
+Initialized empty Git repository in /job/release/.git/
++ cd release
++ git remote add origin https://github.com/luo-huan-123/BTTA-DG
++ git fetch --depth=1 --filter=blob:none origin 5932d026bbd8a7de106d31a6d264f4f4924537e4
+From https://github.com/luo-huan-123/BTTA-DG
+ * branch            5932d026bbd8a7de106d31a6d264f4f4924537e4 -> FETCH_HEAD
++ git checkout --detach FETCH_HEAD
+HEAD is now at 5932d02 Initial commit: BTTA-DG project
++ git rev-parse HEAD
+5932d026bbd8a7de106d31a6d264f4f4924537e4
++ python -m venv --system-site-packages /job/env
++ export PATH=/job/env/bin:/usr/local/nvidia/bin:/usr/local/cuda/bin:/opt/conda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++ PATH=/job/env/bin:/usr/local/nvidia/bin:/usr/local/cuda/bin:/opt/conda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++ python -m pip install -r requirements.txt
+Processing /croot/brotli-split_1714483155106/work
+ERROR: Could not install packages due to an OSError: [Errno 2] No such file or directory: '/croot/brotli-split_1714483155106/work'
+
++ python -m pip install numpy==1.26.4 pandas scipy scikit-learn tqdm openpyxl moabb==1.1.1 mne einops pyriemann==0.6
+Requirement already satisfied: numpy==1.26.4 in /opt/conda/lib/python3.10/site-packages (1.26.4)
+Collecting pandas
+  Downloading pandas-2.3.3-cp310-cp310-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (12.8 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.8/12.8 MB 24.8 MB/s eta 0:00:00
+Collecting scipy
+  Downloading scipy-1.15.3-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (37.7 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 37.7/37.7 MB 47.7 MB/s eta 0:00:00
+Collecting scikit-learn
+  Downloading scikit_learn-1.7.2-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (9.7 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.7/9.7 MB 99.0 MB/s eta 0:00:00
+Requirement already satisfied: tqdm in /opt/conda/lib/python3.10/site-packages (4.66.4)
+Collecting openpyxl
+  Downloading openpyxl-3.1.5-py2.py3-none-any.whl (250 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 250.9/250.9 kB 143.5 MB/s eta 0:00:00
+Collecting moabb==1.1.1
+  Downloading moabb-1.1.1-py3-none-any.whl (269 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 269.3/269.3 kB 157.8 MB/s eta 0:00:00
+Collecting mne
+  Downloading mne-1.12.1-py3-none-any.whl (7.5 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.5/7.5 MB 103.0 MB/s eta 0:00:00
+Collecting einops
+  Downloading einops-0.8.2-py3-none-any.whl (65 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 65.6/65.6 kB 112.6 MB/s eta 0:00:00
+Collecting pyriemann==0.6
+  Downloading pyriemann-0.6-py2.py3-none-any.whl (111 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 111.7/111.7 kB 121.3 MB/s eta 0:00:00
+Collecting h5py<4.0.0,>=3.10.0
+  Downloading h5py-3.16.0-cp310-cp310-manylinux_2_28_x86_64.whl (5.1 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.1/5.1 MB 84.3 MB/s eta 0:00:00
+Collecting edfio<0.5.0,>=0.4.2
+  Downloading edfio-0.4.18-py3-none-any.whl (31 kB)
+Requirement already satisfied: PyYAML<7.0,>=6.0 in /opt/conda/lib/python3.10/site-packages (from moabb==1.1.1) (6.0.1)
+Collecting pooch<2.0.0,>=1.6.0
+  Downloading pooch-1.9.0-py3-none-any.whl (67 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 67.2/67.2 kB 111.5 MB/s eta 0:00:00
+Collecting pytest<8.0.0,>=7.4.0
+  Downloading pytest-7.4.4-py3-none-any.whl (325 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 325.3/325.3 kB 143.6 MB/s eta 0:00:00
+Collecting pandas
+  Downloading pandas-1.5.3-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (12.1 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.1/12.1 MB 111.3 MB/s eta 0:00:00
+Collecting memory-profiler<0.62.0,>=0.61.0
+  Downloading memory_profiler-0.61.0-py3-none-any.whl (31 kB)
+Collecting urllib3<2.0.0,>=1.26.15
+  Downloading urllib3-1.26.20-py2.py3-none-any.whl (144 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 144.2/144.2 kB 135.9 MB/s eta 0:00:00
+Collecting coverage<8.0.0,>=7.0.1
+  Downloading coverage-7.16.2-cp310-cp310-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (252 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 252.8/252.8 kB 152.5 MB/s eta 0:00:00
+Collecting mne-bids<0.15,>=0.14
+  Downloading mne_bids-0.14-py2.py3-none-any.whl (1.2 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 106.6 MB/s eta 0:00:00
+Collecting matplotlib<4.0.0,>=3.6.2
+  Downloading matplotlib-3.10.9-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (8.8 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.8/8.8 MB 108.6 MB/s eta 0:00:00
+Requirement already satisfied: requests<3.0.0,>=2.28.1 in /opt/conda/lib/python3.10/site-packages (from moabb==1.1.1) (2.32.2)
+Collecting seaborn<0.13.0,>=0.12.1
+  Downloading seaborn-0.12.2-py3-none-any.whl (293 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 293.3/293.3 kB 149.3 MB/s eta 0:00:00
+Collecting edflib-python<2.0.0,>=1.0.6
+  Downloading EDFlib_Python-1.0.8-py3-none-any.whl (26 kB)
+Collecting joblib
+  Downloading joblib-1.6.0-py3-none-any.whl (306 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 306.1/306.1 kB 160.8 MB/s eta 0:00:00
+Collecting python-dateutil>=2.8.1
+  Downloading python_dateutil-3.0.0-py2.py3-none-any.whl (94 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 94.7/94.7 kB 144.1 MB/s eta 0:00:00
+Requirement already satisfied: pytz>=2020.1 in /opt/conda/lib/python3.10/site-packages (from pandas) (2024.1)
+Collecting threadpoolctl>=3.1.0
+  Downloading threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+Collecting et-xmlfile
+  Downloading et_xmlfile-2.0.0-py3-none-any.whl (18 kB)
+Requirement already satisfied: decorator>=5.1 in /opt/conda/lib/python3.10/site-packages (from mne) (5.1.1)
+Requirement already satisfied: packaging in /opt/conda/lib/python3.10/site-packages (from mne) (23.2)
+Collecting lazy-loader>=0.3
+  Downloading lazy_loader-0.6-py3-none-any.whl (8.8 kB)
+Requirement already satisfied: jinja2>=3.1 in /opt/conda/lib/python3.10/site-packages (from mne) (3.1.4)
+Requirement already satisfied: typing-extensions>=4.0.0 in /opt/conda/lib/python3.10/site-packages (from edfio<0.5.0,>=0.4.2->moabb==1.1.1) (4.12.1)
+Requirement already satisfied: MarkupSafe>=2.0 in /opt/conda/lib/python3.10/site-packages (from jinja2>=3.1->mne) (2.1.3)
+Collecting cloudpickle>=3.0
+  Downloading cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+Requirement already satisfied: pillow>=8 in /opt/conda/lib/python3.10/site-packages (from matplotlib<4.0.0,>=3.6.2->moabb==1.1.1) (10.3.0)
+Collecting pyparsing>=3
+  Downloading pyparsing-3.3.3-py3-none-any.whl (126 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 126.4/126.4 kB 156.5 MB/s eta 0:00:00
+Collecting cycler>=0.10
+  Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
+Collecting kiwisolver>=1.3.1
+  Downloading kiwisolver-1.5.1-cp310-cp310-manylinux_2_12_x86_64.manylinux2010_x86_64.whl (1.6 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.6/1.6 MB 106.7 MB/s eta 0:00:00
+Collecting fonttools>=4.22.0
+  Downloading fonttools-4.65.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (5.3 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.3/5.3 MB 92.7 MB/s eta 0:00:00
+Collecting contourpy>=1.0.1
+  Downloading contourpy-1.3.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (325 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 325.0/325.0 kB 142.9 MB/s eta 0:00:00
+Requirement already satisfied: psutil in /opt/conda/lib/python3.10/site-packages (from memory-profiler<0.62.0,>=0.61.0->moabb==1.1.1) (5.9.0)
+Requirement already satisfied: platformdirs>=2.5.0 in /opt/conda/lib/python3.10/site-packages (from pooch<2.0.0,>=1.6.0->moabb==1.1.1) (3.10.0)
+Requirement already satisfied: pluggy<2.0,>=0.12 in /opt/conda/lib/python3.10/site-packages (from pytest<8.0.0,>=7.4.0->moabb==1.1.1) (1.0.0)
+Requirement already satisfied: exceptiongroup>=1.0.0rc8 in /opt/conda/lib/python3.10/site-packages (from pytest<8.0.0,>=7.4.0->moabb==1.1.1) (1.2.0)
+Requirement already satisfied: tomli>=1.0.0 in /opt/conda/lib/python3.10/site-packages (from pytest<8.0.0,>=7.4.0->moabb==1.1.1) (2.0.1)
+Collecting iniconfig
+  Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+Collecting tzdata
+  Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 348.2/348.2 kB 129.5 MB/s eta 0:00:00
+Requirement already satisfied: six>=1.6 in /opt/conda/lib/python3.10/site-packages (from python-dateutil>=2.8.1->pandas) (1.16.0)
+Requirement already satisfied: certifi>=2017.4.17 in /opt/conda/lib/python3.10/site-packages (from requests<3.0.0,>=2.28.1->moabb==1.1.1) (2024.2.2)
+Requirement already satisfied: idna<4,>=2.5 in /opt/conda/lib/python3.10/site-packages (from requests<3.0.0,>=2.28.1->moabb==1.1.1) (3.7)
+Requirement already satisfied: charset-normalizer<4,>=2 in /opt/conda/lib/python3.10/site-packages (from requests<3.0.0,>=2.28.1->moabb==1.1.1) (2.0.4)
+Installing collected packages: urllib3, tzdata, threadpoolctl, scipy, pyparsing, memory-profiler, lazy-loader, kiwisolver, iniconfig, h5py, fonttools, et-xmlfile, einops, edflib-python, edfio, cycler, coverage, contourpy, cloudpickle, python-dateutil, pytest, openpyxl, joblib, scikit-learn, pooch, pandas, matplotlib, seaborn, pyriemann, mne, mne-bids, moabb
+  Attempting uninstall: urllib3
+    Found existing installation: urllib3 2.2.1
+    Not uninstalling urllib3 at /opt/conda/lib/python3.10/site-packages, outside environment /job/env
+    Can't uninstall 'urllib3'. No files were found to uninstall.
+Successfully installed cloudpickle-3.1.3 contourpy-1.3.2 coverage-7.16.2 cycler-0.12.1 edfio-0.4.18 edflib-python-1.0.8 einops-0.8.2 et-xmlfile-2.0.0 fonttools-4.65.0 h5py-3.16.0 iniconfig-2.3.1 joblib-1.6.0 kiwisolver-1.5.1 lazy-loader-0.6 matplotlib-3.10.9 memory-profiler-0.61.0 mne-1.12.1 mne-bids-0.14 moabb-1.1.1 openpyxl-3.1.5 pandas-1.5.3 pooch-1.9.0 pyparsing-3.3.3 pyriemann-0.6 pytest-7.4.4 python-dateutil-3.0.0 scikit-learn-1.7.2 scipy-1.15.3 seaborn-0.12.2 threadpoolctl-3.8.0 tzdata-2026.6 urllib3-1.26.20
++ export MNE_DATA=/job/home/mne
++ MNE_DATA=/job/home/mne
++ mkdir -p /job/home/mne
++ python -u -
+preparing BNCI2014001 data...
+/job/env/lib/python3.10/site-packages/moabb/datasets/download.py:55: RuntimeWarning: Setting non-standard config type: "MNE_DATASETS_BNCI_PATH"
+  set_config(key, get_config("MNE_DATA"))
+Downloading data from 'http://bnci-horizon-2020.eu/database/data-sets/001-2014/A01T.mat' to file '/job/home/mne/MNE-bnci-data/database/data-sets/001-2014/A01T.mat'.
+/job/env/lib/python3.10/site-packages/urllib3/connectionpool.py:1064: InsecureRequestWarning: Unverified HTTPS request is being made to host 'bnci-horizon-2020.eu'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/1.26.x/advanced-usage.html#ssl-warnings
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/urllib3/connectionpool.py:1064: InsecureRequestWarning: Unverified HTTPS request is being made to host 'lampx.tugraz.at'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/1.26.x/advanced-usage.html#ssl-warnings
+  warnings.warn(
+  0%|                                              | 0.00/42.8M [00:00<?, ?B/s]  0%|                                     | 8.19k/42.8M [00:00<16:17, 43.8kB/s]  0%|                                      | 56.3k/42.8M [00:00<04:15, 167kB/s]  0%|▏                                      | 144k/42.8M [00:00<02:21, 301kB/s]  1%|▎                                      | 329k/42.8M [00:00<01:15, 563kB/s]  2%|▌                                     | 688k/42.8M [00:00<00:40, 1.04MB/s]  3%|█▏                                   | 1.40M/42.8M [00:01<00:21, 1.95MB/s]  7%|██▍                                  | 2.84M/42.8M [00:01<00:10, 3.76MB/s] 10%|███▌                                 | 4.14M/42.8M [00:01<00:08, 4.73MB/s] 13%|████▉                                | 5.77M/42.8M [00:01<00:06, 5.89MB/s] 17%|██████▎                              | 7.24M/42.8M [00:01<00:05, 6.44MB/s] 20%|███████▌                             | 8.76M/42.8M [00:02<00:04, 6.89MB/s] 25%|█████████                            | 10.5M/42.8M [00:02<00:04, 7.61MB/s] 28%|██████████▍                          | 12.1M/42.8M [00:02<00:03, 7.78MB/s] 32%|███████████▉                         | 13.9M/42.8M [00:02<00:03, 8.20MB/s] 36%|█████████████▍                       | 15.5M/42.8M [00:02<00:03, 8.31MB/s] 40%|██████████████▉                      | 17.3M/42.8M [00:03<00:02, 8.64MB/s] 45%|████████████████▌                    | 19.1M/42.8M [00:03<00:02, 8.84MB/s] 49%|██████████████████                   | 20.9M/42.8M [00:03<00:02, 8.98MB/s] 53%|███████████████████▌                 | 22.6M/42.8M [00:03<00:02, 8.94MB/s] 57%|█████████████████████▏               | 24.5M/42.8M [00:03<00:01, 9.21MB/s] 61%|██████████████████████▋              | 26.2M/42.8M [00:04<00:01, 9.15MB/s] 65%|████████████████████████▏            | 27.9M/42.8M [00:04<00:01, 9.08MB/s] 69%|█████████████████████████▋           | 29.7M/42.8M [00:04<00:01, 9.13MB/s] 74%|███████████████████████████▏         | 31.5M/42.8M [00:04<00:01, 9.20MB/s] 78%|████████████████████████████▋        | 33.2M/42.8M [00:04<00:01, 9.10MB/s] 82%|██████████████████████████████▎      | 35.0M/42.8M [00:04<00:00, 9.15MB/s] 86%|███████████████████████████████▉     | 37.0M/42.8M [00:05<00:00, 9.54MB/s] 91%|█████████████████████████████████▊   | 39.0M/42.8M [00:05<00:00, 9.87MB/s] 96%|███████████████████████████████████▍ | 40.9M/42.8M [00:05<00:00, 9.85MB/s]100%|████████████████████████████████████▉| 42.7M/42.8M [00:05<00:00, 9.65MB/s]  0%|                                              | 0.00/42.8M [00:00<?, ?B/s]100%|██████████████████████████████████████| 42.8M/42.8M [00:00<00:00, 195GB/s]
+SHA256 hash of downloaded file: 054f02e70cf9c4ada1517e9b9864f45407939c1062c6793516585c6f511d0325
+Use this value as the 'known_hash' argument of 'pooch.retrieve' to ensure that the file hasn't changed if it is downloaded again in the future.
+Downloading data from 'http://bnci-horizon-2020.eu/database/data-sets/001-2014/A01E.mat' to file '/job/home/mne/MNE-bnci-data/database/data-sets/001-2014/A01E.mat'.
+/job/env/lib/python3.10/site-packages/urllib3/connectionpool.py:1064: InsecureRequestWarning: Unverified HTTPS request is being made to host 'bnci-horizon-2020.eu'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/1.26.x/advanced-usage.html#ssl-warnings
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/urllib3/connectionpool.py:1064: InsecureRequestWarning: Unverified HTTPS request is being made to host 'lampx.tugraz.at'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/1.26.x/advanced-usage.html#ssl-warnings
+  warnings.warn(
+  0%|                                              | 0.00/43.8M [00:00<?, ?B/s]  0%|                                     | 16.4k/43.8M [00:00<08:26, 86.4kB/s]  0%|                                      | 56.3k/43.8M [00:00<04:34, 159kB/s]  0%|▏                                      | 153k/43.8M [00:00<02:17, 317kB/s]  1%|▎                                      | 344k/43.8M [00:00<01:13, 588kB/s]  2%|▋                                     | 721k/43.8M [00:00<00:39, 1.09MB/s]  3%|█▏                                   | 1.47M/43.8M [00:01<00:20, 2.06MB/s]  7%|██▌                                  | 2.98M/43.8M [00:01<00:10, 3.96MB/s] 10%|███▌                                 | 4.19M/43.8M [00:01<00:08, 4.72MB/s] 13%|████▊                                | 5.69M/43.8M [00:01<00:06, 5.69MB/s] 16%|██████                               | 7.20M/43.8M [00:01<00:05, 6.37MB/s] 20%|███████▌                             | 8.93M/43.8M [00:02<00:04, 7.19MB/s] 24%|████████▉                            | 10.5M/43.8M [00:02<00:04, 7.49MB/s] 28%|██████████▎                          | 12.2M/43.8M [00:02<00:04, 7.86MB/s] 32%|███████████▋                         | 13.9M/43.8M [00:02<00:03, 8.15MB/s] 35%|████████████▉                        | 15.3M/43.8M [00:02<00:03, 8.01MB/s] 39%|██████████████▍                      | 17.1M/43.8M [00:03<00:03, 8.38MB/s] 43%|███████████████▊                     | 18.7M/43.8M [00:03<00:02, 8.43MB/s] 46%|█████████████████▏                   | 20.3M/43.8M [00:03<00:02, 8.38MB/s] 50%|██████████████████▌                  | 22.0M/43.8M [00:03<00:02, 8.55MB/s] 55%|████████████████████▎                | 24.0M/43.8M [00:03<00:02, 9.10MB/s] 58%|█████████████████████▌               | 25.5M/43.8M [00:04<00:02, 8.74MB/s] 62%|███████████████████████              | 27.2M/43.8M [00:04<00:01, 8.85MB/s] 67%|████████████████████████▋            | 29.2M/43.8M [00:04<00:01, 9.22MB/s] 71%|██████████████████████████▎          | 31.1M/43.8M [00:04<00:01, 9.38MB/s] 75%|███████████████████████████▊         | 32.9M/43.8M [00:04<00:01, 9.39MB/s] 79%|█████████████████████████████▏       | 34.6M/43.8M [00:04<00:00, 9.29MB/s] 83%|██████████████████████████████▋      | 36.3M/43.8M [00:05<00:00, 9.17MB/s] 87%|████████████████████████████████▎    | 38.3M/43.8M [00:05<00:00, 9.55MB/s] 92%|█████████████████████████████████▉   | 40.2M/43.8M [00:05<00:00, 9.64MB/s] 96%|███████████████████████████████████▍ | 42.0M/43.8M [00:05<00:00, 9.55MB/s]  0%|                                              | 0.00/43.8M [00:00<?, ?B/s]100%|██████████████████████████████████████| 43.8M/43.8M [00:00<00:00, 181GB/s]
+SHA256 hash of downloaded file: 53d415f39c3d7b0c88b894d7b08d99bcdfe855ede63831d3691af1a45607fb62
+Use this value as the 'known_hash' argument of 'pooch.retrieve' to ensure that the file hasn't changed if it is downloaded again in the future.
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+Downloading data from 'http://bnci-horizon-2020.eu/database/data-sets/001-2014/A02T.mat' to file '/job/home/mne/MNE-bnci-data/database/data-sets/001-2014/A02T.mat'.
+/job/env/lib/python3.10/site-packages/urllib3/connectionpool.py:1064: InsecureRequestWarning: Unverified HTTPS request is being made to host 'bnci-horizon-2020.eu'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/1.26.x/advanced-usage.html#ssl-warnings
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/urllib3/connectionpool.py:1064: InsecureRequestWarning: Unverified HTTPS request is being made to host 'lampx.tugraz.at'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/1.26.x/advanced-usage.html#ssl-warnings
+  warnings.warn(
+  0%|                                              | 0.00/43.1M [00:00<?, ?B/s]  0%|                                     | 16.4k/43.1M [00:00<08:15, 86.9kB/s]  0%|                                      | 64.5k/43.1M [00:00<03:52, 185kB/s]  0%|▏                                      | 161k/43.1M [00:00<02:09, 332kB/s]  1%|▎                                      | 344k/43.1M [00:00<01:13, 582kB/s]  2%|▌                                     | 696k/43.1M [00:00<00:40, 1.04MB/s]  3%|█▏                                   | 1.42M/43.1M [00:01<00:20, 1.99MB/s]  7%|██▍                                  | 2.88M/43.1M [00:01<00:10, 3.84MB/s]  9%|███▍                                 | 4.04M/43.1M [00:01<00:08, 4.56MB/s] 13%|████▋                                | 5.53M/43.1M [00:01<00:06, 5.58MB/s] 16%|█████▊                               | 6.79M/43.1M [00:01<00:06, 5.86MB/s] 20%|███████▎                             | 8.45M/43.1M [00:02<00:05, 6.72MB/s] 23%|████████▍                            | 9.85M/43.1M [00:02<00:04, 6.90MB/s] 26%|█████████▋                           | 11.2M/43.1M [00:02<00:04, 7.01MB/s] 30%|███████████                          | 12.8M/43.1M [00:02<00:04, 7.41MB/s] 33%|████████████▏                        | 14.2M/43.1M [00:02<00:03, 7.27MB/s] 36%|█████████████▎                       | 15.5M/43.1M [00:03<00:03, 7.25MB/s] 40%|██████████████▊                      | 17.2M/43.1M [00:03<00:03, 7.65MB/s] 43%|███████████████▉                     | 18.6M/43.1M [00:03<00:03, 7.56MB/s] 47%|█████████████████▏                   | 20.1M/43.1M [00:03<00:03, 7.66MB/s] 50%|██████████████████▌                  | 21.7M/43.1M [00:03<00:02, 7.84MB/s] 54%|███████████████████▊                 | 23.1M/43.1M [00:04<00:02, 7.72MB/s] 57%|█████████████████████                | 24.6M/43.1M [00:04<00:02, 7.74MB/s] 60%|██████████████████████▎              | 26.0M/43.1M [00:04<00:02, 7.68MB/s] 64%|███████████████████████▋             | 27.5M/43.1M [00:04<00:02, 7.71MB/s] 67%|████████████████████████▉            | 29.0M/43.1M [00:04<00:01, 7.77MB/s] 71%|██████████████████████████▏          | 30.5M/43.1M [00:04<00:01, 7.79MB/s] 74%|███████████████████████████▌         | 32.0M/43.1M [00:05<00:01, 7.81MB/s] 78%|████████████████████████████▊        | 33.5M/43.1M [00:05<00:01, 7.85MB/s] 81%|██████████████████████████████       | 35.0M/43.1M [00:05<00:01, 7.83MB/s] 85%|███████████████████████████████▌     | 36.7M/43.1M [00:05<00:00, 8.13MB/s] 88%|████████████████████████████████▋    | 38.0M/43.1M [00:05<00:00, 7.78MB/s] 92%|█████████████████████████████████▉   | 39.5M/43.1M [00:06<00:00, 7.76MB/s] 96%|███████████████████████████████████▌ | 41.4M/43.1M [00:06<00:00, 8.32MB/s] 99%|████████████████████████████████████▋| 42.7M/43.1M [00:06<00:00, 8.02MB/s]  0%|                                              | 0.00/43.1M [00:00<?, ?B/s]100%|██████████████████████████████████████| 43.1M/43.1M [00:00<00:00, 171GB/s]
+SHA256 hash of downloaded file: 5ddd5cb520b1692c3ba1363f48d98f58f0e46f3699ee50d749947950fc39db27
+Use this value as the 'known_hash' argument of 'pooch.retrieve' to ensure that the file hasn't changed if it is downloaded again in the future.
+Downloading data from 'http://bnci-horizon-2020.eu/database/data-sets/001-2014/A02E.mat' to file '/job/home/mne/MNE-bnci-data/database/data-sets/001-2014/A02E.mat'.
+/job/env/lib/python3.10/site-packages/urllib3/connectionpool.py:1064: InsecureRequestWarning: Unverified HTTPS request is being made to host 'bnci-horizon-2020.eu'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/1.26.x/advanced-usage.html#ssl-warnings
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/urllib3/connectionpool.py:1064: InsecureRequestWarning: Unverified HTTPS request is being made to host 'lampx.tugraz.at'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/1.26.x/advanced-usage.html#ssl-warnings
+  warnings.warn(
+  0%|                                              | 0.00/44.2M [00:00<?, ?B/s]  0%|                                     | 8.19k/44.2M [00:00<17:03, 43.2kB/s]  0%|                                      | 56.3k/44.2M [00:00<04:25, 166kB/s]  0%|▏                                      | 144k/44.2M [00:00<02:26, 300kB/s]  1%|▎                                      | 329k/44.2M [00:00<01:18, 562kB/s]  2%|▌                                     | 680k/44.2M [00:00<00:42, 1.02MB/s]  3%|█▏                                   | 1.40M/44.2M [00:01<00:21, 1.95MB/s]  6%|██▍                                  | 2.84M/44.2M [00:01<00:10, 3.77MB/s]  9%|███▎                                 | 3.93M/44.2M [00:01<00:09, 4.37MB/s] 12%|████▌                                | 5.52M/44.2M [00:01<00:06, 5.60MB/s] 15%|█████▋                               | 6.73M/44.2M [00:01<00:06, 5.82MB/s] 19%|███████                              | 8.48M/44.2M [00:02<00:05, 6.83MB/s] 22%|████████▎                            | 9.88M/44.2M [00:02<00:04, 6.97MB/s] 26%|█████████▋                           | 11.6M/44.2M [00:02<00:04, 7.64MB/s] 30%|██████████▉                          | 13.1M/44.2M [00:02<00:04, 7.62MB/s] 34%|████████████▍                        | 14.9M/44.2M [00:02<00:03, 8.09MB/s] 38%|██████████████                       | 16.9M/44.2M [00:03<00:03, 8.80MB/s] 42%|███████████████▋                     | 18.7M/44.2M [00:03<00:02, 9.02MB/s] 46%|█████████████████                    | 20.4M/44.2M [00:03<00:02, 8.99MB/s] 50%|██████████████████▌                  | 22.2M/44.2M [00:03<00:02, 9.04MB/s] 54%|████████████████████                 | 24.0M/44.2M [00:03<00:02, 9.14MB/s] 59%|█████████████████████▋               | 26.0M/44.2M [00:04<00:01, 9.51MB/s] 63%|███████████████████████▎             | 27.8M/44.2M [00:04<00:01, 9.59MB/s] 67%|████████████████████████▋            | 29.5M/44.2M [00:04<00:01, 9.31MB/s] 71%|██████████████████████████▏          | 31.3M/44.2M [00:04<00:01, 9.37MB/s] 75%|███████████████████████████▊         | 33.2M/44.2M [00:04<00:01, 9.55MB/s] 79%|█████████████████████████████▎       | 35.0M/44.2M [00:04<00:00, 9.50MB/s] 84%|███████████████████████████████      | 37.1M/44.2M [00:05<00:00, 9.79MB/s] 88%|████████████████████████████████▍    | 38.7M/44.2M [00:05<00:00, 9.46MB/s] 92%|█████████████████████████████████▊   | 40.5M/44.2M [00:05<00:00, 9.36MB/s] 96%|███████████████████████████████████▍ | 42.4M/44.2M [00:05<00:00, 9.53MB/s]  0%|                                              | 0.00/44.2M [00:00<?, ?B/s]100%|██████████████████████████████████████| 44.2M/44.2M [00:00<00:00, 187GB/s]
+SHA256 hash of downloaded file: d63c454005d3a9b41d8440629482e855afc823339bdd0b5721842a7ee9cc7b12
+Use this value as the 'known_hash' argument of 'pooch.retrieve' to ensure that the file hasn't changed if it is downloaded again in the future.
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+Downloading data from 'http://bnci-horizon-2020.eu/database/data-sets/001-2014/A03T.mat' to file '/job/home/mne/MNE-bnci-data/database/data-sets/001-2014/A03T.mat'.
+/job/env/lib/python3.10/site-packages/urllib3/connectionpool.py:1064: InsecureRequestWarning: Unverified HTTPS request is being made to host 'bnci-horizon-2020.eu'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/1.26.x/advanced-usage.html#ssl-warnings
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/urllib3/connectionpool.py:1064: InsecureRequestWarning: Unverified HTTPS request is being made to host 'lampx.tugraz.at'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/1.26.x/advanced-usage.html#ssl-warnings
+  warnings.warn(
+  0%|                                              | 0.00/44.1M [00:00<?, ?B/s]  0%|                                     | 8.19k/44.1M [00:00<16:38, 44.1kB/s]  0%|                                      | 48.1k/44.1M [00:00<05:05, 144kB/s]  0%|                                       | 136k/44.1M [00:00<02:29, 293kB/s]  1%|▎                                      | 304k/44.1M [00:00<01:22, 531kB/s]  1%|▌                                      | 640k/44.1M [00:00<00:44, 986kB/s]  3%|█                                    | 1.31M/44.1M [00:01<00:22, 1.87MB/s]  6%|██▏                                  | 2.66M/44.1M [00:01<00:11, 3.61MB/s]  9%|███▎                                 | 3.88M/44.1M [00:01<00:08, 4.50MB/s] 12%|████▍                                | 5.33M/44.1M [00:01<00:07, 5.50MB/s] 15%|█████▌                               | 6.62M/44.1M [00:01<00:06, 5.92MB/s] 19%|███████                              | 8.38M/44.1M [00:02<00:05, 6.97MB/s] 23%|████████▌                            | 10.2M/44.1M [00:02<00:04, 7.78MB/s] 27%|█████████▉                           | 11.8M/44.1M [00:02<00:04, 8.05MB/s] 31%|███████████▎                         | 13.5M/44.1M [00:02<00:03, 8.27MB/s] 35%|████████████▉                        | 15.4M/44.1M [00:02<00:03, 8.83MB/s] 39%|██████████████▌                      | 17.3M/44.1M [00:03<00:02, 9.32MB/s] 43%|███████████████▉                     | 18.9M/44.1M [00:03<00:02, 9.09MB/s] 47%|█████████████████▎                   | 20.6M/44.1M [00:03<00:02, 9.09MB/s] 51%|██████████████████▉                  | 22.5M/44.1M [00:03<00:02, 9.34MB/s] 55%|████████████████████▍                | 24.4M/44.1M [00:03<00:02, 9.52MB/s] 60%|██████████████████████               | 26.2M/44.1M [00:03<00:01, 9.66MB/s] 64%|███████████████████████▍             | 28.0M/44.1M [00:04<00:01, 9.55MB/s] 68%|█████████████████████████            | 29.8M/44.1M [00:04<00:01, 9.56MB/s] 72%|██████████████████████████▌          | 31.6M/44.1M [00:04<00:01, 9.67MB/s] 76%|████████████████████████████▎        | 33.7M/44.1M [00:04<00:01, 10.0MB/s] 80%|█████████████████████████████▋       | 35.4M/44.1M [00:04<00:00, 9.82MB/s] 85%|███████████████████████████████▍     | 37.4M/44.1M [00:05<00:00, 10.1MB/s] 89%|█████████████████████████████████    | 39.4M/44.1M [00:05<00:00, 10.2MB/s] 94%|██████████████████████████████████▋  | 41.3M/44.1M [00:05<00:00, 10.2MB/s] 98%|████████████████████████████████████▎| 43.3M/44.1M [00:05<00:00, 10.3MB/s]  0%|                                              | 0.00/44.1M [00:00<?, ?B/s]100%|██████████████████████████████████████| 44.1M/44.1M [00:00<00:00, 146GB/s]
+SHA256 hash of downloaded file: 7e731ee8b681d5da6ecb11ae1d4e64b1653c7f15aad5d6b7620b25ce53141e80
+Use this value as the 'known_hash' argument of 'pooch.retrieve' to ensure that the file hasn't changed if it is downloaded again in the future.
+Downloading data from 'http://bnci-horizon-2020.eu/database/data-sets/001-2014/A03E.mat' to file '/job/home/mne/MNE-bnci-data/database/data-sets/001-2014/A03E.mat'.
+/job/env/lib/python3.10/site-packages/urllib3/connectionpool.py:1064: InsecureRequestWarning: Unverified HTTPS request is being made to host 'bnci-horizon-2020.eu'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/1.26.x/advanced-usage.html#ssl-warnings
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/urllib3/connectionpool.py:1064: InsecureRequestWarning: Unverified HTTPS request is being made to host 'lampx.tugraz.at'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/1.26.x/advanced-usage.html#ssl-warnings
+  warnings.warn(
+  0%|                                              | 0.00/42.3M [00:00<?, ?B/s]  0%|                                     | 8.19k/42.3M [00:00<16:02, 43.9kB/s]  0%|                                      | 48.1k/42.3M [00:00<04:54, 143kB/s]  0%|                                       | 128k/42.3M [00:00<02:35, 272kB/s]  1%|▎                                      | 289k/42.3M [00:00<01:23, 501kB/s]  1%|▌                                      | 600k/42.3M [00:00<00:45, 915kB/s]  3%|█                                    | 1.22M/42.3M [00:01<00:23, 1.73MB/s]  6%|██▏                                  | 2.48M/42.3M [00:01<00:11, 3.34MB/s]  9%|███▎                                 | 3.74M/42.3M [00:01<00:08, 4.41MB/s] 12%|████▍                                | 5.03M/42.3M [00:01<00:07, 5.16MB/s] 15%|█████▋                               | 6.45M/42.3M [00:01<00:06, 5.85MB/s] 19%|███████                              | 8.10M/42.3M [00:02<00:05, 6.71MB/s] 23%|████████▌                            | 9.74M/42.3M [00:02<00:04, 7.32MB/s] 28%|██████████▎                          | 11.8M/42.3M [00:02<00:03, 8.33MB/s] 32%|███████████▉                         | 13.6M/42.3M [00:02<00:03, 8.79MB/s] 36%|█████████████▍                       | 15.4M/42.3M [00:02<00:03, 8.91MB/s] 41%|███████████████                      | 17.2M/42.3M [00:03<00:02, 9.18MB/s] 44%|████████████████▍                    | 18.8M/42.3M [00:03<00:02, 8.98MB/s] 49%|██████████████████                   | 20.6M/42.3M [00:03<00:02, 9.12MB/s] 53%|███████████████████▊                 | 22.6M/42.3M [00:03<00:02, 9.56MB/s] 58%|█████████████████████▌               | 24.6M/42.3M [00:03<00:01, 9.92MB/s] 62%|███████████████████████              | 26.4M/42.3M [00:03<00:01, 9.69MB/s] 66%|████████████████████████▌            | 28.1M/42.3M [00:04<00:01, 9.47MB/s] 71%|██████████████████████████           | 29.8M/42.3M [00:04<00:01, 9.42MB/s] 75%|███████████████████████████▊         | 31.8M/42.3M [00:04<00:01, 9.72MB/s] 80%|█████████████████████████████▍       | 33.7M/42.3M [00:04<00:00, 9.86MB/s] 84%|███████████████████████████████      | 35.5M/42.3M [00:04<00:00, 9.74MB/s] 88%|████████████████████████████████▋    | 37.3M/42.3M [00:05<00:00, 9.66MB/s] 93%|██████████████████████████████████▎  | 39.2M/42.3M [00:05<00:00, 9.75MB/s] 97%|███████████████████████████████████▊ | 41.0M/42.3M [00:05<00:00, 9.73MB/s]  0%|                                              | 0.00/42.3M [00:00<?, ?B/s]100%|██████████████████████████████████████| 42.3M/42.3M [00:00<00:00, 176GB/s]
+SHA256 hash of downloaded file: d4229267ec7624fa8bd3af5cbebac17f415f7c722de6cb676748f8cb3b717d97
+Use this value as the 'known_hash' argument of 'pooch.retrieve' to ensure that the file hasn't changed if it is downloaded again in the future.
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+Downloading data from 'http://bnci-horizon-2020.eu/database/data-sets/001-2014/A04T.mat' to file '/job/home/mne/MNE-bnci-data/database/data-sets/001-2014/A04T.mat'.
+/job/env/lib/python3.10/site-packages/urllib3/connectionpool.py:1064: InsecureRequestWarning: Unverified HTTPS request is being made to host 'bnci-horizon-2020.eu'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/1.26.x/advanced-usage.html#ssl-warnings
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/urllib3/connectionpool.py:1064: InsecureRequestWarning: Unverified HTTPS request is being made to host 'lampx.tugraz.at'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/1.26.x/advanced-usage.html#ssl-warnings
+  warnings.warn(
+  0%|                                              | 0.00/37.2M [00:00<?, ?B/s]  0%|                                     | 8.19k/37.2M [00:00<14:21, 43.1kB/s]  0%|                                      | 56.3k/37.2M [00:00<03:43, 166kB/s]  0%|▏                                      | 144k/37.2M [00:00<02:03, 299kB/s]  1%|▎                                      | 329k/37.2M [00:00<01:05, 560kB/s]  2%|▋                                     | 673k/37.2M [00:00<00:36, 1.00MB/s]  4%|█▎                                   | 1.38M/37.2M [00:01<00:18, 1.91MB/s]  7%|██▊                                  | 2.78M/37.2M [00:01<00:09, 3.69MB/s] 10%|███▊                                 | 3.89M/37.2M [00:01<00:07, 4.34MB/s] 15%|█████▍                               | 5.45M/37.2M [00:01<00:05, 5.53MB/s] 18%|██████▍                              | 6.50M/37.2M [00:01<00:05, 5.48MB/s] 22%|████████                             | 8.06M/37.2M [00:02<00:04, 6.24MB/s] 25%|█████████                            | 9.13M/37.2M [00:02<00:04, 6.03MB/s] 29%|██████████▊                          | 10.9M/37.2M [00:02<00:03, 6.92MB/s] 32%|███████████▉                         | 12.0M/37.2M [00:02<00:03, 6.59MB/s] 37%|█████████████▌                       | 13.6M/37.2M [00:02<00:03, 7.21MB/s] 40%|██████████████▉                      | 15.0M/37.2M [00:03<00:03, 7.14MB/s] 44%|████████████████▎                    | 16.4M/37.2M [00:03<00:02, 7.24MB/s] 49%|██████████████████                   | 18.2M/37.2M [00:03<00:02, 7.84MB/s] 53%|███████████████████▌                 | 19.6M/37.2M [00:03<00:02, 7.77MB/s] 58%|█████████████████████▌               | 21.6M/37.2M [00:03<00:01, 8.54MB/s] 63%|███████████████████████▏             | 23.3M/37.2M [00:04<00:01, 8.59MB/s] 67%|████████████████████████▋            | 24.8M/37.2M [00:04<00:01, 8.36MB/s] 72%|██████████████████████████▍          | 26.6M/37.2M [00:04<00:01, 8.61MB/s] 77%|████████████████████████████▎        | 28.4M/37.2M [00:04<00:00, 8.97MB/s] 82%|██████████████████████████████▎      | 30.4M/37.2M [00:04<00:00, 9.31MB/s] 86%|███████████████████████████████▉     | 32.0M/37.2M [00:04<00:00, 9.08MB/s] 91%|█████████████████████████████████▋   | 33.8M/37.2M [00:05<00:00, 9.18MB/s] 96%|███████████████████████████████████▌ | 35.7M/37.2M [00:05<00:00, 9.32MB/s]  0%|                                              | 0.00/37.2M [00:00<?, ?B/s]100%|██████████████████████████████████████| 37.2M/37.2M [00:00<00:00, 125GB/s]
+SHA256 hash of downloaded file: 15850d81b95fc88cc8b9589eb9b713d49fa071e28adaf32d675b3eaa30591d6e
+Use this value as the 'known_hash' argument of 'pooch.retrieve' to ensure that the file hasn't changed if it is downloaded again in the future.
+Downloading data from 'http://bnci-horizon-2020.eu/database/data-sets/001-2014/A04E.mat' to file '/job/home/mne/MNE-bnci-data/database/data-sets/001-2014/A04E.mat'.
+/job/env/lib/python3.10/site-packages/urllib3/connectionpool.py:1064: InsecureRequestWarning: Unverified HTTPS request is being made to host 'bnci-horizon-2020.eu'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/1.26.x/advanced-usage.html#ssl-warnings
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/urllib3/connectionpool.py:1064: InsecureRequestWarning: Unverified HTTPS request is being made to host 'lampx.tugraz.at'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/1.26.x/advanced-usage.html#ssl-warnings
+  warnings.warn(
+  0%|                                              | 0.00/41.7M [00:00<?, ?B/s]  0%|                                     | 8.19k/41.7M [00:00<15:46, 44.1kB/s]  0%|                                      | 48.1k/41.7M [00:00<04:50, 144kB/s]  0%|                                       | 128k/41.7M [00:00<02:32, 272kB/s]  1%|▎                                      | 289k/41.7M [00:00<01:22, 503kB/s]  1%|▌                                      | 600k/41.7M [00:00<00:44, 919kB/s]  3%|█                                    | 1.22M/41.7M [00:01<00:23, 1.74MB/s]  6%|██▏                                  | 2.48M/41.7M [00:01<00:11, 3.35MB/s]  8%|███▏                                 | 3.53M/41.7M [00:01<00:09, 4.06MB/s] 12%|████▍                                | 4.99M/41.7M [00:01<00:07, 5.20MB/s] 15%|█████▍                               | 6.12M/41.7M [00:01<00:06, 5.41MB/s] 18%|██████▋                              | 7.58M/41.7M [00:02<00:05, 6.10MB/s] 20%|███████▍                             | 8.46M/41.7M [00:02<00:05, 5.67MB/s] 24%|████████▊                            | 9.91M/41.7M [00:02<00:05, 6.30MB/s] 26%|█████████▌                           | 10.8M/41.7M [00:02<00:05, 5.89MB/s] 29%|██████████▉                          | 12.3M/41.7M [00:02<00:04, 6.46MB/s] 33%|████████████▎                        | 13.9M/41.7M [00:03<00:03, 7.08MB/s] 37%|█████████████▊                       | 15.6M/41.7M [00:03<00:03, 7.60MB/s] 41%|███████████████▎                     | 17.3M/41.7M [00:03<00:03, 8.11MB/s] 45%|████████████████▊                    | 18.9M/41.7M [00:03<00:02, 8.21MB/s] 49%|██████████████████▏                  | 20.6M/41.7M [00:03<00:02, 8.43MB/s] 54%|███████████████████▉                 | 22.5M/41.7M [00:03<00:02, 8.92MB/s] 58%|█████████████████████▌               | 24.3M/41.7M [00:04<00:01, 9.25MB/s] 63%|███████████████████████▏             | 26.1M/41.7M [00:04<00:01, 9.31MB/s] 67%|████████████████████████▋            | 27.9M/41.7M [00:04<00:01, 9.31MB/s] 71%|██████████████████████████▏          | 29.6M/41.7M [00:04<00:01, 9.21MB/s] 75%|███████████████████████████▊         | 31.4M/41.7M [00:04<00:01, 9.38MB/s] 80%|█████████████████████████████▌       | 33.4M/41.7M [00:05<00:00, 9.75MB/s] 85%|███████████████████████████████▎     | 35.3M/41.7M [00:05<00:00, 9.93MB/s] 89%|████████████████████████████████▉    | 37.1M/41.7M [00:05<00:00, 9.75MB/s] 93%|██████████████████████████████████▍  | 38.8M/41.7M [00:05<00:00, 9.60MB/s] 98%|████████████████████████████████████▏| 40.9M/41.7M [00:05<00:00, 10.0MB/s]  0%|                                              | 0.00/41.7M [00:00<?, ?B/s]100%|██████████████████████████████████████| 41.7M/41.7M [00:00<00:00, 156GB/s]
+SHA256 hash of downloaded file: 81916dff2c12997974ba50ffc311da006ea66e525010d010765f0047e771c86a
+Use this value as the 'known_hash' argument of 'pooch.retrieve' to ensure that the file hasn't changed if it is downloaded again in the future.
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+Downloading data from 'http://bnci-horizon-2020.eu/database/data-sets/001-2014/A05T.mat' to file '/job/home/mne/MNE-bnci-data/database/data-sets/001-2014/A05T.mat'.
+/job/env/lib/python3.10/site-packages/urllib3/connectionpool.py:1064: InsecureRequestWarning: Unverified HTTPS request is being made to host 'bnci-horizon-2020.eu'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/1.26.x/advanced-usage.html#ssl-warnings
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/urllib3/connectionpool.py:1064: InsecureRequestWarning: Unverified HTTPS request is being made to host 'lampx.tugraz.at'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/1.26.x/advanced-usage.html#ssl-warnings
+  warnings.warn(
+  0%|                                              | 0.00/42.5M [00:00<?, ?B/s]  0%|                                     | 8.19k/42.5M [00:00<16:23, 43.2kB/s]  0%|                                      | 48.1k/42.5M [00:00<05:00, 141kB/s]  0%|▏                                      | 136k/42.5M [00:00<02:27, 287kB/s]  1%|▎                                      | 304k/42.5M [00:00<01:20, 520kB/s]  2%|▌                                      | 640k/42.5M [00:00<00:43, 966kB/s]  3%|█▏                                   | 1.31M/42.5M [00:01<00:22, 1.83MB/s]  6%|██▎                                  | 2.66M/42.5M [00:01<00:11, 3.53MB/s]  9%|███▍                                 | 3.88M/42.5M [00:01<00:08, 4.40MB/s] 13%|████▋                                | 5.39M/42.5M [00:01<00:06, 5.49MB/s] 16%|█████▊                               | 6.72M/42.5M [00:01<00:06, 5.93MB/s] 20%|███████▎                             | 8.40M/42.5M [00:02<00:05, 6.80MB/s] 24%|████████▋                            | 9.98M/42.5M [00:02<00:04, 7.24MB/s] 27%|██████████                           | 11.6M/42.5M [00:02<00:04, 7.60MB/s] 31%|███████████▍                         | 13.2M/42.5M [00:02<00:03, 7.82MB/s] 35%|████████████▉                        | 14.8M/42.5M [00:02<00:03, 8.08MB/s] 40%|██████████████▋                      | 16.8M/42.5M [00:03<00:02, 8.77MB/s] 43%|████████████████                     | 18.4M/42.5M [00:03<00:02, 8.61MB/s] 48%|█████████████████▋                   | 20.2M/42.5M [00:03<00:02, 8.90MB/s] 52%|███████████████████▏                 | 22.1M/42.5M [00:03<00:02, 9.13MB/s] 56%|████████████████████▋                | 23.7M/42.5M [00:03<00:02, 8.97MB/s] 60%|██████████████████████▏              | 25.5M/42.5M [00:04<00:01, 9.01MB/s] 64%|███████████████████████▋             | 27.2M/42.5M [00:04<00:01, 9.00MB/s] 68%|█████████████████████████▏           | 28.9M/42.5M [00:04<00:01, 8.89MB/s] 72%|██████████████████████████▊          | 30.8M/42.5M [00:04<00:01, 9.18MB/s] 76%|████████████████████████████▏        | 32.4M/42.5M [00:04<00:01, 9.00MB/s] 80%|█████████████████████████████▊       | 34.2M/42.5M [00:04<00:00, 9.05MB/s] 84%|███████████████████████████████▏     | 35.8M/42.5M [00:05<00:00, 8.92MB/s] 89%|████████████████████████████████▊    | 37.6M/42.5M [00:05<00:00, 9.03MB/s] 93%|██████████████████████████████████▍  | 39.5M/42.5M [00:05<00:00, 9.26MB/s] 97%|███████████████████████████████████▉ | 41.2M/42.5M [00:05<00:00, 9.19MB/s]  0%|                                              | 0.00/42.5M [00:00<?, ?B/s]100%|██████████████████████████████████████| 42.5M/42.5M [00:00<00:00, 150GB/s]
+SHA256 hash of downloaded file: 77387d3b669f4ed9a7c1dac4dcba4c2c40c8910bae20fb961bb7cf5a94912950
+Use this value as the 'known_hash' argument of 'pooch.retrieve' to ensure that the file hasn't changed if it is downloaded again in the future.
+Downloading data from 'http://bnci-horizon-2020.eu/database/data-sets/001-2014/A05E.mat' to file '/job/home/mne/MNE-bnci-data/database/data-sets/001-2014/A05E.mat'.
+/job/env/lib/python3.10/site-packages/urllib3/connectionpool.py:1064: InsecureRequestWarning: Unverified HTTPS request is being made to host 'bnci-horizon-2020.eu'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/1.26.x/advanced-usage.html#ssl-warnings
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/urllib3/connectionpool.py:1064: InsecureRequestWarning: Unverified HTTPS request is being made to host 'lampx.tugraz.at'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/1.26.x/advanced-usage.html#ssl-warnings
+  warnings.warn(
+  0%|                                              | 0.00/44.4M [00:00<?, ?B/s]  0%|                                     | 8.19k/44.4M [00:00<17:11, 43.0kB/s]  0%|                                      | 48.1k/44.4M [00:00<05:15, 141kB/s]  0%|                                       | 128k/44.4M [00:00<02:46, 266kB/s]  1%|▎                                      | 289k/44.4M [00:00<01:29, 492kB/s]  1%|▌                                      | 600k/44.4M [00:00<00:48, 899kB/s]  3%|█                                    | 1.22M/44.4M [00:01<00:25, 1.70MB/s]  6%|██                                   | 2.49M/44.4M [00:01<00:12, 3.29MB/s]  8%|██▉                                  | 3.50M/44.4M [00:01<00:10, 3.92MB/s] 11%|████▏                                | 5.01M/44.4M [00:01<00:07, 5.14MB/s] 14%|█████▏                               | 6.22M/44.4M [00:01<00:06, 5.50MB/s] 18%|██████▊                              | 8.13M/44.4M [00:02<00:05, 6.84MB/s] 21%|███████▊                             | 9.31M/44.4M [00:02<00:05, 6.59MB/s] 25%|█████████                            | 10.9M/44.4M [00:02<00:04, 7.11MB/s] 28%|██████████▎                          | 12.3M/44.4M [00:02<00:04, 7.17MB/s] 32%|███████████▋                         | 14.0M/44.4M [00:02<00:03, 7.66MB/s] 36%|█████████████▎                       | 15.9M/44.4M [00:03<00:03, 8.35MB/s] 40%|██████████████▋                      | 17.6M/44.4M [00:03<00:03, 8.39MB/s] 43%|███████████████▉                     | 19.1M/44.4M [00:03<00:03, 8.29MB/s] 47%|█████████████████▎                   | 20.8M/44.4M [00:03<00:02, 8.48MB/s] 51%|███████████████████                  | 22.8M/44.4M [00:03<00:02, 9.03MB/s] 55%|████████████████████▎                | 24.4M/44.4M [00:04<00:02, 8.69MB/s] 59%|█████████████████████▋               | 26.1M/44.4M [00:04<00:02, 8.77MB/s] 63%|███████████████████████▏             | 27.8M/44.4M [00:04<00:01, 8.87MB/s] 67%|████████████████████████▉            | 29.9M/44.4M [00:04<00:01, 9.38MB/s] 71%|██████████████████████████▍          | 31.7M/44.4M [00:04<00:01, 9.41MB/s] 76%|███████████████████████████▉         | 33.6M/44.4M [00:05<00:01, 9.54MB/s] 80%|█████████████████████████████▋       | 35.6M/44.4M [00:05<00:00, 9.73MB/s] 84%|███████████████████████████████      | 37.3M/44.4M [00:05<00:00, 9.56MB/s] 88%|████████████████████████████████▌    | 39.1M/44.4M [00:05<00:00, 9.46MB/s] 92%|██████████████████████████████████   | 40.8M/44.4M [00:05<00:00, 9.34MB/s] 97%|███████████████████████████████████▋ | 42.9M/44.4M [00:05<00:00, 9.73MB/s]  0%|                                              | 0.00/44.4M [00:00<?, ?B/s]100%|██████████████████████████████████████| 44.4M/44.4M [00:00<00:00, 184GB/s]
+SHA256 hash of downloaded file: 8b357470865610c28b2f1d351beac247a56a856f02b2859d650736eb2ef77808
+Use this value as the 'known_hash' argument of 'pooch.retrieve' to ensure that the file hasn't changed if it is downloaded again in the future.
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+Downloading data from 'http://bnci-horizon-2020.eu/database/data-sets/001-2014/A06T.mat' to file '/job/home/mne/MNE-bnci-data/database/data-sets/001-2014/A06T.mat'.
+/job/env/lib/python3.10/site-packages/urllib3/connectionpool.py:1064: InsecureRequestWarning: Unverified HTTPS request is being made to host 'bnci-horizon-2020.eu'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/1.26.x/advanced-usage.html#ssl-warnings
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/urllib3/connectionpool.py:1064: InsecureRequestWarning: Unverified HTTPS request is being made to host 'lampx.tugraz.at'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/1.26.x/advanced-usage.html#ssl-warnings
+  warnings.warn(
+  0%|                                              | 0.00/44.6M [00:00<?, ?B/s]  0%|                                     | 8.19k/44.6M [00:00<17:17, 43.0kB/s]  0%|                                      | 48.1k/44.6M [00:00<05:17, 140kB/s]  0%|                                       | 136k/44.6M [00:00<02:35, 286kB/s]  1%|▎                                      | 304k/44.6M [00:00<01:25, 518kB/s]  1%|▌                                      | 640k/44.6M [00:00<00:45, 961kB/s]  3%|█                                    | 1.31M/44.6M [00:01<00:23, 1.82MB/s]  6%|██▏                                  | 2.66M/44.6M [00:01<00:11, 3.51MB/s]  9%|███▎                                 | 3.95M/44.6M [00:01<00:08, 4.54MB/s] 12%|████▌                                | 5.43M/44.6M [00:01<00:07, 5.52MB/s] 15%|█████▍                               | 6.57M/44.6M [00:01<00:06, 5.64MB/s] 18%|██████▊                              | 8.17M/44.6M [00:02<00:05, 6.45MB/s] 21%|███████▊                             | 9.34M/44.6M [00:02<00:05, 6.34MB/s] 25%|█████████▏                           | 11.1M/44.6M [00:02<00:04, 7.18MB/s] 28%|██████████▍                          | 12.6M/44.6M [00:02<00:04, 7.39MB/s] 32%|███████████▊                         | 14.2M/44.6M [00:02<00:03, 7.62MB/s] 36%|█████████████▎                       | 16.0M/44.6M [00:03<00:03, 8.03MB/s] 40%|██████████████▋                      | 17.7M/44.6M [00:03<00:03, 8.32MB/s] 43%|███████████████▉                     | 19.2M/44.6M [00:03<00:03, 8.10MB/s] 47%|█████████████████▎                   | 20.9M/44.6M [00:03<00:02, 8.39MB/s] 51%|███████████████████                  | 22.9M/44.6M [00:03<00:02, 9.01MB/s] 55%|████████████████████▍                | 24.7M/44.6M [00:04<00:02, 9.06MB/s] 59%|█████████████████████▊               | 26.3M/44.6M [00:04<00:02, 8.89MB/s] 63%|███████████████████████▍             | 28.2M/44.6M [00:04<00:01, 9.13MB/s] 67%|████████████████████████▉            | 30.1M/44.6M [00:04<00:01, 9.33MB/s] 72%|██████████████████████████▌          | 32.0M/44.6M [00:04<00:01, 9.50MB/s] 76%|████████████████████████████▏        | 33.9M/44.6M [00:05<00:01, 9.63MB/s] 80%|█████████████████████████████▋       | 35.7M/44.6M [00:05<00:00, 9.57MB/s] 84%|███████████████████████████████▏     | 37.6M/44.6M [00:05<00:00, 9.56MB/s] 89%|████████████████████████████████▊    | 39.5M/44.6M [00:05<00:00, 9.77MB/s] 93%|██████████████████████████████████▏  | 41.3M/44.6M [00:05<00:00, 9.53MB/s] 97%|███████████████████████████████████▉ | 43.3M/44.6M [00:05<00:00, 9.81MB/s]  0%|                                              | 0.00/44.6M [00:00<?, ?B/s]100%|██████████████████████████████████████| 44.6M/44.6M [00:00<00:00, 138GB/s]
+SHA256 hash of downloaded file: 4dc3be1b0d60279134d1220323c73c68cf73799339a7fb224087a3c560a9a7e2
+Use this value as the 'known_hash' argument of 'pooch.retrieve' to ensure that the file hasn't changed if it is downloaded again in the future.
+Downloading data from 'http://bnci-horizon-2020.eu/database/data-sets/001-2014/A06E.mat' to file '/job/home/mne/MNE-bnci-data/database/data-sets/001-2014/A06E.mat'.
+/job/env/lib/python3.10/site-packages/urllib3/connectionpool.py:1064: InsecureRequestWarning: Unverified HTTPS request is being made to host 'bnci-horizon-2020.eu'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/1.26.x/advanced-usage.html#ssl-warnings
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/urllib3/connectionpool.py:1064: InsecureRequestWarning: Unverified HTTPS request is being made to host 'lampx.tugraz.at'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/1.26.x/advanced-usage.html#ssl-warnings
+  warnings.warn(
+  0%|                                              | 0.00/43.4M [00:00<?, ?B/s]  0%|                                     | 8.19k/43.4M [00:00<16:40, 43.4kB/s]  0%|                                      | 48.1k/43.4M [00:00<05:06, 142kB/s]  0%|                                       | 136k/43.4M [00:00<02:30, 288kB/s]  1%|▎                                      | 304k/43.4M [00:00<01:22, 522kB/s]  1%|▌                                      | 640k/43.4M [00:00<00:44, 968kB/s]  3%|█                                    | 1.31M/43.4M [00:01<00:22, 1.84MB/s]  6%|██▎                                  | 2.66M/43.4M [00:01<00:11, 3.54MB/s]  9%|███▏                                 | 3.74M/43.4M [00:01<00:09, 4.22MB/s] 12%|████▌                                | 5.40M/43.4M [00:01<00:06, 5.61MB/s] 15%|█████▋                               | 6.67M/43.4M [00:01<00:06, 5.93MB/s] 19%|███████                              | 8.34M/43.4M [00:02<00:05, 6.78MB/s] 23%|████████▍                            | 9.83M/43.4M [00:02<00:04, 7.09MB/s] 26%|█████████▋                           | 11.4M/43.4M [00:02<00:04, 7.42MB/s] 30%|███████████                          | 13.0M/43.4M [00:02<00:03, 7.72MB/s] 33%|████████████▎                        | 14.4M/43.4M [00:02<00:03, 7.66MB/s] 37%|█████████████▊                       | 16.2M/43.4M [00:03<00:03, 8.06MB/s] 41%|███████████████▏                     | 17.9M/43.4M [00:03<00:03, 8.32MB/s] 44%|████████████████▎                    | 19.2M/43.4M [00:03<00:03, 7.91MB/s] 48%|█████████████████▉                   | 21.0M/43.4M [00:03<00:02, 8.41MB/s] 53%|███████████████████▍                 | 22.8M/43.4M [00:03<00:02, 8.73MB/s] 56%|████████████████████▋                | 24.3M/43.4M [00:04<00:02, 8.38MB/s] 60%|██████████████████████▏              | 26.0M/43.4M [00:04<00:02, 8.56MB/s] 64%|███████████████████████▋             | 27.7M/43.4M [00:04<00:01, 8.69MB/s] 68%|█████████████████████████▏           | 29.5M/43.4M [00:04<00:01, 8.90MB/s] 72%|██████████████████████████▌          | 31.1M/43.4M [00:04<00:01, 8.69MB/s] 76%|████████████████████████████         | 32.9M/43.4M [00:04<00:01, 8.93MB/s] 80%|█████████████████████████████▍       | 34.5M/43.4M [00:05<00:01, 8.76MB/s] 84%|██████████████████████████████▉      | 36.3M/43.4M [00:05<00:00, 9.02MB/s] 87%|████████████████████████████████▎    | 37.9M/43.4M [00:05<00:00, 8.81MB/s] 92%|█████████████████████████████████▉   | 39.8M/43.4M [00:05<00:00, 9.17MB/s] 96%|███████████████████████████████████▍ | 41.6M/43.4M [00:05<00:00, 9.20MB/s] 99%|████████████████████████████████████▊| 43.2M/43.4M [00:06<00:00, 8.90MB/s]  0%|                                              | 0.00/43.4M [00:00<?, ?B/s]100%|██████████████████████████████████████| 43.4M/43.4M [00:00<00:00, 191GB/s]
+SHA256 hash of downloaded file: bf67a40621b74b6af7a986c2f6edfff7fc2bbbca237aadd07b575893032998d1
+Use this value as the 'known_hash' argument of 'pooch.retrieve' to ensure that the file hasn't changed if it is downloaded again in the future.
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+Downloading data from 'http://bnci-horizon-2020.eu/database/data-sets/001-2014/A07T.mat' to file '/job/home/mne/MNE-bnci-data/database/data-sets/001-2014/A07T.mat'.
+/job/env/lib/python3.10/site-packages/urllib3/connectionpool.py:1064: InsecureRequestWarning: Unverified HTTPS request is being made to host 'bnci-horizon-2020.eu'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/1.26.x/advanced-usage.html#ssl-warnings
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/urllib3/connectionpool.py:1064: InsecureRequestWarning: Unverified HTTPS request is being made to host 'lampx.tugraz.at'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/1.26.x/advanced-usage.html#ssl-warnings
+  warnings.warn(
+  0%|                                              | 0.00/42.8M [00:00<?, ?B/s]  0%|                                     | 16.4k/42.8M [00:00<08:06, 88.0kB/s]  0%|                                      | 56.3k/42.8M [00:00<04:24, 162kB/s]  0%|▏                                      | 153k/42.8M [00:00<02:12, 322kB/s]  1%|▎                                      | 344k/42.8M [00:00<01:11, 597kB/s]  2%|▋                                     | 728k/42.8M [00:00<00:37, 1.11MB/s]  3%|█▎                                   | 1.49M/42.8M [00:01<00:19, 2.11MB/s]  7%|██▍                                  | 2.89M/42.8M [00:01<00:10, 3.85MB/s]  9%|███▎                                 | 3.85M/42.8M [00:01<00:09, 4.24MB/s] 13%|████▋                                | 5.35M/42.8M [00:01<00:06, 5.42MB/s] 15%|█████▍                               | 6.24M/42.8M [00:01<00:07, 5.20MB/s] 18%|██████▋                              | 7.79M/42.8M [00:02<00:05, 6.13MB/s] 20%|███████▌                             | 8.77M/42.8M [00:02<00:05, 5.84MB/s] 25%|█████████                            | 10.5M/42.8M [00:02<00:04, 6.89MB/s] 27%|██████████▏                          | 11.7M/42.8M [00:02<00:04, 6.78MB/s] 31%|███████████▌                         | 13.4M/42.8M [00:02<00:04, 7.31MB/s] 35%|████████████▉                        | 14.9M/42.8M [00:03<00:03, 7.65MB/s] 38%|██████████████▏                      | 16.4M/42.8M [00:03<00:03, 7.66MB/s] 42%|███████████████▌                     | 18.0M/42.8M [00:03<00:03, 7.93MB/s] 45%|████████████████▊                    | 19.5M/42.8M [00:03<00:02, 7.91MB/s] 49%|██████████████████▏                  | 21.0M/42.8M [00:03<00:02, 8.03MB/s] 53%|███████████████████▌                 | 22.7M/42.8M [00:03<00:02, 8.23MB/s] 57%|█████████████████████                | 24.3M/42.8M [00:04<00:02, 8.36MB/s] 60%|██████████████████████▎              | 25.9M/42.8M [00:04<00:02, 8.32MB/s] 65%|███████████████████████▉             | 27.6M/42.8M [00:04<00:01, 8.64MB/s] 69%|█████████████████████████▍           | 29.5M/42.8M [00:04<00:01, 9.03MB/s] 73%|██████████████████████████▊          | 31.1M/42.8M [00:04<00:01, 8.85MB/s] 77%|████████████████████████████▍        | 32.8M/42.8M [00:05<00:01, 9.00MB/s] 80%|█████████████████████████████▋       | 34.3M/42.8M [00:05<00:00, 8.71MB/s] 85%|███████████████████████████████▎     | 36.2M/42.8M [00:05<00:00, 9.09MB/s] 89%|████████████████████████████████▊    | 38.0M/42.8M [00:05<00:00, 9.24MB/s] 93%|██████████████████████████████████▎  | 39.8M/42.8M [00:05<00:00, 9.26MB/s] 96%|███████████████████████████████████▋ | 41.2M/42.8M [00:06<00:00, 8.84MB/s]  0%|                                              | 0.00/42.8M [00:00<?, ?B/s]100%|██████████████████████████████████████| 42.8M/42.8M [00:00<00:00, 166GB/s]
+SHA256 hash of downloaded file: 43b6bbef0be78f0ac2b66cb2d9679091f1f5b7f0a5d4ebef73d2c7cc8e11aa96
+Use this value as the 'known_hash' argument of 'pooch.retrieve' to ensure that the file hasn't changed if it is downloaded again in the future.
+Downloading data from 'http://bnci-horizon-2020.eu/database/data-sets/001-2014/A07E.mat' to file '/job/home/mne/MNE-bnci-data/database/data-sets/001-2014/A07E.mat'.
+/job/env/lib/python3.10/site-packages/urllib3/connectionpool.py:1064: InsecureRequestWarning: Unverified HTTPS request is being made to host 'bnci-horizon-2020.eu'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/1.26.x/advanced-usage.html#ssl-warnings
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/urllib3/connectionpool.py:1064: InsecureRequestWarning: Unverified HTTPS request is being made to host 'lampx.tugraz.at'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/1.26.x/advanced-usage.html#ssl-warnings
+  warnings.warn(
+  0%|                                              | 0.00/42.2M [00:00<?, ?B/s]  0%|                                     | 8.19k/42.2M [00:00<16:02, 43.9kB/s]  0%|                                      | 48.1k/42.2M [00:00<04:54, 143kB/s]  0%|▏                                      | 136k/42.2M [00:00<02:24, 291kB/s]  1%|▎                                      | 304k/42.2M [00:00<01:19, 528kB/s]  2%|▌                                      | 640k/42.2M [00:00<00:42, 980kB/s]  3%|█▏                                   | 1.31M/42.2M [00:01<00:22, 1.86MB/s]  6%|██▎                                  | 2.66M/42.2M [00:01<00:11, 3.58MB/s] 10%|███▌                                 | 4.06M/42.2M [00:01<00:07, 4.82MB/s] 13%|████▊                                | 5.56M/42.2M [00:01<00:06, 5.79MB/s] 17%|██████▎                              | 7.14M/42.2M [00:01<00:05, 6.59MB/s] 21%|███████▌                             | 8.70M/42.2M [00:02<00:04, 7.10MB/s] 25%|█████████▏                           | 10.5M/42.2M [00:02<00:04, 7.84MB/s] 29%|██████████▊                          | 12.3M/42.2M [00:02<00:03, 8.39MB/s] 33%|████████████                         | 13.8M/42.2M [00:02<00:03, 8.21MB/s] 37%|█████████████▌                       | 15.5M/42.2M [00:02<00:03, 8.41MB/s] 41%|███████████████▏                     | 17.4M/42.2M [00:03<00:02, 8.84MB/s] 45%|████████████████▋                    | 19.1M/42.2M [00:03<00:02, 8.90MB/s] 50%|██████████████████▎                  | 20.9M/42.2M [00:03<00:02, 9.16MB/s] 54%|███████████████████▉                 | 22.7M/42.2M [00:03<00:02, 9.30MB/s] 58%|█████████████████████▌               | 24.7M/42.2M [00:03<00:01, 9.54MB/s] 62%|███████████████████████              | 26.4M/42.2M [00:03<00:01, 9.42MB/s] 67%|████████████████████████▌            | 28.1M/42.2M [00:04<00:01, 9.31MB/s] 71%|██████████████████████████▏          | 29.9M/42.2M [00:04<00:01, 9.44MB/s] 76%|███████████████████████████▉         | 32.0M/42.2M [00:04<00:01, 9.79MB/s] 80%|█████████████████████████████▋       | 33.9M/42.2M [00:04<00:00, 9.97MB/s] 85%|███████████████████████████████▎     | 35.8M/42.2M [00:04<00:00, 10.0MB/s] 89%|████████████████████████████████▉    | 37.6M/42.2M [00:05<00:00, 9.74MB/s] 93%|██████████████████████████████████▌  | 39.5M/42.2M [00:05<00:00, 9.88MB/s] 98%|████████████████████████████████████▏| 41.4M/42.2M [00:05<00:00, 9.94MB/s]  0%|                                              | 0.00/42.2M [00:00<?, ?B/s]100%|██████████████████████████████████████| 42.2M/42.2M [00:00<00:00, 178GB/s]
+SHA256 hash of downloaded file: b9aaec73dcee002fab84ee98e938039a67bf6a3cbf4fc86d5d8df198cfe4c323
+Use this value as the 'known_hash' argument of 'pooch.retrieve' to ensure that the file hasn't changed if it is downloaded again in the future.
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+Downloading data from 'http://bnci-horizon-2020.eu/database/data-sets/001-2014/A08T.mat' to file '/job/home/mne/MNE-bnci-data/database/data-sets/001-2014/A08T.mat'.
+/job/env/lib/python3.10/site-packages/urllib3/connectionpool.py:1064: InsecureRequestWarning: Unverified HTTPS request is being made to host 'bnci-horizon-2020.eu'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/1.26.x/advanced-usage.html#ssl-warnings
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/urllib3/connectionpool.py:1064: InsecureRequestWarning: Unverified HTTPS request is being made to host 'lampx.tugraz.at'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/1.26.x/advanced-usage.html#ssl-warnings
+  warnings.warn(
+  0%|                                              | 0.00/45.0M [00:00<?, ?B/s]  0%|                                     | 8.19k/45.0M [00:00<17:24, 43.1kB/s]  0%|                                      | 56.3k/45.0M [00:00<04:31, 166kB/s]  0%|▏                                      | 153k/45.0M [00:00<02:20, 319kB/s]  1%|▎                                      | 344k/45.0M [00:00<01:16, 587kB/s]  2%|▌                                     | 728k/45.0M [00:00<00:40, 1.10MB/s]  3%|█▏                                   | 1.49M/45.0M [00:01<00:21, 2.07MB/s]  7%|██▍                                  | 3.02M/45.0M [00:01<00:10, 3.99MB/s]  9%|███▍                                 | 4.22M/45.0M [00:01<00:08, 4.71MB/s] 13%|████▋                                | 5.78M/45.0M [00:01<00:06, 5.76MB/s] 17%|██████▍                              | 7.84M/45.0M [00:01<00:05, 7.30MB/s] 21%|███████▋                             | 9.30M/45.0M [00:02<00:04, 7.39MB/s] 25%|█████████▏                           | 11.1M/45.0M [00:02<00:04, 8.01MB/s] 29%|██████████▋                          | 13.0M/45.0M [00:02<00:03, 8.54MB/s] 33%|████████████▏                        | 14.9M/45.0M [00:02<00:03, 8.92MB/s] 37%|█████████████▋                       | 16.7M/45.0M [00:02<00:03, 9.08MB/s] 41%|███████████████▏                     | 18.6M/45.0M [00:03<00:02, 9.27MB/s] 45%|████████████████▊                    | 20.5M/45.0M [00:03<00:02, 9.50MB/s] 50%|██████████████████▍                  | 22.4M/45.0M [00:03<00:02, 9.62MB/s] 54%|████████████████████                 | 24.4M/45.0M [00:03<00:02, 9.80MB/s] 58%|█████████████████████▌               | 26.3M/45.0M [00:03<00:01, 9.82MB/s] 63%|███████████████████████▏             | 28.2M/45.0M [00:04<00:01, 9.83MB/s] 66%|████████████████████████▌            | 29.9M/45.0M [00:04<00:01, 9.54MB/s] 71%|██████████████████████████▏          | 31.9M/45.0M [00:04<00:01, 9.75MB/s] 75%|███████████████████████████▋         | 33.6M/45.0M [00:04<00:01, 9.60MB/s] 79%|█████████████████████████████▏       | 35.4M/45.0M [00:04<00:01, 9.54MB/s] 83%|██████████████████████████████▋      | 37.3M/45.0M [00:05<00:00, 9.62MB/s] 87%|████████████████████████████████▎    | 39.4M/45.0M [00:05<00:00, 9.93MB/s] 92%|█████████████████████████████████▉   | 41.3M/45.0M [00:05<00:00, 9.86MB/s] 96%|███████████████████████████████████▌ | 43.2M/45.0M [00:05<00:00, 10.0MB/s]  0%|                                              | 0.00/45.0M [00:00<?, ?B/s]100%|██████████████████████████████████████| 45.0M/45.0M [00:00<00:00, 173GB/s]
+SHA256 hash of downloaded file: 7a4b3bd602d5bc307d3f4527fca2cf076659e94aca584dd64f6286fd413a82f2
+Use this value as the 'known_hash' argument of 'pooch.retrieve' to ensure that the file hasn't changed if it is downloaded again in the future.
+Downloading data from 'http://bnci-horizon-2020.eu/database/data-sets/001-2014/A08E.mat' to file '/job/home/mne/MNE-bnci-data/database/data-sets/001-2014/A08E.mat'.
+/job/env/lib/python3.10/site-packages/urllib3/connectionpool.py:1064: InsecureRequestWarning: Unverified HTTPS request is being made to host 'bnci-horizon-2020.eu'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/1.26.x/advanced-usage.html#ssl-warnings
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/urllib3/connectionpool.py:1064: InsecureRequestWarning: Unverified HTTPS request is being made to host 'lampx.tugraz.at'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/1.26.x/advanced-usage.html#ssl-warnings
+  warnings.warn(
+  0%|                                              | 0.00/46.3M [00:00<?, ?B/s]  0%|                                     | 16.4k/46.3M [00:00<08:57, 86.1kB/s]  0%|                                      | 56.3k/46.3M [00:00<04:51, 158kB/s]  0%|                                       | 144k/46.3M [00:00<02:35, 296kB/s]  1%|▎                                      | 329k/46.3M [00:00<01:22, 559kB/s]  1%|▌                                     | 673k/46.3M [00:00<00:45, 1.00MB/s]  3%|█                                    | 1.38M/46.3M [00:01<00:23, 1.91MB/s]  6%|██▏                                  | 2.78M/46.3M [00:01<00:11, 3.67MB/s]  8%|███                                  | 3.86M/46.3M [00:01<00:09, 4.28MB/s] 12%|████▎                                | 5.47M/46.3M [00:01<00:07, 5.55MB/s] 14%|█████                                | 6.34M/46.3M [00:01<00:07, 5.23MB/s] 18%|██████▌                              | 8.18M/46.3M [00:02<00:05, 6.56MB/s] 19%|███████▏                             | 8.95M/46.3M [00:02<00:06, 5.79MB/s] 23%|████████▋                            | 10.9M/46.3M [00:02<00:05, 7.05MB/s] 25%|█████████▍                           | 11.8M/46.3M [00:02<00:05, 6.33MB/s] 30%|███████████                          | 13.8M/46.3M [00:02<00:04, 7.50MB/s] 32%|███████████▊                         | 14.7M/46.3M [00:03<00:04, 6.71MB/s] 36%|█████████████▏                       | 16.5M/46.3M [00:03<00:03, 7.49MB/s] 38%|██████████████                       | 17.6M/46.3M [00:03<00:04, 6.80MB/s] 42%|███████████████▍                     | 19.3M/46.3M [00:03<00:03, 7.54MB/s] 44%|████████████████▏                    | 20.2M/46.3M [00:03<00:03, 6.68MB/s] 47%|█████████████████▌                   | 21.9M/46.3M [00:04<00:03, 7.27MB/s] 51%|██████████████████▋                  | 23.4M/46.3M [00:04<00:03, 7.43MB/s] 54%|███████████████████▉                 | 25.0M/46.3M [00:04<00:02, 7.64MB/s] 58%|█████████████████████▎               | 26.6M/46.3M [00:04<00:02, 7.96MB/s] 61%|██████████████████████▋              | 28.4M/46.3M [00:04<00:02, 8.26MB/s] 65%|████████████████████████▏            | 30.2M/46.3M [00:05<00:01, 8.64MB/s] 69%|█████████████████████████▌           | 31.9M/46.3M [00:05<00:01, 8.70MB/s] 73%|██████████████████████████▉          | 33.7M/46.3M [00:05<00:01, 8.78MB/s] 76%|████████████████████████████▎        | 35.4M/46.3M [00:05<00:01, 8.81MB/s] 80%|█████████████████████████████▋       | 37.1M/46.3M [00:05<00:01, 8.86MB/s] 84%|███████████████████████████████▏     | 39.0M/46.3M [00:05<00:00, 9.16MB/s] 88%|████████████████████████████████▍    | 40.6M/46.3M [00:06<00:00, 8.99MB/s] 92%|█████████████████████████████████▉   | 42.5M/46.3M [00:06<00:00, 9.13MB/s] 96%|███████████████████████████████████▍ | 44.3M/46.3M [00:06<00:00, 9.28MB/s] 99%|████████████████████████████████████▊| 46.0M/46.3M [00:06<00:00, 9.16MB/s]  0%|                                              | 0.00/46.3M [00:00<?, ?B/s]100%|██████████████████████████████████████| 46.3M/46.3M [00:00<00:00, 183GB/s]
+SHA256 hash of downloaded file: 0eedbd89790c7d621c8eef68065ddecf80d437bbbcf60321d9253e2305f294f7
+Use this value as the 'known_hash' argument of 'pooch.retrieve' to ensure that the file hasn't changed if it is downloaded again in the future.
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+Downloading data from 'http://bnci-horizon-2020.eu/database/data-sets/001-2014/A09T.mat' to file '/job/home/mne/MNE-bnci-data/database/data-sets/001-2014/A09T.mat'.
+/job/env/lib/python3.10/site-packages/urllib3/connectionpool.py:1064: InsecureRequestWarning: Unverified HTTPS request is being made to host 'bnci-horizon-2020.eu'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/1.26.x/advanced-usage.html#ssl-warnings
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/urllib3/connectionpool.py:1064: InsecureRequestWarning: Unverified HTTPS request is being made to host 'lampx.tugraz.at'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/1.26.x/advanced-usage.html#ssl-warnings
+  warnings.warn(
+  0%|                                              | 0.00/44.8M [00:00<?, ?B/s]  0%|                                     | 8.19k/44.8M [00:00<16:50, 44.3kB/s]  0%|                                      | 48.1k/44.8M [00:00<05:09, 144kB/s]  0%|                                       | 128k/44.8M [00:00<02:43, 274kB/s]  1%|▎                                      | 289k/44.8M [00:00<01:28, 505kB/s]  1%|▌                                      | 600k/44.8M [00:00<00:47, 923kB/s]  3%|█                                    | 1.22M/44.8M [00:01<00:24, 1.75MB/s]  6%|██                                   | 2.48M/44.8M [00:01<00:12, 3.36MB/s]  8%|██▉                                  | 3.58M/44.8M [00:01<00:09, 4.17MB/s] 11%|████▏                                | 5.12M/44.8M [00:01<00:07, 5.45MB/s] 15%|█████▍                               | 6.54M/44.8M [00:01<00:06, 6.11MB/s] 18%|██████▌                              | 7.99M/44.8M [00:02<00:05, 6.63MB/s] 21%|███████▉                             | 9.54M/44.8M [00:02<00:04, 7.14MB/s] 25%|█████████▏                           | 11.1M/44.8M [00:02<00:04, 7.52MB/s] 28%|██████████▎                          | 12.5M/44.8M [00:02<00:04, 7.53MB/s] 32%|███████████▋                         | 14.2M/44.8M [00:02<00:03, 7.90MB/s] 35%|████████████▉                        | 15.6M/44.8M [00:02<00:03, 7.84MB/s] 38%|██████████████                       | 17.1M/44.8M [00:03<00:03, 7.86MB/s] 43%|███████████████▊                     | 19.2M/44.8M [00:03<00:02, 8.82MB/s] 46%|█████████████████▏                   | 20.8M/44.8M [00:03<00:02, 8.83MB/s] 50%|██████████████████▌                  | 22.4M/44.8M [00:03<00:02, 8.75MB/s] 54%|████████████████████                 | 24.3M/44.8M [00:03<00:02, 9.10MB/s] 59%|█████████████████████▋               | 26.2M/44.8M [00:04<00:01, 9.47MB/s] 63%|███████████████████████▏             | 28.1M/44.8M [00:04<00:01, 9.68MB/s] 66%|████████████████████████▌            | 29.7M/44.8M [00:04<00:01, 9.39MB/s] 70%|█████████████████████████▉           | 31.4M/44.8M [00:04<00:01, 9.28MB/s] 74%|███████████████████████████▌         | 33.3M/44.8M [00:04<00:01, 9.54MB/s] 79%|█████████████████████████████▏       | 35.3M/44.8M [00:05<00:00, 9.90MB/s] 83%|██████████████████████████████▊      | 37.2M/44.8M [00:05<00:00, 9.99MB/s] 87%|████████████████████████████████▏    | 39.0M/44.8M [00:05<00:00, 9.88MB/s] 91%|█████████████████████████████████▊   | 40.9M/44.8M [00:05<00:00, 9.96MB/s] 96%|███████████████████████████████████▍ | 42.8M/44.8M [00:05<00:00, 10.0MB/s]100%|████████████████████████████████████▉| 44.8M/44.8M [00:05<00:00, 10.1MB/s]  0%|                                              | 0.00/44.8M [00:00<?, ?B/s]100%|██████████████████████████████████████| 44.8M/44.8M [00:00<00:00, 265GB/s]
+SHA256 hash of downloaded file: b28d8a262c779c8cad9cc80ee6aa9c5691cfa6617c03befe490a090347ebd15c
+Use this value as the 'known_hash' argument of 'pooch.retrieve' to ensure that the file hasn't changed if it is downloaded again in the future.
+Downloading data from 'http://bnci-horizon-2020.eu/database/data-sets/001-2014/A09E.mat' to file '/job/home/mne/MNE-bnci-data/database/data-sets/001-2014/A09E.mat'.
+/job/env/lib/python3.10/site-packages/urllib3/connectionpool.py:1064: InsecureRequestWarning: Unverified HTTPS request is being made to host 'bnci-horizon-2020.eu'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/1.26.x/advanced-usage.html#ssl-warnings
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/urllib3/connectionpool.py:1064: InsecureRequestWarning: Unverified HTTPS request is being made to host 'lampx.tugraz.at'. Adding certificate verification is strongly advised. See: https://urllib3.readthedocs.io/en/1.26.x/advanced-usage.html#ssl-warnings
+  warnings.warn(
+  0%|                                              | 0.00/44.8M [00:00<?, ?B/s]  0%|                                     | 8.19k/44.8M [00:00<17:23, 42.9kB/s]  0%|                                      | 56.3k/44.8M [00:00<04:30, 165kB/s]  0%|▏                                      | 153k/44.8M [00:00<02:20, 318kB/s]  1%|▎                                      | 344k/44.8M [00:00<01:16, 585kB/s]  2%|▌                                     | 721k/44.8M [00:00<00:40, 1.08MB/s]  3%|█▏                                   | 1.49M/44.8M [00:01<00:21, 2.06MB/s]  7%|██▍                                  | 2.93M/44.8M [00:01<00:10, 3.83MB/s]  9%|███▏                                 | 3.87M/44.8M [00:01<00:09, 4.16MB/s] 13%|████▊                                | 5.79M/44.8M [00:01<00:06, 5.97MB/s] 15%|█████▋                               | 6.94M/44.8M [00:01<00:06, 5.96MB/s] 19%|███████▏                             | 8.69M/44.8M [00:02<00:05, 6.91MB/s] 22%|████████▎                            | 10.0M/44.8M [00:02<00:05, 6.94MB/s] 26%|█████████▋                           | 11.7M/44.8M [00:02<00:04, 7.50MB/s] 29%|██████████▊                          | 13.1M/44.8M [00:02<00:04, 7.39MB/s] 33%|████████████▎                        | 14.9M/44.8M [00:02<00:03, 7.93MB/s] 37%|█████████████▌                       | 16.4M/44.8M [00:03<00:03, 7.86MB/s] 40%|██████████████▉                      | 18.1M/44.8M [00:03<00:03, 8.21MB/s] 44%|████████████████▍                    | 19.9M/44.8M [00:03<00:02, 8.55MB/s] 48%|█████████████████▊                   | 21.5M/44.8M [00:03<00:02, 8.53MB/s] 53%|███████████████████▍                 | 23.6M/44.8M [00:03<00:02, 9.10MB/s] 57%|█████████████████████                | 25.4M/44.8M [00:04<00:02, 9.28MB/s] 61%|██████████████████████▍              | 27.2M/44.8M [00:04<00:01, 9.21MB/s] 65%|███████████████████████▉             | 29.0M/44.8M [00:04<00:01, 9.27MB/s] 69%|█████████████████████████▍           | 30.7M/44.8M [00:04<00:01, 9.19MB/s] 73%|██████████████████████████▉          | 32.6M/44.8M [00:04<00:01, 9.40MB/s] 77%|████████████████████████████▍        | 34.5M/44.8M [00:05<00:01, 9.48MB/s] 81%|██████████████████████████████       | 36.4M/44.8M [00:05<00:00, 9.53MB/s] 85%|███████████████████████████████▌     | 38.2M/44.8M [00:05<00:00, 9.46MB/s] 90%|█████████████████████████████████    | 40.1M/44.8M [00:05<00:00, 9.61MB/s] 94%|██████████████████████████████████▋  | 42.0M/44.8M [00:05<00:00, 9.69MB/s] 98%|████████████████████████████████████▎| 43.9M/44.8M [00:05<00:00, 9.79MB/s]  0%|                                              | 0.00/44.8M [00:00<?, ?B/s]100%|██████████████████████████████████████| 44.8M/44.8M [00:00<00:00, 187GB/s]
+SHA256 hash of downloaded file: 5d79649a42df9d51215def8ffbdaf1c3f76c54b88b9bbaae721e8c6fd972cc36
+Use this value as the 'known_hash' argument of 'pooch.retrieve' to ensure that the file hasn't changed if it is downloaded again in the future.
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+/job/env/lib/python3.10/site-packages/moabb/datasets/preprocessing.py:279: UserWarning: warnEpochs <Epochs | 48 events (all good), 2 – 6 s (baseline off), ~8.1 MiB, data loaded,
+ 'left_hand': 12
+ 'right_hand': 12
+ 'feet': 12
+ 'tongue': 12>
+  warn(f"warnEpochs {epochs}")
+/job/env/lib/python3.10/site-packages/sklearn/pipeline.py:61: FutureWarning: This Pipeline instance is not fitted yet. Call 'fit' with appropriate arguments before using other methods such as transform, predict, etc. This will raise an error in 1.8 instead of the current warning.
+  warnings.warn(
+labels: ['feet' 'left_hand' 'right_hand' 'tongue']
+Counts: [1296 1296 1296 1296]
+(5184, 22, 1001) (5184,)
+done!
+Traceback (most recent call last):
+  File "<stdin>", line 4, in <module>
+  File "/job/release/pretrain_SincAdaptNet.py", line 48, in train_and_save
+    train_x, train_y, test_x, test_y = read_mi_combine_tar(args)
+  File "/job/release/utils/dataloader.py", line 196, in read_mi_combine_tar
+    if 'continual' in args.method:  # TODO
+AttributeError: type object 'A' has no attribute 'method'
+1795820976.533213321
+

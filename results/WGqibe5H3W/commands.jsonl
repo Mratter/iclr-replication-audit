@@ -1,0 +1,1 @@
+{"stage": "preflight-storage", "utc": "2026-11-27T20:56:01.8353110Z", "seconds": 694.819, "exit_code": null, "stopped": "operator stopped disk census before paper setup", "log": "00-preflight.log", "argv": ["python", "-B", "-u", "scripts/reproduce.py", "WGqibe5H3W"]}

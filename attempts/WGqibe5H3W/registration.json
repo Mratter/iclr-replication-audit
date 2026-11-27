@@ -4,7 +4,7 @@
   "rank": 1,
   "repo": "https://github.com/RobertoNeglia/reservoir-conformal-prediction",
   "revision": "1d8e560b77890ee1fc7acad591d33b7b3e4b694f",
-  "source": "https://proceedings.iclr.cc/paper_files/paper/2026/file/f54c9fc57aa6e1c72400cc127917fcf8-Paper-Conference.pdf",
+  "source": "https://proceedings.iclr.cc/paper_files/paper/2026/file/b0a978efeb20d33c15e31a5beee9f6df-Paper-Conference.pdf",
   "claim": "For Solar with the RNN forecaster, ResCP makes narrower intervals and reduces the Winkler score relative to vanilla split conformal prediction while maintaining approximately nominal coverage.",
   "scope": "The Solar/RNN row of Table 1 at alpha 0.1, with the authors' frozen 40/40/20 split and fitted base-model residuals. This is a post-hoc calibration reproduction conditional on the authors' point forecasts.",
   "table": "Table 1, first dataset and forecaster, page 8",

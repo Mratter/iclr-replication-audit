@@ -19,20 +19,40 @@ def project_bytes():
     total = 0
     todo = [ROOT]
     while todo:
-        with os.scandir(todo.pop()) as entries:
+        try:
+            entries = os.scandir(todo.pop())
+        except FileNotFoundError:
+            continue
+        with entries:
             for entry in entries:
                 try:
-                    if entry.is_dir(follow_symlinks=False):
+                    st = entry.stat(follow_symlinks=False)
+                    if st.st_file_attributes & 0x400:  # Do not cross a Windows reparse point.
+                        continue
+                    if st.st_file_attributes & 0x10:
                         todo.append(entry.path)
                     else:
-                        total += entry.stat(follow_symlinks=False).st_size
+                        total += st.st_size
                 except FileNotFoundError:
                     continue
     return total
 
 
 def storage_ok():
-    return shutil.disk_usage(ROOT).free >= 15 * 1024**3 and project_bytes() < 20_000_000_000
+    if shutil.disk_usage(ROOT).free < 15 * 1024**3:
+        return False
+    cache = ROOT / ".work" / "storage.json"
+    command = ["powershell.exe", "-NoProfile", "-Command",
+               "(Get-CimInstance Win32_PerfRawData_PerfDisk_LogicalDisk -Filter \"Name='E:'\").DiskWriteBytesPersec"]
+    writes = int(subprocess.check_output(command, text=True, timeout=30).strip())
+    if cache.exists():
+        old = json.loads(cache.read_text())
+        growth = writes - old["volume_writes"]
+        if 0 <= growth and old["project_bytes"] + growth < 19_000_000_000:
+            return True
+    size = project_bytes()
+    cache.write_text(json.dumps(dict(volume_writes=writes, project_bytes=size)))
+    return size < 19_000_000_000
 
 
 def metrics(log):

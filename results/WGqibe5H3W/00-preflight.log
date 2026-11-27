@@ -1,0 +1,1 @@
+Initial storage check stopped before source acquisition or paper execution. Counting every small file in every previous smoke cache before each command is too slow on this host. Subsequent checks skip reparse points and reuse a recent inventory for bounded transfers.

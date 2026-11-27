@@ -1,0 +1,487 @@
+1795820361.146980654
+raw_log_bytes=33526
++ set -eu
++ mkdir -p /job/home /job/tmp
++ cd /job
++ export HOME=/job/home TMPDIR=/job/tmp HF_HOME=/job/home/hf MPLCONFIGDIR=/job/home/mpl MPLBACKEND=Agg
++ HOME=/job/home
++ TMPDIR=/job/tmp
++ HF_HOME=/job/home/hf
++ MPLCONFIGDIR=/job/home/mpl
++ MPLBACKEND=Agg
++ export WANDB_MODE=disabled GIT_TERMINAL_PROMPT=0 GIT_LFS_SKIP_SMUDGE=1
++ WANDB_MODE=disabled
++ GIT_TERMINAL_PROMPT=0
++ GIT_LFS_SKIP_SMUDGE=1
++ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PIP_DISABLE_PIP_VERSION_CHECK=1
++ OMP_NUM_THREADS=1
++ OPENBLAS_NUM_THREADS=1
++ MKL_NUM_THREADS=1
++ PIP_DISABLE_PIP_VERSION_CHECK=1
++ date -u
+Fri Nov 27 22:59:21 UTC 2026
++ uname -a
+Linux modal 4.19.0-gvisor #1 SMP Sun Jan 10 15:06:54 PST 2016 x86_64 x86_64 x86_64 GNU/Linux
++ python --version
+Python 3.10.14
++ command -v git
++ apt-get update -qq
++ apt-get install -y -qq git curl
+debconf: delaying package configuration, since apt-utils is not installed
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6643 files and directories currently installed.)
+Preparing to unpack .../perl-base_5.34.0-3ubuntu1.10_amd64.deb ...
+Unpacking perl-base (5.34.0-3ubuntu1.10) over (5.34.0-3ubuntu1.3) ...
+Setting up perl-base (5.34.0-3ubuntu1.10) ...
+Selecting previously unselected package perl-modules-5.34.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6643 files and directories currently installed.)
+Preparing to unpack .../00-perl-modules-5.34_5.34.0-3ubuntu1.10_all.deb ...
+Unpacking perl-modules-5.34 (5.34.0-3ubuntu1.10) ...
+Selecting previously unselected package libgdbm6:amd64.
+Preparing to unpack .../01-libgdbm6_1.23-1_amd64.deb ...
+Unpacking libgdbm6:amd64 (1.23-1) ...
+Selecting previously unselected package libgdbm-compat4:amd64.
+Preparing to unpack .../02-libgdbm-compat4_1.23-1_amd64.deb ...
+Unpacking libgdbm-compat4:amd64 (1.23-1) ...
+Selecting previously unselected package libperl5.34:amd64.
+Preparing to unpack .../03-libperl5.34_5.34.0-3ubuntu1.10_amd64.deb ...
+Unpacking libperl5.34:amd64 (5.34.0-3ubuntu1.10) ...
+Selecting previously unselected package perl.
+Preparing to unpack .../04-perl_5.34.0-3ubuntu1.10_amd64.deb ...
+Unpacking perl (5.34.0-3ubuntu1.10) ...
+Selecting previously unselected package less.
+Preparing to unpack .../05-less_590-1ubuntu0.22.04.3_amd64.deb ...
+Unpacking less (590-1ubuntu0.22.04.3) ...
+Selecting previously unselected package libmd0:amd64.
+Preparing to unpack .../06-libmd0_1.0.4-1build1_amd64.deb ...
+Unpacking libmd0:amd64 (1.0.4-1build1) ...
+Selecting previously unselected package libbsd0:amd64.
+Preparing to unpack .../07-libbsd0_0.11.5-1_amd64.deb ...
+Unpacking libbsd0:amd64 (0.11.5-1) ...
+Selecting previously unselected package libexpat1:amd64.
+Preparing to unpack .../08-libexpat1_2.4.7-1ubuntu0.10_amd64.deb ...
+Unpacking libexpat1:amd64 (2.4.7-1ubuntu0.10) ...
+Selecting previously unselected package netbase.
+Preparing to unpack .../09-netbase_6.3_all.deb ...
+Unpacking netbase (6.3) ...
+Selecting previously unselected package libcbor0.8:amd64.
+Preparing to unpack .../10-libcbor0.8_0.8.0-2ubuntu1_amd64.deb ...
+Unpacking libcbor0.8:amd64 (0.8.0-2ubuntu1) ...
+Selecting previously unselected package libedit2:amd64.
+Preparing to unpack .../11-libedit2_3.1-20210910-1build1_amd64.deb ...
+Unpacking libedit2:amd64 (3.1-20210910-1build1) ...
+Selecting previously unselected package libfido2-1:amd64.
+Preparing to unpack .../12-libfido2-1_1.10.0-1_amd64.deb ...
+Unpacking libfido2-1:amd64 (1.10.0-1) ...
+Selecting previously unselected package libnghttp2-14:amd64.
+Preparing to unpack .../13-libnghttp2-14_1.43.0-1ubuntu0.4_amd64.deb ...
+Unpacking libnghttp2-14:amd64 (1.43.0-1ubuntu0.4) ...
+Selecting previously unselected package libpsl5:amd64.
+Preparing to unpack .../14-libpsl5_0.21.0-1.2build2_amd64.deb ...
+Unpacking libpsl5:amd64 (0.21.0-1.2build2) ...
+Selecting previously unselected package libxau6:amd64.
+Preparing to unpack .../15-libxau6_1%3a1.0.9-1build5_amd64.deb ...
+Unpacking libxau6:amd64 (1:1.0.9-1build5) ...
+Selecting previously unselected package libxdmcp6:amd64.
+Preparing to unpack .../16-libxdmcp6_1%3a1.1.3-0ubuntu5_amd64.deb ...
+Unpacking libxdmcp6:amd64 (1:1.1.3-0ubuntu5) ...
+Selecting previously unselected package libxcb1:amd64.
+Preparing to unpack .../17-libxcb1_1.14-3ubuntu3_amd64.deb ...
+Unpacking libxcb1:amd64 (1.14-3ubuntu3) ...
+Selecting previously unselected package libx11-data.
+Preparing to unpack .../18-libx11-data_2%3a1.7.5-1ubuntu0.4_all.deb ...
+Unpacking libx11-data (2:1.7.5-1ubuntu0.4) ...
+Selecting previously unselected package libx11-6:amd64.
+Preparing to unpack .../19-libx11-6_2%3a1.7.5-1ubuntu0.4_amd64.deb ...
+Unpacking libx11-6:amd64 (2:1.7.5-1ubuntu0.4) ...
+Selecting previously unselected package libxext6:amd64.
+Preparing to unpack .../20-libxext6_2%3a1.3.4-1build1_amd64.deb ...
+Unpacking libxext6:amd64 (2:1.3.4-1build1) ...
+Selecting previously unselected package libxmuu1:amd64.
+Preparing to unpack .../21-libxmuu1_2%3a1.1.3-3_amd64.deb ...
+Unpacking libxmuu1:amd64 (2:1.1.3-3) ...
+Selecting previously unselected package openssh-client.
+Preparing to unpack .../22-openssh-client_1%3a8.9p1-3ubuntu0.18_amd64.deb ...
+Unpacking openssh-client (1:8.9p1-3ubuntu0.18) ...
+Selecting previously unselected package publicsuffix.
+Preparing to unpack .../23-publicsuffix_20211207.1025-1_all.deb ...
+Unpacking publicsuffix (20211207.1025-1) ...
+Selecting previously unselected package xauth.
+Preparing to unpack .../24-xauth_1%3a1.1-1build2_amd64.deb ...
+Unpacking xauth (1:1.1-1build2) ...
+Selecting previously unselected package libbrotli1:amd64.
+Preparing to unpack .../25-libbrotli1_1.0.9-2ubuntu0.1_amd64.deb ...
+Unpacking libbrotli1:amd64 (1.0.9-2ubuntu0.1) ...
+Selecting previously unselected package libsasl2-modules-db:amd64.
+Preparing to unpack .../26-libsasl2-modules-db_2.1.27+dfsg2-3ubuntu1.2_amd64.deb ...
+Unpacking libsasl2-modules-db:amd64 (2.1.27+dfsg2-3ubuntu1.2) ...
+Selecting previously unselected package libsasl2-2:amd64.
+Preparing to unpack .../27-libsasl2-2_2.1.27+dfsg2-3ubuntu1.2_amd64.deb ...
+Unpacking libsasl2-2:amd64 (2.1.27+dfsg2-3ubuntu1.2) ...
+Selecting previously unselected package libldap-2.5-0:amd64.
+Preparing to unpack .../28-libldap-2.5-0_2.5.20+dfsg-0ubuntu0.22.04.1_amd64.deb ...
+Unpacking libldap-2.5-0:amd64 (2.5.20+dfsg-0ubuntu0.22.04.1) ...
+Selecting previously unselected package librtmp1:amd64.
+Preparing to unpack .../29-librtmp1_2.4+20151223.gitfa8646d.1-2build4_amd64.deb ...
+Unpacking librtmp1:amd64 (2.4+20151223.gitfa8646d.1-2build4) ...
+Selecting previously unselected package libssh-4:amd64.
+Preparing to unpack .../30-libssh-4_0.9.6-2ubuntu0.22.04.9_amd64.deb ...
+Unpacking libssh-4:amd64 (0.9.6-2ubuntu0.22.04.9) ...
+Selecting previously unselected package libcurl4:amd64.
+Preparing to unpack .../31-libcurl4_7.81.0-1ubuntu1.30_amd64.deb ...
+Unpacking libcurl4:amd64 (7.81.0-1ubuntu1.30) ...
+Selecting previously unselected package curl.
+Preparing to unpack .../32-curl_7.81.0-1ubuntu1.30_amd64.deb ...
+Unpacking curl (7.81.0-1ubuntu1.30) ...
+Selecting previously unselected package libcurl3-gnutls:amd64.
+Preparing to unpack .../33-libcurl3-gnutls_7.81.0-1ubuntu1.30_amd64.deb ...
+Unpacking libcurl3-gnutls:amd64 (7.81.0-1ubuntu1.30) ...
+Selecting previously unselected package liberror-perl.
+Preparing to unpack .../34-liberror-perl_0.17029-1_all.deb ...
+Unpacking liberror-perl (0.17029-1) ...
+Selecting previously unselected package git-man.
+Preparing to unpack .../35-git-man_1%3a2.34.1-1ubuntu1.18_all.deb ...
+Unpacking git-man (1:2.34.1-1ubuntu1.18) ...
+Selecting previously unselected package git.
+Preparing to unpack .../36-git_1%3a2.34.1-1ubuntu1.18_amd64.deb ...
+Unpacking git (1:2.34.1-1ubuntu1.18) ...
+Selecting previously unselected package libldap-common.
+Preparing to unpack .../37-libldap-common_2.5.20+dfsg-0ubuntu0.22.04.1_all.deb ...
+Unpacking libldap-common (2.5.20+dfsg-0ubuntu0.22.04.1) ...
+Selecting previously unselected package libsasl2-modules:amd64.
+Preparing to unpack .../38-libsasl2-modules_2.1.27+dfsg2-3ubuntu1.2_amd64.deb ...
+Unpacking libsasl2-modules:amd64 (2.1.27+dfsg2-3ubuntu1.2) ...
+Selecting previously unselected package patch.
+Preparing to unpack .../39-patch_2.7.6-7build2_amd64.deb ...
+Unpacking patch (2.7.6-7build2) ...
+Setting up libexpat1:amd64 (2.4.7-1ubuntu0.10) ...
+Setting up libxau6:amd64 (1:1.0.9-1build5) ...
+Setting up libpsl5:amd64 (0.21.0-1.2build2) ...
+Setting up libcbor0.8:amd64 (0.8.0-2ubuntu1) ...
+Setting up libbrotli1:amd64 (1.0.9-2ubuntu0.1) ...
+Setting up libsasl2-modules:amd64 (2.1.27+dfsg2-3ubuntu1.2) ...
+Setting up libnghttp2-14:amd64 (1.43.0-1ubuntu0.4) ...
+Setting up less (590-1ubuntu0.22.04.3) ...
+Setting up perl-modules-5.34 (5.34.0-3ubuntu1.10) ...
+Setting up libldap-common (2.5.20+dfsg-0ubuntu0.22.04.1) ...
+Setting up libsasl2-modules-db:amd64 (2.1.27+dfsg2-3ubuntu1.2) ...
+Setting up libx11-data (2:1.7.5-1ubuntu0.4) ...
+Setting up librtmp1:amd64 (2.4+20151223.gitfa8646d.1-2build4) ...
+Setting up patch (2.7.6-7build2) ...
+Setting up libsasl2-2:amd64 (2.1.27+dfsg2-3ubuntu1.2) ...
+Setting up libssh-4:amd64 (0.9.6-2ubuntu0.22.04.9) ...
+Setting up libmd0:amd64 (1.0.4-1build1) ...
+Setting up git-man (1:2.34.1-1ubuntu1.18) ...
+Setting up netbase (6.3) ...
+Setting up libfido2-1:amd64 (1.10.0-1) ...
+Setting up libbsd0:amd64 (0.11.5-1) ...
+Setting up publicsuffix (20211207.1025-1) ...
+Setting up libgdbm6:amd64 (1.23-1) ...
+Setting up libxdmcp6:amd64 (1:1.1.3-0ubuntu5) ...
+Setting up libxcb1:amd64 (1.14-3ubuntu3) ...
+Setting up libedit2:amd64 (3.1-20210910-1build1) ...
+Setting up libldap-2.5-0:amd64 (2.5.20+dfsg-0ubuntu0.22.04.1) ...
+Setting up libgdbm-compat4:amd64 (1.23-1) ...
+Setting up libcurl4:amd64 (7.81.0-1ubuntu1.30) ...
+Setting up libx11-6:amd64 (2:1.7.5-1ubuntu0.4) ...
+Setting up curl (7.81.0-1ubuntu1.30) ...
+Setting up libxmuu1:amd64 (2:1.1.3-3) ...
+Setting up libperl5.34:amd64 (5.34.0-3ubuntu1.10) ...
+Setting up openssh-client (1:8.9p1-3ubuntu0.18) ...
+update-alternatives: using /usr/bin/ssh to provide /usr/bin/rsh (rsh) in auto mode
+update-alternatives: warning: skip creation of /usr/share/man/man1/rsh.1.gz because associated file /usr/share/man/man1/ssh.1.gz (of link group rsh) doesn't exist
+update-alternatives: using /usr/bin/slogin to provide /usr/bin/rlogin (rlogin) in auto mode
+update-alternatives: warning: skip creation of /usr/share/man/man1/rlogin.1.gz because associated file /usr/share/man/man1/slogin.1.gz (of link group rlogin) doesn't exist
+update-alternatives: using /usr/bin/scp to provide /usr/bin/rcp (rcp) in auto mode
+update-alternatives: warning: skip creation of /usr/share/man/man1/rcp.1.gz because associated file /usr/share/man/man1/scp.1.gz (of link group rcp) doesn't exist
+Setting up libxext6:amd64 (2:1.3.4-1build1) ...
+Setting up libcurl3-gnutls:amd64 (7.81.0-1ubuntu1.30) ...
+Setting up perl (5.34.0-3ubuntu1.10) ...
+Setting up xauth (1:1.1-1build2) ...
+Setting up liberror-perl (0.17029-1) ...
+Setting up git (1:2.34.1-1ubuntu1.18) ...
+Processing triggers for libc-bin (2.35-0ubuntu3.6) ...
++ git init release
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: is subject to change. To configure the initial branch name to use in all
+hint: of your new repositories, which will suppress this warning, call:
+hint: 
+hint: 	git config --global init.defaultBranch <name>
+hint: 
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint: 
+hint: 	git branch -m <name>
+Initialized empty Git repository in /job/release/.git/
++ cd release
++ git remote add origin https://github.com/cwang-nus/PN-Train
++ git fetch --depth=1 --filter=blob:none origin 7344a558ccf9b0dac275a36abcfbda98d9068b1f
+From https://github.com/cwang-nus/PN-Train
+ * branch            7344a558ccf9b0dac275a36abcfbda98d9068b1f -> FETCH_HEAD
++ git checkout --detach FETCH_HEAD
+HEAD is now at 7344a55 Update README.md
++ git rev-parse HEAD
+7344a558ccf9b0dac275a36abcfbda98d9068b1f
++ python -m venv --system-site-packages /job/env
++ export PATH=/job/env/bin:/opt/conda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++ PATH=/job/env/bin:/opt/conda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++ python -m pip install gdown pyyaml pandas numpy==1.26.4 scikit-learn scipy einops matplotlib holidays tensorboard tqdm
+Collecting gdown
+  Downloading gdown-6.5.2-py3-none-any.whl (51 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 51.3/51.3 kB 3.7 MB/s eta 0:00:00
+Requirement already satisfied: pyyaml in /opt/conda/lib/python3.10/site-packages (6.0.1)
+Collecting pandas
+  Downloading pandas-2.3.3-cp310-cp310-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (12.8 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.8/12.8 MB 146.4 MB/s eta 0:00:00
+Requirement already satisfied: numpy==1.26.4 in /opt/conda/lib/python3.10/site-packages (1.26.4)
+Collecting scikit-learn
+  Downloading scikit_learn-1.7.2-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (9.7 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.7/9.7 MB 157.0 MB/s eta 0:00:00
+Collecting scipy
+  Downloading scipy-1.15.3-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (37.7 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 37.7/37.7 MB 95.5 MB/s eta 0:00:00
+Collecting einops
+  Downloading einops-0.8.2-py3-none-any.whl (65 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 65.6/65.6 kB 94.1 MB/s eta 0:00:00
+Collecting matplotlib
+  Downloading matplotlib-3.10.9-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (8.8 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.8/8.8 MB 145.1 MB/s eta 0:00:00
+Collecting holidays
+  Downloading holidays-0.107-py3-none-any.whl (1.7 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.7/1.7 MB 125.9 MB/s eta 0:00:00
+Collecting tensorboard
+  Downloading tensorboard-2.21.0-py3-none-any.whl (5.5 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.5/5.5 MB 170.0 MB/s eta 0:00:00
+Requirement already satisfied: tqdm in /opt/conda/lib/python3.10/site-packages (4.65.0)
+Requirement already satisfied: urllib3 in /opt/conda/lib/python3.10/site-packages (from gdown) (2.1.0)
+Requirement already satisfied: typing-extensions>=4.0 in /opt/conda/lib/python3.10/site-packages (from gdown) (4.10.0)
+Requirement already satisfied: requests[socks] in /opt/conda/lib/python3.10/site-packages (from gdown) (2.31.0)
+Requirement already satisfied: filelock in /opt/conda/lib/python3.10/site-packages (from gdown) (3.13.1)
+Requirement already satisfied: beautifulsoup4 in /opt/conda/lib/python3.10/site-packages (from gdown) (4.12.2)
+Collecting tzdata>=2022.7
+  Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 348.2/348.2 kB 141.2 MB/s eta 0:00:00
+Collecting python-dateutil>=2.8.2
+  Downloading python_dateutil-3.0.0-py2.py3-none-any.whl (94 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 94.7/94.7 kB 161.1 MB/s eta 0:00:00
+Requirement already satisfied: pytz>=2020.1 in /opt/conda/lib/python3.10/site-packages (from pandas) (2023.3.post1)
+Collecting joblib>=1.2.0
+  Downloading joblib-1.6.0-py3-none-any.whl (306 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 306.1/306.1 kB 173.5 MB/s eta 0:00:00
+Collecting threadpoolctl>=3.1.0
+  Downloading threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+Requirement already satisfied: pillow>=8 in /opt/conda/lib/python3.10/site-packages (from matplotlib) (10.2.0)
+Collecting pyparsing>=3
+  Downloading pyparsing-3.3.3-py3-none-any.whl (126 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 126.4/126.4 kB 170.1 MB/s eta 0:00:00
+Requirement already satisfied: packaging>=20.0 in /opt/conda/lib/python3.10/site-packages (from matplotlib) (23.2)
+Collecting cycler>=0.10
+  Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
+Collecting kiwisolver>=1.3.1
+  Downloading kiwisolver-1.5.1-cp310-cp310-manylinux_2_12_x86_64.manylinux2010_x86_64.whl (1.6 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.6/1.6 MB 127.3 MB/s eta 0:00:00
+Collecting fonttools>=4.22.0
+  Downloading fonttools-4.65.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (5.3 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.3/5.3 MB 171.5 MB/s eta 0:00:00
+Collecting contourpy>=1.0.1
+  Downloading contourpy-1.3.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (325 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 325.0/325.0 kB 169.1 MB/s eta 0:00:00
+Collecting python-dateutil>=2.8.2
+  Downloading python_dateutil-2.9.0.post0-py2.py3-none-any.whl (229 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 229.9/229.9 kB 167.6 MB/s eta 0:00:00
+Collecting markdown>=2.6.8
+  Downloading markdown-3.10.3-py3-none-any.whl (110 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 110.8/110.8 kB 160.1 MB/s eta 0:00:00
+Collecting werkzeug>=1.0.1
+  Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 228.7/228.7 kB 116.3 MB/s eta 0:00:00
+Collecting absl-py>=0.4
+  Downloading absl_py-2.5.1-py3-none-any.whl (137 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 137.7/137.7 kB 176.6 MB/s eta 0:00:00
+Collecting protobuf<8.0.0,>=6.31.1
+  Downloading protobuf-7.36.2-cp310-abi3-manylinux2014_x86_64.whl (343 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 343.2/343.2 kB 173.2 MB/s eta 0:00:00
+Collecting tensorboard-data-server<0.8.0,>=0.7.0
+  Downloading tensorboard_data_server-0.7.2-py3-none-manylinux_2_31_x86_64.whl (6.6 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.6/6.6 MB 142.5 MB/s eta 0:00:00
+Collecting grpcio<2.0,>=1.74.0
+  Downloading grpcio-1.85.4-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (7.4 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.4/7.4 MB 148.2 MB/s eta 0:00:00
+Requirement already satisfied: setuptools>=41.0.0 in /job/env/lib/python3.10/site-packages (from tensorboard) (65.5.0)
+Collecting typing-extensions>=4.0
+  Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.6/45.6 kB 96.4 MB/s eta 0:00:00
+Collecting cloudpickle>=3.0
+  Downloading cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+Requirement already satisfied: six>=1.5 in /opt/conda/lib/python3.10/site-packages (from python-dateutil>=2.8.2->pandas) (1.16.0)
+Requirement already satisfied: markupsafe>=2.1.1 in /opt/conda/lib/python3.10/site-packages (from werkzeug>=1.0.1->tensorboard) (2.1.3)
+Requirement already satisfied: soupsieve>1.2 in /opt/conda/lib/python3.10/site-packages (from beautifulsoup4->gdown) (2.5)
+Requirement already satisfied: certifi>=2017.4.17 in /opt/conda/lib/python3.10/site-packages (from requests[socks]->gdown) (2024.2.2)
+Requirement already satisfied: idna<4,>=2.5 in /opt/conda/lib/python3.10/site-packages (from requests[socks]->gdown) (3.4)
+Requirement already satisfied: charset-normalizer<4,>=2 in /opt/conda/lib/python3.10/site-packages (from requests[socks]->gdown) (2.0.4)
+Requirement already satisfied: PySocks!=1.5.7,>=1.5.6 in /opt/conda/lib/python3.10/site-packages (from requests[socks]->gdown) (1.7.1)
+Installing collected packages: werkzeug, tzdata, typing-extensions, threadpoolctl, tensorboard-data-server, scipy, python-dateutil, pyparsing, protobuf, markdown, kiwisolver, fonttools, einops, cycler, contourpy, cloudpickle, absl-py, pandas, matplotlib, joblib, holidays, grpcio, tensorboard, scikit-learn, gdown
+  Attempting uninstall: typing-extensions
+    Found existing installation: typing_extensions 4.10.0
+    Not uninstalling typing-extensions at /opt/conda/lib/python3.10/site-packages, outside environment /job/env
+    Can't uninstall 'typing_extensions'. No files were found to uninstall.
+Successfully installed absl-py-2.5.1 cloudpickle-3.1.3 contourpy-1.3.2 cycler-0.12.1 einops-0.8.2 fonttools-4.65.0 gdown-6.5.2 grpcio-1.85.4 holidays-0.107 joblib-1.6.0 kiwisolver-1.5.1 markdown-3.10.3 matplotlib-3.10.9 pandas-2.3.3 protobuf-7.36.2 pyparsing-3.3.3 python-dateutil-2.9.0.post0 scikit-learn-1.7.2 scipy-1.15.3 tensorboard-2.21.0 tensorboard-data-server-0.7.2 threadpoolctl-3.8.0 typing-extensions-4.16.0 tzdata-2026.6 werkzeug-3.1.9
++ mkdir -p datasets/metro-traffic checkpoints/traffic
++ gdown --retries 2 17nayFLjuRYmjXWWGntNkMtEo3XYNktfK -O datasets/metro-traffic/traffic.npz
+Downloading...
+From: https://drive.google.com/uc?id=17nayFLjuRYmjXWWGntNkMtEo3XYNktfK
+To: /job/release/datasets/metro-traffic/traffic.npz
+  0%|          | 0.00/2.00M [00:00<?, ?B/s]100%|██████████| 2.00M/2.00M [00:00<00:00, 91.9MB/s]
++ gdown --retries 2 11luN1KlGdzDrRIF753PypbvChsoRNG99 -O checkpoints/traffic/checkpoint.pth
+Using cookies from /job/home/.cache/gdown/cookies.txt
+Downloading...
+From: https://drive.google.com/uc?id=11luN1KlGdzDrRIF753PypbvChsoRNG99
+To: /job/release/checkpoints/traffic/checkpoint.pth
+  0%|          | 0.00/5.35M [00:00<?, ?B/s] 88%|████████▊ | 4.72M/5.35M [00:00<00:00, 36.6MB/s]100%|██████████| 5.35M/5.35M [00:00<00:00, 40.3MB/s]
++ sha256sum datasets/metro-traffic/traffic.npz checkpoints/traffic/checkpoint.pth
+245a1278fefb58e350ab6ff4ac49e1622bd4644d2a4bce7c742c1be68870f07f  datasets/metro-traffic/traffic.npz
+acbb98a684f5e24b3eb1a5011dd9df3cdca4a55f3c95342bf41a6006f799f4d6  checkpoints/traffic/checkpoint.pth
++ python -u -
+
+ ====== Run 0 =====
+Log directory: %s results//metro-traffic/pn//12/42-test-rt10-id30
+2026-11-27 23:00:14,664 - INFO - Namespace(data='metro-traffic', method='pn', mode='test', finetune_sample_num=10, detect_sample_num=30, select_ratio=0.5, deactivate_type='none', detect_func='r', detect_type='holiday', learning_rate=0.001, finetune_learning_rate=0.002, finetune_epochs=1, root_path='./datasets', save_path='results/', adj_filename='', checkpoint_path='./checkpoints/traffic/checkpoint.pth', use_amp=False, use_gpu=True, gpu=0, use_multi_gpu=False, devices='0,1,2,3', test_bsz=32, wo_t=False, wo_s=False, wo_attn=False, wo_ffn=False, exp_name='', num_nodes=1, seq_len=12, pred_len=12, time_interval=60, time_of_day_size=24, data_path='metro-traffic/traffic.npz', loss_type='maskedmae', train_ratio=0.6, weight_decay='1e-3', lradj='type1', train_epochs=300, patience=20, batch_size=32, num_workers=0, n_inner=1, itr=1, seed=42, input_embedding_dim=24, tod_embedding_dim=24, dow_embedding_dim=24, spatial_embedding_dim=24, adaptive_embedding_dim=80, num_layers=3, dropout=0.05, activation='gelu', opt='adamw', log_dir='results//metro-traffic/pn//12/42-test-rt10-id30', checkpoints='results//metro-traffic/pn//12/')
+Use GPU: cuda:0
+train 10
+train 29931
+565
+val 30
+9958
+val 30
+494
+test 494
+10005
+test 10005
+2026-11-27 23:00:17,097 - INFO - Total parameters ,1328652
+>>>>>>>testing : 42-test-rt10-id30<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+
+  0%|          | 0/16 [00:00<?, ?it/s]
+  6%|▋         | 1/16 [00:00<00:03,  4.00it/s]
+100%|██████████| 16/16 [00:00<00:00, 49.14it/s]
+2026-11-27 23:00:17,447 - INFO - holiday after test , mae:446.0447082519531, rmse:846.748046875, wmape:0.16358021731772548, (494, 12, 1), (494, 12, 1)
+
+  0%|          | 0/313 [00:00<?, ?it/s]
+  6%|▋         | 20/313 [00:00<00:01, 193.13it/s]
+ 13%|█▎        | 41/313 [00:00<00:01, 198.50it/s]
+ 19%|█▉        | 61/313 [00:00<00:01, 197.45it/s]
+ 26%|██▌       | 82/313 [00:00<00:01, 200.10it/s]
+ 33%|███▎      | 103/313 [00:00<00:01, 201.50it/s]
+ 40%|███▉      | 124/313 [00:00<00:00, 201.42it/s]
+ 46%|████▋     | 145/313 [00:00<00:00, 202.83it/s]
+ 53%|█████▎    | 166/313 [00:00<00:00, 204.18it/s]
+ 60%|█████▉    | 187/313 [00:00<00:00, 205.17it/s]
+ 66%|██████▋   | 208/313 [00:01<00:00, 202.22it/s]
+ 73%|███████▎  | 229/313 [00:01<00:00, 203.19it/s]
+ 80%|███████▉  | 250/313 [00:01<00:00, 202.28it/s]
+ 87%|████████▋ | 271/313 [00:01<00:00, 203.61it/s]
+ 93%|█████████▎| 292/313 [00:01<00:00, 205.24it/s]
+100%|██████████| 313/313 [00:01<00:00, 206.29it/s]
+100%|██████████| 313/313 [00:01<00:00, 203.07it/s]
+2026-11-27 23:00:18,993 - INFO - general after test , mae:208.84222412109375, rmse:339.76934814453125, wmape:0.06185622021558223, (10005, 12, 1), (10005, 12, 1)
+
+  0%|          | 0/329 [00:00<?, ?it/s]
+  6%|▋         | 21/329 [00:00<00:01, 206.19it/s]
+ 13%|█▎        | 42/329 [00:00<00:01, 207.17it/s]
+ 19%|█▉        | 63/329 [00:00<00:01, 206.53it/s]
+ 26%|██▌       | 84/329 [00:00<00:01, 206.76it/s]
+ 32%|███▏      | 105/329 [00:00<00:01, 205.77it/s]
+ 38%|███▊      | 126/329 [00:00<00:00, 204.06it/s]
+ 45%|████▍     | 147/329 [00:00<00:00, 205.22it/s]
+ 51%|█████     | 168/329 [00:00<00:00, 203.35it/s]
+ 57%|█████▋    | 189/329 [00:00<00:00, 204.29it/s]
+ 64%|██████▍   | 210/329 [00:01<00:00, 205.42it/s]
+ 70%|███████   | 231/329 [00:01<00:00, 206.24it/s]
+ 77%|███████▋  | 252/329 [00:01<00:00, 206.70it/s]
+ 83%|████████▎ | 273/329 [00:01<00:00, 206.78it/s]
+ 89%|████████▉ | 294/329 [00:01<00:00, 204.92it/s]
+ 96%|█████████▌| 315/329 [00:01<00:00, 201.67it/s]
+100%|██████████| 329/329 [00:01<00:00, 204.64it/s]
+2026-11-27 23:00:20,605 - INFO - test all , mae:220.00306701660156, rmse:379.1396484375, wmape:0.06575711113282316, (10499, 12, 1), (10499, 12, 1)
+
+cell test holiday 446.0447082519531
+cell test ordinary 208.84222412109375
+
+ ====== Run 0 =====
+Log directory: %s results//metro-traffic/pn//12/42-finetune-rt10-id30
+2026-11-27 23:00:23,195 - INFO - Namespace(data='metro-traffic', method='pn', mode='finetune', finetune_sample_num=10, detect_sample_num=30, select_ratio=0.5, deactivate_type='none', detect_func='r', detect_type='holiday', learning_rate=0.001, finetune_learning_rate=0.002, finetune_epochs=1, root_path='./datasets', save_path='results/', adj_filename='', checkpoint_path='./checkpoints/traffic/checkpoint.pth', use_amp=False, use_gpu=True, gpu=0, use_multi_gpu=False, devices='0,1,2,3', test_bsz=32, wo_t=False, wo_s=False, wo_attn=False, wo_ffn=False, exp_name='', num_nodes=1, seq_len=12, pred_len=12, time_interval=60, time_of_day_size=24, data_path='metro-traffic/traffic.npz', loss_type='maskedmae', train_ratio=0.6, weight_decay='1e-3', lradj='type1', train_epochs=300, patience=20, batch_size=32, num_workers=0, n_inner=1, itr=1, seed=42, input_embedding_dim=24, tod_embedding_dim=24, dow_embedding_dim=24, spatial_embedding_dim=24, adaptive_embedding_dim=80, num_layers=3, dropout=0.05, activation='gelu', opt='adamw', log_dir='results//metro-traffic/pn//12/42-finetune-rt10-id30', checkpoints='results//metro-traffic/pn//12/')
+Use GPU: cuda:0
+train 10
+train 29931
+565
+val 30
+9958
+val 30
+494
+test 494
+10005
+test 10005
+2026-11-27 23:00:24,888 - INFO - Total parameters ,1328652
+
+  0%|          | 0/30 [00:00<?, ?it/s]
+  3%|▎         | 1/30 [00:00<00:07,  3.70it/s]
+ 23%|██▎       | 7/30 [00:00<00:01, 21.75it/s]
+ 43%|████▎     | 13/30 [00:00<00:00, 32.17it/s]
+ 63%|██████▎   | 19/30 [00:00<00:00, 38.63it/s]
+ 83%|████████▎ | 25/30 [00:00<00:00, 42.84it/s]
+100%|██████████| 30/30 [00:00<00:00, 35.90it/s]
+
+  0%|          | 0/30 [00:00<?, ?it/s]
+ 20%|██        | 6/30 [00:00<00:00, 51.86it/s]
+ 40%|████      | 12/30 [00:00<00:00, 51.69it/s]
+ 60%|██████    | 18/30 [00:00<00:00, 51.67it/s]
+ 80%|████████  | 24/30 [00:00<00:00, 51.79it/s]
+100%|██████████| 30/30 [00:00<00:00, 51.66it/s]
+100%|██████████| 30/30 [00:00<00:00, 51.67it/s]
+>>>>>>>finetune : 42-finetune-rt10-id30<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
+
+  0%|          | 0/16 [00:00<?, ?it/s]
+100%|██████████| 16/16 [00:00<00:00, 197.80it/s]
+2026-11-27 23:00:26,590 - INFO - holiday data after finetune with type holiday, mae:430.39837646484375, rmse:816.5008544921875, wmape:0.15784215657519468, (494, 12, 1), (494, 12, 1)
+
+  0%|          | 0/313 [00:00<?, ?it/s]
+  6%|▋         | 20/313 [00:00<00:01, 193.72it/s]
+ 13%|█▎        | 41/313 [00:00<00:01, 200.49it/s]
+ 20%|█▉        | 62/313 [00:00<00:01, 203.18it/s]
+ 27%|██▋       | 83/313 [00:00<00:01, 204.24it/s]
+ 33%|███▎      | 104/313 [00:00<00:01, 205.44it/s]
+ 40%|███▉      | 125/313 [00:00<00:00, 206.11it/s]
+ 47%|████▋     | 146/313 [00:00<00:00, 206.13it/s]
+ 53%|█████▎    | 167/313 [00:00<00:00, 205.27it/s]
+ 60%|██████    | 188/313 [00:00<00:00, 203.54it/s]
+ 67%|██████▋   | 209/313 [00:01<00:00, 202.16it/s]
+ 73%|███████▎  | 230/313 [00:01<00:00, 202.43it/s]
+ 80%|████████  | 251/313 [00:01<00:00, 203.25it/s]
+ 87%|████████▋ | 272/313 [00:01<00:00, 203.90it/s]
+ 94%|█████████▎| 293/313 [00:01<00:00, 204.02it/s]
+100%|██████████| 313/313 [00:01<00:00, 203.93it/s]
+2026-11-27 23:00:28,129 - INFO - general after finetune with type holiday, mae:203.61599731445312, rmse:332.1479797363281, wmape:0.060308280121427825, (10005, 12, 1), (10005, 12, 1)
+
+  0%|          | 0/329 [00:00<?, ?it/s]
+  6%|▋         | 21/329 [00:00<00:01, 203.54it/s]
+ 13%|█▎        | 42/329 [00:00<00:01, 205.30it/s]
+ 19%|█▉        | 63/329 [00:00<00:01, 200.58it/s]
+ 26%|██▌       | 84/329 [00:00<00:01, 197.65it/s]
+ 32%|███▏      | 105/329 [00:00<00:01, 199.34it/s]
+ 38%|███▊      | 125/329 [00:00<00:01, 199.41it/s]
+ 44%|████▍     | 146/329 [00:00<00:00, 201.60it/s]
+ 51%|█████     | 167/329 [00:00<00:00, 202.78it/s]
+ 57%|█████▋    | 188/329 [00:00<00:00, 203.95it/s]
+ 64%|██████▎   | 209/329 [00:01<00:00, 204.15it/s]
+ 70%|██████▉   | 230/329 [00:01<00:00, 204.58it/s]
+ 76%|███████▋  | 251/329 [00:01<00:00, 204.64it/s]
+ 83%|████████▎ | 272/329 [00:01<00:00, 204.03it/s]
+ 89%|████████▉ | 293/329 [00:01<00:00, 201.10it/s]
+ 95%|█████████▌| 314/329 [00:01<00:00, 202.04it/s]
+100%|██████████| 329/329 [00:01<00:00, 202.26it/s]
+2026-11-27 23:00:29,760 - INFO - all test after finetune with type holiday, mae:214.28656005859375, rmse:369.458740234375, wmape:0.0640484971275945, (10499, 12, 1), (10499, 12, 1)
+
+cell finetune holiday 430.39837646484375
+cell finetune ordinary 203.61599731445312
+measured {"pre_pno/holiday": 446.0447082519531, "pre_pno/ordinary": 208.84222412109375, "pn/holiday": 430.39837646484375, "pn/ordinary": 203.61599731445312}
+direction 1
+1795820430.316584058
+

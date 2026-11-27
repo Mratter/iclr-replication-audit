@@ -30,24 +30,28 @@ from pathlib import Path
 cells=[''.join(c['source']) for c in json.loads(Path('reproduce_tables_1_2.ipynb').read_bytes())['cells']]
 models='gpt4,gpt4mini,claude,glm,llama,llama8b,deepseek,qwen72b,mixtral,gemma'
 base={};exec(cells[0],base)
-for level in ('easy','hard'):
- ns=dict(base);exec(cells[1].replace("difficulty = 'hard'",f"difficulty = '{level}'",1),ns)
- base[level]=ns
 def score(pair):
- size,task=pair;ns=dict(base[size]);ns['task_list']=[task]
+ size,task=pair;ns=dict(base)
+ source=cells[1].replace("difficulty = 'hard'",f"difficulty = '{size}'",1)
+ source=source.replace('files = os.listdir(path)',"files = [f for f in os.listdir(path) if len(f.split('_'))>1 and f.split('_')[0] in "+repr(models.split(','))+" and f.split('_')[1] == "+repr(task)+"]")
+ exec(source,ns)
+ assert ns['task_list']==[task],(task,ns['task_list'])
  source=cells[2].replace("if llm == 'problem':","if llm not in "+repr(models.split(','))+":")
  exec(source,ns)
  exec(cells[3].replace(models+',doubao,dsR1',models),ns)
  return size,task,ns['results']
 results={'easy':[],'hard':[]}
-work=[(size,task) for size in results for task in base[size]['task_list']]
-with mp.get_context('fork').Pool(3) as pool:
+tasks=['Connected','Diameter','Distance','Neighbor','GED','TSP','MVC','MIS','MCS','MCP']
+work=[(size,task) for task in tasks for size in results]
+with mp.get_context('fork').Pool(2,maxtasksperchild=1) as pool:
  for size,task,rows in pool.imap_unordered(score,work):
-  print('finished_task',size,task,'metrics',json.dumps(rows,default=float),flush=True)
+  line='finished_task '+size+' '+task+' metrics '+json.dumps(rows,default=float)
+  print(line,flush=True)
+  os.write(3,(line+'\n').encode())
   results[size].extend(rows)
 m={}
 for size,rows in results.items():
- ns=dict(base[size]);ns['results']=rows
+ ns=dict(base);ns.update(task_list=tasks,results=rows)
  exec(cells[4],ns);exec(cells[5],ns)
  for group in ('P','NP'):
   for model in models.split(','):

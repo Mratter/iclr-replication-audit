@@ -1,0 +1,41 @@
+{
+  "id": "a9vey6B54y",
+  "outcome": "partially reproduced",
+  "claimed": {
+    "pn/holiday": 430.4,
+    "pn/ordinary": 203.62,
+    "pre_pno/holiday": 446.04,
+    "pre_pno/ordinary": 208.84,
+    "staeformer/holiday": 443.23,
+    "staeformer/ordinary": 210.41
+  },
+  "measured": {
+    "pre_pno/holiday": 446.0447082519531,
+    "pre_pno/ordinary": 208.84222412109375,
+    "pn/holiday": 430.39837646484375,
+    "pn/ordinary": 203.61599731445312
+  },
+  "within_tolerance": {
+    "pre_pno/holiday": true,
+    "pre_pno/ordinary": true,
+    "pn/holiday": true,
+    "pn/ordinary": true
+  },
+  "directions": [
+    true
+  ],
+  "seconds": 131.58672899999942,
+  "cost_estimate_usd": 0.017792,
+  "log": "a9vey6B54y-1c923c3848.log",
+  "run_history": [
+    "a9vey6B54y-3e622fa0fe",
+    "a9vey6B54y-1c923c3848"
+  ],
+  "deviations": [
+    "Only one Metro-Traffic checkpoint is in the official release folder. The pre-PNO network is the PN-Train ablation; it cannot supply unrelated STAEformer predictions."
+  ],
+  "unmeasured": [
+    "staeformer/holiday",
+    "staeformer/ordinary"
+  ]
+}

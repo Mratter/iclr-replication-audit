@@ -11,3 +11,17 @@ Run `python -B scripts/check.py` to verify screening records, find the next unre
 Direct requests to the OpenReview API and PDFs returned HTTP 403 on this machine. Use the official proceedings indexes at `https://proceedings.iclr.cc/paper_files/paper/2025` and `https://proceedings.iclr.cc/paper_files/paper/2026`. Match the paper title and open its conference PDF. Open the author repository separately. Abstracts and README claims alone cannot establish a runnable comparison.
 
 The first eligible candidate is Leave-One-Out Stable Conformal Prediction. Its Figure 1 targets and source hash are in `results/screening/loo-source.json`. Download the CSV at the recorded URL and run `python -B pool/loo_targets.py PATH_TO_CSV` to recover them. These values describe the authors' experiment. There has been no reproduction attempt. See the per-paper screening records for sources, resource estimates and outstanding checks.
+
+### Session checkpoint
+
+The frame contains 9,730 distinct program records. Of the 441 candidates that passed the metadata filters, 38 have paper-level reviews. Two meet the eligibility criteria, ten have documented exclusions, and 26 need more evidence. The remaining 403 have yet to be screened. All four areas are open. The second eligible candidate, MixLinear, has public ETTh1 inputs and a released SparseTSF baseline for the four forecast horizons. Eligibility estimates for both papers await measurement if drawn.
+
+FlashRNN's Figure 2 identifies the H100 forward benchmark behind the speed claim. The paper describes warmups and repetitions in iterations, while the released benchmark passes those settings to a Triton function that takes milliseconds. The official Linux build matching the authors' environment requires Triton 3.0.0. Compilation and tuning costs remain open. CPiRi's Table 1 has six columns for a claim about five datasets. Its five traffic datasets fit the count, but the text does not establish the denominator. For Conformal Fairness, the official supplement contains the RAPS implementation. Its ACSIncome trial files have no RAPS-labeled CSV. The supplement hash and paths are in the screening review.
+
+No paper code has run. The attempt counts are 0 reproduced, 0 partially reproduced, 0 not reproduced and 0 could not run. The shared ledger shows $0.00 spent and $0.00 reserved against the revised $5 cap. Outcome rates are undefined until an attempt finishes. The frame rebuilt from both pinned venue exports and the Figure 1 source targets regenerated from the authors' CSV.
+
+### Next three steps
+
+1. Revisit the first unresolved review in each area. For Conformal Fairness, match the RAPS parameters and author outputs to Figure 1. For CPiRi, verify which benchmarks the headline counts. For CorreGen, check the Scene15 mismatch permutations and five-seed workload against ROLL. For FlashRNN, bound the H100 run using both the released and described timing procedures.
+2. Continue screening in seeded order. Freeze the draw and ordered reserves when each area has eight eligible papers or its queue is exhausted. Record any shortfall.
+3. Once the draw is frozen, move to M1 and build the first selected paper's isolated one-command reproduction. Commit its target and command before executing the release.

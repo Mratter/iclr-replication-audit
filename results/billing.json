@@ -1,6 +1,20 @@
 {
-  "checked_utc": "2026-11-27T22:08:47.626503+00:00",
+  "checked_utc": "2026-11-27T22:37:44.053064+00:00",
   "rows": [
+    {
+      "object_id": "ap-2mFF0mrvfCugGJgxnjuUuZ",
+      "description": "replication-audit",
+      "environment": "main",
+      "interval_start": "2026-11-27T00:00:00",
+      "cost": "0.03672677"
+    },
+    {
+      "object_id": "ap-69Rt8J70CebMx2uQUheEEq",
+      "description": "replication-audit",
+      "environment": "main",
+      "interval_start": "2026-11-27T00:00:00",
+      "cost": "0.00374446"
+    },
     {
       "object_id": "ap-7iLJejI0gVIMPgIKXBVgee",
       "description": "replication-audit",
@@ -16,6 +30,13 @@
       "cost": "0.00077601"
     },
     {
+      "object_id": "ap-DP0PgB2E6uO4ot9z2FIF90",
+      "description": "replication-audit",
+      "environment": "main",
+      "interval_start": "2026-11-27T00:00:00",
+      "cost": "0.02579184"
+    },
+    {
       "object_id": "ap-ErtrbEp4FiRLy0SbDzcyEv",
       "description": "replication-audit",
       "environment": "main",
@@ -23,11 +44,39 @@
       "cost": "0.01819095"
     },
     {
+      "object_id": "ap-FHE9ZPxK6nxll7W0cURFcG",
+      "description": "replication-audit",
+      "environment": "main",
+      "interval_start": "2026-11-27T00:00:00",
+      "cost": "0.05060460"
+    },
+    {
+      "object_id": "ap-H42QvKyVAofO1rf3Qwu28j",
+      "description": "replication-audit",
+      "environment": "main",
+      "interval_start": "2026-11-27T00:00:00",
+      "cost": "0.10565634"
+    },
+    {
+      "object_id": "ap-N2Wgt7U91VUvYNYN3PqmfC",
+      "description": "replication-audit",
+      "environment": "main",
+      "interval_start": "2026-11-27T00:00:00",
+      "cost": "0.00030978"
+    },
+    {
       "object_id": "ap-NUDZMGVVEILlLLMjuC8gib",
       "description": "replication-audit",
       "environment": "main",
       "interval_start": "2026-11-27T00:00:00",
       "cost": "0.05367751"
+    },
+    {
+      "object_id": "ap-NbB6EK8YAcRjAzfndM5uMZ",
+      "description": "replication-audit",
+      "environment": "main",
+      "interval_start": "2026-11-27T00:00:00",
+      "cost": "0.15003390"
     },
     {
       "object_id": "ap-PsjaEA7KL4ikx4d9Xuqghp",
@@ -41,7 +90,7 @@
       "description": "replication-audit",
       "environment": "main",
       "interval_start": "2026-11-27T00:00:00",
-      "cost": "0.00327106"
+      "cost": "0.00731123"
     },
     {
       "object_id": "ap-RlivQr7RRKCknvatqyD5Sc",
@@ -58,6 +107,20 @@
       "cost": "0.00270039"
     },
     {
+      "object_id": "ap-TuL2UXdR1qqxMOlWQ6kf1H",
+      "description": "replication-audit",
+      "environment": "main",
+      "interval_start": "2026-11-27T00:00:00",
+      "cost": "0.00244314"
+    },
+    {
+      "object_id": "ap-Xp2E2RrT3ZKNdoRqb6tAqX",
+      "description": "replication-audit",
+      "environment": "main",
+      "interval_start": "2026-11-27T00:00:00",
+      "cost": "0.04266788"
+    },
+    {
       "object_id": "ap-Xy0MXV222w8k7bSFf8dOCi",
       "description": "replication-audit",
       "environment": "main",
@@ -65,11 +128,39 @@
       "cost": "0.03059416"
     },
     {
+      "object_id": "ap-Y9Lw5GAP6ZpRAVAoGpScAS",
+      "description": "replication-audit",
+      "environment": "main",
+      "interval_start": "2026-11-27T00:00:00",
+      "cost": "0.15443963"
+    },
+    {
       "object_id": "ap-adKqW6DVUfnvYNZMWDIGOE",
       "description": "replication-audit",
       "environment": "main",
       "interval_start": "2026-11-27T00:00:00",
       "cost": "0.00172053"
+    },
+    {
+      "object_id": "ap-ah1lpTzeCGiReb5dfpzSaY",
+      "description": "replication-audit",
+      "environment": "main",
+      "interval_start": "2026-11-27T00:00:00",
+      "cost": "0.05866085"
+    },
+    {
+      "object_id": "ap-b4r02USagfEGlJioxgEhjt",
+      "description": "replication-audit",
+      "environment": "main",
+      "interval_start": "2026-11-27T00:00:00",
+      "cost": "0.00030760"
+    },
+    {
+      "object_id": "ap-ex36ZylkEIeH8X3fs2SCPh",
+      "description": "replication-audit",
+      "environment": "main",
+      "interval_start": "2026-11-27T00:00:00",
+      "cost": "0.01287327"
     },
     {
       "object_id": "ap-ggNErvot64niYk6Ig57ypL",
@@ -86,11 +177,25 @@
       "cost": "0.04017209"
     },
     {
+      "object_id": "ap-hnokO8Hw4KqBw7xCSsf0xX",
+      "description": "replication-audit",
+      "environment": "main",
+      "interval_start": "2026-11-27T00:00:00",
+      "cost": "0.00813587"
+    },
+    {
       "object_id": "ap-jQIsWA8q1Dv5IbeJvLKVqv",
       "description": "replication-audit",
       "environment": "main",
       "interval_start": "2026-11-27T00:00:00",
       "cost": "0.04862804"
+    },
+    {
+      "object_id": "ap-mchqDvVlsjiGJQSAhz9QAg",
+      "description": "replication-audit",
+      "environment": "main",
+      "interval_start": "2026-11-27T00:00:00",
+      "cost": "0.01287530"
     },
     {
       "object_id": "ap-rUdre6CoKrjJ4Yic02eepG",
@@ -112,6 +217,13 @@
       "environment": "main",
       "interval_start": "2026-11-27T00:00:00",
       "cost": "0.23680698"
+    },
+    {
+      "object_id": "ap-unYcDUbbZvZryz25BXbqU4",
+      "description": "replication-audit",
+      "environment": "main",
+      "interval_start": "2026-11-27T00:00:00",
+      "cost": "0.03889051"
     },
     {
       "object_id": "ap-xfem0MbFmn7TIDR7fy1Z3D",

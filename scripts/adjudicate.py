@@ -97,6 +97,17 @@ def adjudicate(ident):
         # A measured reversal fails the strict comparison; an unmeasured rival leaves it undetermined.
         directions = [False] if not all(seen) else []
         notes = list(rule["notes"])
+    elif rule.get("parse") == "completed_policy":
+        # A resource stop: keep only search budgets whose 128-instance means were printed by the driver.
+        measured = {}
+        for name, oracle, cost, gap in re.findall(r"^completed_policy (\w+) (\S+) (\S+) (\S+)$", content, re.M):
+            measured["oracle"] = float(oracle)
+            measured[name+"/cost"] = float(cost)
+            measured[name+"/gap"] = float(gap)
+        tol = spec["tolerance"]
+        order = [measured[k+"/cost"] for k in rule["direction"]["decreasing"] if k+"/cost" in measured]
+        directions = [False] if any(a <= b for a, b in zip(order, order[1:])) else []
+        notes = list(rule["notes"])
     elif ident=="Y1r9yCMzeA":
         measured=graph_scores(out,runs)
         tol=spec["tolerance"]

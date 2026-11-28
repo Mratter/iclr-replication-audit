@@ -1,0 +1,49 @@
+{
+  "id": "TbTJJNjumY",
+  "outcome": "partially reproduced",
+  "claimed": {
+    "oracle": 23.12,
+    "greedy/cost": 23.396,
+    "greedy/gap": 1.2,
+    "prc10/cost": 23.279,
+    "prc10/gap": 0.69,
+    "prc50/cost": 23.254,
+    "prc50/gap": 0.58,
+    "prc100/cost": 23.217,
+    "prc100/gap": 0.43
+  },
+  "measured": {
+    "oracle": 23.22676146030426,
+    "greedy/cost": 23.56937062740326,
+    "greedy/gap": 1.47506319217141,
+    "prc10/cost": 23.40270435810089,
+    "prc10/gap": 0.7575007738264605
+  },
+  "within_tolerance": {
+    "oracle": true,
+    "greedy/cost": true,
+    "greedy/gap": false,
+    "prc10/cost": true,
+    "prc10/gap": false
+  },
+  "directions": [],
+  "seconds": 2704.2442979999987,
+  "cost_estimate_usd": 0.675839,
+  "log": "TbTJJNjumY-bed3684f82.log",
+  "run_history": [
+    "TbTJJNjumY-fccbe90d89",
+    "TbTJJNjumY-5f78c18eb7",
+    "TbTJJNjumY-bed3684f82"
+  ],
+  "deviations": [
+    "Rule written on 28 November after the timed-out log was read. It changes no target or tolerance. It keeps the greedy and PRC-10 means that the driver printed after all 128 instances.",
+    "The Concorde reference mean the release computes from the released file is 23.227, against a published 23.12. That is within tolerance, but it suggests the released instances or reference values may not be exactly those behind Table 1. Our tour costs are also higher (greedy 23.569 against 23.396), so the gap mismatch is not explained by the reference alone.",
+    "The PRC-50 pass was 23 minutes into its 128 instances when the registered 2,600-second limit ended the run, and PRC-100 had not started. The paper had used about $0.51 of its $1 limit, and PRC-50 plus PRC-100 would need more than the remaining $0.49 at the observed pace, so they were not rerun."
+  ],
+  "unmeasured": [
+    "prc100/cost",
+    "prc100/gap",
+    "prc50/cost",
+    "prc50/gap"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "run": "TbTJJNjumY-bed3684f82",
+  "exit_code": 124,
+  "evidence_patterns": [
+    "^completed_policy greedy ",
+    "^completed_policy prc10 ",
+    "test_1000_RandomInsertion_True_PRC_True"
+  ],
+  "partial_metrics": "TbTJJNjumY",
+  "parse": "completed_policy",
+  "direction": {
+    "decreasing": [
+      "greedy",
+      "prc10",
+      "prc50",
+      "prc100"
+    ]
+  },
+  "missing": [
+    "prc50/cost",
+    "prc50/gap",
+    "prc100/cost",
+    "prc100/gap"
+  ],
+  "missing_reason": "The PRC-50 pass was 23 minutes into its 128 instances when the registered 2,600-second limit ended the run, and PRC-100 had not started. The paper had used about $0.51 of its $1 limit, and PRC-50 plus PRC-100 would need more than the remaining $0.49 at the observed pace, so they were not rerun.",
+  "notes": [
+    "Rule written on 28 November after the timed-out log was read. It changes no target or tolerance. It keeps the greedy and PRC-10 means that the driver printed after all 128 instances.",
+    "The Concorde reference mean the release computes from the released file is 23.227, against a published 23.12. That is within tolerance, but it suggests the released instances or reference values may not be exactly those behind Table 1. Our tour costs are also higher (greedy 23.569 against 23.396), so the gap mismatch is not explained by the reference alone."
+  ]
+}

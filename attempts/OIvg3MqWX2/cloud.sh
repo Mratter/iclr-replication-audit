@@ -13,6 +13,9 @@ if ! cp ext/train_mse_utils.py /job/geometric-gnn-dojo/experiments/utils/train_u
  git show FETCH_HEAD:ext/train_mse_utils.py > /job/geometric-gnn-dojo/experiments/utils/train_utils.py
  git show FETCH_HEAD:ext/comenet.py > /job/geometric-gnn-dojo/models/comenet.py
 fi
+# The archived ext/comenet.py at 0c4083f begins its import on line 2 with "m torch_cluster"; restore the keyword only.
+sed -i '2s/^m torch_cluster import radius_graph$/from torch_cluster import radius_graph/' /job/geometric-gnn-dojo/models/comenet.py
+python -m py_compile /job/geometric-gnn-dojo/models/comenet.py
 echo 'from models.comenet import ComENetModel' >> /job/geometric-gnn-dojo/models/__init__.py
 if ! timeout 80 python -m pip install -r requirements.txt; then
  python -m pip install 'numpy<2' 'setuptools<81' wheel

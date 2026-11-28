@@ -1,0 +1,23 @@
+{
+  "id": "mCtfkypdm6",
+  "outcome": "could not run",
+  "claimed": {
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  },
+  "measured": null,
+  "log": "mCtfkypdm6-d401505468.log",
+  "run_history": [
+    "mCtfkypdm6-62cb53b576",
+    "mCtfkypdm6-b32190ee44",
+    "mCtfkypdm6-1491c65276",
+    "mCtfkypdm6-210cb31a26",
+    "mCtfkypdm6-d401505468"
+  ],
+  "deviations": [
+    "The fifth submission installed every dependency, loaded 1,000 questions and 658 passages, and entered LinearRAG indexing with en_core_web_trf NER and all-mpnet-base-v2 on a T4 container with one CPU core. No index_done line appeared before the registered 2,400-second limit (exit 124), so neither the zero-call outcome nor any retrieval was observed. No counted LLM call was reached.",
+    "The earlier four submissions failed on dependencies missing from requirements.txt (spaCy CLI's click, httpx, a parquet engine). After this run the paper had used about $0.68 of its $1 limit, less than one more run of the same length, so no further attempt was made. The likely cause is our configuration: spaCy's transformer pipeline probably ran on the single CPU core, because the recipe did not call spacy.prefer_gpu. Treat this as a budget and environment stop, not evidence about the method."
+  ],
+  "seconds": 3559.484999999986,
+  "cost_estimate_usd": 0.938511
+}

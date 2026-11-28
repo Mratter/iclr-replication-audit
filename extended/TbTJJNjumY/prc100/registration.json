@@ -32,6 +32,6 @@
   "stage": "prc100",
   "label": "Outcome with an extended allowance (PROTOCOL.md amendment of 2026-11-28). The registered outcome at the $1 allowance (partially reproduced) stays.",
   "change": "Only the PRC-100 pass of the registered driver, the same 128 instances in 8-case batches on one T4. Its mean is printed after all 128 instances and also written straight to the returned stdout.",
-  "ceiling": "3400 seconds, one job.",
+  "ceiling": "3300 seconds, one job (trimmed from 3,400 so the two SIL jobs fit the $1.50 per-paper ceiling).",
   "adjudication": "Combine with the attempt's greedy and PRC-10 means. Apply the registered tolerances and the strict ordering greedy > PRC-10 > PRC-50 > PRC-100 on cost, by PROTOCOL.md's outcome text."
 }

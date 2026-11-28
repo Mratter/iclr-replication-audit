@@ -5,6 +5,7 @@
   "purpose": "Deep-dive-two feasibility probe under the 2026-11-28 PROTOCOL.md amendment. The verified claim was recomputed from 60 released split records (6 datasets x 10 versions), so the seeded computation never ran in the attempt.",
   "repo": "https://github.com/rxu0112/WR-CP",
   "revision": "1800f607cf48cc860d3ff9c232121df7fcc496dc",
-  "command": "python main/main.py --dataset airfoil --version v1 (first dataset, first version, release defaults, no seed control), timed end to end on a T4.",
-  "decision": "Per-replicate cost = probe billed cost x 60 versions. Estimate = 1.25 x (3 x replicate + replicate), because the release has no seed control and one fresh run counts as one seed. Feasible if the estimate is at most $1.75. If the probe reaches its 600-second ceiling without finishing, its billed cost is a lower bound and the paper is infeasible whenever that bound already exceeds $1.75."
+  "command": "python main/WRCP_main.py --dataset airfoil --version v1 (first dataset, first version, release defaults, no seed control), timed end to end on a T4.",
+  "decision": "Per-replicate cost = probe billed cost x 60 versions. Estimate = 1.25 x (3 x replicate + replicate), because the release has no seed control and one fresh run counts as one seed. Feasible if the estimate is at most $1.75. If the probe reaches its 600-second ceiling without finishing, its billed cost is a lower bound and the paper is infeasible whenever that bound already exceeds $1.75.",
+  "correction": "28 November: the first probe (a81e7f43fd, about $0.06) named a non-existent main/main.py, which was the audit's error. The release's script is main/WRCP_main.py. The second probe's ceiling is 480 seconds, so the two probes stay within the $0.20 probe allowance. A timeout still decides: about 280 seconds of training remain after setup, and if one version needs more than that, 60 versions cost more than $1.75."
 }

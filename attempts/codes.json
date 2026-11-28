@@ -169,9 +169,12 @@
   "inputs": "standard host (git, package index, HF Hub, MOABB)",
   "release_complete": "yes",
   "causes": [
-   "dependency drift"
+   "dependency drift",
+   "release defect needed a fix",
+   "compute beyond the audit limit",
+   "magnitude or ordering mismatch on a complete run"
   ],
-  "note": "Unpinned e3nn required torch.compiler."
+  "note": "e3nn pin, one-word fix in archived ComENet, audit-omitted cell 6 restored, 12 GiB retry; ComENet cells unfinished at 1,800 s; SCHull lowest but 0.181 vs 0.068."
  },
  "sKvo9ZZfpe": {
   "workload": "inference from released checkpoints",

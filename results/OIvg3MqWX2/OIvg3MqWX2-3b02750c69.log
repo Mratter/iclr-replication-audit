@@ -1,0 +1,523 @@
+1795842744.767708972
+stage notebook cells start
+stage notebook cells done
+ten trials empnn/unitsphere [0.12220486998558044, 0.27478328347206116, 0.2617502212524414, 0.13594594597816467, 0.5287961959838867, 0.11535242199897766, 0.09507309645414352, 0.06586463749408722, 0.06362985074520111, 0.14203613996505737]
+ten trials mpnn/radius [0.258985310792923, 0.7476255297660828, 0.6917957067489624, 0.668079137802124, 0.5005980134010315, 0.7847573161125183, 0.7263173460960388, 0.7736755013465881, 0.568834662437439, 0.8486260771751404]
+ten trials mpnn/knn [0.20176708698272705, 0.19756343960762024, 0.19795452058315277, 0.19778507947921753, 0.1987912356853485, 0.23015178740024567, 0.22155094146728516, 0.23287591338157654, 0.23466280102729797, 0.22581014037132263]
+ten trials mpnn/voronoi [0.2704904079437256, 0.33212611079216003, 0.2983761429786682, 0.38102057576179504, 0.22345617413520813, 0.37167009711265564, 0.34086874127388, 0.3288056552410126, 0.25197264552116394, 0.3014875650405884]
+ten trials dimenet/radius [0.4676705300807953, 1.4660476446151733, 1.252398133277893, 1.1545943021774292, 1.2429780960083008, 1.1175317764282227, 1.095837950706482, 0.9709343314170837, 1.1570508480072021, 0.7434078454971313]
+ten trials dimenet/knn [0.28414037823677063, 0.2853582501411438, 0.3728027045726776, 1.3605071306228638, 2.2649343013763428, 1.7147248983383179, 1.070481777191162, 1.5078312158584595, 1.2627019882202148, 1.2748045921325684]
+ten trials dimenet/voronoi [0.28414037823677063, 0.2853582501411438, 0.37280333042144775, 1.3605201244354248, 2.264939308166504, 1.7151812314987183, 1.0727381706237793, 1.4710240364074707, 1.3539525270462036, 1.240759015083313]
+ten trials spherenet/radius [0.2375059574842453, 0.9921066761016846, 1.0422013998031616, 0.9987260103225708, 1.0049008131027222, 0.9536908268928528, 0.9902086853981018, 1.016890525817871, 1.1998602151870728, 1.3749995231628418]
+ten trials spherenet/knn [0.5926357507705688, 6.006105422973633, 331.13018798828125, 23.399066925048828, 9.202545166015625, 139.85577392578125, 1.4559674263000488, 121.97895050048828, 86.75235748291016, 30.028976440429688]
+ten trials spherenet/voronoi [0.8184686303138733, 0.682538628578186, 0.7046723961830139, 0.7108100056648254, 0.7058064937591553, 0.6293420195579529, 0.5903311371803284, 0.7370908260345459, 0.659010112285614, 0.6769426465034485]
+raw_log_bytes=45740
++ set -eu
++ mkdir -p /job/home /job/tmp
++ cd /job
++ export HOME=/job/home TMPDIR=/job/tmp HF_HOME=/job/home/hf MPLCONFIGDIR=/job/home/mpl MPLBACKEND=Agg
++ HOME=/job/home
++ TMPDIR=/job/tmp
++ HF_HOME=/job/home/hf
++ MPLCONFIGDIR=/job/home/mpl
++ MPLBACKEND=Agg
++ export WANDB_MODE=disabled GIT_TERMINAL_PROMPT=0 GIT_LFS_SKIP_SMUDGE=1
++ WANDB_MODE=disabled
++ GIT_TERMINAL_PROMPT=0
++ GIT_LFS_SKIP_SMUDGE=1
++ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PIP_DISABLE_PIP_VERSION_CHECK=1
++ OMP_NUM_THREADS=1
++ OPENBLAS_NUM_THREADS=1
++ MKL_NUM_THREADS=1
++ PIP_DISABLE_PIP_VERSION_CHECK=1
++ date -u
+Sat Nov 28 05:12:24 UTC 2026
++ uname -a
+Linux modal 4.19.0-gvisor #1 SMP Sun Jan 10 15:06:54 PST 2016 x86_64 GNU/Linux
++ python --version
+Python 3.9.23
++ git init release
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: is subject to change. To configure the initial branch name to use in all
+hint: of your new repositories, which will suppress this warning, call:
+hint: 
+hint: 	git config --global init.defaultBranch <name>
+hint: 
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint: 
+hint: 	git branch -m <name>
+Initialized empty Git repository in /job/release/.git/
++ cd release
++ git remote add origin https://github.com/Utah-Math-Data-Science/UnitSphere
++ git fetch --depth=1 --filter=blob:none origin c54be6c4c377d1383225ed73de1d59e62aa58a54
+From https://github.com/Utah-Math-Data-Science/UnitSphere
+ * branch            c54be6c4c377d1383225ed73de1d59e62aa58a54 -> FETCH_HEAD
++ git checkout --detach FETCH_HEAD
+HEAD is now at c54be6c Add files via upload
++ git rev-parse HEAD
+c54be6c4c377d1383225ed73de1d59e62aa58a54
++ python -m venv /job/env
++ export PATH=/job/env/bin:/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++ PATH=/job/env/bin:/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++ git clone https://github.com/chaitjo/geometric-gnn-dojo /job/geometric-gnn-dojo
+Cloning into '/job/geometric-gnn-dojo'...
++ git -C /job/geometric-gnn-dojo checkout e1c710ec8016cabe547f696bfc9cfdc259a46b91
+Note: switching to 'e1c710ec8016cabe547f696bfc9cfdc259a46b91'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD is now at e1c710e Merge pull request #16 from SunZichen-2004/fix-incompleteness
++ cp ext/train_mse_utils.py /job/geometric-gnn-dojo/experiments/utils/train_utils.py
+cp: cannot stat 'ext/train_mse_utils.py': No such file or directory
++ git fetch --depth=1 origin 0c4083f4d6d2a901b595cbb070ad6e72c473fa1f
+From https://github.com/Utah-Math-Data-Science/UnitSphere
+ * branch            0c4083f4d6d2a901b595cbb070ad6e72c473fa1f -> FETCH_HEAD
++ git show FETCH_HEAD:ext/train_mse_utils.py
++ git show FETCH_HEAD:ext/comenet.py
++ sed -i '2s/^m torch_cluster import radius_graph$/from torch_cluster import radius_graph/' /job/geometric-gnn-dojo/models/comenet.py
++ python -m py_compile /job/geometric-gnn-dojo/models/comenet.py
++ echo 'from models.comenet import ComENetModel'
++ timeout 80 python -m pip install -r requirements.txt
+Looking in indexes: https://pypi.org/simple, https://download.pytorch.org/whl/cu116, https://download.pytorch.org/whl/cu116
+Looking in links: https://data.pyg.org/whl/torch-1.13.0+cu116.html, https://data.dgl.ai/wheels/repo.html
+WARNING: Retrying (Retry(total=4, connect=None, read=None, redirect=None, status=None)) after connection broken by 'SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1147)'))': /wheels/repo.html
+WARNING: Retrying (Retry(total=3, connect=None, read=None, redirect=None, status=None)) after connection broken by 'SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1147)'))': /wheels/repo.html
+WARNING: Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1147)'))': /wheels/repo.html
+WARNING: Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1147)'))': /wheels/repo.html
+WARNING: Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1147)'))': /wheels/repo.html
+Could not fetch URL https://data.dgl.ai/wheels/repo.html: There was a problem confirming the ssl certificate: HTTPSConnectionPool(host='data.dgl.ai', port=443): Max retries exceeded with url: /wheels/repo.html (Caused by SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1147)'))) - skipping
+Collecting pre-commit
+  Downloading pre_commit-4.3.0-py2.py3-none-any.whl (220 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 221.0/221.0 kB 23.1 MB/s eta 0:00:00
+WARNING: Retrying (Retry(total=4, connect=None, read=None, redirect=None, status=None)) after connection broken by 'SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1147)'))': /wheels/repo.html
+WARNING: Retrying (Retry(total=3, connect=None, read=None, redirect=None, status=None)) after connection broken by 'SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1147)'))': /wheels/repo.html
+WARNING: Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1147)'))': /wheels/repo.html
+WARNING: Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1147)'))': /wheels/repo.html
+WARNING: Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1147)'))': /wheels/repo.html
+Could not fetch URL https://data.dgl.ai/wheels/repo.html: There was a problem confirming the ssl certificate: HTTPSConnectionPool(host='data.dgl.ai', port=443): Max retries exceeded with url: /wheels/repo.html (Caused by SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1147)'))) - skipping
+Collecting psutil
+  Downloading psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl (155 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 155.6/155.6 kB 62.2 MB/s eta 0:00:00
+WARNING: Retrying (Retry(total=4, connect=None, read=None, redirect=None, status=None)) after connection broken by 'SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1147)'))': /wheels/repo.html
+WARNING: Retrying (Retry(total=3, connect=None, read=None, redirect=None, status=None)) after connection broken by 'SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1147)'))': /wheels/repo.html
+WARNING: Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1147)'))': /wheels/repo.html
+WARNING: Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1147)'))': /wheels/repo.html
+WARNING: Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1147)'))': /wheels/repo.html
+Could not fetch URL https://data.dgl.ai/wheels/repo.html: There was a problem confirming the ssl certificate: HTTPSConnectionPool(host='data.dgl.ai', port=443): Max retries exceeded with url: /wheels/repo.html (Caused by SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1147)'))) - skipping
+Collecting pytest
+  Downloading pytest-8.4.2-py3-none-any.whl (365 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 365.8/365.8 kB 91.4 MB/s eta 0:00:00
+WARNING: Retrying (Retry(total=4, connect=None, read=None, redirect=None, status=None)) after connection broken by 'SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1147)'))': /wheels/repo.html
+WARNING: Retrying (Retry(total=3, connect=None, read=None, redirect=None, status=None)) after connection broken by 'SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1147)'))': /wheels/repo.html
+WARNING: Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1147)'))': /wheels/repo.html
+WARNING: Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1147)'))': /wheels/repo.html
+WARNING: Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1147)'))': /wheels/repo.html
+Could not fetch URL https://data.dgl.ai/wheels/repo.html: There was a problem confirming the ssl certificate: HTTPSConnectionPool(host='data.dgl.ai', port=443): Max retries exceeded with url: /wheels/repo.html (Caused by SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1147)'))) - skipping
+Collecting pytest-mpi
+  Downloading pytest_mpi-0.6-py2.py3-none-any.whl (5.9 kB)
+WARNING: Retrying (Retry(total=4, connect=None, read=None, redirect=None, status=None)) after connection broken by 'SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1147)'))': /wheels/repo.html
+WARNING: Retrying (Retry(total=3, connect=None, read=None, redirect=None, status=None)) after connection broken by 'SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1147)'))': /wheels/repo.html
+WARNING: Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1147)'))': /wheels/repo.html
+WARNING: Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1147)'))': /wheels/repo.html
+WARNING: Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1147)'))': /wheels/repo.html
+Could not fetch URL https://data.dgl.ai/wheels/repo.html: There was a problem confirming the ssl certificate: HTTPSConnectionPool(host='data.dgl.ai', port=443): Max retries exceeded with url: /wheels/repo.html (Caused by SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1147)'))) - skipping
+Collecting tqdm
+  Downloading tqdm-4.70.1-py3-none-any.whl (80 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 80.2/80.2 kB 135.2 MB/s eta 0:00:00
+WARNING: Retrying (Retry(total=4, connect=None, read=None, redirect=None, status=None)) after connection broken by 'SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1147)'))': /wheels/repo.html
+WARNING: Retrying (Retry(total=3, connect=None, read=None, redirect=None, status=None)) after connection broken by 'SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1147)'))': /wheels/repo.html
+WARNING: Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1147)'))': /wheels/repo.html
+WARNING: Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1147)'))': /wheels/repo.html
+WARNING: Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1147)'))': /wheels/repo.html
+Could not fetch URL https://data.dgl.ai/wheels/repo.html: There was a problem confirming the ssl certificate: HTTPSConnectionPool(host='data.dgl.ai', port=443): Max retries exceeded with url: /wheels/repo.html (Caused by SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1147)'))) - skipping
+Collecting torch==1.13.1
+  Downloading https://download-r2.pytorch.org/whl/cu116/torch-1.13.1%2Bcu116-cp39-cp39-linux_x86_64.whl (1977.9 MB)
++ python -m pip install 'numpy<2' 'setuptools<81' wheel
+Collecting numpy<2
+  Downloading numpy-1.26.4-cp39-cp39-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (18.2 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 18.2/18.2 MB 144.7 MB/s eta 0:00:00
+Requirement already satisfied: setuptools<81 in /job/env/lib/python3.9/site-packages (58.1.0)
+Collecting wheel
+  Downloading wheel-0.48.0-py3-none-any.whl (33 kB)
+Collecting packaging>=24.0
+  Downloading packaging-26.3-py3-none-any.whl (129 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 130.0/130.0 kB 140.5 MB/s eta 0:00:00
+Installing collected packages: packaging, numpy, wheel
+Successfully installed numpy-1.26.4 packaging-26.3 wheel-0.48.0
++ python -m pip install torch==1.13.1+cu116 --extra-index-url https://download.pytorch.org/whl/cu116
+Looking in indexes: https://pypi.org/simple, https://download.pytorch.org/whl/cu116
+Collecting torch==1.13.1+cu116
+  Downloading https://download-r2.pytorch.org/whl/cu116/torch-1.13.1%2Bcu116-cp39-cp39-linux_x86_64.whl (1977.9 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 GB 97.2 MB/s eta 0:00:00
+Collecting typing-extensions
+  Obtaining dependency information for typing-extensions from https://files.pythonhosted.org/packages/49/d3/b8441a820a491ddfc024b0b0cf0393375b75ea13866d9c66727e54c2fc80/typing_extensions-4.16.0-py3-none-any.whl.metadata
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Discarding https://files.pythonhosted.org/packages/49/d3/b8441a820a491ddfc024b0b0cf0393375b75ea13866d9c66727e54c2fc80/typing_extensions-4.16.0-py3-none-any.whl#sha256=481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8 (from https://download.pytorch.org/whl/cu116/typing-extensions/) (requires-python:>=3.9): Requested typing-extensions from https://files.pythonhosted.org/packages/49/d3/b8441a820a491ddfc024b0b0cf0393375b75ea13866d9c66727e54c2fc80/typing_extensions-4.16.0-py3-none-any.whl#sha256=481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8 (from torch==1.13.1+cu116) has inconsistent Name: expected 'typing-extensions', but metadata has 'typing_extensions'
+  Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.6/45.6 kB 23.5 MB/s eta 0:00:00
+Installing collected packages: typing-extensions, torch
+Successfully installed torch-1.13.1+cu116 typing-extensions-4.16.0
++ python -m pip install torch_scatter torch_sparse torch_cluster torch_spline_conv --only-binary=:all: -f https://data.pyg.org/whl/torch-1.13.0+cu116.html
+Looking in links: https://data.pyg.org/whl/torch-1.13.0+cu116.html
+Collecting torch_scatter
+  Downloading https://data.pyg.org/whl/torch-1.13.0%2Bcu116/torch_scatter-2.1.1%2Bpt113cu116-cp39-cp39-linux_x86_64.whl (9.4 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.4/9.4 MB 134.3 MB/s eta 0:00:00
+Collecting torch_sparse
+  Downloading https://data.pyg.org/whl/torch-1.13.0%2Bcu116/torch_sparse-0.6.17%2Bpt113cu116-cp39-cp39-linux_x86_64.whl (4.5 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.5/4.5 MB 3.7 MB/s eta 0:00:00
+Collecting torch_cluster
+  Downloading https://data.pyg.org/whl/torch-1.13.0%2Bcu116/torch_cluster-1.6.1%2Bpt113cu116-cp39-cp39-linux_x86_64.whl (3.2 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.2/3.2 MB 3.0 MB/s eta 0:00:00
+Collecting torch_spline_conv
+  Downloading https://data.pyg.org/whl/torch-1.13.0%2Bcu116/torch_spline_conv-1.2.2%2Bpt113cu116-cp39-cp39-linux_x86_64.whl (868 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 868.4/868.4 kB 149.1 MB/s eta 0:00:00
+Collecting scipy
+  Downloading scipy-1.13.1-cp39-cp39-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (38.6 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 38.6/38.6 MB 98.8 MB/s eta 0:00:00
+Requirement already satisfied: numpy<2.3,>=1.22.4 in /job/env/lib/python3.9/site-packages (from scipy->torch_sparse) (1.26.4)
+Installing collected packages: torch_spline_conv, torch_scatter, scipy, torch_sparse, torch_cluster
+Successfully installed scipy-1.13.1 torch_cluster-1.6.1+pt113cu116 torch_scatter-2.1.1+pt113cu116 torch_sparse-0.6.17+pt113cu116 torch_spline_conv-1.2.2+pt113cu116
++ python -m pip install torch_geometric==2.2.0 e3nn==0.5.1 ogb ase sympy networkx matplotlib scipy pandas tqdm scikit-learn hydra-core tensorboard plotly
+Collecting torch_geometric==2.2.0
+  Downloading torch_geometric-2.2.0.tar.gz (564 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 565.0/565.0 kB 47.7 MB/s eta 0:00:00
+  Preparing metadata (setup.py): started
+  Preparing metadata (setup.py): finished with status 'done'
+Collecting e3nn==0.5.1
+  Downloading e3nn-0.5.1-py3-none-any.whl (118 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 118.9/118.9 kB 165.0 MB/s eta 0:00:00
+Collecting ogb
+  Downloading ogb-1.3.6-py3-none-any.whl (78 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 78.8/78.8 kB 164.2 MB/s eta 0:00:00
+Collecting ase
+  Downloading ase-3.26.0-py3-none-any.whl (2.9 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.9/2.9 MB 113.2 MB/s eta 0:00:00
+Collecting sympy
+  Downloading sympy-1.14.0-py3-none-any.whl (6.3 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.3/6.3 MB 155.6 MB/s eta 0:00:00
+Collecting networkx
+  Downloading networkx-3.2.1-py3-none-any.whl (1.6 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.6/1.6 MB 176.3 MB/s eta 0:00:00
+Collecting matplotlib
+  Downloading matplotlib-3.9.4-cp39-cp39-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (8.3 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.3/8.3 MB 157.8 MB/s eta 0:00:00
+Requirement already satisfied: scipy in /job/env/lib/python3.9/site-packages (1.13.1)
+Collecting pandas
+  Downloading pandas-2.3.3-cp39-cp39-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (12.8 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.8/12.8 MB 143.4 MB/s eta 0:00:00
+Collecting tqdm
+  Downloading tqdm-4.70.1-py3-none-any.whl (80 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 80.2/80.2 kB 159.9 MB/s eta 0:00:00
+Collecting scikit-learn
+  Downloading scikit_learn-1.6.1-cp39-cp39-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (13.5 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 13.5/13.5 MB 132.1 MB/s eta 0:00:00
+Collecting hydra-core
+  Downloading hydra_core-1.3.8-py3-none-any.whl (168 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 168.9/168.9 kB 174.6 MB/s eta 0:00:00
+Collecting tensorboard
+  Downloading tensorboard-2.21.0-py3-none-any.whl (5.5 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.5/5.5 MB 126.4 MB/s eta 0:00:00
+Collecting plotly
+  Downloading plotly-7.1.0-py3-none-any.whl (9.7 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.7/9.7 MB 145.1 MB/s eta 0:00:00
+Requirement already satisfied: numpy in /job/env/lib/python3.9/site-packages (from torch_geometric==2.2.0) (1.26.4)
+Collecting jinja2
+  Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.9/134.9 kB 172.5 MB/s eta 0:00:00
+Collecting requests
+  Downloading requests-2.32.5-py3-none-any.whl (64 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 64.7/64.7 kB 148.9 MB/s eta 0:00:00
+Collecting pyparsing
+  Downloading pyparsing-3.3.3-py3-none-any.whl (126 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 126.4/126.4 kB 176.4 MB/s eta 0:00:00
+Collecting psutil>=5.8.0
+  Downloading psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl (155 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 155.6/155.6 kB 158.2 MB/s eta 0:00:00
+Requirement already satisfied: torch>=1.8.0 in /job/env/lib/python3.9/site-packages (from e3nn==0.5.1) (1.13.1+cu116)
+Collecting opt-einsum-fx>=0.1.4
+  Downloading opt_einsum_fx-0.1.4-py3-none-any.whl (13 kB)
+Collecting urllib3>=1.24.0
+  Downloading urllib3-2.6.3-py3-none-any.whl (131 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 131.6/131.6 kB 168.4 MB/s eta 0:00:00
+Collecting outdated>=0.2.0
+  Downloading outdated-0.2.2-py2.py3-none-any.whl (7.5 kB)
+Collecting six>=1.12.0
+  Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+Collecting mpmath<1.4,>=1.1.0
+  Downloading mpmath-1.3.0-py3-none-any.whl (536 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 536.2/536.2 kB 162.0 MB/s eta 0:00:00
+Collecting python-dateutil>=2.7
+  Downloading python_dateutil-3.0.0-py2.py3-none-any.whl (94 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 94.7/94.7 kB 169.8 MB/s eta 0:00:00
+Collecting cycler>=0.10
+  Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
+Collecting fonttools>=4.22.0
+  Downloading fonttools-4.60.2-cp39-cp39-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.8 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.8/4.8 MB 144.9 MB/s eta 0:00:00
+Collecting pillow>=8
+  Downloading pillow-11.3.0-cp39-cp39-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (6.6 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.6/6.6 MB 137.3 MB/s eta 0:00:00
+Collecting importlib-resources>=3.2.0
+  Downloading importlib_resources-6.5.2-py3-none-any.whl (37 kB)
+Collecting kiwisolver>=1.3.1
+  Downloading kiwisolver-1.4.7-cp39-cp39-manylinux_2_12_x86_64.manylinux2010_x86_64.whl (1.6 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.6/1.6 MB 119.9 MB/s eta 0:00:00
+Requirement already satisfied: packaging>=20.0 in /job/env/lib/python3.9/site-packages (from matplotlib) (26.3)
+Collecting contourpy>=1.0.1
+  Downloading contourpy-1.3.0-cp39-cp39-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (321 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 321.9/321.9 kB 181.1 MB/s eta 0:00:00
+Collecting pytz>=2020.1
+  Downloading pytz-2026.6-py2.py3-none-any.whl (506 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 506.3/506.3 kB 164.4 MB/s eta 0:00:00
+Collecting tzdata>=2022.7
+  Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 348.2/348.2 kB 182.6 MB/s eta 0:00:00
+Collecting joblib>=1.2.0
+  Downloading joblib-1.5.3-py3-none-any.whl (309 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 309.1/309.1 kB 178.7 MB/s eta 0:00:00
+Collecting threadpoolctl>=3.1.0
+  Downloading threadpoolctl-3.7.0-py3-none-any.whl (26 kB)
+Collecting antlr4-python3-runtime==4.9.*
+  Downloading antlr4-python3-runtime-4.9.3.tar.gz (117 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 117.0/117.0 kB 174.2 MB/s eta 0:00:00
+  Preparing metadata (setup.py): started
+  Preparing metadata (setup.py): finished with status 'done'
+Collecting omegaconf<2.4,>=2.2
+  Downloading omegaconf-2.3.1-py3-none-any.whl (79 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 79.5/79.5 kB 166.0 MB/s eta 0:00:00
+Collecting grpcio<2.0,>=1.74.0
+  Downloading grpcio-1.80.1-cp39-cp39-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (6.9 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.9/6.9 MB 99.1 MB/s eta 0:00:00
+Collecting markdown>=2.6.8
+  Downloading markdown-3.9-py3-none-any.whl (107 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 107.4/107.4 kB 175.1 MB/s eta 0:00:00
+Requirement already satisfied: setuptools>=41.0.0 in /job/env/lib/python3.9/site-packages (from tensorboard) (58.1.0)
+Collecting tensorboard-data-server<0.8.0,>=0.7.0
+  Downloading tensorboard_data_server-0.7.2-py3-none-manylinux_2_31_x86_64.whl (6.6 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.6/6.6 MB 109.2 MB/s eta 0:00:00
+Collecting absl-py>=0.4
+  Downloading absl_py-2.3.1-py3-none-any.whl (135 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 135.8/135.8 kB 174.4 MB/s eta 0:00:00
+Collecting werkzeug>=1.0.1
+  Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 228.7/228.7 kB 176.6 MB/s eta 0:00:00
+Collecting protobuf<8.0.0,>=6.31.1
+  Downloading protobuf-6.33.6-cp39-abi3-manylinux2014_x86_64.whl (323 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 323.4/323.4 kB 173.3 MB/s eta 0:00:00
+Collecting narwhals>=1.15.1
+  Downloading narwhals-2.21.0-py3-none-any.whl (451 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 451.9/451.9 kB 178.6 MB/s eta 0:00:00
+Requirement already satisfied: typing-extensions~=4.12 in /job/env/lib/python3.9/site-packages (from grpcio<2.0,>=1.74.0->tensorboard) (4.16.0)
+Collecting zipp>=3.1.0
+  Downloading zipp-3.23.1-py3-none-any.whl (10 kB)
+Collecting importlib-metadata>=4.4
+  Downloading importlib_metadata-8.7.1-py3-none-any.whl (27 kB)
+Collecting PyYAML>=5.1.0
+  Downloading pyyaml-6.0.3-cp39-cp39-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (750 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 750.8/750.8 kB 162.7 MB/s eta 0:00:00
+Collecting opt-einsum
+  Downloading opt_einsum-3.4.0-py3-none-any.whl (71 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 71.9/71.9 kB 162.5 MB/s eta 0:00:00
+Collecting littleutils
+  Downloading littleutils-0.2.4-py3-none-any.whl (8.1 kB)
+Collecting markupsafe>=2.1.1
+  Downloading markupsafe-3.0.4-cp39-cp39-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (20 kB)
+Collecting charset_normalizer<4,>=2
+  Downloading charset_normalizer-3.5.3-cp39-cp39-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (264 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 264.5/264.5 kB 169.1 MB/s eta 0:00:00
+Collecting idna<4,>=2.5
+  Downloading idna-3.20-py3-none-any.whl (69 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 69.6/69.6 kB 158.7 MB/s eta 0:00:00
+Collecting certifi>=2017.4.17
+  Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 127.9/127.9 kB 91.6 MB/s eta 0:00:00
+Building wheels for collected packages: torch_geometric, antlr4-python3-runtime
+  Building wheel for torch_geometric (setup.py): started
+  Building wheel for torch_geometric (setup.py): finished with status 'done'
+  Created wheel for torch_geometric: filename=torch_geometric-2.2.0-py3-none-any.whl size=773294 sha256=4b1cd6a94d1c071706739bb4c61c083ad1162664ef3e7e443ad0a9dc217d4ed3
+  Stored in directory: /job/tmp/pip-ephem-wheel-cache-imdpyjba/wheels/31/b2/8c/9b4bb72a4384eabd1ffeab2b7ead692c9165e35711f8a9dc72
+  Building wheel for antlr4-python3-runtime (setup.py): started
+  Building wheel for antlr4-python3-runtime (setup.py): finished with status 'done'
+  Created wheel for antlr4-python3-runtime: filename=antlr4_python3_runtime-4.9.3-py3-none-any.whl size=144573 sha256=a8637c930b82f0157d8dbe8702d800aa4cbda4519b1884f1e4ebaeb84f96ff67
+  Stored in directory: /job/tmp/pip-ephem-wheel-cache-imdpyjba/wheels/23/cf/80/f3efa822e6ab23277902ee9165fe772eeb1dfb8014f359020a
+Successfully built torch_geometric antlr4-python3-runtime
+Installing collected packages: pytz, mpmath, antlr4-python3-runtime, zipp, urllib3, tzdata, tqdm, threadpoolctl, tensorboard-data-server, sympy, six, PyYAML, pyparsing, psutil, protobuf, pillow, opt-einsum, networkx, narwhals, markupsafe, littleutils, kiwisolver, joblib, idna, grpcio, fonttools, cycler, contourpy, charset_normalizer, certifi, absl-py, werkzeug, scikit-learn, requests, python-dateutil, plotly, opt-einsum-fx, omegaconf, jinja2, importlib-resources, importlib-metadata, torch_geometric, pandas, outdated, matplotlib, markdown, hydra-core, e3nn, tensorboard, ogb, ase
+Successfully installed PyYAML-6.0.3 absl-py-2.3.1 antlr4-python3-runtime-4.9.3 ase-3.26.0 certifi-2026.11.20 charset_normalizer-3.5.3 contourpy-1.3.0 cycler-0.12.1 e3nn-0.5.1 fonttools-4.60.2 grpcio-1.80.1 hydra-core-1.3.8 idna-3.20 importlib-metadata-8.7.1 importlib-resources-6.5.2 jinja2-3.1.6 joblib-1.5.3 kiwisolver-1.4.7 littleutils-0.2.4 markdown-3.9 markupsafe-3.0.4 matplotlib-3.9.4 mpmath-1.3.0 narwhals-2.21.0 networkx-3.2.1 ogb-1.3.6 omegaconf-2.3.1 opt-einsum-3.4.0 opt-einsum-fx-0.1.4 outdated-0.2.2 pandas-2.3.3 pillow-11.3.0 plotly-7.1.0 protobuf-6.33.6 psutil-7.2.2 pyparsing-3.3.3 python-dateutil-3.0.0 pytz-2026.6 requests-2.32.5 scikit-learn-1.6.1 six-1.17.0 sympy-1.14.0 tensorboard-2.21.0 tensorboard-data-server-0.7.2 threadpoolctl-3.7.0 torch_geometric-2.2.0 tqdm-4.70.1 tzdata-2026.6 urllib3-2.6.3 werkzeug-3.1.9 zipp-3.23.1
++ ln -s /job/release /job/UnitSphere
++ python -u -
+********************
+Connectivity: unitsphere
+********************
+
+Cutoff: 5
+Chain Length: 6
+<string>:108: DeprecationWarning: `np.math` is a deprecated alias for the standard library `math` module (Deprecated Numpy 1.25). Replace usages of `np.math` with `math`
+<string>:109: DeprecationWarning: `np.math` is a deprecated alias for the standard library `math` module (Deprecated Numpy 1.25). Replace usages of `np.math` with `math`
+Running experiment for EMPNNModel (cuda).
+  0%|          | 0/10 [00:00<?, ?it/s]/job/geometric-gnn-dojo/experiments/utils/train_utils.py:28: UserWarning: Using a target size (torch.Size([1])) that is different to the input size (torch.Size([])). This will likely lead to incorrect results due to broadcasting. Please ensure they have the same size.
+  loss = F.mse_loss(y_pred.squeeze(), batch.y)
+ 10%|█         | 1/10 [00:14<02:13, 14.80s/it] 20%|██        | 2/10 [00:24<01:36, 12.01s/it] 30%|███       | 3/10 [00:34<01:17, 11.12s/it] 40%|████      | 4/10 [00:44<01:04, 10.71s/it] 50%|█████     | 5/10 [00:55<00:52, 10.53s/it] 60%|██████    | 6/10 [01:05<00:41, 10.41s/it] 70%|███████   | 7/10 [01:15<00:31, 10.36s/it] 80%|████████  | 8/10 [01:25<00:20, 10.26s/it] 90%|█████████ | 9/10 [01:35<00:10, 10.18s/it]100%|██████████| 10/10 [01:45<00:00, 10.13s/it]100%|██████████| 10/10 [01:45<00:00, 10.57s/it]
+
+Done! Averaged over 10 runs: 
+ - Training time: 10.23s ± 0.41. 
+ - Best validation loss: 1.6001 ± 0.3608. 
+- Test loss: 0.1805 ± 0.1349. 
+
+ten trials empnn/unitsphere [0.12220486998558044, 0.27478328347206116, 0.2617502212524414, 0.13594594597816467, 0.5287961959838867, 0.11535242199897766, 0.09507309645414352, 0.06586463749408722, 0.06362985074520111, 0.14203613996505737]
+********************
+Connectivity: radius
+********************
+
+Cutoff: 5
+Chain Length: 6
+Running experiment for MPNNModel (cuda).
+  0%|          | 0/10 [00:00<?, ?it/s] 10%|█         | 1/10 [00:03<00:27,  3.01s/it] 20%|██        | 2/10 [00:05<00:23,  3.00s/it] 30%|███       | 3/10 [00:09<00:21,  3.01s/it] 40%|████      | 4/10 [00:12<00:18,  3.01s/it] 50%|█████     | 5/10 [00:15<00:15,  3.01s/it] 60%|██████    | 6/10 [00:18<00:12,  3.00s/it] 70%|███████   | 7/10 [00:21<00:09,  3.00s/it] 80%|████████  | 8/10 [00:24<00:06,  3.04s/it] 90%|█████████ | 9/10 [00:27<00:03,  3.03s/it]100%|██████████| 10/10 [00:30<00:00,  3.02s/it]100%|██████████| 10/10 [00:30<00:00,  3.01s/it]
+
+Done! Averaged over 10 runs: 
+ - Training time: 3.01s ± 0.04. 
+ - Best validation loss: 1.5207 ± 0.1992. 
+- Test loss: 0.6569 ± 0.1648. 
+
+ten trials mpnn/radius [0.258985310792923, 0.7476255297660828, 0.6917957067489624, 0.668079137802124, 0.5005980134010315, 0.7847573161125183, 0.7263173460960388, 0.7736755013465881, 0.568834662437439, 0.8486260771751404]
+********************
+Connectivity: knn
+********************
+
+Cutoff: 5
+Chain Length: 6
+Running experiment for MPNNModel (cuda).
+  0%|          | 0/10 [00:00<?, ?it/s] 10%|█         | 1/10 [00:03<00:27,  3.01s/it] 20%|██        | 2/10 [00:06<00:23,  3.00s/it] 30%|███       | 3/10 [00:09<00:21,  3.01s/it] 40%|████      | 4/10 [00:12<00:18,  3.03s/it] 50%|█████     | 5/10 [00:15<00:15,  3.03s/it] 60%|██████    | 6/10 [00:18<00:12,  3.05s/it] 70%|███████   | 7/10 [00:21<00:09,  3.27s/it] 80%|████████  | 8/10 [00:25<00:06,  3.24s/it] 90%|█████████ | 9/10 [00:28<00:03,  3.30s/it]100%|██████████| 10/10 [00:31<00:00,  3.23s/it]100%|██████████| 10/10 [00:31<00:00,  3.16s/it]
+
+Done! Averaged over 10 runs: 
+ - Training time: 3.16s ± 0.23. 
+ - Best validation loss: 1.0572 ± 0.1337. 
+- Test loss: 0.2139 ± 0.0155. 
+
+ten trials mpnn/knn [0.20176708698272705, 0.19756343960762024, 0.19795452058315277, 0.19778507947921753, 0.1987912356853485, 0.23015178740024567, 0.22155094146728516, 0.23287591338157654, 0.23466280102729797, 0.22581014037132263]
+********************
+Connectivity: voronoi
+********************
+
+Cutoff: 5
+Chain Length: 6
+Running experiment for MPNNModel (cuda).
+  0%|          | 0/10 [00:00<?, ?it/s] 10%|█         | 1/10 [00:03<00:27,  3.06s/it] 20%|██        | 2/10 [00:06<00:24,  3.06s/it] 30%|███       | 3/10 [00:09<00:21,  3.13s/it] 40%|████      | 4/10 [00:12<00:18,  3.15s/it] 50%|█████     | 5/10 [00:15<00:15,  3.10s/it] 60%|██████    | 6/10 [00:18<00:12,  3.06s/it] 70%|███████   | 7/10 [00:21<00:09,  3.04s/it] 80%|████████  | 8/10 [00:24<00:06,  3.02s/it] 90%|█████████ | 9/10 [00:27<00:03,  3.01s/it]100%|██████████| 10/10 [00:30<00:00,  3.01s/it]100%|██████████| 10/10 [00:30<00:00,  3.05s/it]
+
+Done! Averaged over 10 runs: 
+ - Training time: 3.04s ± 0.08. 
+ - Best validation loss: 1.4869 ± 0.1675. 
+- Test loss: 0.3100 ± 0.0482. 
+
+ten trials mpnn/voronoi [0.2704904079437256, 0.33212611079216003, 0.2983761429786682, 0.38102057576179504, 0.22345617413520813, 0.37167009711265564, 0.34086874127388, 0.3288056552410126, 0.25197264552116394, 0.3014875650405884]
+********************
+Connectivity: radius
+********************
+
+Cutoff: 5
+Chain Length: 6
+Running experiment for DimeNetPPModel (cuda).
+  0%|          | 0/10 [00:00<?, ?it/s] 10%|█         | 1/10 [00:13<02:00, 13.40s/it] 20%|██        | 2/10 [00:26<01:47, 13.40s/it] 30%|███       | 3/10 [00:39<01:32, 13.23s/it] 40%|████      | 4/10 [00:52<01:19, 13.17s/it] 50%|█████     | 5/10 [01:06<01:06, 13.23s/it] 60%|██████    | 6/10 [01:19<00:52, 13.22s/it] 70%|███████   | 7/10 [01:32<00:39, 13.27s/it] 80%|████████  | 8/10 [01:45<00:26, 13.17s/it] 90%|█████████ | 9/10 [01:58<00:13, 13.07s/it]100%|██████████| 10/10 [02:11<00:00, 13.13s/it]100%|██████████| 10/10 [02:11<00:00, 13.19s/it]
+
+Done! Averaged over 10 runs: 
+ - Training time: 13.19s ± 0.19. 
+ - Best validation loss: 4.8503 ± 0.6875. 
+- Test loss: 1.0668 ± 0.2677. 
+
+ten trials dimenet/radius [0.4676705300807953, 1.4660476446151733, 1.252398133277893, 1.1545943021774292, 1.2429780960083008, 1.1175317764282227, 1.095837950706482, 0.9709343314170837, 1.1570508480072021, 0.7434078454971313]
+********************
+Connectivity: knn
+********************
+
+Cutoff: 5
+Chain Length: 6
+Running experiment for DimeNetPPModel (cuda).
+  0%|          | 0/10 [00:00<?, ?it/s] 10%|█         | 1/10 [00:13<02:04, 13.87s/it] 20%|██        | 2/10 [00:27<01:51, 13.98s/it] 30%|███       | 3/10 [00:42<01:39, 14.27s/it] 40%|████      | 4/10 [00:56<01:23, 13.96s/it] 50%|█████     | 5/10 [01:09<01:08, 13.71s/it] 60%|██████    | 6/10 [01:23<00:55, 13.78s/it] 70%|███████   | 7/10 [01:36<00:41, 13.68s/it] 80%|████████  | 8/10 [01:49<00:27, 13.54s/it] 90%|█████████ | 9/10 [02:04<00:13, 13.73s/it]100%|██████████| 10/10 [02:17<00:00, 13.76s/it]100%|██████████| 10/10 [02:17<00:00, 13.79s/it]
+
+Done! Averaged over 10 runs: 
+ - Training time: 13.79s ± 0.41. 
+ - Best validation loss: 1.4129 ± 0.8551. 
+- Test loss: 1.1398 ± 0.6220. 
+
+ten trials dimenet/knn [0.28414037823677063, 0.2853582501411438, 0.3728027045726776, 1.3605071306228638, 2.2649343013763428, 1.7147248983383179, 1.070481777191162, 1.5078312158584595, 1.2627019882202148, 1.2748045921325684]
+********************
+Connectivity: voronoi
+********************
+
+Cutoff: 5
+Chain Length: 6
+Running experiment for DimeNetPPModel (cuda).
+  0%|          | 0/10 [00:00<?, ?it/s] 10%|█         | 1/10 [00:14<02:07, 14.12s/it] 20%|██        | 2/10 [00:28<01:51, 13.98s/it] 30%|███       | 3/10 [00:41<01:36, 13.75s/it] 40%|████      | 4/10 [00:54<01:21, 13.63s/it] 50%|█████     | 5/10 [01:08<01:07, 13.59s/it] 60%|██████    | 6/10 [01:21<00:54, 13.57s/it] 70%|███████   | 7/10 [01:35<00:40, 13.43s/it] 80%|████████  | 8/10 [01:48<00:26, 13.34s/it] 90%|█████████ | 9/10 [02:01<00:13, 13.30s/it]100%|██████████| 10/10 [02:14<00:00, 13.29s/it]100%|██████████| 10/10 [02:14<00:00, 13.48s/it]
+
+Done! Averaged over 10 runs: 
+ - Training time: 13.47s ± 0.30. 
+ - Best validation loss: 1.4166 ± 0.8542. 
+- Test loss: 1.1421 ± 0.6218. 
+
+ten trials dimenet/voronoi [0.28414037823677063, 0.2853582501411438, 0.37280333042144775, 1.3605201244354248, 2.264939308166504, 1.7151812314987183, 1.0727381706237793, 1.4710240364074707, 1.3539525270462036, 1.240759015083313]
+********************
+Connectivity: radius
+********************
+
+Cutoff: 5
+Chain Length: 6
+Running experiment for SphereNetModel (cuda).
+  0%|          | 0/10 [00:00<?, ?it/s] 10%|█         | 1/10 [00:21<03:11, 21.23s/it] 20%|██        | 2/10 [00:42<02:50, 21.26s/it] 30%|███       | 3/10 [01:03<02:27, 21.11s/it] 40%|████      | 4/10 [01:24<02:05, 20.93s/it] 50%|█████     | 5/10 [01:44<01:44, 20.83s/it] 60%|██████    | 6/10 [02:05<01:22, 20.71s/it] 70%|███████   | 7/10 [02:25<01:01, 20.58s/it] 80%|████████  | 8/10 [02:45<00:40, 20.50s/it] 90%|█████████ | 9/10 [03:06<00:20, 20.50s/it]100%|██████████| 10/10 [03:28<00:00, 20.92s/it]100%|██████████| 10/10 [03:28<00:00, 20.82s/it]
+
+Done! Averaged over 10 runs: 
+ - Training time: 20.82s ± 0.47. 
+ - Best validation loss: 1.5785 ± 0.5925. 
+- Test loss: 0.9811 ± 0.2762. 
+
+ten trials spherenet/radius [0.2375059574842453, 0.9921066761016846, 1.0422013998031616, 0.9987260103225708, 1.0049008131027222, 0.9536908268928528, 0.9902086853981018, 1.016890525817871, 1.1998602151870728, 1.3749995231628418]
+********************
+Connectivity: knn
+********************
+
+Cutoff: 5
+Chain Length: 6
+Running experiment for SphereNetModel (cuda).
+  0%|          | 0/10 [00:00<?, ?it/s] 10%|█         | 1/10 [00:22<03:23, 22.60s/it] 20%|██        | 2/10 [00:46<03:05, 23.22s/it] 30%|███       | 3/10 [01:10<02:44, 23.56s/it] 40%|████      | 4/10 [01:32<02:19, 23.23s/it] 50%|█████     | 5/10 [01:55<01:55, 23.13s/it] 60%|██████    | 6/10 [02:18<01:32, 23.11s/it] 70%|███████   | 7/10 [02:42<01:09, 23.13s/it] 80%|████████  | 8/10 [03:05<00:46, 23.26s/it] 90%|█████████ | 9/10 [03:29<00:23, 23.45s/it]100%|██████████| 10/10 [03:54<00:00, 23.83s/it]100%|██████████| 10/10 [03:54<00:00, 23.42s/it]
+
+Done! Averaged over 10 runs: 
+ - Training time: 23.42s ± 0.61. 
+ - Best validation loss: 366.0384 ± 183.6441. 
+- Test loss: 75.0403 ± 98.4245. 
+
+ten trials spherenet/knn [0.5926357507705688, 6.006105422973633, 331.13018798828125, 23.399066925048828, 9.202545166015625, 139.85577392578125, 1.4559674263000488, 121.97895050048828, 86.75235748291016, 30.028976440429688]
+********************
+Connectivity: voronoi
+********************
+
+Cutoff: 5
+Chain Length: 6
+Running experiment for SphereNetModel (cuda).
+  0%|          | 0/10 [00:00<?, ?it/s] 10%|█         | 1/10 [00:23<03:35, 23.93s/it] 20%|██        | 2/10 [00:47<03:09, 23.73s/it] 30%|███       | 3/10 [01:10<02:44, 23.49s/it] 40%|████      | 4/10 [01:34<02:22, 23.68s/it] 50%|█████     | 5/10 [01:58<01:57, 23.58s/it] 60%|██████    | 6/10 [02:20<01:33, 23.30s/it] 70%|███████   | 7/10 [02:43<01:09, 23.20s/it] 80%|████████  | 8/10 [03:07<00:46, 23.46s/it] 90%|█████████ | 9/10 [03:30<00:23, 23.24s/it]100%|██████████| 10/10 [03:53<00:00, 23.09s/it]100%|██████████| 10/10 [03:53<00:00, 23.34s/it]
+
+Done! Averaged over 10 runs: 
+ - Training time: 23.33s ± 0.49. 
+ - Best validation loss: 0.2561 ± 0.0236. 
+- Test loss: 0.6915 ± 0.0586. 
+
+ten trials spherenet/voronoi [0.8184686303138733, 0.682538628578186, 0.7046723961830139, 0.7108100056648254, 0.7058064937591553, 0.6293420195579529, 0.5903311371803284, 0.7370908260345459, 0.659010112285614, 0.6769426465034485]
+********************
+Connectivity: radius
+********************
+
+Cutoff: 5
+Chain Length: 6
+1795844536.826281104
+

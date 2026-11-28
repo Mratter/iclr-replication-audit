@@ -108,6 +108,19 @@ def adjudicate(ident):
         order = [measured[k+"/cost"] for k in rule["direction"]["decreasing"] if k+"/cost" in measured]
         directions = [False] if any(a <= b for a, b in zip(order, order[1:])) else []
         notes = list(rule["notes"])
+    elif rule.get("parse") == "ten_trial_means":
+        # A resource stop: registered ten-trial means for every architecture and graph cell that finished.
+        measured = {}
+        for key, raw in re.findall(r"^ten trials (\S+) (\[.*\])$", content, re.M):
+            scores = json.loads(raw)
+            assert len(scores) == 10
+            value = statistics.mean(float(v) for v in scores)
+            assert measured.get(key, value) == value, key
+            measured[key] = value
+        tol = spec["tolerance"]
+        lead = rule["direction"]["lowest"]
+        directions = [False] if any(v <= measured[lead] for k, v in measured.items() if k != lead) else []
+        notes = list(rule["notes"])
     elif ident=="Y1r9yCMzeA":
         measured=graph_scores(out,runs)
         tol=spec["tolerance"]

@@ -1,0 +1,32 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs,graphicx,hyperref}
+\input{numbers}
+\title{Rerunning released code for a seeded sample of ICLR 2025--2026 papers\\\large Local draft, not for circulation}
+\author{[Owner to decide authorship]\thanks{AI assistance: protocol implementation, environment recipes, execution on Modal, adjudication scripts, analysis and drafting were carried out by AI coding agents (Codex, then Claude Code) under the owner's brief. The owner set the brief and the budget and must review every result. The venue (TMLR) asks for this disclosure; see paper/VENUE.md.}}
+\date{Draft of 28 November 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We drew papers at random, stratified by four title-defined areas, from the ICLR 2025 and 2026 main-conference programs restricted to papers whose program entry links a public GitHub repository. For each of \nAttempted{} attempted papers we fixed one headline comparison and its tolerance before running the released code in an isolated cloud container. \nRepro{} papers were reproduced (\pctRepro\%, Wilson 95\% interval \loRepro--\hiRepro\%), \nPartial{} partially reproduced (\pctPartial\%, \loPartial--\hiPartial\%), \nNotRepro{} not reproduced and \nCouldNot{} could not be run. The rates describe this indexed, link-advertising sample under a small compute budget only. Partial outcomes arise mainly from two causes: released code that does not cover every number in the claim (most often the comparator), and runs that hit the time or budget limit before every part of the claim finished.
+\end{abstract}
+
+\section{Population and sampling}
+The frame has \nProgram{} program records. After the mechanical filters (area keywords in the title, main conference, a repository link in the program metadata) \nQueue{} entered a seeded screening queue. We reviewed \nReviewed{} in seeded order, found \nEligible{} eligible and excluded \nExcluded{}, stopping each area at eight eligible papers. Six per area were drawn by a second seeded ranking; two pre-execution eligibility errors activated the first reserve in their area. The full protocol is in \texttt{PROTOCOL.md}; the candidate list and every exclusion reason are in \texttt{pool/}.
+
+\section{Method}
+For each paper we recorded the claim, targets, tolerance and command in version control before running. The rule: one percentage point for bounded proportions, otherwise 5\% of the published value, with a strict direction where the paper states one. All work ran in Modal containers so that code, packages and data never crossed the owner's metered connection. The project's total Modal spend was \$\modalBooked{} against a \$\modalCap{} cap. Recoveries (dependency pins, a bounded rerun of an unfinished part) were committed before each rerun and are listed per paper.
+
+\section{Results}
+\begin{table}[h]\centering\small\input{rates}\caption{Outcomes by area. Intervals are Wilson score intervals and ignore the stratified design; with six papers per area they are wide.}\end{table}
+\begin{table}[h]\centering\small\input{attempts}\caption{Per-paper outcome, Modal submissions and billed cost, in draw order.}\end{table}
+\begin{figure}[h]\centering\includegraphics[width=.9\linewidth]{../../results/meta/outcomes.pdf}\caption{Outcomes by area.}\end{figure}
+
+\section{What went with failure}
+Table~\ref{tab:pred} cross-tabulates outcomes against a per-paper coding committed in \texttt{attempts/codes.json} (R, P, N, C: reproduced, partial, not reproduced, could not run). With \nAttempted{} papers these are descriptions, not tests. Three patterns are visible. Reanalysis of released outputs or records succeeded more often than runs that retrain or optimise. Every could-not-run outcome came either from input data that is no longer publicly reachable or from a workload beyond the audit's per-paper budget or configuration. Incomplete releases, where the comparator or part of the table had no runnable code, capped papers at a partial outcome even when every measured number matched.
+\begin{table}[h]\centering\scriptsize\input{predictors}\caption{Outcome by coded property. Causes may overlap.\label{tab:pred}}\end{table}
+
+\section{Limits}
+One attempt per paper on one cloud platform; container CPUs and T4 GPUs differ from authors' hardware, which matters for timing claims. The \$1 per-paper and \$5 total caps ended several runs early, and those stops are reported as such, not as author errors. The coding of causes is the auditors' judgement, tied to logs. No authors have been contacted; draft notes are in \texttt{outreach/}. The two planned deep dives were not run within this budget.
+\end{document}

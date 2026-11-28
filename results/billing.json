@@ -1,5 +1,5 @@
 {
-  "checked_utc": "2026-11-28T05:11:46.185709+00:00",
+  "checked_utc": "2026-11-28T05:43:48.747092+00:00",
   "rows": [
     {
       "object_id": "ap-2mFF0mrvfCugGJgxnjuUuZ",
@@ -357,6 +357,13 @@
       "environment": "main",
       "interval_start": "2026-11-28T00:00:00",
       "cost": "0.03511096"
+    },
+    {
+      "object_id": "ap-8uaxmBsI2OGR6FmpyU0N71",
+      "description": "replication-audit",
+      "environment": "main",
+      "interval_start": "2026-11-28T00:00:00",
+      "cost": "0.36469859"
     },
     {
       "object_id": "ap-BKNqrepKRBOIZn0Uk2mmPi",

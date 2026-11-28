@@ -1,0 +1,24 @@
+{
+  "run": "OIvg3MqWX2-3b02750c69",
+  "exit_code": 124,
+  "evidence_patterns": [
+    "^stage notebook cells done$",
+    "^ten trials spherenet/voronoi ",
+    "data\\.dgl\\.ai"
+  ],
+  "partial_metrics": "OIvg3MqWX2",
+  "parse": "ten_trial_means",
+  "direction": {
+    "lowest": "empnn/unitsphere"
+  },
+  "missing": [
+    "comenet/radius",
+    "comenet/knn",
+    "comenet/voronoi"
+  ],
+  "missing_reason": "The registered 1,800-second limit ended the run during the ComENet cells. Part of that time went to requirements.txt retrying an unreachable data.dgl.ai wheel index (SSL EOF) before the fallback installs. Project spend after this run left about $0.29 under the $5 cap, which is too little for a rerun, so the three ComENet cells are unmeasured.",
+  "notes": [
+    "Rule written on 28 November after the timed-out log was read. It changes no target or tolerance. It applies the registered ten-trial means to the ten architecture and graph cells that finished (SCHull EMPNN, MPNN, DimeNet and SphereNet).",
+    "Corrections before this run: e3nn pinned to 0.5.1, one-word import fix in the archived ComENet file, the audit's omitted notebook cell 6 restored, and memory raised to 12 GiB after a silent kill. The SphereNet kNN cell contains diverged trials (test MSE up to 331), and they are kept as the release produced them."
+  ]
+}

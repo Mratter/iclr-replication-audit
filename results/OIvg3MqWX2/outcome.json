@@ -1,0 +1,64 @@
+{
+  "id": "OIvg3MqWX2",
+  "outcome": "partially reproduced",
+  "claimed": {
+    "mpnn/radius": 0.657,
+    "mpnn/knn": 0.213,
+    "mpnn/voronoi": 0.281,
+    "empnn/unitsphere": 0.068,
+    "dimenet/radius": 0.281,
+    "dimenet/knn": 0.281,
+    "dimenet/voronoi": 0.292,
+    "spherenet/radius": 0.661,
+    "spherenet/knn": 0.45,
+    "spherenet/voronoi": 0.494,
+    "comenet/radius": 0.885,
+    "comenet/knn": 0.502,
+    "comenet/voronoi": 0.816
+  },
+  "measured": {
+    "empnn/unitsphere": 0.18054366633296012,
+    "mpnn/radius": 0.6569294601678848,
+    "mpnn/knn": 0.21389129459857942,
+    "mpnn/voronoi": 0.31002741158008573,
+    "dimenet/radius": 1.0668451458215713,
+    "dimenet/knn": 1.139828723669052,
+    "dimenet/voronoi": 1.1421416372060775,
+    "spherenet/radius": 0.9811090633273125,
+    "spherenet/knn": 75.04025670289994,
+    "spherenet/voronoi": 0.6915012896060944
+  },
+  "within_tolerance": {
+    "empnn/unitsphere": false,
+    "mpnn/radius": true,
+    "mpnn/knn": true,
+    "mpnn/voronoi": false,
+    "dimenet/radius": false,
+    "dimenet/knn": false,
+    "dimenet/voronoi": false,
+    "spherenet/radius": false,
+    "spherenet/knn": false,
+    "spherenet/voronoi": false
+  },
+  "directions": [],
+  "seconds": 2853.7510000000184,
+  "cost_estimate_usd": 0.768046,
+  "log": "OIvg3MqWX2-3b02750c69.log",
+  "run_history": [
+    "OIvg3MqWX2-7cb7169e09",
+    "OIvg3MqWX2-026a59ed51",
+    "OIvg3MqWX2-b7c76c26bb",
+    "OIvg3MqWX2-e111ca5b98",
+    "OIvg3MqWX2-3b02750c69"
+  ],
+  "deviations": [
+    "Rule written on 28 November after the timed-out log was read. It changes no target or tolerance. It applies the registered ten-trial means to the ten architecture and graph cells that finished (SCHull EMPNN, MPNN, DimeNet and SphereNet).",
+    "Corrections before this run: e3nn pinned to 0.5.1, one-word import fix in the archived ComENet file, the audit's omitted notebook cell 6 restored, and memory raised to 12 GiB after a silent kill. The SphereNet kNN cell contains diverged trials (test MSE up to 331), and they are kept as the release produced them.",
+    "The registered 1,800-second limit ended the run during the ComENet cells. Part of that time went to requirements.txt retrying an unreachable data.dgl.ai wheel index (SSL EOF) before the fallback installs. Project spend after this run left about $0.29 under the $5 cap, which is too little for a rerun, so the three ComENet cells are unmeasured."
+  ],
+  "unmeasured": [
+    "comenet/knn",
+    "comenet/radius",
+    "comenet/voronoi"
+  ]
+}

@@ -43,13 +43,13 @@
   },
   "draw_ready": true,
   "outcomes": {
-    "reproduced": 3,
-    "partially reproduced": 10,
+    "reproduced": 4,
+    "partially reproduced": 14,
     "not reproduced": 1,
-    "could not run": 2
+    "could not run": 5
   },
-  "modal_ledger_rows": 160,
-  "modal_actual_usd": "3.16735307",
+  "modal_ledger_rows": 189,
+  "modal_actual_usd": "4.72169437",
   "modal_outstanding_usd": "0",
   "modal_cap_usd": "5"
 }

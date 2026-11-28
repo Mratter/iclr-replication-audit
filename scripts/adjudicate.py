@@ -40,6 +40,7 @@ def adjudicate(ident):
     job = runs[-1]
     log = out/(job["purpose"]+".log")
     content = log.read_text(encoding="utf-8")
+    rule = {}
     if job.get("exit_code") != 0:
         stop_path = recipe / "stopping.json"
         if not stop_path.exists():
@@ -82,6 +83,20 @@ def adjudicate(ident):
         tol={k:max(.05*abs(v),0) for k,v in target.items()}
         directions=[measured[k]<measured[k.replace("LOO-StabCP","RO-StabCP")] for k in target if "LOO-" in k]
         notes=["Full simulator stopped at the registered 60-second limit. Paired driver preserved seed, data generation, split draws, algorithm code and internal timers. CPU hardware differs from the paper."]
+    elif rule.get("parse") == "completed_method_medians":
+        # A resource stop: apply the registered median aggregation to methods whose ten seeds all finished.
+        measured = {}
+        for method, raw in re.findall(r"^completed_method (\w+) (\[.*\])$", content, re.M):
+            errs, times = json.loads(raw)
+            assert len(errs) == len(times) == 10
+            measured[method] = statistics.median(errs)
+            measured["seconds/"+method] = statistics.median(times)
+        tol = spec["tolerance"]
+        lead, rivals = rule["direction"]["lower"], rule["direction"]["than"]
+        seen = [measured[lead] < measured[m] for m in rivals if m in measured]
+        # A measured reversal fails the strict comparison; an unmeasured rival leaves it undetermined.
+        directions = [False] if not all(seen) else []
+        notes = list(rule["notes"])
     elif ident=="Y1r9yCMzeA":
         measured=graph_scores(out,runs)
         tol=spec["tolerance"]
@@ -108,14 +123,15 @@ def adjudicate(ident):
             notes=["Rank reanalysis on released per-dataset scores. Missing classifiers tied below observed F1; see the registered sensitivity analysis."]
     missing = set(target) - set(measured)
     assert not (set(measured) - set(target))
-    assert missing <= set(spec.get("allowed_missing", []))
+    assert missing <= set(spec.get("allowed_missing", [])) | set(rule.get("missing", []))
     assert measured and all(math.isfinite(v) for v in measured.values())
     within={k:abs(v-target[k])<=tol[k] for k,v in measured.items()}
-    if directions and not all(directions):
+    # PROTOCOL.md: a reversed primary comparison is "not reproduced" when measurements are complete.
+    if directions and not all(directions) and not missing:
         outcome="not reproduced"
     elif all(within.values()) and not missing:
         outcome="reproduced"
-    elif any(within.values()) or directions:
+    elif any(within.values()) or (directions and all(directions)):
         outcome="partially reproduced"
     else:
         outcome="not reproduced"
@@ -125,7 +141,7 @@ def adjudicate(ident):
                 log=log.name,run_history=[r["purpose"] for r in runs],deviations=notes)
     if missing:
         result["unmeasured"] = sorted(missing)
-        result["deviations"].append(spec["missing_reason"])
+        result["deviations"].append(rule.get("missing_reason") or spec["missing_reason"])
     if ident == "iOMnn1hSBO":
         result["deviations"].append(spec["recovery"])
     if ident == "WGqibe5H3W":

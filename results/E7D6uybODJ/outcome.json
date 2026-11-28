@@ -1,0 +1,42 @@
+{
+  "id": "E7D6uybODJ",
+  "outcome": "partially reproduced",
+  "claimed": {
+    "Partitions": 0.078,
+    "HF0": 0.147,
+    "HF1": 0.486,
+    "HF0 & HF1 Stacked": 0.539,
+    "NCE": 0.392,
+    "ARI": 0.166,
+    "MOD": 0.413
+  },
+  "measured": {
+    "Partitions": 0.07904513155849346,
+    "HF0": 0.15088707246529476,
+    "HF1": 0.4875560416580297,
+    "HF0 & HF1 Stacked": 0.531566900542719,
+    "NCE": 0.3926039844666135,
+    "ARI": 0.18527642751768958,
+    "MOD": 0.4134140302866477
+  },
+  "within_tolerance": {
+    "Partitions": true,
+    "HF0": true,
+    "HF1": true,
+    "HF0 & HF1 Stacked": true,
+    "NCE": true,
+    "ARI": false,
+    "MOD": true
+  },
+  "directions": [
+    true
+  ],
+  "seconds": 3627.4506129999995,
+  "cost_estimate_usd": 0.46207200000000004,
+  "log": "E7D6uybODJ-0c75e57d28.log",
+  "run_history": [
+    "E7D6uybODJ-e3cb9d9bc3",
+    "E7D6uybODJ-0c75e57d28"
+  ],
+  "deviations": []
+}

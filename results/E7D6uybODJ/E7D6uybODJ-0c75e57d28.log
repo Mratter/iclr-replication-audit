@@ -1,0 +1,278 @@
+1795821153.268757826
+raw_log_bytes=21349
++ set -eu
++ mkdir -p /job/home /job/tmp
++ cd /job
++ export HOME=/job/home TMPDIR=/job/tmp HF_HOME=/job/home/hf MPLCONFIGDIR=/job/home/mpl MPLBACKEND=Agg
++ HOME=/job/home
++ TMPDIR=/job/tmp
++ HF_HOME=/job/home/hf
++ MPLCONFIGDIR=/job/home/mpl
++ MPLBACKEND=Agg
++ export WANDB_MODE=disabled GIT_TERMINAL_PROMPT=0 GIT_LFS_SKIP_SMUDGE=1
++ WANDB_MODE=disabled
++ GIT_TERMINAL_PROMPT=0
++ GIT_LFS_SKIP_SMUDGE=1
++ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PIP_DISABLE_PIP_VERSION_CHECK=1
++ OMP_NUM_THREADS=1
++ OPENBLAS_NUM_THREADS=1
++ MKL_NUM_THREADS=1
++ PIP_DISABLE_PIP_VERSION_CHECK=1
++ date -u
+Fri Nov 27 23:12:33 UTC 2026
++ uname -a
+Linux modal 4.19.0-gvisor #1 SMP Sun Jan 10 15:06:54 PST 2016 x86_64 GNU/Linux
++ python --version
+Python 3.11.18
++ git init release
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: is subject to change. To configure the initial branch name to use in all
+hint: of your new repositories, which will suppress this warning, call:
+hint: 
+hint: 	git config --global init.defaultBranch <name>
+hint: 
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint: 
+hint: 	git branch -m <name>
+Initialized empty Git repository in /job/release/.git/
++ cd release
++ git remote add origin https://github.com/barahona-research-group/MCbiF
++ git fetch --depth=1 --filter=blob:none origin 7ff7d1df8ffe4ccc147c3d9be9dbdab1ea327c8b
+From https://github.com/barahona-research-group/MCbiF
+ * branch            7ff7d1df8ffe4ccc147c3d9be9dbdab1ea327c8b -> FETCH_HEAD
++ git sparse-checkout init --no-cone
++ git sparse-checkout set --no-cone /src/ /setup.py /README.md /experiments/common/ /experiments/regression/sankey_task_evaluation.ipynb '/experiments/regression/results/features/N5_M20*'
++ git checkout --detach FETCH_HEAD
+HEAD is now at 7ff7d1d improve readme
++ git rev-parse HEAD
+7ff7d1df8ffe4ccc147c3d9be9dbdab1ea327c8b
++ python -m venv /job/env
++ export PATH=/job/env/bin:/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++ PATH=/job/env/bin:/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++ python -m pip install '.[sankey]' pandas
+Processing /job/release
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting pandas
+  Downloading pandas-3.1.1-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (16 kB)
+Collecting pyrivet@ git+https://github.com/juni-schindler/rivet-python.git (from MCbiF==0.0.1)
+  Cloning https://github.com/juni-schindler/rivet-python.git to /job/tmp/pip-install-ccz60rdn/pyrivet_fd707e4ac68341e3ae04328201669aae
+  Running command git clone --filter=blob:none --quiet https://github.com/juni-schindler/rivet-python.git /job/tmp/pip-install-ccz60rdn/pyrivet_fd707e4ac68341e3ae04328201669aae
+  Resolved https://github.com/juni-schindler/rivet-python.git to commit a342c1543e22c18ae640f7822eb12fea5439d03e
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Installing backend dependencies: started
+  Installing backend dependencies: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting matplotlib (from MCbiF==0.0.1)
+  Downloading matplotlib-3.11.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (80 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 80.3/80.3 kB 7.1 MB/s eta 0:00:00
+Collecting numpy (from MCbiF==0.0.1)
+  Downloading numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+Collecting gudhi (from MCbiF==0.0.1)
+  Downloading gudhi-3.13.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+Collecting tqdm (from MCbiF==0.0.1)
+  Downloading tqdm-4.70.1-py3-none-any.whl.metadata (57 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 57.4/57.4 kB 20.4 MB/s eta 0:00:00
+Collecting python-dateutil>=2.9.0 (from pandas)
+  Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+Collecting omicssankey@ git+https://github.com/juni-schindler/OmicsSankey.git (from MCbiF==0.0.1)
+  Cloning https://github.com/juni-schindler/OmicsSankey.git to /job/tmp/pip-install-ccz60rdn/omicssankey_f375bf9a6fc440e7b70b83bcbade5ec6
+  Running command git clone --filter=blob:none --quiet https://github.com/juni-schindler/OmicsSankey.git /job/tmp/pip-install-ccz60rdn/omicssankey_f375bf9a6fc440e7b70b83bcbade5ec6
+  Resolved https://github.com/juni-schindler/OmicsSankey.git to commit 145ef5d0cafd42816bf616761ea195a77a28280d
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting scikit-learn (from MCbiF==0.0.1)
+  Downloading scikit_learn-1.9.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.3 kB)
+Collecting plotly (from MCbiF==0.0.1)
+  Downloading plotly-7.2.0-py3-none-any.whl.metadata (9.2 kB)
+Collecting nbformat (from MCbiF==0.0.1)
+  Downloading nbformat-5.11.1-py3-none-any.whl.metadata (3.7 kB)
+Collecting kaleido (from MCbiF==0.0.1)
+  Downloading kaleido-1.5.2-py3-none-any.whl.metadata (7.5 kB)
+Collecting tzdata (from python-dateutil>=2.9.0->pandas)
+  Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Collecting choreographer>=1.4.0 (from kaleido->MCbiF==0.0.1)
+  Downloading choreographer-1.4.0-py3-none-any.whl.metadata (5.5 kB)
+Collecting logistro>=1.0.8 (from kaleido->MCbiF==0.0.1)
+  Downloading logistro-2.0.1-py3-none-any.whl.metadata (3.9 kB)
+Collecting packaging (from kaleido->MCbiF==0.0.1)
+  Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting contourpy>=1.0.1 (from matplotlib->MCbiF==0.0.1)
+  Downloading contourpy-1.3.3-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (5.5 kB)
+Collecting cycler>=0.10 (from matplotlib->MCbiF==0.0.1)
+  Downloading cycler-0.12.1-py3-none-any.whl.metadata (3.8 kB)
+Collecting fonttools>=4.28.2 (from matplotlib->MCbiF==0.0.1)
+  Downloading fonttools-4.69.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (147 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 147.7/147.7 kB 16.4 MB/s eta 0:00:00
+Collecting kiwisolver>=1.3.1 (from matplotlib->MCbiF==0.0.1)
+  Downloading kiwisolver-1.5.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.2 kB)
+Collecting pillow>=9 (from matplotlib->MCbiF==0.0.1)
+  Downloading pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+Collecting pyparsing>=3 (from matplotlib->MCbiF==0.0.1)
+  Downloading pyparsing-3.3.3-py3-none-any.whl.metadata (5.9 kB)
+Collecting fastjsonschema>=2.15 (from nbformat->MCbiF==0.0.1)
+  Downloading fastjsonschema-2.22.3-py3-none-any.whl.metadata (2.1 kB)
+Collecting jsonschema>=2.6 (from nbformat->MCbiF==0.0.1)
+  Downloading jsonschema-4.26.0-py3-none-any.whl.metadata (7.6 kB)
+Collecting jupyter-core!=5.0.*,>=4.12 (from nbformat->MCbiF==0.0.1)
+  Downloading jupyter_core-5.9.1-py3-none-any.whl.metadata (1.5 kB)
+Collecting traitlets>=5.1 (from nbformat->MCbiF==0.0.1)
+  Downloading traitlets-5.16.1-py3-none-any.whl.metadata (10 kB)
+Collecting narwhals>=1.15.1 (from plotly->MCbiF==0.0.1)
+  Downloading narwhals-2.29.0-py3-none-any.whl.metadata (15 kB)
+Collecting scipy>=1.10.0 (from scikit-learn->MCbiF==0.0.1)
+  Downloading scipy-1.17.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.1/62.1 kB 26.7 MB/s eta 0:00:00
+Collecting joblib>=1.4.0 (from scikit-learn->MCbiF==0.0.1)
+  Downloading joblib-1.6.0-py3-none-any.whl.metadata (6.5 kB)
+Collecting threadpoolctl>=3.5.0 (from scikit-learn->MCbiF==0.0.1)
+  Downloading threadpoolctl-3.8.0-py3-none-any.whl.metadata (29 kB)
+Collecting platformdirs>=4.3.6 (from choreographer>=1.4.0->kaleido->MCbiF==0.0.1)
+  Downloading platformdirs-4.14.9-py3-none-any.whl.metadata (5.7 kB)
+Collecting simplejson>=3.19.3 (from choreographer>=1.4.0->kaleido->MCbiF==0.0.1)
+  Downloading simplejson-4.3.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (3.8 kB)
+Collecting cloudpickle>=3.0 (from joblib>=1.4.0->scikit-learn->MCbiF==0.0.1)
+  Downloading cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)
+Collecting attrs>=22.2.0 (from jsonschema>=2.6->nbformat->MCbiF==0.0.1)
+  Downloading attrs-26.1.0-py3-none-any.whl.metadata (8.8 kB)
+Collecting jsonschema-specifications>=2023.03.6 (from jsonschema>=2.6->nbformat->MCbiF==0.0.1)
+  Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl.metadata (2.9 kB)
+Collecting referencing>=0.28.4 (from jsonschema>=2.6->nbformat->MCbiF==0.0.1)
+  Downloading referencing-0.37.0-py3-none-any.whl.metadata (2.8 kB)
+Collecting rpds-py>=0.25.0 (from jsonschema>=2.6->nbformat->MCbiF==0.0.1)
+  Downloading rpds_py-2026.9.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.1 kB)
+Collecting typing-extensions>=4.4.0 (from referencing>=0.28.4->jsonschema>=2.6->nbformat->MCbiF==0.0.1)
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Downloading pandas-3.1.1-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (12.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.4/12.4 MB 59.8 MB/s eta 0:00:00
+Downloading numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.9/16.9 MB 187.4 MB/s eta 0:00:00
+Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 92.9/92.9 kB 225.6 MB/s eta 0:00:00
+Downloading gudhi-3.13.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (4.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.5/4.5 MB 129.2 MB/s eta 0:00:00
+Downloading kaleido-1.5.2-py3-none-any.whl (56 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 56.3/56.3 kB 222.3 MB/s eta 0:00:00
+Downloading matplotlib-3.11.2-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (9.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.9/9.9 MB 206.0 MB/s eta 0:00:00
+Downloading nbformat-5.11.1-py3-none-any.whl (79 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 79.8/79.8 kB 236.5 MB/s eta 0:00:00
+Downloading plotly-7.2.0-py3-none-any.whl (9.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.7/9.7 MB 213.2 MB/s eta 0:00:00
+Downloading scikit_learn-1.9.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (9.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.3/9.3 MB 215.7 MB/s eta 0:00:00
+Downloading tqdm-4.70.1-py3-none-any.whl (80 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 80.2/80.2 kB 228.1 MB/s eta 0:00:00
+Downloading choreographer-1.4.0-py3-none-any.whl (57 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 58.0/58.0 kB 213.4 MB/s eta 0:00:00
+Downloading contourpy-1.3.3-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (355 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 355.2/355.2 kB 232.3 MB/s eta 0:00:00
+Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
+Downloading fastjsonschema-2.22.3-py3-none-any.whl (28 kB)
+Downloading fonttools-4.69.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (6.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.8/6.8 MB 192.8 MB/s eta 0:00:00
+Downloading joblib-1.6.0-py3-none-any.whl (306 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 306.1/306.1 kB 233.9 MB/s eta 0:00:00
+Downloading jsonschema-4.26.0-py3-none-any.whl (90 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 90.6/90.6 kB 234.1 MB/s eta 0:00:00
+Downloading jupyter_core-5.9.1-py3-none-any.whl (29 kB)
+Downloading kiwisolver-1.5.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.4/1.4 MB 191.0 MB/s eta 0:00:00
+Downloading logistro-2.0.1-py3-none-any.whl (8.6 kB)
+Downloading narwhals-2.29.0-py3-none-any.whl (501 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 501.7/501.7 kB 174.5 MB/s eta 0:00:00
+Downloading packaging-26.4-py3-none-any.whl (140 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 140.0/140.0 kB 230.2 MB/s eta 0:00:00
+Downloading pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 215.5 MB/s eta 0:00:00
+Downloading pyparsing-3.3.3-py3-none-any.whl (126 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 126.4/126.4 kB 233.0 MB/s eta 0:00:00
+Downloading scipy-1.17.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.3/35.3 MB 169.1 MB/s eta 0:00:00
+Downloading threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+Downloading traitlets-5.16.1-py3-none-any.whl (86 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 86.2/86.2 kB 198.3 MB/s eta 0:00:00
+Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 348.2/348.2 kB 204.8 MB/s eta 0:00:00
+Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 67.5/67.5 kB 173.9 MB/s eta 0:00:00
+Downloading cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+Downloading jsonschema_specifications-2025.9.1-py3-none-any.whl (18 kB)
+Downloading platformdirs-4.14.9-py3-none-any.whl (94 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 94.3/94.3 kB 171.8 MB/s eta 0:00:00
+Downloading referencing-0.37.0-py3-none-any.whl (26 kB)
+Downloading rpds_py-2026.9.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (375 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 375.4/375.4 kB 191.5 MB/s eta 0:00:00
+Downloading simplejson-4.3.0-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (205 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 205.6/205.6 kB 168.9 MB/s eta 0:00:00
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.6/45.6 kB 168.7 MB/s eta 0:00:00
+Building wheels for collected packages: MCbiF, omicssankey, pyrivet
+  Building wheel for MCbiF (pyproject.toml): started
+  Building wheel for MCbiF (pyproject.toml): finished with status 'done'
+  Created wheel for MCbiF: filename=mcbif-0.0.1-py3-none-any.whl size=13658 sha256=37d1d181c656858c2695060be57b6f9108b98e9b08add52c6e5e5f70ba1bb57d
+  Stored in directory: /job/tmp/pip-ephem-wheel-cache-ga5a33d8/wheels/1e/c7/32/797594b89d89dc91cd9b273422086211cdff7448fe8b29513e
+  Building wheel for omicssankey (pyproject.toml): started
+  Building wheel for omicssankey (pyproject.toml): finished with status 'done'
+  Created wheel for omicssankey: filename=omicssankey-0.2.0-py3-none-any.whl size=10722 sha256=8a6764c94bd8353c129da9a2ae3d959ab59b05f2183b53e636f8e4c6e55e4686
+  Stored in directory: /job/tmp/pip-ephem-wheel-cache-ga5a33d8/wheels/ef/6e/0f/512df4c37756817876286fa1a66a3fc89d023e7b545ea8b35f
+  Building wheel for pyrivet (pyproject.toml): started
+  Building wheel for pyrivet (pyproject.toml): finished with status 'done'
+  Created wheel for pyrivet: filename=pyrivet-0.1.dev127+ga342c1543-py3-none-any.whl size=20127 sha256=cde61bb2ee3e6f83309d8579f89e9774eb6838df5157de8b4b8190bc1d1a56e2
+  Stored in directory: /job/tmp/pip-ephem-wheel-cache-ga5a33d8/wheels/40/99/71/b1b1d0a4b59fb95cf93dfd27b6b95ecd7950981f98b7312eaf
+Successfully built MCbiF omicssankey pyrivet
+Installing collected packages: tzdata, typing-extensions, traitlets, tqdm, threadpoolctl, simplejson, rpds-py, pyparsing, platformdirs, pillow, packaging, numpy, narwhals, logistro, kiwisolver, gudhi, fonttools, fastjsonschema, cycler, cloudpickle, attrs, scipy, referencing, python-dateutil, pyrivet, plotly, omicssankey, jupyter-core, joblib, contourpy, choreographer, scikit-learn, pandas, matplotlib, kaleido, jsonschema-specifications, MCbiF, jsonschema, nbformat
+Successfully installed MCbiF-0.0.1 attrs-26.1.0 choreographer-1.4.0 cloudpickle-3.1.3 contourpy-1.3.3 cycler-0.12.1 fastjsonschema-2.22.3 fonttools-4.69.1 gudhi-3.13.0 joblib-1.6.0 jsonschema-4.26.0 jsonschema-specifications-2025.9.1 jupyter-core-5.9.1 kaleido-1.5.2 kiwisolver-1.5.1 logistro-2.0.1 matplotlib-3.11.2 narwhals-2.29.0 nbformat-5.11.1 numpy-2.4.6 omicssankey-0.2.0 packaging-26.4 pandas-3.1.1 pillow-13.0.0 platformdirs-4.14.9 plotly-7.2.0 pyparsing-3.3.3 pyrivet-0.1.dev127+ga342c1543 python-dateutil-4.0.0 referencing-0.37.0 rpds-py-2026.9.1 scikit-learn-1.9.1 scipy-1.17.1 simplejson-4.3.0 threadpoolctl-3.8.0 tqdm-4.70.1 traitlets-5.16.1 typing-extensions-4.16.0 tzdata-2026.6
++ cd experiments/regression
++ mkdir -p data
++ python -u -
+verified feature row 0
+verified feature row 1
+verified feature row 25
+verified feature row 999
+verified feature row 19999
+completed crossing labels 1000
+completed crossing labels 2000
+completed crossing labels 3000
+completed crossing labels 4000
+completed crossing labels 5000
+completed crossing labels 6000
+completed crossing labels 7000
+completed crossing labels 8000
+completed crossing labels 9000
+completed crossing labels 10000
+completed crossing labels 11000
+completed crossing labels 12000
+completed crossing labels 13000
+completed crossing labels 14000
+completed crossing labels 15000
+completed crossing labels 16000
+completed crossing labels 17000
+completed crossing labels 18000
+completed crossing labels 19000
+completed crossing labels 20000
+     Feature Name  Train MSE  Train R2  Test MSE  Test R2  Test R2 CI Lower  Test R2 CI Upper
+       Partitions      3.792     0.099     3.872    0.079             0.061             0.097
+              HF0      3.513     0.165     3.570    0.151             0.129             0.172
+              HF1      2.110     0.498     2.155    0.488             0.463             0.510
+HF0 & HF1 Stacked      1.872     0.555     1.970    0.532             0.508             0.555
+              NCE      2.459     0.416     2.554    0.393             0.368             0.416
+              ARI      3.389     0.194     3.426    0.185             0.163             0.207
+              MOD      2.439     0.420     2.467    0.413             0.389             0.437
+measured {"Partitions": 0.07904513155849346, "HF0": 0.15088707246529476, "HF1": 0.4875560416580297, "HF0 & HF1 Stacked": 0.531566900542719, "NCE": 0.3926039844666135, "ARI": 0.18527642751768958, "MOD": 0.4134140302866477}
+direction 1
+1795823662.724506992
+

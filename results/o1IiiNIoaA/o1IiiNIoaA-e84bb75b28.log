@@ -1,0 +1,523 @@
+1795818953.289975595
+raw_log_bytes=34771
++ set -eu
++ mkdir -p /job/home /job/tmp
++ cd /job
++ export HOME=/job/home TMPDIR=/job/tmp HF_HOME=/job/home/hf MPLCONFIGDIR=/job/home/mpl MPLBACKEND=Agg
++ HOME=/job/home
++ TMPDIR=/job/tmp
++ HF_HOME=/job/home/hf
++ MPLCONFIGDIR=/job/home/mpl
++ MPLBACKEND=Agg
++ export WANDB_MODE=disabled GIT_TERMINAL_PROMPT=0 GIT_LFS_SKIP_SMUDGE=1
++ WANDB_MODE=disabled
++ GIT_TERMINAL_PROMPT=0
++ GIT_LFS_SKIP_SMUDGE=1
++ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PIP_DISABLE_PIP_VERSION_CHECK=1
++ OMP_NUM_THREADS=1
++ OPENBLAS_NUM_THREADS=1
++ MKL_NUM_THREADS=1
++ PIP_DISABLE_PIP_VERSION_CHECK=1
++ date -u
+Fri Nov 27 22:35:53 UTC 2026
++ uname -a
+Linux modal 4.19.0-gvisor #1 SMP Sun Jan 10 15:06:54 PST 2016 x86_64 GNU/Linux
++ python --version
+Python 3.11.18
++ git init release
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: is subject to change. To configure the initial branch name to use in all
+hint: of your new repositories, which will suppress this warning, call:
+hint: 
+hint: 	git config --global init.defaultBranch <name>
+hint: 
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint: 
+hint: 	git branch -m <name>
+Initialized empty Git repository in /job/release/.git/
++ cd release
++ git remote add origin https://github.com/IloneM/ANaGRAM
++ git fetch --depth=1 --filter=blob:none origin ab2a717f5f92b4688b93dcf821388c29ee4f5b9e
+From https://github.com/IloneM/ANaGRAM
+ * branch            ab2a717f5f92b4688b93dcf821388c29ee4f5b9e -> FETCH_HEAD
++ git checkout --detach FETCH_HEAD
+HEAD is now at ab2a717 Deleting unused files
++ git rev-parse HEAD
+ab2a717f5f92b4688b93dcf821388c29ee4f5b9e
++ python -m venv /job/env
++ export PATH=/job/env/bin:/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++ PATH=/job/env/bin:/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++ git config --global url.https://github.com/.insteadOf git@github.com:
++ git submodule update --init --depth 1 --recursive
+Submodule 'Natural-Gradient-PINNs-ICML23' (git@github.com:IloneM/Natural-Gradient-PINNs-ICML23.git) registered for path 'Natural-Gradient-PINNs-ICML23'
+Cloning into '/job/release/Natural-Gradient-PINNs-ICML23'...
+Submodule path 'Natural-Gradient-PINNs-ICML23': checked out '0a0055cb648bc41b9773e6855f6df8c8748cebc5'
++ git submodule status
+ 0a0055cb648bc41b9773e6855f6df8c8748cebc5 Natural-Gradient-PINNs-ICML23 (heads/main)
++ python -m pip install 'numpy<2' 'jax[cpu]==0.4.35' optax==0.2.4 tensorflow-cpu==2.17.1 'matplotlib<3.10' scipy
+Collecting numpy<2
+  Downloading numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (61 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 61.0/61.0 kB 3.3 MB/s eta 0:00:00
+Collecting jax==0.4.35 (from jax[cpu]==0.4.35)
+  Downloading jax-0.4.35-py3-none-any.whl.metadata (22 kB)
+Collecting optax==0.2.4
+  Downloading optax-0.2.4-py3-none-any.whl.metadata (8.3 kB)
+Collecting tensorflow-cpu==2.17.1
+  Downloading tensorflow_cpu-2.17.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.2 kB)
+Collecting matplotlib<3.10
+  Downloading matplotlib-3.9.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (11 kB)
+Collecting scipy
+  Downloading scipy-1.17.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.1/62.1 kB 10.2 MB/s eta 0:00:00
+Collecting jaxlib<=0.4.35,>=0.4.34 (from jax==0.4.35->jax[cpu]==0.4.35)
+  Downloading jaxlib-0.4.35-cp311-cp311-manylinux2014_x86_64.whl.metadata (983 bytes)
+Collecting ml-dtypes>=0.4.0 (from jax==0.4.35->jax[cpu]==0.4.35)
+  Downloading ml_dtypes-0.7.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (11 kB)
+Collecting opt-einsum (from jax==0.4.35->jax[cpu]==0.4.35)
+  Downloading opt_einsum-3.4.0-py3-none-any.whl.metadata (6.3 kB)
+Collecting absl-py>=0.7.1 (from optax==0.2.4)
+  Downloading absl_py-2.5.1-py3-none-any.whl.metadata (3.3 kB)
+Collecting chex>=0.1.87 (from optax==0.2.4)
+  Downloading chex-0.1.92-py3-none-any.whl.metadata (19 kB)
+Collecting etils[epy] (from optax==0.2.4)
+  Downloading etils-1.15.0-py3-none-any.whl.metadata (6.5 kB)
+Collecting astunparse>=1.6.0 (from tensorflow-cpu==2.17.1)
+  Downloading astunparse-1.6.3-py2.py3-none-any.whl.metadata (4.4 kB)
+Collecting flatbuffers>=24.3.25 (from tensorflow-cpu==2.17.1)
+  Downloading flatbuffers-25.12.19-py2.py3-none-any.whl.metadata (1.0 kB)
+Collecting gast!=0.5.0,!=0.5.1,!=0.5.2,>=0.2.1 (from tensorflow-cpu==2.17.1)
+  Downloading gast-0.7.0-py3-none-any.whl.metadata (1.5 kB)
+Collecting google-pasta>=0.1.1 (from tensorflow-cpu==2.17.1)
+  Downloading google_pasta-0.2.0-py3-none-any.whl.metadata (814 bytes)
+Collecting h5py>=3.10.0 (from tensorflow-cpu==2.17.1)
+  Downloading h5py-3.16.0-cp311-cp311-manylinux_2_28_x86_64.whl.metadata (3.0 kB)
+Collecting libclang>=13.0.0 (from tensorflow-cpu==2.17.1)
+  Downloading libclang-18.1.1-py2.py3-none-manylinux2010_x86_64.whl.metadata (5.2 kB)
+Collecting ml-dtypes>=0.4.0 (from jax==0.4.35->jax[cpu]==0.4.35)
+  Downloading ml_dtypes-0.4.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (20 kB)
+Collecting packaging (from tensorflow-cpu==2.17.1)
+  Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting protobuf!=4.21.0,!=4.21.1,!=4.21.2,!=4.21.3,!=4.21.4,!=4.21.5,<5.0.0dev,>=3.20.3 (from tensorflow-cpu==2.17.1)
+  Downloading protobuf-4.25.9-cp37-abi3-manylinux2014_x86_64.whl.metadata (541 bytes)
+Collecting requests<3,>=2.21.0 (from tensorflow-cpu==2.17.1)
+  Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+Requirement already satisfied: setuptools in /job/env/lib/python3.11/site-packages (from tensorflow-cpu==2.17.1) (79.0.1)
+Collecting six>=1.12.0 (from tensorflow-cpu==2.17.1)
+  Downloading six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+Collecting termcolor>=1.1.0 (from tensorflow-cpu==2.17.1)
+  Downloading termcolor-3.3.0-py3-none-any.whl.metadata (6.5 kB)
+Collecting typing-extensions>=3.6.6 (from tensorflow-cpu==2.17.1)
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting wrapt>=1.11.0 (from tensorflow-cpu==2.17.1)
+  Downloading wrapt-2.5.2-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (7.6 kB)
+Collecting grpcio<2.0,>=1.24.3 (from tensorflow-cpu==2.17.1)
+  Downloading grpcio-1.85.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (3.8 kB)
+Collecting tensorboard<2.18,>=2.17 (from tensorflow-cpu==2.17.1)
+  Downloading tensorboard-2.17.1-py3-none-any.whl.metadata (1.6 kB)
+Collecting keras>=3.2.0 (from tensorflow-cpu==2.17.1)
+  Downloading keras-3.15.1-py3-none-any.whl.metadata (6.4 kB)
+Collecting tensorflow-io-gcs-filesystem>=0.23.1 (from tensorflow-cpu==2.17.1)
+  Downloading tensorflow_io_gcs_filesystem-0.37.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (14 kB)
+Collecting contourpy>=1.0.1 (from matplotlib<3.10)
+  Downloading contourpy-1.3.3-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (5.5 kB)
+Collecting cycler>=0.10 (from matplotlib<3.10)
+  Downloading cycler-0.12.1-py3-none-any.whl.metadata (3.8 kB)
+Collecting fonttools>=4.22.0 (from matplotlib<3.10)
+  Downloading fonttools-4.69.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (147 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 147.7/147.7 kB 10.5 MB/s eta 0:00:00
+Collecting kiwisolver>=1.3.1 (from matplotlib<3.10)
+  Downloading kiwisolver-1.5.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.2 kB)
+Collecting pillow>=8 (from matplotlib<3.10)
+  Downloading pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+Collecting pyparsing>=2.3.1 (from matplotlib<3.10)
+  Downloading pyparsing-3.3.3-py3-none-any.whl.metadata (5.9 kB)
+Collecting python-dateutil>=2.7 (from matplotlib<3.10)
+  Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+Collecting wheel<1.0,>=0.23.0 (from astunparse>=1.6.0->tensorflow-cpu==2.17.1)
+  Downloading wheel-0.48.0-py3-none-any.whl.metadata (2.3 kB)
+INFO: pip is looking at multiple versions of chex to determine which version is compatible with other requirements. This could take a while.
+Collecting chex>=0.1.87 (from optax==0.2.4)
+  Downloading chex-0.1.91-py3-none-any.whl.metadata (18 kB)
+  Downloading chex-0.1.90-py3-none-any.whl.metadata (18 kB)
+Collecting toolz>=0.9.0 (from chex>=0.1.87->optax==0.2.4)
+  Downloading toolz-1.2.0-py3-none-any.whl.metadata (5.2 kB)
+Collecting rich (from keras>=3.2.0->tensorflow-cpu==2.17.1)
+  Downloading rich-15.0.0-py3-none-any.whl.metadata (18 kB)
+Collecting namex (from keras>=3.2.0->tensorflow-cpu==2.17.1)
+  Downloading namex-0.1.0-py3-none-any.whl.metadata (322 bytes)
+Collecting optree (from keras>=3.2.0->tensorflow-cpu==2.17.1)
+  Downloading optree-0.20.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (32 kB)
+Collecting tzdata (from python-dateutil>=2.7->matplotlib<3.10)
+  Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Collecting charset_normalizer<4,>=2 (from requests<3,>=2.21.0->tensorflow-cpu==2.17.1)
+  Downloading charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 43.3/43.3 kB 25.4 MB/s eta 0:00:00
+Collecting idna<4,>=2.5 (from requests<3,>=2.21.0->tensorflow-cpu==2.17.1)
+  Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+Collecting urllib3<3,>=1.26 (from requests<3,>=2.21.0->tensorflow-cpu==2.17.1)
+  Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+Collecting certifi>=2023.5.7 (from requests<3,>=2.21.0->tensorflow-cpu==2.17.1)
+  Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+Collecting markdown>=2.6.8 (from tensorboard<2.18,>=2.17->tensorflow-cpu==2.17.1)
+  Downloading markdown-3.11.4-py3-none-any.whl.metadata (5.1 kB)
+Collecting tensorboard-data-server<0.8.0,>=0.7.0 (from tensorboard<2.18,>=2.17->tensorflow-cpu==2.17.1)
+  Downloading tensorboard_data_server-0.7.2-py3-none-manylinux_2_31_x86_64.whl.metadata (1.1 kB)
+Collecting werkzeug>=1.0.1 (from tensorboard<2.18,>=2.17->tensorflow-cpu==2.17.1)
+  Downloading werkzeug-3.1.9-py3-none-any.whl.metadata (4.1 kB)
+Collecting markupsafe>=2.1.1 (from werkzeug>=1.0.1->tensorboard<2.18,>=2.17->tensorflow-cpu==2.17.1)
+  Downloading markupsafe-3.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+Collecting markdown-it-py>=2.2.0 (from rich->keras>=3.2.0->tensorflow-cpu==2.17.1)
+  Downloading markdown_it_py-4.3.0-py3-none-any.whl.metadata (7.9 kB)
+Collecting pygments<3.0.0,>=2.13.0 (from rich->keras>=3.2.0->tensorflow-cpu==2.17.1)
+  Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+Collecting mdurl~=0.1 (from markdown-it-py>=2.2.0->rich->keras>=3.2.0->tensorflow-cpu==2.17.1)
+  Downloading mdurl-0.1.2-py3-none-any.whl.metadata (1.6 kB)
+Downloading jax-0.4.35-py3-none-any.whl (2.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.2/2.2 MB 12.0 MB/s eta 0:00:00
+Downloading optax-0.2.4-py3-none-any.whl (319 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 319.2/319.2 kB 21.8 MB/s eta 0:00:00
+Downloading tensorflow_cpu-2.17.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (221.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 221.2/221.2 MB 113.9 MB/s eta 0:00:00
+Downloading numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (18.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 18.3/18.3 MB 175.2 MB/s eta 0:00:00
+Downloading matplotlib-3.9.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (8.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.3/8.3 MB 181.6 MB/s eta 0:00:00
+Downloading scipy-1.17.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.3/35.3 MB 176.8 MB/s eta 0:00:00
+Downloading absl_py-2.5.1-py3-none-any.whl (137 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 137.7/137.7 kB 194.1 MB/s eta 0:00:00
+Downloading astunparse-1.6.3-py2.py3-none-any.whl (12 kB)
+Downloading chex-0.1.90-py3-none-any.whl (101 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 101.0/101.0 kB 338.7 MB/s eta 0:00:00
+Downloading contourpy-1.3.3-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (355 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 355.2/355.2 kB 273.8 MB/s eta 0:00:00
+Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
+Downloading flatbuffers-25.12.19-py2.py3-none-any.whl (26 kB)
+Downloading fonttools-4.69.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (6.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.8/6.8 MB 147.7 MB/s eta 0:00:00
+Downloading gast-0.7.0-py3-none-any.whl (22 kB)
+Downloading google_pasta-0.2.0-py3-none-any.whl (57 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 57.5/57.5 kB 268.8 MB/s eta 0:00:00
+Downloading grpcio-1.85.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (7.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.4/7.4 MB 181.7 MB/s eta 0:00:00
+Downloading h5py-3.16.0-cp311-cp311-manylinux_2_28_x86_64.whl (5.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.0/5.0 MB 103.7 MB/s eta 0:00:00
+Downloading jaxlib-0.4.35-cp311-cp311-manylinux2014_x86_64.whl (87.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 87.3/87.3 MB 178.6 MB/s eta 0:00:00
+Downloading keras-3.15.1-py3-none-any.whl (2.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.4/2.4 MB 169.0 MB/s eta 0:00:00
+Downloading kiwisolver-1.5.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.4/1.4 MB 264.0 MB/s eta 0:00:00
+Downloading libclang-18.1.1-py2.py3-none-manylinux2010_x86_64.whl (24.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 24.5/24.5 MB 168.8 MB/s eta 0:00:00
+Downloading ml_dtypes-0.4.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (2.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.2/2.2 MB 87.3 MB/s eta 0:00:00
+Downloading opt_einsum-3.4.0-py3-none-any.whl (71 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 71.9/71.9 kB 255.6 MB/s eta 0:00:00
+Downloading packaging-26.4-py3-none-any.whl (140 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 140.0/140.0 kB 200.2 MB/s eta 0:00:00
+Downloading pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 165.6 MB/s eta 0:00:00
+Downloading protobuf-4.25.9-cp37-abi3-manylinux2014_x86_64.whl (295 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 295.2/295.2 kB 459.0 MB/s eta 0:00:00
+Downloading pyparsing-3.3.3-py3-none-any.whl (126 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 126.4/126.4 kB 336.3 MB/s eta 0:00:00
+Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 92.9/92.9 kB 308.1 MB/s eta 0:00:00
+Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 73.1/73.1 kB 330.3 MB/s eta 0:00:00
+Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+Downloading tensorboard-2.17.1-py3-none-any.whl (5.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.5/5.5 MB 182.4 MB/s eta 0:00:00
+Downloading tensorflow_io_gcs_filesystem-0.37.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (5.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.1/5.1 MB 182.4 MB/s eta 0:00:00
+Downloading termcolor-3.3.0-py3-none-any.whl (7.7 kB)
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.6/45.6 kB 219.6 MB/s eta 0:00:00
+Downloading wrapt-2.5.2-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (240 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 240.3/240.3 kB 350.3 MB/s eta 0:00:00
+Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 127.9/127.9 kB 316.1 MB/s eta 0:00:00
+Downloading charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (263 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 263.4/263.4 kB 366.7 MB/s eta 0:00:00
+Downloading idna-3.20-py3-none-any.whl (69 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 69.6/69.6 kB 357.6 MB/s eta 0:00:00
+Downloading markdown-3.11.4-py3-none-any.whl (119 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 119.6/119.6 kB 356.6 MB/s eta 0:00:00
+Downloading tensorboard_data_server-0.7.2-py3-none-manylinux_2_31_x86_64.whl (6.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.6/6.6 MB 126.4 MB/s eta 0:00:00
+Downloading toolz-1.2.0-py3-none-any.whl (60 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 60.8/60.8 kB 227.0 MB/s eta 0:00:00
+Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 135.7/135.7 kB 197.4 MB/s eta 0:00:00
+Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 228.7/228.7 kB 260.9 MB/s eta 0:00:00
+Downloading wheel-0.48.0-py3-none-any.whl (33 kB)
+Downloading etils-1.15.0-py3-none-any.whl (177 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 177.4/177.4 kB 311.4 MB/s eta 0:00:00
+Downloading namex-0.1.0-py3-none-any.whl (5.9 kB)
+Downloading optree-0.20.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (477 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 477.9/477.9 kB 359.7 MB/s eta 0:00:00
+Downloading rich-15.0.0-py3-none-any.whl (310 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 310.7/310.7 kB 323.3 MB/s eta 0:00:00
+Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 348.2/348.2 kB 398.5 MB/s eta 0:00:00
+Downloading markdown_it_py-4.3.0-py3-none-any.whl (96 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 97.0/97.0 kB 149.2 MB/s eta 0:00:00
+Downloading markupsafe-3.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 367.6 MB/s eta 0:00:00
+Downloading mdurl-0.1.2-py3-none-any.whl (10.0 kB)
+Installing collected packages: namex, libclang, flatbuffers, wrapt, urllib3, tzdata, typing-extensions, toolz, termcolor, tensorflow-io-gcs-filesystem, tensorboard-data-server, six, pyparsing, pygments, protobuf, pillow, packaging, opt-einsum, numpy, mdurl, markupsafe, markdown, kiwisolver, idna, gast, fonttools, etils, cycler, charset_normalizer, certifi, absl-py, wheel, werkzeug, scipy, requests, python-dateutil, optree, ml-dtypes, markdown-it-py, h5py, grpcio, google-pasta, contourpy, tensorboard, rich, matplotlib, jaxlib, astunparse, keras, jax, tensorflow-cpu, chex, optax
+Successfully installed absl-py-2.5.1 astunparse-1.6.3 certifi-2026.11.20 charset_normalizer-3.5.3 chex-0.1.90 contourpy-1.3.3 cycler-0.12.1 etils-1.15.0 flatbuffers-25.12.19 fonttools-4.69.1 gast-0.7.0 google-pasta-0.2.0 grpcio-1.85.4 h5py-3.16.0 idna-3.20 jax-0.4.35 jaxlib-0.4.35 keras-3.15.1 kiwisolver-1.5.1 libclang-18.1.1 markdown-3.11.4 markdown-it-py-4.3.0 markupsafe-3.0.4 matplotlib-3.9.4 mdurl-0.1.2 ml-dtypes-0.4.1 namex-0.1.0 numpy-1.26.4 opt-einsum-3.4.0 optax-0.2.4 optree-0.20.0 packaging-26.4 pillow-13.0.0 protobuf-4.25.9 pygments-2.21.0 pyparsing-3.3.3 python-dateutil-4.0.0 requests-2.34.2 rich-15.0.0 scipy-1.17.1 six-1.17.0 tensorboard-2.17.1 tensorboard-data-server-0.7.2 tensorflow-cpu-2.17.1 tensorflow-io-gcs-filesystem-0.37.1 termcolor-3.3.0 toolz-1.2.0 typing-extensions-4.16.0 tzdata-2026.6 urllib3-2.8.0 werkzeug-3.1.9 wheel-0.48.0 wrapt-2.5.2
++ export TF_NUM_INTRAOP_THREADS=1 TF_NUM_INTEROP_THREADS=1 JAX_PLATFORM_NAME=cpu
++ TF_NUM_INTRAOP_THREADS=1
++ TF_NUM_INTEROP_THREADS=1
++ JAX_PLATFORM_NAME=cpu
++ cd experiments
++ python -u -
+launch anagram 2000
+/job/release/experiments/anagram_laplace_2d_expes.py:33: DeprecationWarning: jax.lib.xla_bridge.get_backend is deprecated; use jax.extend.backend.get_backend.
+  print('using device : {}'.format(xla_bridge.get_backend().platform))
+using device : cpu
+Time elapsed since beginning : 0.00s
+Starting now optimization loop for 2001 steps, displaying metrics every 100 steps
+The seed used is 6865
+
+terminal error anagram 1 0.00030693569635316376
+Time elapsed since beginning : 0.01s
+Starting now optimization loop for 2001 steps, displaying metrics every 100 steps
+The seed used is 8369
+
+terminal error anagram 2 0.00020790630985833842
+Time elapsed since beginning : 0.01s
+Starting now optimization loop for 2001 steps, displaying metrics every 100 steps
+The seed used is 4785
+
+terminal error anagram 3 7.024589123082646e-11
+Time elapsed since beginning : 0.01s
+Starting now optimization loop for 2001 steps, displaying metrics every 100 steps
+The seed used is 6705
+
+terminal error anagram 4 0.04483500580487691
+Time elapsed since beginning : 0.01s
+Starting now optimization loop for 2001 steps, displaying metrics every 100 steps
+The seed used is 5729
+
+terminal error anagram 5 8.326603223255622e-09
+Time elapsed since beginning : 0.00s
+Starting now optimization loop for 2001 steps, displaying metrics every 100 steps
+The seed used is 4353
+
+terminal error anagram 6 1.0421462791981764e-08
+Time elapsed since beginning : 0.02s
+Starting now optimization loop for 2001 steps, displaying metrics every 100 steps
+The seed used is 3409
+
+terminal error anagram 7 0.0012588577358838128
+Time elapsed since beginning : 0.01s
+Starting now optimization loop for 2001 steps, displaying metrics every 100 steps
+The seed used is 3601
+
+terminal error anagram 8 7.652241206347434e-09
+Time elapsed since beginning : 0.01s
+Starting now optimization loop for 2001 steps, displaying metrics every 100 steps
+The seed used is 5681
+
+terminal error anagram 9 3.7107138295192056e-09
+Time elapsed since beginning : 0.01s
+Starting now optimization loop for 2001 steps, displaying metrics every 100 steps
+The seed used is 1857
+
+terminal error anagram 10 1.558728160043626e-05
+completed_method anagram [[0.00030693569635316376, 0.00020790630985833842, 7.024589123082646e-11, 0.04483500580487691, 8.326603223255622e-09, 1.0421462791981764e-08, 0.0012588577358838128, 7.652241206347434e-09, 3.7107138295192056e-09, 1.558728160043626e-05], [70.34, 76.21, 66.82, 67.42, 69.79, 71.71, 70.93, 70.06, 70.31, 67.69]]
+launch engd 2000
+/job/release/experiments/engd_laplace_2d_expes.py:35: DeprecationWarning: jax.lib.xla_bridge.get_backend is deprecated; use jax.extend.backend.get_backend.
+  print('using device : {}'.format(xla_bridge.get_backend().platform))
+using device : cpu
+Time elapsed since beginning : 0.00s
+Starting now optimization loop for 2001 steps, displaying metrics every 100 steps
+The seed used is 6865
+
+terminal error engd 1 1.6296482795820405e-07
+Time elapsed since beginning : 0.01s
+Starting now optimization loop for 2001 steps, displaying metrics every 100 steps
+The seed used is 8369
+
+terminal error engd 2 2.1475637183249116e-06
+Time elapsed since beginning : 0.01s
+Starting now optimization loop for 2001 steps, displaying metrics every 100 steps
+The seed used is 4785
+
+terminal error engd 3 2.596867036621341e-06
+Time elapsed since beginning : 0.01s
+Starting now optimization loop for 2001 steps, displaying metrics every 100 steps
+The seed used is 6705
+
+terminal error engd 4 1.384508929980648e-06
+Time elapsed since beginning : 0.01s
+Starting now optimization loop for 2001 steps, displaying metrics every 100 steps
+The seed used is 5729
+
+terminal error engd 5 1.837463255211201e-06
+Time elapsed since beginning : 0.01s
+Starting now optimization loop for 2001 steps, displaying metrics every 100 steps
+The seed used is 4353
+
+terminal error engd 6 1.0401219182742226e-06
+Time elapsed since beginning : 0.01s
+Starting now optimization loop for 2001 steps, displaying metrics every 100 steps
+The seed used is 3409
+
+terminal error engd 7 7.920088779668903e-07
+Time elapsed since beginning : 0.01s
+Starting now optimization loop for 2001 steps, displaying metrics every 100 steps
+The seed used is 3601
+
+terminal error engd 8 6.333814539997267e-07
+Time elapsed since beginning : 0.01s
+Starting now optimization loop for 2001 steps, displaying metrics every 100 steps
+The seed used is 5681
+
+terminal error engd 9 3.6034896890805895e-07
+Time elapsed since beginning : 0.01s
+Starting now optimization loop for 2001 steps, displaying metrics every 100 steps
+The seed used is 1857
+
+terminal error engd 10 1.1002210198596694e-06
+completed_method engd [[1.6296482795820405e-07, 2.1475637183249116e-06, 2.596867036621341e-06, 1.384508929980648e-06, 1.837463255211201e-06, 1.0401219182742226e-06, 7.920088779668903e-07, 6.333814539997267e-07, 3.6034896890805895e-07, 1.1002210198596694e-06], [212.25, 204.11, 190.53, 209.56, 197.94, 200.01, 190.99, 188.71, 185.9, 189.98]]
+launch adam 20000
+/job/release/experiments/anagram_laplace_2d_expes.py:33: DeprecationWarning: jax.lib.xla_bridge.get_backend is deprecated; use jax.extend.backend.get_backend.
+  print('using device : {}'.format(xla_bridge.get_backend().platform))
+using device : cpu
+Time elapsed since beginning : 0.05s
+Starting now optimization loop for 20001 steps, displaying metrics every 100 steps
+The seed used is 6865
+
+terminal error adam 1 0.0017654220293116096
+Time elapsed since beginning : 0.01s
+Starting now optimization loop for 20001 steps, displaying metrics every 100 steps
+The seed used is 8369
+
+terminal error adam 2 0.00259386441301328
+Time elapsed since beginning : 0.00s
+Starting now optimization loop for 20001 steps, displaying metrics every 100 steps
+The seed used is 4785
+
+terminal error adam 3 0.0025327630288214872
+Time elapsed since beginning : 0.01s
+Starting now optimization loop for 20001 steps, displaying metrics every 100 steps
+The seed used is 6705
+
+terminal error adam 4 0.0021574512817634805
+Time elapsed since beginning : 0.00s
+Starting now optimization loop for 20001 steps, displaying metrics every 100 steps
+The seed used is 5729
+
+terminal error adam 5 0.0017626562347897415
+Time elapsed since beginning : 0.01s
+Starting now optimization loop for 20001 steps, displaying metrics every 100 steps
+The seed used is 4353
+
+terminal error adam 6 0.002595600071226517
+Time elapsed since beginning : 0.01s
+Starting now optimization loop for 20001 steps, displaying metrics every 100 steps
+The seed used is 3409
+
+terminal error adam 7 0.0019267260038141223
+Time elapsed since beginning : 0.01s
+Starting now optimization loop for 20001 steps, displaying metrics every 100 steps
+The seed used is 3601
+
+terminal error adam 8 0.0018753542389377464
+Time elapsed since beginning : 0.02s
+Starting now optimization loop for 20001 steps, displaying metrics every 100 steps
+The seed used is 5681
+
+terminal error adam 9 0.002842666169866483
+Time elapsed since beginning : 0.01s
+Starting now optimization loop for 20001 steps, displaying metrics every 100 steps
+The seed used is 1857
+
+terminal error adam 10 0.0016379033471875723
+completed_method adam [[0.0017654220293116096, 0.00259386441301328, 0.0025327630288214872, 0.0021574512817634805, 0.0017626562347897415, 0.002595600071226517, 0.0019267260038141223, 0.0018753542389377464, 0.002842666169866483, 0.0016379033471875723], [262.4, 253.59, 268.67, 276.93, 263.62, 261.92, 282.32, 277.88, 265.72, 271.29]]
+launch sgd 20000
+/job/release/experiments/anagram_laplace_2d_expes.py:33: DeprecationWarning: jax.lib.xla_bridge.get_backend is deprecated; use jax.extend.backend.get_backend.
+  print('using device : {}'.format(xla_bridge.get_backend().platform))
+using device : cpu
+Time elapsed since beginning : 0.00s
+Starting now optimization loop for 20001 steps, displaying metrics every 100 steps
+The seed used is 6865
+
+terminal error sgd 1 0.0623416681570611
+Time elapsed since beginning : 0.02s
+Starting now optimization loop for 20001 steps, displaying metrics every 100 steps
+The seed used is 8369
+
+terminal error sgd 2 0.039549915118907465
+Time elapsed since beginning : 0.02s
+Starting now optimization loop for 20001 steps, displaying metrics every 100 steps
+The seed used is 4785
+
+terminal error sgd 3 0.044211224800412244
+Time elapsed since beginning : 0.02s
+Starting now optimization loop for 20001 steps, displaying metrics every 100 steps
+The seed used is 6705
+
+terminal error sgd 4 0.0353437346728108
+Time elapsed since beginning : 0.01s
+Starting now optimization loop for 20001 steps, displaying metrics every 100 steps
+The seed used is 5729
+
+terminal error sgd 5 0.025186297152410483
+Time elapsed since beginning : 0.06s
+Starting now optimization loop for 20001 steps, displaying metrics every 100 steps
+The seed used is 4353
+
+terminal error sgd 6 0.010067610212058221
+Time elapsed since beginning : 0.01s
+Starting now optimization loop for 20001 steps, displaying metrics every 100 steps
+The seed used is 3409
+
+terminal error sgd 7 0.04081793223642952
+Time elapsed since beginning : 0.01s
+Starting now optimization loop for 20001 steps, displaying metrics every 100 steps
+The seed used is 3601
+
+terminal error sgd 8 0.12477826384370555
+Time elapsed since beginning : 0.00s
+Starting now optimization loop for 20001 steps, displaying metrics every 100 steps
+The seed used is 5681
+
+terminal error sgd 9 0.06678231796772177
+Time elapsed since beginning : 0.02s
+Starting now optimization loop for 20001 steps, displaying metrics every 100 steps
+The seed used is 1857
+
+terminal error sgd 10 0.09178523964043069
+completed_method sgd [[0.0623416681570611, 0.039549915118907465, 0.044211224800412244, 0.0353437346728108, 0.025186297152410483, 0.010067610212058221, 0.04081793223642952, 0.12477826384370555, 0.06678231796772177, 0.09178523964043069], [443.46, 442.84, 479.7, 479.07, 492.72, 470.31, 502.56, 480.05, 485.98, 475.9]]
+launch lbfgs 2000
+/job/release/experiments/anagram_laplace_2d_expes.py:33: DeprecationWarning: jax.lib.xla_bridge.get_backend is deprecated; use jax.extend.backend.get_backend.
+  print('using device : {}'.format(xla_bridge.get_backend().platform))
+using device : cpu
+Time elapsed since beginning : 0.14s
+Starting now optimization loop for 2001 steps, displaying metrics every 100 steps
+The seed used is 6865
+
+2026-11-28 01:46:13.213009: E external/xla/xla/service/slow_operation_alarm.cc:65]
+********************************
+[Compiling module jit_scan] Very slow compile? If you want to file a bug, run with envvar XLA_FLAGS=--xla_dump_to=/tmp/foo and attach the results.
+********************************
+2026-11-28 01:48:52.113100: E external/xla/xla/service/slow_operation_alarm.cc:133] The operation took 4m39.604298829s
+
+********************************
+[Compiling module jit_scan] Very slow compile? If you want to file a bug, run with envvar XLA_FLAGS=--xla_dump_to=/tmp/foo and attach the results.
+********************************
+2026-11-28 02:07:49.910922: E external/xla/xla/service/slow_operation_alarm.cc:133] The operation took 10m4.572322076s
+
+********************************
+[Compiling module jit_scan] Very slow compile? If you want to file a bug, run with envvar XLA_FLAGS=--xla_dump_to=/tmp/foo and attach the results.
+********************************
+1795831849.531749928
+

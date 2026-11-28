@@ -13,11 +13,12 @@
     "OTTA": 0.01
   },
   "claim": "Table 2 BNCI2014001. Nine-subject mean cross-subject accuracy of BTTA-DG versus OTTA.",
-  "data": "MOABB BNCI2014001 original sessions and preprocessing. Use authors\u2019 9 held-out subjects, 10 models and 100 epochs. Report a mean only after all nine subjects. Retain evidence for any training or runtime stop.",
+  "data": "MOABB BNCI2014001 original sessions and preprocessing. Use authors’ 9 held-out subjects, 10 models and 100 epochs. Report a mean only after all nine subjects. Retain evidence for any training or runtime stop.",
   "command": "cloud.sh in this directory",
   "allowed_missing": [
     "OTTA"
   ],
   "missing_reason": "The release includes the adaptation and pretraining entries for BTTA-DG only. The table supplies the OTTA figure without its per-subject evaluation pipeline.",
-  "recovery": "After the release attempted the nine-subject cohort, supply the empty method string used by its own non-continual evaluator. Match the per-timepoint class labels to the actual crop for the cross-entropy operation. Time six full training epochs and stop if even the fastest of the five warm epochs implies over four GPU-hours for 9 subjects, 10 folds and 100 epochs. No shorter cohort is a completed mean."
+  "recovery": "After the release attempted the nine-subject cohort, supply the empty method string used by its own non-continual evaluator. Match the per-timepoint class labels to the actual crop for the cross-entropy operation. Time six full training epochs and stop if even the fastest of the five warm epochs implies over four GPU-hours for 9 subjects, 10 folds and 100 epochs. No shorter cohort is a completed mean.",
+  "harness_fix": "28 November, before the third run. The released train_and_save assigns a local variable named len, so the audit's epoch timer failed on len(durations) (run VDg6Pv4S3v-22ab55a4ab). The timer now calls builtins.len. Added a budget stop (exit 44): if the fastest warm epoch projects more than 900 seconds for the full cohort, stop, because the 1450-second sandbox cannot also finish adaptation. The four-hour eligibility stop (exit 43) is unchanged. Neither touches the released method."
 }

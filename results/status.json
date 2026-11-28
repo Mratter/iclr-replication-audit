@@ -46,10 +46,10 @@
     "reproduced": 3,
     "partially reproduced": 10,
     "not reproduced": 1,
-    "could not run": 1
+    "could not run": 2
   },
-  "modal_ledger_rows": 122,
-  "modal_actual_usd": "1.57570210",
-  "modal_outstanding_usd": "1.14",
+  "modal_ledger_rows": 160,
+  "modal_actual_usd": "3.16735307",
+  "modal_outstanding_usd": "0",
   "modal_cap_usd": "5"
 }

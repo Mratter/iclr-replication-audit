@@ -24,14 +24,16 @@ source=source.replace('for ep in range(epochs):','durations=[]\n            for 
 pos='                if acc > best_acc:'
 observe='''                torch.cuda.synchronize()
                 durations.append(time.monotonic()-epoch_start)
-                if len(durations)<=6: print("training epoch seconds",ep,durations[-1],flush=True)
-                if len(durations)==6:
+                if builtins.len(durations)<=6: print("training epoch seconds",ep,durations[-1],flush=True)
+                if builtins.len(durations)==6:
                     projected=min(durations[1:])*9*kfolds*epochs
                     print("full cohort fastest warm projection seconds",projected,flush=True)
                     if projected>14400:raise SystemExit(43)
+                    if projected>900:print("budget stop: projection exceeds this sandbox's remaining time",flush=True);raise SystemExit(44)
 '''
 assert pos in source
-p.write_text(source.replace(pos,observe+pos))
+p.write_text('import builtins
+'+source.replace(pos,observe+pos))
 from pretrain_SincAdaptNet import train_and_save
 train_and_save('BNCI2014001')
 PY

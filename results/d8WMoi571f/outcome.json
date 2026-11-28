@@ -1,0 +1,23 @@
+{
+  "id": "d8WMoi571f",
+  "outcome": "could not run",
+  "claimed": {
+    "clip": 0.762,
+    "featureclipping": 0.749,
+    "sct": 0.759,
+    "vilu": 0.769,
+    "lmn": 0.802
+  },
+  "measured": null,
+  "log": "d8WMoi571f-7f5bdf3efe.log",
+  "run_history": [
+    "d8WMoi571f-407aec3ff6",
+    "d8WMoi571f-7f5bdf3efe"
+  ],
+  "deviations": [
+    "The registered FRAMED DTD bundle (Google Drive id 1_ns7regg8dfAAGmYcmCXa5ryuJeOoug-) refused gdown in both sandboxes. On 28 November a capped request from the audit PC was redirected to a Google sign-in page, so the file is not public at present.",
+    "The documented fallback, the ELEVATER DTD split registry at cvinthewildeus.blob.core.windows.net, failed DNS resolution in the sandbox and from the audit PC (non-existent domain). The original Oxford DTD archive has different splits and was not substituted, because the registered few-shot split seed 500 is defined on the FRAMED/ELEVATER split. No AUROC was computed. The cause is data hosting, not the released code."
+  ],
+  "seconds": 278.9210000000021,
+  "cost_estimate_usd": 0.070072
+}

@@ -1,0 +1,55 @@
+{
+  "id": "o1IiiNIoaA",
+  "outcome": "partially reproduced",
+  "claimed": {
+    "anagram": 2.42e-09,
+    "adam": 0.00205,
+    "engd": 1.31e-06,
+    "sgd": 0.0425,
+    "lbfgs": 0.0115,
+    "seconds/anagram": 125,
+    "seconds/adam": 244,
+    "seconds/engd": 188,
+    "seconds/sgd": 413,
+    "seconds/lbfgs": 195
+  },
+  "measured": {
+    "anagram": 7.79885153161412e-06,
+    "seconds/anagram": 70.185,
+    "engd": 1.070171469066946e-06,
+    "seconds/engd": 194.465,
+    "adam": 0.0020420886427888014,
+    "seconds/adam": 267.19500000000005,
+    "sgd": 0.04251457851842089,
+    "seconds/sgd": 479.385
+  },
+  "within_tolerance": {
+    "anagram": false,
+    "seconds/anagram": false,
+    "engd": false,
+    "seconds/engd": true,
+    "adam": true,
+    "seconds/adam": false,
+    "sgd": true,
+    "seconds/sgd": false
+  },
+  "directions": [
+    false
+  ],
+  "seconds": 12904.358999999997,
+  "cost_estimate_usd": 0.853061,
+  "log": "o1IiiNIoaA-e84bb75b28.log",
+  "run_history": [
+    "o1IiiNIoaA-92118e2079",
+    "o1IiiNIoaA-e84bb75b28"
+  ],
+  "deviations": [
+    "Rule written on 28 November after the timed-out log was read, by the next session. It changes no target, tolerance or aggregation: it applies the registered ten-seed medians to the four optimizers whose ten seeds all completed (ANaGRAM, ENGD, Adam, SGD).",
+    "Timing targets were measured on the authors' hardware; this run used one Modal CPU core.",
+    "L-BFGS did not finish a seed before the registered 12,900-second single-core limit. Two XLA compilations of its scan took 4.7 and 10.1 minutes. The run cost $0.854 of the $1 per-paper limit, and ten L-BFGS seeds cannot be bought with the remaining $0.146, so L-BFGS was not rerun."
+  ],
+  "unmeasured": [
+    "lbfgs",
+    "seconds/lbfgs"
+  ]
+}

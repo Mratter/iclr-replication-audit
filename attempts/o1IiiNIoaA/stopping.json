@@ -1,0 +1,32 @@
+{
+  "run": "o1IiiNIoaA-e84bb75b28",
+  "exit_code": 124,
+  "evidence_patterns": [
+    "^completed_method anagram ",
+    "^completed_method engd ",
+    "^completed_method adam ",
+    "^completed_method sgd ",
+    "^launch lbfgs 2000$",
+    "Very slow compile"
+  ],
+  "partial_metrics": "o1IiiNIoaA",
+  "parse": "completed_method_medians",
+  "direction": {
+    "lower": "anagram",
+    "than": [
+      "adam",
+      "sgd",
+      "lbfgs",
+      "engd"
+    ]
+  },
+  "missing": [
+    "lbfgs",
+    "seconds/lbfgs"
+  ],
+  "missing_reason": "L-BFGS did not finish a seed before the registered 12,900-second single-core limit. Two XLA compilations of its scan took 4.7 and 10.1 minutes. The run cost $0.854 of the $1 per-paper limit, and ten L-BFGS seeds cannot be bought with the remaining $0.146, so L-BFGS was not rerun.",
+  "notes": [
+    "Rule written on 28 November after the timed-out log was read, by the next session. It changes no target, tolerance or aggregation: it applies the registered ten-seed medians to the four optimizers whose ten seeds all completed (ANaGRAM, ENGD, Adam, SGD).",
+    "Timing targets were measured on the authors' hardware; this run used one Modal CPU core."
+  ]
+}

@@ -8,5 +8,11 @@
   "gib": 7,
   "bound_usd": "0.63",
   "unit_rate_usd_s": "0.00025011",
-  "sandbox_id": "sb-BgQ3wHsQIVnWrNKhxEEY7E"
+  "sandbox_id": "sb-BgQ3wHsQIVnWrNKhxEEY7E",
+  "exit_code": -1,
+  "sandbox_timeout": true,
+  "client_elapsed_s": 2400.0,
+  "finished_utc": "2026-11-28T06:48:30+00:00",
+  "gross_cost_estimate_usd": "0.63",
+  "note": "Completed by hand on 28 November from the launcher output (.work/run-ext-sil50.out). Modal's sandbox timeout (2,400 s) fired before the inner 2,392-second timeout and before the log export, and modal_job.py then raised SandboxTimeoutError while reading stdout. No output came back. The PRC-50 pass did not finish within about 2,390 s. Elapsed time is the sandbox limit, and the cost estimate is the reservation, until billing.py replaces it."
 }

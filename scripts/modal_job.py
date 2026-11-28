@@ -132,7 +132,7 @@ with open('/tmp/audit.log','rb') as stream:
     for chunk in chunks:
         sys.stdout.buffer.write(chunk.decode('utf-8','replace').encode('utf-8'))
 """
-    command = (f"exec 3>&1; date +%s.%N; timeout -k 2 {sec-8}s bash -exc " + shlex.quote(setup+script)
+    command = (f"exec 3>&1; date +%s.%N; timeout -k 2 {sec-90}s bash -exc" + shlex.quote(setup+script)
                + " > /tmp/audit.log 2>&1; rc=$?; python -c " + shlex.quote(export_log)
                + '; date +%s.%N; exit "$rc"')
     record = dict(app_id=app.app_id, id=ident, purpose=purpose, requested_utc=stamp(), seconds_limit=sec,
@@ -155,13 +155,19 @@ with open('/tmp/audit.log','rb') as stream:
     save()
     box.wait(raise_on_termination=False)
     wall = time.monotonic()-start
-    stdout, stderr = box.stdout.read(), box.stderr.read()
+    try:
+        stdout, stderr = box.stdout.read(), box.stderr.read()
+        code = box.returncode
+    except Exception as exc:
+        # Modal's own sandbox timeout can fire before the inner timeout; nothing can be read back then.
+        stdout, stderr, code = "", "sandbox output unavailable: " + repr(exc)[:500], -1
+        record["sandbox_timeout"] = True
     (out/(purpose+".log")).write_text(stdout+"\n"+stderr,encoding="utf-8")
-    record.update(exit_code=box.returncode, client_elapsed_s=wall, finished_utc=stamp())
+    record.update(exit_code=code, client_elapsed_s=wall, finished_utc=stamp())
     # Client wall time includes provisioning. This is a gross compute estimate.
     # Use the full reservation if provisioning outlasts the startup allowance.
     actual = min(bound, (D(math.ceil(wall))*rate+D(".00002")).quantize(D(".000001"),rounding="ROUND_UP"))
     record["gross_cost_estimate_usd"] = str(actual)
     save()
     # billing.py appends the provider amount. Keep the reservation until that row arrives.
-    print(purpose, "exit",box.returncode, "seconds",round(wall,2), "estimated USD",actual)
+    print(purpose, "exit",code, "seconds",round(wall,2), "estimated USD",actual)

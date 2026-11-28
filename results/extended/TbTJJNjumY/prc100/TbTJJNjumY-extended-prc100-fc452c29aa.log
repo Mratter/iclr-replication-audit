@@ -1,0 +1,853 @@
+1795846125.670013744
+raw_log_bytes=97796
++ set -eu
++ mkdir -p /job/home /job/tmp
++ cd /job
++ export HOME=/job/home TMPDIR=/job/tmp HF_HOME=/job/home/hf MPLCONFIGDIR=/job/home/mpl MPLBACKEND=Agg
++ HOME=/job/home
++ TMPDIR=/job/tmp
++ HF_HOME=/job/home/hf
++ MPLCONFIGDIR=/job/home/mpl
++ MPLBACKEND=Agg
++ export WANDB_MODE=disabled GIT_TERMINAL_PROMPT=0 GIT_LFS_SKIP_SMUDGE=1
++ WANDB_MODE=disabled
++ GIT_TERMINAL_PROMPT=0
++ GIT_LFS_SKIP_SMUDGE=1
++ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PIP_DISABLE_PIP_VERSION_CHECK=1
++ OMP_NUM_THREADS=1
++ OPENBLAS_NUM_THREADS=1
++ MKL_NUM_THREADS=1
++ PIP_DISABLE_PIP_VERSION_CHECK=1
++ date -u
+Sat Nov 28 06:08:45 UTC 2026
++ uname -a
+Linux modal 4.19.0-gvisor #1 SMP Sun Jan 10 15:06:54 PST 2016 x86_64 x86_64 x86_64 GNU/Linux
++ python --version
+Python 3.10.14
++ command -v git
++ apt-get update -qq
++ apt-get install -y -qq git curl
+debconf: delaying package configuration, since apt-utils is not installed
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6643 files and directories currently installed.)
+Preparing to unpack .../perl-base_5.34.0-3ubuntu1.10_amd64.deb ...
+Unpacking perl-base (5.34.0-3ubuntu1.10) over (5.34.0-3ubuntu1.3) ...
+Setting up perl-base (5.34.0-3ubuntu1.10) ...
+Selecting previously unselected package perl-modules-5.34.
+(Reading database ... (Reading database ... 5%(Reading database ... 10%(Reading database ... 15%(Reading database ... 20%(Reading database ... 25%(Reading database ... 30%(Reading database ... 35%(Reading database ... 40%(Reading database ... 45%(Reading database ... 50%(Reading database ... 55%(Reading database ... 60%(Reading database ... 65%(Reading database ... 70%(Reading database ... 75%(Reading database ... 80%(Reading database ... 85%(Reading database ... 90%(Reading database ... 95%(Reading database ... 100%(Reading database ... 6643 files and directories currently installed.)
+Preparing to unpack .../00-perl-modules-5.34_5.34.0-3ubuntu1.10_all.deb ...
+Unpacking perl-modules-5.34 (5.34.0-3ubuntu1.10) ...
+Selecting previously unselected package libgdbm6:amd64.
+Preparing to unpack .../01-libgdbm6_1.23-1_amd64.deb ...
+Unpacking libgdbm6:amd64 (1.23-1) ...
+Selecting previously unselected package libgdbm-compat4:amd64.
+Preparing to unpack .../02-libgdbm-compat4_1.23-1_amd64.deb ...
+Unpacking libgdbm-compat4:amd64 (1.23-1) ...
+Selecting previously unselected package libperl5.34:amd64.
+Preparing to unpack .../03-libperl5.34_5.34.0-3ubuntu1.10_amd64.deb ...
+Unpacking libperl5.34:amd64 (5.34.0-3ubuntu1.10) ...
+Selecting previously unselected package perl.
+Preparing to unpack .../04-perl_5.34.0-3ubuntu1.10_amd64.deb ...
+Unpacking perl (5.34.0-3ubuntu1.10) ...
+Selecting previously unselected package less.
+Preparing to unpack .../05-less_590-1ubuntu0.22.04.3_amd64.deb ...
+Unpacking less (590-1ubuntu0.22.04.3) ...
+Selecting previously unselected package libmd0:amd64.
+Preparing to unpack .../06-libmd0_1.0.4-1build1_amd64.deb ...
+Unpacking libmd0:amd64 (1.0.4-1build1) ...
+Selecting previously unselected package libbsd0:amd64.
+Preparing to unpack .../07-libbsd0_0.11.5-1_amd64.deb ...
+Unpacking libbsd0:amd64 (0.11.5-1) ...
+Selecting previously unselected package libexpat1:amd64.
+Preparing to unpack .../08-libexpat1_2.4.7-1ubuntu0.10_amd64.deb ...
+Unpacking libexpat1:amd64 (2.4.7-1ubuntu0.10) ...
+Selecting previously unselected package netbase.
+Preparing to unpack .../09-netbase_6.3_all.deb ...
+Unpacking netbase (6.3) ...
+Selecting previously unselected package libcbor0.8:amd64.
+Preparing to unpack .../10-libcbor0.8_0.8.0-2ubuntu1_amd64.deb ...
+Unpacking libcbor0.8:amd64 (0.8.0-2ubuntu1) ...
+Selecting previously unselected package libedit2:amd64.
+Preparing to unpack .../11-libedit2_3.1-20210910-1build1_amd64.deb ...
+Unpacking libedit2:amd64 (3.1-20210910-1build1) ...
+Selecting previously unselected package libfido2-1:amd64.
+Preparing to unpack .../12-libfido2-1_1.10.0-1_amd64.deb ...
+Unpacking libfido2-1:amd64 (1.10.0-1) ...
+Selecting previously unselected package libnghttp2-14:amd64.
+Preparing to unpack .../13-libnghttp2-14_1.43.0-1ubuntu0.4_amd64.deb ...
+Unpacking libnghttp2-14:amd64 (1.43.0-1ubuntu0.4) ...
+Selecting previously unselected package libpsl5:amd64.
+Preparing to unpack .../14-libpsl5_0.21.0-1.2build2_amd64.deb ...
+Unpacking libpsl5:amd64 (0.21.0-1.2build2) ...
+Selecting previously unselected package libxau6:amd64.
+Preparing to unpack .../15-libxau6_1%3a1.0.9-1build5_amd64.deb ...
+Unpacking libxau6:amd64 (1:1.0.9-1build5) ...
+Selecting previously unselected package libxdmcp6:amd64.
+Preparing to unpack .../16-libxdmcp6_1%3a1.1.3-0ubuntu5_amd64.deb ...
+Unpacking libxdmcp6:amd64 (1:1.1.3-0ubuntu5) ...
+Selecting previously unselected package libxcb1:amd64.
+Preparing to unpack .../17-libxcb1_1.14-3ubuntu3_amd64.deb ...
+Unpacking libxcb1:amd64 (1.14-3ubuntu3) ...
+Selecting previously unselected package libx11-data.
+Preparing to unpack .../18-libx11-data_2%3a1.7.5-1ubuntu0.4_all.deb ...
+Unpacking libx11-data (2:1.7.5-1ubuntu0.4) ...
+Selecting previously unselected package libx11-6:amd64.
+Preparing to unpack .../19-libx11-6_2%3a1.7.5-1ubuntu0.4_amd64.deb ...
+Unpacking libx11-6:amd64 (2:1.7.5-1ubuntu0.4) ...
+Selecting previously unselected package libxext6:amd64.
+Preparing to unpack .../20-libxext6_2%3a1.3.4-1build1_amd64.deb ...
+Unpacking libxext6:amd64 (2:1.3.4-1build1) ...
+Selecting previously unselected package libxmuu1:amd64.
+Preparing to unpack .../21-libxmuu1_2%3a1.1.3-3_amd64.deb ...
+Unpacking libxmuu1:amd64 (2:1.1.3-3) ...
+Selecting previously unselected package openssh-client.
+Preparing to unpack .../22-openssh-client_1%3a8.9p1-3ubuntu0.18_amd64.deb ...
+Unpacking openssh-client (1:8.9p1-3ubuntu0.18) ...
+Selecting previously unselected package publicsuffix.
+Preparing to unpack .../23-publicsuffix_20211207.1025-1_all.deb ...
+Unpacking publicsuffix (20211207.1025-1) ...
+Selecting previously unselected package xauth.
+Preparing to unpack .../24-xauth_1%3a1.1-1build2_amd64.deb ...
+Unpacking xauth (1:1.1-1build2) ...
+Selecting previously unselected package libbrotli1:amd64.
+Preparing to unpack .../25-libbrotli1_1.0.9-2ubuntu0.1_amd64.deb ...
+Unpacking libbrotli1:amd64 (1.0.9-2ubuntu0.1) ...
+Selecting previously unselected package libsasl2-modules-db:amd64.
+Preparing to unpack .../26-libsasl2-modules-db_2.1.27+dfsg2-3ubuntu1.2_amd64.deb ...
+Unpacking libsasl2-modules-db:amd64 (2.1.27+dfsg2-3ubuntu1.2) ...
+Selecting previously unselected package libsasl2-2:amd64.
+Preparing to unpack .../27-libsasl2-2_2.1.27+dfsg2-3ubuntu1.2_amd64.deb ...
+Unpacking libsasl2-2:amd64 (2.1.27+dfsg2-3ubuntu1.2) ...
+Selecting previously unselected package libldap-2.5-0:amd64.
+Preparing to unpack .../28-libldap-2.5-0_2.5.20+dfsg-0ubuntu0.22.04.1_amd64.deb ...
+Unpacking libldap-2.5-0:amd64 (2.5.20+dfsg-0ubuntu0.22.04.1) ...
+Selecting previously unselected package librtmp1:amd64.
+Preparing to unpack .../29-librtmp1_2.4+20151223.gitfa8646d.1-2build4_amd64.deb ...
+Unpacking librtmp1:amd64 (2.4+20151223.gitfa8646d.1-2build4) ...
+Selecting previously unselected package libssh-4:amd64.
+Preparing to unpack .../30-libssh-4_0.9.6-2ubuntu0.22.04.9_amd64.deb ...
+Unpacking libssh-4:amd64 (0.9.6-2ubuntu0.22.04.9) ...
+Selecting previously unselected package libcurl4:amd64.
+Preparing to unpack .../31-libcurl4_7.81.0-1ubuntu1.30_amd64.deb ...
+Unpacking libcurl4:amd64 (7.81.0-1ubuntu1.30) ...
+Selecting previously unselected package curl.
+Preparing to unpack .../32-curl_7.81.0-1ubuntu1.30_amd64.deb ...
+Unpacking curl (7.81.0-1ubuntu1.30) ...
+Selecting previously unselected package libcurl3-gnutls:amd64.
+Preparing to unpack .../33-libcurl3-gnutls_7.81.0-1ubuntu1.30_amd64.deb ...
+Unpacking libcurl3-gnutls:amd64 (7.81.0-1ubuntu1.30) ...
+Selecting previously unselected package liberror-perl.
+Preparing to unpack .../34-liberror-perl_0.17029-1_all.deb ...
+Unpacking liberror-perl (0.17029-1) ...
+Selecting previously unselected package git-man.
+Preparing to unpack .../35-git-man_1%3a2.34.1-1ubuntu1.18_all.deb ...
+Unpacking git-man (1:2.34.1-1ubuntu1.18) ...
+Selecting previously unselected package git.
+Preparing to unpack .../36-git_1%3a2.34.1-1ubuntu1.18_amd64.deb ...
+Unpacking git (1:2.34.1-1ubuntu1.18) ...
+Selecting previously unselected package libldap-common.
+Preparing to unpack .../37-libldap-common_2.5.20+dfsg-0ubuntu0.22.04.1_all.deb ...
+Unpacking libldap-common (2.5.20+dfsg-0ubuntu0.22.04.1) ...
+Selecting previously unselected package libsasl2-modules:amd64.
+Preparing to unpack .../38-libsasl2-modules_2.1.27+dfsg2-3ubuntu1.2_amd64.deb ...
+Unpacking libsasl2-modules:amd64 (2.1.27+dfsg2-3ubuntu1.2) ...
+Selecting previously unselected package patch.
+Preparing to unpack .../39-patch_2.7.6-7build2_amd64.deb ...
+Unpacking patch (2.7.6-7build2) ...
+Setting up libexpat1:amd64 (2.4.7-1ubuntu0.10) ...
+Setting up libxau6:amd64 (1:1.0.9-1build5) ...
+Setting up libpsl5:amd64 (0.21.0-1.2build2) ...
+Setting up libcbor0.8:amd64 (0.8.0-2ubuntu1) ...
+Setting up libbrotli1:amd64 (1.0.9-2ubuntu0.1) ...
+Setting up libsasl2-modules:amd64 (2.1.27+dfsg2-3ubuntu1.2) ...
+Setting up libnghttp2-14:amd64 (1.43.0-1ubuntu0.4) ...
+Setting up less (590-1ubuntu0.22.04.3) ...
+Setting up perl-modules-5.34 (5.34.0-3ubuntu1.10) ...
+Setting up libldap-common (2.5.20+dfsg-0ubuntu0.22.04.1) ...
+Setting up libsasl2-modules-db:amd64 (2.1.27+dfsg2-3ubuntu1.2) ...
+Setting up libx11-data (2:1.7.5-1ubuntu0.4) ...
+Setting up librtmp1:amd64 (2.4+20151223.gitfa8646d.1-2build4) ...
+Setting up patch (2.7.6-7build2) ...
+Setting up libsasl2-2:amd64 (2.1.27+dfsg2-3ubuntu1.2) ...
+Setting up libssh-4:amd64 (0.9.6-2ubuntu0.22.04.9) ...
+Setting up libmd0:amd64 (1.0.4-1build1) ...
+Setting up git-man (1:2.34.1-1ubuntu1.18) ...
+Setting up netbase (6.3) ...
+Setting up libfido2-1:amd64 (1.10.0-1) ...
+Setting up libbsd0:amd64 (0.11.5-1) ...
+Setting up publicsuffix (20211207.1025-1) ...
+Setting up libgdbm6:amd64 (1.23-1) ...
+Setting up libxdmcp6:amd64 (1:1.1.3-0ubuntu5) ...
+Setting up libxcb1:amd64 (1.14-3ubuntu3) ...
+Setting up libedit2:amd64 (3.1-20210910-1build1) ...
+Setting up libldap-2.5-0:amd64 (2.5.20+dfsg-0ubuntu0.22.04.1) ...
+Setting up libgdbm-compat4:amd64 (1.23-1) ...
+Setting up libcurl4:amd64 (7.81.0-1ubuntu1.30) ...
+Setting up libx11-6:amd64 (2:1.7.5-1ubuntu0.4) ...
+Setting up curl (7.81.0-1ubuntu1.30) ...
+Setting up libxmuu1:amd64 (2:1.1.3-3) ...
+Setting up libperl5.34:amd64 (5.34.0-3ubuntu1.10) ...
+Setting up openssh-client (1:8.9p1-3ubuntu0.18) ...
+update-alternatives: using /usr/bin/ssh to provide /usr/bin/rsh (rsh) in auto mode
+update-alternatives: warning: skip creation of /usr/share/man/man1/rsh.1.gz because associated file /usr/share/man/man1/ssh.1.gz (of link group rsh) doesn't exist
+update-alternatives: using /usr/bin/slogin to provide /usr/bin/rlogin (rlogin) in auto mode
+update-alternatives: warning: skip creation of /usr/share/man/man1/rlogin.1.gz because associated file /usr/share/man/man1/slogin.1.gz (of link group rlogin) doesn't exist
+update-alternatives: using /usr/bin/scp to provide /usr/bin/rcp (rcp) in auto mode
+update-alternatives: warning: skip creation of /usr/share/man/man1/rcp.1.gz because associated file /usr/share/man/man1/scp.1.gz (of link group rcp) doesn't exist
+Setting up libxext6:amd64 (2:1.3.4-1build1) ...
+Setting up libcurl3-gnutls:amd64 (7.81.0-1ubuntu1.30) ...
+Setting up perl (5.34.0-3ubuntu1.10) ...
+Setting up xauth (1:1.1-1build2) ...
+Setting up liberror-perl (0.17029-1) ...
+Setting up git (1:2.34.1-1ubuntu1.18) ...
+Processing triggers for libc-bin (2.35-0ubuntu3.6) ...
++ git init release
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: is subject to change. To configure the initial branch name to use in all
+hint: of your new repositories, which will suppress this warning, call:
+hint: 
+hint: 	git config --global init.defaultBranch <name>
+hint: 
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint: 
+hint: 	git branch -m <name>
+Initialized empty Git repository in /job/release/.git/
++ cd release
++ git remote add origin https://github.com/CIAM-Group/SIL
++ git fetch --depth=1 --filter=blob:none origin 9ec783e90a1631f7b95f84eb20f8f9751cb45c10
+From https://github.com/CIAM-Group/SIL
+ * branch            9ec783e90a1631f7b95f84eb20f8f9751cb45c10 -> FETCH_HEAD
++ git checkout --detach FETCH_HEAD
+HEAD is now at 9ec783e Update VRPEnv.py
++ git rev-parse HEAD
+9ec783e90a1631f7b95f84eb20f8f9751cb45c10
++ python -m venv --system-site-packages /job/env
++ export PATH=/job/env/bin:/opt/conda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++ PATH=/job/env/bin:/opt/conda/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++ python -m pip install 'numpy<2' matplotlib gdown scipy tqdm
+Requirement already satisfied: numpy<2 in /opt/conda/lib/python3.10/site-packages (1.26.4)
+Collecting matplotlib
+  Downloading matplotlib-3.10.9-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (8.8 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.8/8.8 MB 15.2 MB/s eta 0:00:00
+Collecting gdown
+  Downloading gdown-6.5.2-py3-none-any.whl (51 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 51.3/51.3 kB 67.3 MB/s eta 0:00:00
+Collecting scipy
+  Downloading scipy-1.15.3-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (37.7 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 37.7/37.7 MB 79.4 MB/s eta 0:00:00
+Requirement already satisfied: tqdm in /opt/conda/lib/python3.10/site-packages (4.65.0)
+Requirement already satisfied: pillow>=8 in /opt/conda/lib/python3.10/site-packages (from matplotlib) (10.2.0)
+Collecting pyparsing>=3
+  Downloading pyparsing-3.3.3-py3-none-any.whl (126 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 126.4/126.4 kB 140.4 MB/s eta 0:00:00
+Requirement already satisfied: packaging>=20.0 in /opt/conda/lib/python3.10/site-packages (from matplotlib) (23.2)
+Collecting cycler>=0.10
+  Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
+Collecting kiwisolver>=1.3.1
+  Downloading kiwisolver-1.5.1-cp310-cp310-manylinux_2_12_x86_64.manylinux2010_x86_64.whl (1.6 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.6/1.6 MB 68.6 MB/s eta 0:00:00
+Collecting python-dateutil>=2.7
+  Downloading python_dateutil-3.0.0-py2.py3-none-any.whl (94 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 94.7/94.7 kB 131.6 MB/s eta 0:00:00
+Collecting fonttools>=4.22.0
+  Downloading fonttools-4.65.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (5.3 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.3/5.3 MB 95.0 MB/s eta 0:00:00
+Collecting contourpy>=1.0.1
+  Downloading contourpy-1.3.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (325 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 325.0/325.0 kB 90.7 MB/s eta 0:00:00
+Requirement already satisfied: urllib3 in /opt/conda/lib/python3.10/site-packages (from gdown) (2.1.0)
+Requirement already satisfied: typing-extensions>=4.0 in /opt/conda/lib/python3.10/site-packages (from gdown) (4.10.0)
+Requirement already satisfied: requests[socks] in /opt/conda/lib/python3.10/site-packages (from gdown) (2.31.0)
+Requirement already satisfied: filelock in /opt/conda/lib/python3.10/site-packages (from gdown) (3.13.1)
+Requirement already satisfied: beautifulsoup4 in /opt/conda/lib/python3.10/site-packages (from gdown) (4.12.2)
+Collecting tzdata
+  Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 348.2/348.2 kB 143.6 MB/s eta 0:00:00
+Requirement already satisfied: six>=1.6 in /opt/conda/lib/python3.10/site-packages (from python-dateutil>=2.7->matplotlib) (1.16.0)
+Requirement already satisfied: soupsieve>1.2 in /opt/conda/lib/python3.10/site-packages (from beautifulsoup4->gdown) (2.5)
+Requirement already satisfied: certifi>=2017.4.17 in /opt/conda/lib/python3.10/site-packages (from requests[socks]->gdown) (2024.2.2)
+Requirement already satisfied: idna<4,>=2.5 in /opt/conda/lib/python3.10/site-packages (from requests[socks]->gdown) (3.4)
+Requirement already satisfied: charset-normalizer<4,>=2 in /opt/conda/lib/python3.10/site-packages (from requests[socks]->gdown) (2.0.4)
+Requirement already satisfied: PySocks!=1.5.7,>=1.5.6 in /opt/conda/lib/python3.10/site-packages (from requests[socks]->gdown) (1.7.1)
+Installing collected packages: tzdata, scipy, pyparsing, kiwisolver, fonttools, cycler, contourpy, python-dateutil, matplotlib, gdown
+Successfully installed contourpy-1.3.2 cycler-0.12.1 fonttools-4.65.0 gdown-6.5.2 kiwisolver-1.5.1 matplotlib-3.10.9 pyparsing-3.3.3 python-dateutil-3.0.0 scipy-1.15.3 tzdata-2026.6
++ mkdir -p TSP/data/test_set TSP/Test_All/result
++ gdown --retries 2 1TQmRcND4C384IymYYsiwsTJ2kpvDFTjr -O TSP/data/test_set/MCTS_tsp1000_test_concorde.txt
+Downloading...
+From: https://drive.google.com/uc?id=1TQmRcND4C384IymYYsiwsTJ2kpvDFTjr
+To: /job/release/TSP/data/test_set/MCTS_tsp1000_test_concorde.txt
+  0%|          | 0.00/5.43M [00:00<?, ?B/s] 58%|█████▊    | 3.15M/5.43M [00:00<00:00, 31.2MB/s]100%|██████████| 5.43M/5.43M [00:00<00:00, 37.1MB/s]
++ gdown --retries 2 1nT2_JkghMjasHpZY2i_dhrGnhvbOlxTV -O TSP/Test_All/result/checkpoint-tsp1k.pt
+Using cookies from /job/home/.cache/gdown/cookies.txt
+Downloading...
+From (original): https://drive.google.com/uc?id=1nT2_JkghMjasHpZY2i_dhrGnhvbOlxTV
+From (redirected): https://drive.google.com/uc?id=1nT2_JkghMjasHpZY2i_dhrGnhvbOlxTV&confirm=t&uuid=565fb374-4183-4466-87ae-4eae75a4273e
+To: /job/release/TSP/Test_All/result/checkpoint-tsp1k.pt
+  0%|          | 0.00/31.8M [00:00<?, ?B/s]  8%|▊         | 2.62M/31.8M [00:00<00:01, 23.8MB/s] 30%|██▉       | 9.44M/31.8M [00:00<00:00, 46.8MB/s] 54%|█████▍    | 17.3M/31.8M [00:00<00:00, 60.1MB/s] 74%|███████▍  | 23.6M/31.8M [00:00<00:00, 60.1MB/s] 99%|█████████▉| 31.5M/31.8M [00:00<00:00, 65.5MB/s]100%|██████████| 31.8M/31.8M [00:00<00:00, 59.3MB/s]
++ sha256sum TSP/data/test_set/MCTS_tsp1000_test_concorde.txt TSP/Test_All/result/checkpoint-tsp1k.pt
+d15a9ce28ff92637520c0b2ce255507848b17a21c7f02e98ee55287d4b11196a  TSP/data/test_set/MCTS_tsp1000_test_concorde.txt
+48c8cfdce3b2c441c82adf5bd8438f73406ec08fab30dab1b48db191f70a9831  TSP/Test_All/result/checkpoint-tsp1k.pt
++ cat
++ python -u /job/release/audit_tsp.py
+[2026-11-28 06:09:43] test_PRC.py(125) : DEBUG_MODE: False
+[2026-11-28 06:09:43] test_PRC.py(126) : USE_CUDA: True, CUDA_DEVICE_NUM: 0
+[2026-11-28 06:09:43] test_PRC.py(127) : env_params{'pomo_size': 1, 'k_nearest': 1, 'beam_width': 16, 'decode_method': 'greedy', 'mode': 'test', 'test_in_tsplib': False, 'tsplib_path': None, 'data_path': '/job/release/TSP/data/test_set/MCTS_tsp1000_test_concorde.txt', 'load_way': 'allin', 'sub_path': False, 'budget': 100, 'PRC': True, 'repair_max_sub_length': 1000, 'random_insertion': True}
+[2026-11-28 06:09:43] test_PRC.py(127) : model_params{'mode': 'test', 'embedding_dim': 128, 'sqrt_embedding_dim': 11.313708498984761, 'encoder_layer_num': 6, 'qkv_dim': 16, 'head_num': 8, 'logit_clipping': 10, 'ff_hidden_dim': 512, 'eval_type': 'argmax', 'use_k_nearest': True, 'k_nearest_num': 1000}
+[2026-11-28 06:09:43] test_PRC.py(127) : tester_params{'use_cuda': True, 'cuda_device_num': 0, 'model_load': {'path': './result/checkpoint-tsp1k.pt'}, 'test_episodes': 128, 'test_batch_size': 8}
+[2026-11-28 06:09:43] test_PRC.py(127) : logger_params{'log_file': {'desc': 'test_1000_RandomInsertion_True_PRC_True', 'filename': 'log.txt', 'filepath': '/job/release/TSP/Test_All/result/20261128_150938_test_1000_RandomInsertion_True_PRC_True'}}
+/opt/conda/lib/python3.10/site-packages/torch/__init__.py:696: UserWarning: torch.set_default_tensor_type() is deprecated as of PyTorch 2.1, please use torch.set_default_dtype() and torch.set_default_device() as alternatives. (Triggered internally at /opt/conda/conda-bld/pytorch_1711403388920/work/torch/csrc/tensor/python_tensor.cpp:451.)
+  _C._set_default_tensor_type(t)
+Number of parameter: 2.63322M
+load raw dataset begin!
+load raw dataset begin!
+/job/release/TSP/data/test_set/MCTS_tsp1000_test_concorde.txt
+  0%|          | 0/128 [00:00<?, ?it/s] 47%|####6     | 60/128 [00:00<00:00, 596.13it/s] 94%|#########3| 120/128 [00:00<00:00, 435.44it/s]100%|##########| 128/128 [00:00<00:00, 455.14it/s]
+load raw dataset done!
+max_memory_allocated before 40.251953125 MB
+random insertion begin!
+[2026-11-28 06:09:46] TSPTester.py(233) : curr00,  gap:12.787858 %, Elapsed[0.014304m], stu_l:26.222622 , opt_l:23.249508, Memory:12.373535MB
+[2026-11-28 06:09:55] TSPTester.py(328) : step0,  gap:5.386319 %, Elapsed[0.161869m], stu_l:24.501801 , opt_l:23.249508, Memory:69.923340MB
+[2026-11-28 06:10:05] TSPTester.py(328) : step1,  gap:1.782592 %, Elapsed[0.337903m], stu_l:23.663952 , opt_l:23.249508, Memory:80.938965MB
+[2026-11-28 06:10:08] TSPTester.py(328) : step2,  gap:1.321234 %, Elapsed[0.376557m], stu_l:23.556688 , opt_l:23.249508, Memory:90.931641MB
+[2026-11-28 06:10:10] TSPTester.py(328) : step3,  gap:1.141259 %, Elapsed[0.410380m], stu_l:23.514845 , opt_l:23.249508, Memory:90.931641MB
+[2026-11-28 06:10:10] TSPTester.py(328) : step4,  gap:1.101577 %, Elapsed[0.421946m], stu_l:23.505619 , opt_l:23.249508, Memory:121.644531MB
+[2026-11-28 06:10:18] TSPTester.py(328) : step5,  gap:1.055570 %, Elapsed[0.557747m], stu_l:23.494923 , opt_l:23.249508, Memory:121.644531MB
+[2026-11-28 06:10:20] TSPTester.py(328) : step6,  gap:1.049474 %, Elapsed[0.591506m], stu_l:23.493505 , opt_l:23.249508, Memory:121.644531MB
+[2026-11-28 06:10:30] TSPTester.py(328) : step7,  gap:0.851048 %, Elapsed[0.746351m], stu_l:23.447372 , opt_l:23.249508, Memory:121.644531MB
+[2026-11-28 06:10:34] TSPTester.py(328) : step8,  gap:0.806288 %, Elapsed[0.813183m], stu_l:23.436966 , opt_l:23.249508, Memory:121.644531MB
+[2026-11-28 06:10:43] TSPTester.py(328) : step9,  gap:0.806288 %, Elapsed[0.967340m], stu_l:23.436966 , opt_l:23.249508, Memory:121.644531MB
+[2026-11-28 06:10:47] TSPTester.py(328) : step10,  gap:0.711632 %, Elapsed[1.036356m], stu_l:23.414959 , opt_l:23.249508, Memory:121.644531MB
+[2026-11-28 06:10:52] TSPTester.py(328) : step11,  gap:0.695766 %, Elapsed[1.109778m], stu_l:23.411270 , opt_l:23.249508, Memory:121.644531MB
+[2026-11-28 06:10:58] TSPTester.py(328) : step12,  gap:0.695356 %, Elapsed[1.222498m], stu_l:23.411175 , opt_l:23.249508, Memory:121.644531MB
+[2026-11-28 06:11:09] TSPTester.py(328) : step13,  gap:0.695356 %, Elapsed[1.393247m], stu_l:23.411175 , opt_l:23.249508, Memory:121.644531MB
+[2026-11-28 06:11:12] TSPTester.py(328) : step14,  gap:0.638454 %, Elapsed[1.451235m], stu_l:23.397945 , opt_l:23.249508, Memory:121.644531MB
+[2026-11-28 06:11:19] TSPTester.py(328) : step15,  gap:0.638454 %, Elapsed[1.560198m], stu_l:23.397945 , opt_l:23.249508, Memory:121.644531MB
+[2026-11-28 06:11:21] TSPTester.py(328) : step16,  gap:0.577229 %, Elapsed[1.594608m], stu_l:23.383711 , opt_l:23.249508, Memory:121.644531MB
+[2026-11-28 06:11:29] TSPTester.py(328) : step17,  gap:0.492951 %, Elapsed[1.732156m], stu_l:23.364117 , opt_l:23.249508, Memory:121.644531MB
+[2026-11-28 06:11:37] TSPTester.py(328) : step18,  gap:0.430701 %, Elapsed[1.865562m], stu_l:23.349644 , opt_l:23.249508, Memory:121.644531MB
+[2026-11-28 06:11:38] TSPTester.py(328) : step19,  gap:0.393464 %, Elapsed[1.882361m], stu_l:23.340986 , opt_l:23.249508, Memory:121.644531MB
+[2026-11-28 06:11:50] TSPTester.py(328) : step20,  gap:0.393464 %, Elapsed[2.086113m], stu_l:23.340986 , opt_l:23.249508, Memory:121.644531MB
+[2026-11-28 06:12:00] TSPTester.py(328) : step21,  gap:0.393464 %, Elapsed[2.245758m], stu_l:23.340986 , opt_l:23.249508, Memory:121.644531MB
+[2026-11-28 06:12:04] TSPTester.py(328) : step22,  gap:0.373126 %, Elapsed[2.316887m], stu_l:23.336258 , opt_l:23.249508, Memory:121.644531MB
+[2026-11-28 06:12:16] TSPTester.py(328) : step23,  gap:0.360443 %, Elapsed[2.515564m], stu_l:23.333309 , opt_l:23.249508, Memory:121.644531MB
+[2026-11-28 06:12:30] TSPTester.py(328) : step24,  gap:0.359853 %, Elapsed[2.746835m], stu_l:23.333172 , opt_l:23.249508, Memory:121.644531MB
+[2026-11-28 06:12:36] TSPTester.py(328) : step25,  gap:0.357637 %, Elapsed[2.843776m], stu_l:23.332657 , opt_l:23.249508, Memory:121.644531MB
+[2026-11-28 06:12:42] TSPTester.py(328) : step26,  gap:0.356710 %, Elapsed[2.954349m], stu_l:23.332441 , opt_l:23.249508, Memory:121.644531MB
+[2026-11-28 06:12:47] TSPTester.py(328) : step27,  gap:0.355406 %, Elapsed[3.027429m], stu_l:23.332138 , opt_l:23.249508, Memory:121.644531MB
+[2026-11-28 06:12:51] TSPTester.py(328) : step28,  gap:0.355406 %, Elapsed[3.099412m], stu_l:23.332138 , opt_l:23.249508, Memory:121.644531MB
+[2026-11-28 06:13:02] TSPTester.py(328) : step29,  gap:0.355406 %, Elapsed[3.277977m], stu_l:23.332138 , opt_l:23.249508, Memory:121.644531MB
+[2026-11-28 06:13:09] TSPTester.py(328) : step30,  gap:0.355406 %, Elapsed[3.402539m], stu_l:23.332138 , opt_l:23.249508, Memory:121.644531MB
+[2026-11-28 06:13:15] TSPTester.py(328) : step31,  gap:0.355406 %, Elapsed[3.507647m], stu_l:23.332138 , opt_l:23.249508, Memory:121.644531MB
+[2026-11-28 06:13:22] TSPTester.py(328) : step32,  gap:0.333584 %, Elapsed[3.610067m], stu_l:23.327065 , opt_l:23.249508, Memory:121.644531MB
+[2026-11-28 06:13:26] TSPTester.py(328) : step33,  gap:0.308931 %, Elapsed[3.676502m], stu_l:23.321333 , opt_l:23.249508, Memory:121.644531MB
+[2026-11-28 06:13:29] TSPTester.py(328) : step34,  gap:0.308931 %, Elapsed[3.732473m], stu_l:23.321333 , opt_l:23.249508, Memory:121.644531MB
+[2026-11-28 06:13:40] TSPTester.py(328) : step35,  gap:0.308931 %, Elapsed[3.925053m], stu_l:23.321333 , opt_l:23.249508, Memory:121.644531MB
+[2026-11-28 06:13:41] TSPTester.py(328) : step36,  gap:0.281801 %, Elapsed[3.937102m], stu_l:23.315025 , opt_l:23.249508, Memory:126.153809MB
+[2026-11-28 06:13:52] TSPTester.py(328) : step37,  gap:0.281801 %, Elapsed[4.124292m], stu_l:23.315025 , opt_l:23.249508, Memory:126.153809MB
+[2026-11-28 06:13:59] TSPTester.py(328) : step38,  gap:0.271661 %, Elapsed[4.226669m], stu_l:23.312668 , opt_l:23.249508, Memory:126.153809MB
+[2026-11-28 06:14:10] TSPTester.py(328) : step39,  gap:0.270316 %, Elapsed[4.418434m], stu_l:23.312355 , opt_l:23.249508, Memory:126.153809MB
+[2026-11-28 06:14:14] TSPTester.py(328) : step40,  gap:0.270316 %, Elapsed[4.488995m], stu_l:23.312355 , opt_l:23.249508, Memory:126.153809MB
+[2026-11-28 06:14:25] TSPTester.py(328) : step41,  gap:0.270316 %, Elapsed[4.670867m], stu_l:23.312355 , opt_l:23.249508, Memory:126.153809MB
+[2026-11-28 06:14:31] TSPTester.py(328) : step42,  gap:0.270177 %, Elapsed[4.774734m], stu_l:23.312323 , opt_l:23.249508, Memory:126.153809MB
+[2026-11-28 06:14:40] TSPTester.py(328) : step43,  gap:0.270177 %, Elapsed[4.910059m], stu_l:23.312323 , opt_l:23.249508, Memory:126.153809MB
+[2026-11-28 06:14:42] TSPTester.py(328) : step44,  gap:0.258888 %, Elapsed[4.949552m], stu_l:23.309698 , opt_l:23.249508, Memory:126.153809MB
+[2026-11-28 06:14:53] TSPTester.py(328) : step45,  gap:0.258888 %, Elapsed[5.141181m], stu_l:23.309698 , opt_l:23.249508, Memory:126.153809MB
+[2026-11-28 06:15:01] TSPTester.py(328) : step46,  gap:0.258880 %, Elapsed[5.268083m], stu_l:23.309696 , opt_l:23.249508, Memory:126.153809MB
+[2026-11-28 06:15:02] TSPTester.py(328) : step47,  gap:0.255771 %, Elapsed[5.282172m], stu_l:23.308973 , opt_l:23.249508, Memory:126.153809MB
+[2026-11-28 06:15:05] TSPTester.py(328) : step48,  gap:0.244556 %, Elapsed[5.328649m], stu_l:23.306366 , opt_l:23.249508, Memory:126.153809MB
+[2026-11-28 06:15:06] TSPTester.py(328) : step49,  gap:0.243834 %, Elapsed[5.350711m], stu_l:23.306198 , opt_l:23.249508, Memory:126.153809MB
+[2026-11-28 06:15:09] TSPTester.py(328) : step50,  gap:0.235310 %, Elapsed[5.393155m], stu_l:23.304216 , opt_l:23.249508, Memory:126.153809MB
+[2026-11-28 06:15:14] TSPTester.py(328) : step51,  gap:0.235310 %, Elapsed[5.492728m], stu_l:23.304216 , opt_l:23.249508, Memory:126.153809MB
+[2026-11-28 06:15:18] TSPTester.py(328) : step52,  gap:0.235310 %, Elapsed[5.558581m], stu_l:23.304216 , opt_l:23.249508, Memory:126.153809MB
+[2026-11-28 06:15:31] TSPTester.py(328) : step53,  gap:0.235310 %, Elapsed[5.771305m], stu_l:23.304216 , opt_l:23.249508, Memory:126.153809MB
+[2026-11-28 06:15:43] TSPTester.py(328) : step54,  gap:0.235310 %, Elapsed[5.964242m], stu_l:23.304216 , opt_l:23.249508, Memory:126.153809MB
+[2026-11-28 06:15:55] TSPTester.py(328) : step55,  gap:0.235310 %, Elapsed[6.173735m], stu_l:23.304216 , opt_l:23.249508, Memory:126.153809MB
+[2026-11-28 06:15:59] TSPTester.py(328) : step56,  gap:0.226901 %, Elapsed[6.231621m], stu_l:23.302261 , opt_l:23.249508, Memory:126.153809MB
+[2026-11-28 06:15:59] TSPTester.py(328) : step57,  gap:0.217303 %, Elapsed[6.240023m], stu_l:23.300030 , opt_l:23.249508, Memory:164.427246MB
+[2026-11-28 06:16:07] TSPTester.py(328) : step58,  gap:0.217303 %, Elapsed[6.361868m], stu_l:23.300030 , opt_l:23.249508, Memory:164.427246MB
+[2026-11-28 06:16:16] TSPTester.py(328) : step59,  gap:0.217303 %, Elapsed[6.516357m], stu_l:23.300030 , opt_l:23.249508, Memory:164.427246MB
+[2026-11-28 06:16:27] TSPTester.py(328) : step60,  gap:0.217303 %, Elapsed[6.702817m], stu_l:23.300030 , opt_l:23.249508, Memory:164.427246MB
+[2026-11-28 06:16:37] TSPTester.py(328) : step61,  gap:0.217303 %, Elapsed[6.874670m], stu_l:23.300030 , opt_l:23.249508, Memory:164.427246MB
+[2026-11-28 06:16:42] TSPTester.py(328) : step62,  gap:0.217303 %, Elapsed[6.943504m], stu_l:23.300030 , opt_l:23.249508, Memory:164.427246MB
+[2026-11-28 06:16:43] TSPTester.py(328) : step63,  gap:0.209591 %, Elapsed[6.965767m], stu_l:23.298237 , opt_l:23.249508, Memory:164.427246MB
+[2026-11-28 06:16:44] TSPTester.py(328) : step64,  gap:0.207901 %, Elapsed[6.986006m], stu_l:23.297844 , opt_l:23.249508, Memory:164.427246MB
+[2026-11-28 06:16:51] TSPTester.py(328) : step65,  gap:0.207901 %, Elapsed[7.103869m], stu_l:23.297844 , opt_l:23.249508, Memory:164.427246MB
+[2026-11-28 06:16:59] TSPTester.py(328) : step66,  gap:0.207901 %, Elapsed[7.239140m], stu_l:23.297844 , opt_l:23.249508, Memory:164.427246MB
+[2026-11-28 06:17:03] TSPTester.py(328) : step67,  gap:0.207901 %, Elapsed[7.309510m], stu_l:23.297844 , opt_l:23.249508, Memory:164.427246MB
+[2026-11-28 06:17:11] TSPTester.py(328) : step68,  gap:0.207901 %, Elapsed[7.431693m], stu_l:23.297844 , opt_l:23.249508, Memory:164.427246MB
+[2026-11-28 06:17:11] TSPTester.py(328) : step69,  gap:0.206687 %, Elapsed[7.442235m], stu_l:23.297562 , opt_l:23.249508, Memory:164.427246MB
+[2026-11-28 06:17:12] TSPTester.py(328) : step70,  gap:0.206096 %, Elapsed[7.454430m], stu_l:23.297424 , opt_l:23.249508, Memory:164.427246MB
+[2026-11-28 06:17:15] TSPTester.py(328) : step71,  gap:0.206096 %, Elapsed[7.496572m], stu_l:23.297424 , opt_l:23.249508, Memory:164.427246MB
+[2026-11-28 06:17:19] TSPTester.py(328) : step72,  gap:0.206096 %, Elapsed[7.563864m], stu_l:23.297424 , opt_l:23.249508, Memory:164.427246MB
+[2026-11-28 06:17:28] TSPTester.py(328) : step73,  gap:0.206096 %, Elapsed[7.709735m], stu_l:23.297424 , opt_l:23.249508, Memory:164.427246MB
+[2026-11-28 06:17:37] TSPTester.py(328) : step74,  gap:0.206096 %, Elapsed[7.864499m], stu_l:23.297424 , opt_l:23.249508, Memory:164.427246MB
+[2026-11-28 06:17:44] TSPTester.py(328) : step75,  gap:0.206096 %, Elapsed[7.985607m], stu_l:23.297424 , opt_l:23.249508, Memory:164.427246MB
+[2026-11-28 06:17:49] TSPTester.py(328) : step76,  gap:0.206096 %, Elapsed[8.075694m], stu_l:23.297424 , opt_l:23.249508, Memory:164.427246MB
+[2026-11-28 06:17:50] TSPTester.py(328) : step77,  gap:0.203406 %, Elapsed[8.088812m], stu_l:23.296799 , opt_l:23.249508, Memory:164.427246MB
+[2026-11-28 06:17:56] TSPTester.py(328) : step78,  gap:0.203406 %, Elapsed[8.191391m], stu_l:23.296799 , opt_l:23.249508, Memory:164.427246MB
+[2026-11-28 06:18:05] TSPTester.py(328) : step79,  gap:0.203406 %, Elapsed[8.341564m], stu_l:23.296799 , opt_l:23.249508, Memory:164.427246MB
+[2026-11-28 06:18:09] TSPTester.py(328) : step80,  gap:0.203406 %, Elapsed[8.394094m], stu_l:23.296799 , opt_l:23.249508, Memory:164.427246MB
+[2026-11-28 06:18:15] TSPTester.py(328) : step81,  gap:0.203406 %, Elapsed[8.501742m], stu_l:23.296799 , opt_l:23.249508, Memory:164.427246MB
+[2026-11-28 06:18:25] TSPTester.py(328) : step82,  gap:0.203406 %, Elapsed[8.661718m], stu_l:23.296799 , opt_l:23.249508, Memory:164.427246MB
+[2026-11-28 06:18:29] TSPTester.py(328) : step83,  gap:0.203406 %, Elapsed[8.739483m], stu_l:23.296799 , opt_l:23.249508, Memory:164.427246MB
+[2026-11-28 06:18:34] TSPTester.py(328) : step84,  gap:0.203406 %, Elapsed[8.813228m], stu_l:23.296799 , opt_l:23.249508, Memory:164.427246MB
+[2026-11-28 06:18:34] TSPTester.py(328) : step85,  gap:0.201232 %, Elapsed[8.825944m], stu_l:23.296293 , opt_l:23.249508, Memory:164.427246MB
+[2026-11-28 06:18:40] TSPTester.py(328) : step86,  gap:0.201240 %, Elapsed[8.912170m], stu_l:23.296295 , opt_l:23.249508, Memory:164.427246MB
+[2026-11-28 06:18:50] TSPTester.py(328) : step87,  gap:0.201232 %, Elapsed[9.077914m], stu_l:23.296293 , opt_l:23.249508, Memory:164.427246MB
+[2026-11-28 06:18:56] TSPTester.py(328) : step88,  gap:0.201232 %, Elapsed[9.178061m], stu_l:23.296293 , opt_l:23.249508, Memory:164.427246MB
+[2026-11-28 06:19:07] TSPTester.py(328) : step89,  gap:0.201232 %, Elapsed[9.365022m], stu_l:23.296293 , opt_l:23.249508, Memory:164.427246MB
+[2026-11-28 06:19:18] TSPTester.py(328) : step90,  gap:0.201232 %, Elapsed[9.543788m], stu_l:23.296293 , opt_l:23.249508, Memory:164.427246MB
+[2026-11-28 06:19:26] TSPTester.py(328) : step91,  gap:0.201232 %, Elapsed[9.691745m], stu_l:23.296293 , opt_l:23.249508, Memory:164.427246MB
+[2026-11-28 06:19:39] TSPTester.py(328) : step92,  gap:0.201232 %, Elapsed[9.893345m], stu_l:23.296293 , opt_l:23.249508, Memory:164.427246MB
+[2026-11-28 06:19:40] TSPTester.py(328) : step93,  gap:0.196884 %, Elapsed[9.917840m], stu_l:23.295282 , opt_l:23.249508, Memory:164.427246MB
+[2026-11-28 06:19:41] TSPTester.py(328) : step94,  gap:0.196875 %, Elapsed[9.941964m], stu_l:23.295280 , opt_l:23.249508, Memory:164.427246MB
+[2026-11-28 06:19:51] TSPTester.py(328) : step95,  gap:0.196884 %, Elapsed[10.105664m], stu_l:23.295282 , opt_l:23.249508, Memory:164.427246MB
+[2026-11-28 06:19:54] TSPTester.py(328) : step96,  gap:0.196884 %, Elapsed[10.155245m], stu_l:23.295282 , opt_l:23.249508, Memory:164.427246MB
+[2026-11-28 06:19:58] TSPTester.py(328) : step97,  gap:0.196884 %, Elapsed[10.220295m], stu_l:23.295282 , opt_l:23.249508, Memory:164.427246MB
+[2026-11-28 06:20:02] TSPTester.py(328) : step98,  gap:0.196884 %, Elapsed[10.292691m], stu_l:23.295282 , opt_l:23.249508, Memory:164.427246MB
+[2026-11-28 06:20:14] TSPTester.py(328) : step99,  gap:0.196884 %, Elapsed[10.485488m], stu_l:23.295282 , opt_l:23.249508, Memory:164.427246MB
+max_memory_allocated 164.42724609375 MB
+[2026-11-28 06:20:14] TSPTester.py(103) : episode   8/128, Elapsed[10.485508m], Remain[2.621377h], score:23.250,Score_studetnt: 23.2953, aug_score:23.295
+max_memory_allocated before 164.42724609375 MB
+random insertion begin!
+[2026-11-28 06:20:14] TSPTester.py(233) : curr00,  gap:12.352617 %, Elapsed[10.485946m], stu_l:25.987110 , opt_l:23.129955, Memory:20.437500MB
+[2026-11-28 06:20:15] TSPTester.py(328) : step0,  gap:8.363794 %, Elapsed[10.496031m], stu_l:25.064497 , opt_l:23.129955, Memory:137.703613MB
+[2026-11-28 06:20:18] TSPTester.py(328) : step1,  gap:3.496895 %, Elapsed[10.543642m], stu_l:23.938786 , opt_l:23.129955, Memory:137.703613MB
+[2026-11-28 06:20:28] TSPTester.py(328) : step2,  gap:1.682981 %, Elapsed[10.715828m], stu_l:23.519228 , opt_l:23.129955, Memory:137.703613MB
+[2026-11-28 06:20:38] TSPTester.py(328) : step3,  gap:1.645732 %, Elapsed[10.885837m], stu_l:23.510612 , opt_l:23.129955, Memory:137.703613MB
+[2026-11-28 06:20:43] TSPTester.py(328) : step4,  gap:1.451303 %, Elapsed[10.968409m], stu_l:23.465641 , opt_l:23.129955, Memory:137.703613MB
+[2026-11-28 06:20:52] TSPTester.py(328) : step5,  gap:1.451303 %, Elapsed[11.120128m], stu_l:23.465641 , opt_l:23.129955, Memory:137.703613MB
+[2026-11-28 06:21:02] TSPTester.py(328) : step6,  gap:1.162998 %, Elapsed[11.276607m], stu_l:23.398956 , opt_l:23.129955, Memory:137.703613MB
+[2026-11-28 06:21:12] TSPTester.py(328) : step7,  gap:0.949619 %, Elapsed[11.452413m], stu_l:23.349602 , opt_l:23.129955, Memory:137.703613MB
+[2026-11-28 06:21:20] TSPTester.py(328) : step8,  gap:0.910878 %, Elapsed[11.584838m], stu_l:23.340641 , opt_l:23.129955, Memory:137.703613MB
+[2026-11-28 06:21:32] TSPTester.py(328) : step9,  gap:0.898971 %, Elapsed[11.785060m], stu_l:23.337887 , opt_l:23.129955, Memory:137.703613MB
+[2026-11-28 06:21:41] TSPTester.py(328) : step10,  gap:0.847028 %, Elapsed[11.936932m], stu_l:23.325872 , opt_l:23.129955, Memory:137.703613MB
+[2026-11-28 06:21:45] TSPTester.py(328) : step11,  gap:0.758340 %, Elapsed[12.003220m], stu_l:23.305359 , opt_l:23.129955, Memory:137.703613MB
+[2026-11-28 06:21:54] TSPTester.py(328) : step12,  gap:0.757672 %, Elapsed[12.155812m], stu_l:23.305204 , opt_l:23.129955, Memory:137.703613MB
+[2026-11-28 06:22:01] TSPTester.py(328) : step13,  gap:0.677584 %, Elapsed[12.269739m], stu_l:23.286680 , opt_l:23.129955, Memory:137.703613MB
+[2026-11-28 06:22:04] TSPTester.py(328) : step14,  gap:0.592244 %, Elapsed[12.313206m], stu_l:23.266941 , opt_l:23.129955, Memory:137.703613MB
+[2026-11-28 06:22:10] TSPTester.py(328) : step15,  gap:0.592244 %, Elapsed[12.412453m], stu_l:23.266941 , opt_l:23.129955, Memory:137.703613MB
+[2026-11-28 06:22:13] TSPTester.py(328) : step16,  gap:0.574927 %, Elapsed[12.475782m], stu_l:23.262936 , opt_l:23.129955, Memory:137.703613MB
+[2026-11-28 06:22:21] TSPTester.py(328) : step17,  gap:0.530364 %, Elapsed[12.601309m], stu_l:23.252628 , opt_l:23.129955, Memory:137.703613MB
+[2026-11-28 06:22:25] TSPTester.py(328) : step18,  gap:0.498534 %, Elapsed[12.665169m], stu_l:23.245266 , opt_l:23.129955, Memory:137.703613MB
+[2026-11-28 06:22:32] TSPTester.py(328) : step19,  gap:0.498534 %, Elapsed[12.784695m], stu_l:23.245266 , opt_l:23.129955, Memory:137.703613MB
+[2026-11-28 06:22:39] TSPTester.py(328) : step20,  gap:0.490230 %, Elapsed[12.904345m], stu_l:23.243345 , opt_l:23.129955, Memory:137.703613MB
+[2026-11-28 06:22:46] TSPTester.py(328) : step21,  gap:0.461129 %, Elapsed[13.019989m], stu_l:23.236614 , opt_l:23.129955, Memory:137.703613MB
+[2026-11-28 06:22:55] TSPTester.py(328) : step22,  gap:0.461129 %, Elapsed[13.162324m], stu_l:23.236614 , opt_l:23.129955, Memory:137.703613MB
+[2026-11-28 06:23:01] TSPTester.py(328) : step23,  gap:0.433859 %, Elapsed[13.267836m], stu_l:23.230307 , opt_l:23.129955, Memory:137.703613MB
+[2026-11-28 06:23:07] TSPTester.py(328) : step24,  gap:0.433859 %, Elapsed[13.364793m], stu_l:23.230307 , opt_l:23.129955, Memory:137.703613MB
+[2026-11-28 06:23:14] TSPTester.py(328) : step25,  gap:0.433785 %, Elapsed[13.482445m], stu_l:23.230289 , opt_l:23.129955, Memory:137.703613MB
+[2026-11-28 06:23:19] TSPTester.py(328) : step26,  gap:0.425984 %, Elapsed[13.563727m], stu_l:23.228485 , opt_l:23.129955, Memory:137.703613MB
+[2026-11-28 06:23:28] TSPTester.py(328) : step27,  gap:0.425984 %, Elapsed[13.719422m], stu_l:23.228485 , opt_l:23.129955, Memory:137.703613MB
+[2026-11-28 06:23:36] TSPTester.py(328) : step28,  gap:0.425753 %, Elapsed[13.848750m], stu_l:23.228432 , opt_l:23.129955, Memory:137.703613MB
+[2026-11-28 06:23:40] TSPTester.py(328) : step29,  gap:0.416385 %, Elapsed[13.914547m], stu_l:23.226265 , opt_l:23.129955, Memory:137.703613MB
+[2026-11-28 06:23:44] TSPTester.py(328) : step30,  gap:0.392858 %, Elapsed[13.979311m], stu_l:23.220823 , opt_l:23.129955, Memory:137.703613MB
+[2026-11-28 06:23:47] TSPTester.py(328) : step31,  gap:0.370858 %, Elapsed[14.036293m], stu_l:23.215734 , opt_l:23.129955, Memory:137.703613MB
+[2026-11-28 06:23:55] TSPTester.py(328) : step32,  gap:0.370866 %, Elapsed[14.167574m], stu_l:23.215736 , opt_l:23.129955, Memory:137.703613MB
+[2026-11-28 06:23:58] TSPTester.py(328) : step33,  gap:0.359890 %, Elapsed[14.216818m], stu_l:23.213198 , opt_l:23.129955, Memory:137.703613MB
+[2026-11-28 06:24:02] TSPTester.py(328) : step34,  gap:0.352229 %, Elapsed[14.291053m], stu_l:23.211426 , opt_l:23.129955, Memory:137.703613MB
+[2026-11-28 06:24:07] TSPTester.py(328) : step35,  gap:0.351306 %, Elapsed[14.359906m], stu_l:23.211212 , opt_l:23.129955, Memory:137.703613MB
+[2026-11-28 06:24:12] TSPTester.py(328) : step36,  gap:0.351306 %, Elapsed[14.455804m], stu_l:23.211212 , opt_l:23.129955, Memory:137.703613MB
+[2026-11-28 06:24:21] TSPTester.py(328) : step37,  gap:0.310677 %, Elapsed[14.596532m], stu_l:23.201815 , opt_l:23.129955, Memory:137.703613MB
+[2026-11-28 06:24:22] TSPTester.py(328) : step38,  gap:0.244344 %, Elapsed[14.610778m], stu_l:23.186472 , opt_l:23.129955, Memory:137.703613MB
+[2026-11-28 06:24:32] TSPTester.py(328) : step39,  gap:0.244336 %, Elapsed[14.790062m], stu_l:23.186470 , opt_l:23.129955, Memory:137.703613MB
+[2026-11-28 06:24:38] TSPTester.py(328) : step40,  gap:0.244336 %, Elapsed[14.884864m], stu_l:23.186470 , opt_l:23.129955, Memory:137.703613MB
+[2026-11-28 06:24:45] TSPTester.py(328) : step41,  gap:0.244336 %, Elapsed[15.009413m], stu_l:23.186470 , opt_l:23.129955, Memory:137.703613MB
+[2026-11-28 06:24:50] TSPTester.py(328) : step42,  gap:0.234317 %, Elapsed[15.080925m], stu_l:23.184153 , opt_l:23.129955, Memory:137.703613MB
+[2026-11-28 06:24:53] TSPTester.py(328) : step43,  gap:0.227563 %, Elapsed[15.127015m], stu_l:23.182590 , opt_l:23.129955, Memory:137.703613MB
+[2026-11-28 06:24:58] TSPTester.py(328) : step44,  gap:0.200293 %, Elapsed[15.225344m], stu_l:23.176283 , opt_l:23.129955, Memory:137.703613MB
+[2026-11-28 06:24:59] TSPTester.py(328) : step45,  gap:0.175422 %, Elapsed[15.239334m], stu_l:23.170530 , opt_l:23.129955, Memory:137.703613MB
+[2026-11-28 06:25:10] TSPTester.py(328) : step46,  gap:0.175422 %, Elapsed[15.411432m], stu_l:23.170530 , opt_l:23.129955, Memory:137.703613MB
+[2026-11-28 06:25:15] TSPTester.py(328) : step47,  gap:0.166359 %, Elapsed[15.503169m], stu_l:23.168434 , opt_l:23.129955, Memory:137.703613MB
+[2026-11-28 06:25:16] TSPTester.py(328) : step48,  gap:0.157858 %, Elapsed[15.512610m], stu_l:23.166468 , opt_l:23.129955, Memory:142.121582MB
+[2026-11-28 06:25:19] TSPTester.py(328) : step49,  gap:0.148432 %, Elapsed[15.572727m], stu_l:23.164288 , opt_l:23.129955, Memory:142.121582MB
+[2026-11-28 06:25:27] TSPTester.py(328) : step50,  gap:0.143633 %, Elapsed[15.697905m], stu_l:23.163177 , opt_l:23.129955, Memory:142.121582MB
+[2026-11-28 06:25:35] TSPTester.py(328) : step51,  gap:0.133729 %, Elapsed[15.830889m], stu_l:23.160887 , opt_l:23.129955, Memory:142.121582MB
+[2026-11-28 06:25:40] TSPTester.py(328) : step52,  gap:0.093199 %, Elapsed[15.920470m], stu_l:23.151512 , opt_l:23.129955, Memory:142.121582MB
+[2026-11-28 06:25:46] TSPTester.py(328) : step53,  gap:0.093199 %, Elapsed[16.019147m], stu_l:23.151512 , opt_l:23.129955, Memory:142.121582MB
+[2026-11-28 06:25:49] TSPTester.py(328) : step54,  gap:0.089389 %, Elapsed[16.071548m], stu_l:23.150631 , opt_l:23.129955, Memory:142.121582MB
+[2026-11-28 06:25:51] TSPTester.py(328) : step55,  gap:0.084227 %, Elapsed[16.096049m], stu_l:23.149437 , opt_l:23.129955, Memory:142.121582MB
+[2026-11-28 06:25:51] TSPTester.py(328) : step56,  gap:0.078554 %, Elapsed[16.104233m], stu_l:23.148125 , opt_l:23.129955, Memory:166.561035MB
+[2026-11-28 06:25:57] TSPTester.py(328) : step57,  gap:0.078562 %, Elapsed[16.208405m], stu_l:23.148127 , opt_l:23.129955, Memory:166.561035MB
+[2026-11-28 06:26:05] TSPTester.py(328) : step58,  gap:0.078562 %, Elapsed[16.327574m], stu_l:23.148127 , opt_l:23.129955, Memory:166.561035MB
+[2026-11-28 06:26:09] TSPTester.py(328) : step59,  gap:0.078562 %, Elapsed[16.399848m], stu_l:23.148127 , opt_l:23.129955, Memory:166.561035MB
+[2026-11-28 06:26:18] TSPTester.py(328) : step60,  gap:0.078554 %, Elapsed[16.554193m], stu_l:23.148125 , opt_l:23.129955, Memory:166.561035MB
+[2026-11-28 06:26:28] TSPTester.py(328) : step61,  gap:0.078562 %, Elapsed[16.724816m], stu_l:23.148127 , opt_l:23.129955, Memory:166.561035MB
+[2026-11-28 06:26:31] TSPTester.py(328) : step62,  gap:0.078248 %, Elapsed[16.762025m], stu_l:23.148054 , opt_l:23.129955, Memory:166.561035MB
+[2026-11-28 06:26:39] TSPTester.py(328) : step63,  gap:0.078248 %, Elapsed[16.908377m], stu_l:23.148054 , opt_l:23.129955, Memory:166.561035MB
+[2026-11-28 06:26:45] TSPTester.py(328) : step64,  gap:0.078248 %, Elapsed[17.003493m], stu_l:23.148054 , opt_l:23.129955, Memory:166.561035MB
+[2026-11-28 06:26:54] TSPTester.py(328) : step65,  gap:0.078248 %, Elapsed[17.150784m], stu_l:23.148054 , opt_l:23.129955, Memory:166.561035MB
+[2026-11-28 06:26:59] TSPTester.py(328) : step66,  gap:0.078248 %, Elapsed[17.228131m], stu_l:23.148054 , opt_l:23.129955, Memory:166.561035MB
+[2026-11-28 06:27:08] TSPTester.py(328) : step67,  gap:0.078248 %, Elapsed[17.390887m], stu_l:23.148054 , opt_l:23.129955, Memory:166.561035MB
+[2026-11-28 06:27:16] TSPTester.py(328) : step68,  gap:0.078248 %, Elapsed[17.510893m], stu_l:23.148054 , opt_l:23.129955, Memory:166.561035MB
+[2026-11-28 06:27:18] TSPTester.py(328) : step69,  gap:0.062325 %, Elapsed[17.553015m], stu_l:23.144371 , opt_l:23.129955, Memory:166.561035MB
+[2026-11-28 06:27:24] TSPTester.py(328) : step70,  gap:0.062325 %, Elapsed[17.652397m], stu_l:23.144371 , opt_l:23.129955, Memory:166.561035MB
+[2026-11-28 06:27:30] TSPTester.py(328) : step71,  gap:0.062325 %, Elapsed[17.759151m], stu_l:23.144371 , opt_l:23.129955, Memory:166.561035MB
+[2026-11-28 06:27:31] TSPTester.py(328) : step72,  gap:0.056239 %, Elapsed[17.767304m], stu_l:23.142963 , opt_l:23.129955, Memory:166.597168MB
+[2026-11-28 06:27:39] TSPTester.py(328) : step73,  gap:0.056248 %, Elapsed[17.907886m], stu_l:23.142965 , opt_l:23.129955, Memory:166.597168MB
+[2026-11-28 06:27:45] TSPTester.py(328) : step74,  gap:0.054532 %, Elapsed[18.003706m], stu_l:23.142569 , opt_l:23.129955, Memory:166.597168MB
+[2026-11-28 06:27:52] TSPTester.py(328) : step75,  gap:0.042254 %, Elapsed[18.118713m], stu_l:23.139729 , opt_l:23.129955, Memory:166.597168MB
+[2026-11-28 06:28:03] TSPTester.py(328) : step76,  gap:0.042254 %, Elapsed[18.303482m], stu_l:23.139729 , opt_l:23.129955, Memory:166.597168MB
+[2026-11-28 06:28:12] TSPTester.py(328) : step77,  gap:0.042254 %, Elapsed[18.457623m], stu_l:23.139729 , opt_l:23.129955, Memory:166.597168MB
+[2026-11-28 06:28:22] TSPTester.py(328) : step78,  gap:0.042254 %, Elapsed[18.617748m], stu_l:23.139729 , opt_l:23.129955, Memory:166.597168MB
+[2026-11-28 06:28:32] TSPTester.py(328) : step79,  gap:0.042254 %, Elapsed[18.777057m], stu_l:23.139729 , opt_l:23.129955, Memory:166.597168MB
+[2026-11-28 06:28:35] TSPTester.py(328) : step80,  gap:0.042188 %, Elapsed[18.831241m], stu_l:23.139713 , opt_l:23.129955, Memory:166.597168MB
+[2026-11-28 06:28:39] TSPTester.py(328) : step81,  gap:0.040423 %, Elapsed[18.898103m], stu_l:23.139305 , opt_l:23.129955, Memory:166.597168MB
+[2026-11-28 06:28:42] TSPTester.py(328) : step82,  gap:0.040423 %, Elapsed[18.954162m], stu_l:23.139305 , opt_l:23.129955, Memory:166.597168MB
+[2026-11-28 06:28:45] TSPTester.py(328) : step83,  gap:0.040423 %, Elapsed[18.999083m], stu_l:23.139305 , opt_l:23.129955, Memory:166.597168MB
+[2026-11-28 06:28:50] TSPTester.py(328) : step84,  gap:0.025003 %, Elapsed[19.078262m], stu_l:23.135738 , opt_l:23.129955, Memory:166.597168MB
+[2026-11-28 06:28:55] TSPTester.py(328) : step85,  gap:0.025003 %, Elapsed[19.172289m], stu_l:23.135738 , opt_l:23.129955, Memory:166.597168MB
+[2026-11-28 06:28:59] TSPTester.py(328) : step86,  gap:0.021193 %, Elapsed[19.236653m], stu_l:23.134857 , opt_l:23.129955, Memory:166.597168MB
+[2026-11-28 06:29:07] TSPTester.py(328) : step87,  gap:0.021193 %, Elapsed[19.376251m], stu_l:23.134857 , opt_l:23.129955, Memory:166.597168MB
+[2026-11-28 06:29:20] TSPTester.py(328) : step88,  gap:0.021193 %, Elapsed[19.580115m], stu_l:23.134857 , opt_l:23.129955, Memory:166.597168MB
+[2026-11-28 06:29:30] TSPTester.py(328) : step89,  gap:0.021193 %, Elapsed[19.747835m], stu_l:23.134857 , opt_l:23.129955, Memory:166.597168MB
+[2026-11-28 06:29:36] TSPTester.py(328) : step90,  gap:0.021193 %, Elapsed[19.847950m], stu_l:23.134857 , opt_l:23.129955, Memory:166.597168MB
+[2026-11-28 06:29:47] TSPTester.py(328) : step91,  gap:0.021193 %, Elapsed[20.035644m], stu_l:23.134857 , opt_l:23.129955, Memory:166.597168MB
+[2026-11-28 06:29:56] TSPTester.py(328) : step92,  gap:0.021193 %, Elapsed[20.182198m], stu_l:23.134857 , opt_l:23.129955, Memory:166.597168MB
+[2026-11-28 06:30:01] TSPTester.py(328) : step93,  gap:0.021193 %, Elapsed[20.269400m], stu_l:23.134857 , opt_l:23.129955, Memory:166.597168MB
+[2026-11-28 06:30:08] TSPTester.py(328) : step94,  gap:0.021193 %, Elapsed[20.384590m], stu_l:23.134857 , opt_l:23.129955, Memory:166.597168MB
+[2026-11-28 06:30:14] TSPTester.py(328) : step95,  gap:0.021193 %, Elapsed[20.489114m], stu_l:23.134857 , opt_l:23.129955, Memory:166.597168MB
+[2026-11-28 06:30:16] TSPTester.py(328) : step96,  gap:0.015709 %, Elapsed[20.516981m], stu_l:23.133589 , opt_l:23.129955, Memory:166.597168MB
+[2026-11-28 06:30:25] TSPTester.py(328) : step97,  gap:0.015717 %, Elapsed[20.673518m], stu_l:23.133591 , opt_l:23.129955, Memory:166.597168MB
+[2026-11-28 06:30:37] TSPTester.py(328) : step98,  gap:0.015717 %, Elapsed[20.870611m], stu_l:23.133591 , opt_l:23.129955, Memory:166.597168MB
+[2026-11-28 06:30:45] TSPTester.py(328) : step99,  gap:0.015709 %, Elapsed[21.006271m], stu_l:23.133589 , opt_l:23.129955, Memory:166.597168MB
+max_memory_allocated 166.59716796875 MB
+[2026-11-28 06:30:45] TSPTester.py(103) : episode  16/128, Elapsed[21.006295m], Remain[2.450734h], score:23.130,Score_studetnt: 23.1336, aug_score:23.134
+max_memory_allocated before 166.59716796875 MB
+random insertion begin!
+[2026-11-28 06:30:45] TSPTester.py(233) : curr00,  gap:12.456120 %, Elapsed[21.006740m], stu_l:26.161491 , opt_l:23.263733, Memory:20.498535MB
+[2026-11-28 06:30:57] TSPTester.py(328) : step0,  gap:2.043012 %, Elapsed[21.201213m], stu_l:23.739014 , opt_l:23.263733, Memory:88.162109MB
+[2026-11-28 06:31:05] TSPTester.py(328) : step1,  gap:1.043511 %, Elapsed[21.328950m], stu_l:23.506493 , opt_l:23.263733, Memory:88.162109MB
+[2026-11-28 06:31:13] TSPTester.py(328) : step2,  gap:0.907264 %, Elapsed[21.464347m], stu_l:23.474796 , opt_l:23.263733, Memory:88.162109MB
+[2026-11-28 06:31:15] TSPTester.py(328) : step3,  gap:0.814207 %, Elapsed[21.498735m], stu_l:23.453148 , opt_l:23.263733, Memory:92.774414MB
+[2026-11-28 06:31:23] TSPTester.py(328) : step4,  gap:0.732481 %, Elapsed[21.636699m], stu_l:23.434135 , opt_l:23.263733, Memory:92.774414MB
+[2026-11-28 06:31:27] TSPTester.py(328) : step5,  gap:0.657520 %, Elapsed[21.708973m], stu_l:23.416697 , opt_l:23.263733, Memory:92.774414MB
+[2026-11-28 06:31:34] TSPTester.py(328) : step6,  gap:0.641967 %, Elapsed[21.811877m], stu_l:23.413078 , opt_l:23.263733, Memory:92.774414MB
+[2026-11-28 06:31:45] TSPTester.py(328) : step7,  gap:0.617690 %, Elapsed[22.007169m], stu_l:23.407431 , opt_l:23.263733, Memory:92.774414MB
+[2026-11-28 06:31:46] TSPTester.py(328) : step8,  gap:0.585059 %, Elapsed[22.017436m], stu_l:23.399839 , opt_l:23.263733, Memory:133.195801MB
+[2026-11-28 06:31:51] TSPTester.py(328) : step9,  gap:0.565685 %, Elapsed[22.108798m], stu_l:23.395332 , opt_l:23.263733, Memory:133.195801MB
+[2026-11-28 06:31:57] TSPTester.py(328) : step10,  gap:0.513827 %, Elapsed[22.202600m], stu_l:23.383268 , opt_l:23.263733, Memory:133.195801MB
+[2026-11-28 06:32:00] TSPTester.py(328) : step11,  gap:0.438259 %, Elapsed[22.250230m], stu_l:23.365688 , opt_l:23.263733, Memory:133.195801MB
+[2026-11-28 06:32:01] TSPTester.py(328) : step12,  gap:0.410842 %, Elapsed[22.262086m], stu_l:23.359310 , opt_l:23.263733, Memory:133.195801MB
+[2026-11-28 06:32:08] TSPTester.py(328) : step13,  gap:0.410842 %, Elapsed[22.390996m], stu_l:23.359310 , opt_l:23.263733, Memory:133.195801MB
+[2026-11-28 06:32:13] TSPTester.py(328) : step14,  gap:0.396937 %, Elapsed[22.474490m], stu_l:23.356075 , opt_l:23.263733, Memory:133.195801MB
+[2026-11-28 06:32:18] TSPTester.py(328) : step15,  gap:0.368659 %, Elapsed[22.553286m], stu_l:23.349497 , opt_l:23.263733, Memory:133.195801MB
+[2026-11-28 06:32:29] TSPTester.py(328) : step16,  gap:0.368659 %, Elapsed[22.738689m], stu_l:23.349497 , opt_l:23.263733, Memory:133.195801MB
+[2026-11-28 06:32:40] TSPTester.py(328) : step17,  gap:0.368659 %, Elapsed[22.914139m], stu_l:23.349497 , opt_l:23.263733, Memory:133.195801MB
+[2026-11-28 06:32:49] TSPTester.py(328) : step18,  gap:0.368659 %, Elapsed[23.059681m], stu_l:23.349497 , opt_l:23.263733, Memory:133.195801MB
+[2026-11-28 06:32:57] TSPTester.py(328) : step19,  gap:0.359354 %, Elapsed[23.194953m], stu_l:23.347332 , opt_l:23.263733, Memory:133.195801MB
+[2026-11-28 06:33:00] TSPTester.py(328) : step20,  gap:0.339923 %, Elapsed[23.243570m], stu_l:23.342812 , opt_l:23.263733, Memory:133.195801MB
+[2026-11-28 06:33:08] TSPTester.py(328) : step21,  gap:0.339923 %, Elapsed[23.392859m], stu_l:23.342812 , opt_l:23.263733, Memory:133.195801MB
+[2026-11-28 06:33:10] TSPTester.py(328) : step22,  gap:0.332757 %, Elapsed[23.413103m], stu_l:23.341145 , opt_l:23.263733, Memory:133.195801MB
+[2026-11-28 06:33:18] TSPTester.py(328) : step23,  gap:0.332765 %, Elapsed[23.546589m], stu_l:23.341146 , opt_l:23.263733, Memory:133.195801MB
+[2026-11-28 06:33:27] TSPTester.py(328) : step24,  gap:0.332757 %, Elapsed[23.703577m], stu_l:23.341145 , opt_l:23.263733, Memory:133.195801MB
+[2026-11-28 06:33:28] TSPTester.py(328) : step25,  gap:0.321951 %, Elapsed[23.714471m], stu_l:23.338631 , opt_l:23.263733, Memory:133.209961MB
+[2026-11-28 06:33:33] TSPTester.py(328) : step26,  gap:0.314637 %, Elapsed[23.809569m], stu_l:23.336929 , opt_l:23.263733, Memory:133.209961MB
+[2026-11-28 06:33:38] TSPTester.py(328) : step27,  gap:0.308833 %, Elapsed[23.882646m], stu_l:23.335579 , opt_l:23.263733, Memory:133.209961MB
+[2026-11-28 06:33:42] TSPTester.py(328) : step28,  gap:0.308833 %, Elapsed[23.951249m], stu_l:23.335579 , opt_l:23.263733, Memory:133.209961MB
+[2026-11-28 06:33:45] TSPTester.py(328) : step29,  gap:0.308833 %, Elapsed[24.002287m], stu_l:23.335579 , opt_l:23.263733, Memory:133.209961MB
+[2026-11-28 06:33:55] TSPTester.py(328) : step30,  gap:0.308833 %, Elapsed[24.169920m], stu_l:23.335579 , opt_l:23.263733, Memory:133.209961MB
+[2026-11-28 06:34:01] TSPTester.py(328) : step31,  gap:0.303717 %, Elapsed[24.268311m], stu_l:23.334389 , opt_l:23.263733, Memory:133.209961MB
+[2026-11-28 06:34:07] TSPTester.py(328) : step32,  gap:0.303717 %, Elapsed[24.370793m], stu_l:23.334389 , opt_l:23.263733, Memory:133.209961MB
+[2026-11-28 06:34:16] TSPTester.py(328) : step33,  gap:0.299699 %, Elapsed[24.525428m], stu_l:23.333454 , opt_l:23.263733, Memory:133.209961MB
+[2026-11-28 06:34:17] TSPTester.py(328) : step34,  gap:0.289065 %, Elapsed[24.534958m], stu_l:23.330980 , opt_l:23.263733, Memory:142.115234MB
+[2026-11-28 06:34:24] TSPTester.py(328) : step35,  gap:0.289065 %, Elapsed[24.650204m], stu_l:23.330980 , opt_l:23.263733, Memory:142.115234MB
+[2026-11-28 06:34:31] TSPTester.py(328) : step36,  gap:0.289057 %, Elapsed[24.764363m], stu_l:23.330978 , opt_l:23.263733, Memory:142.115234MB
+[2026-11-28 06:34:32] TSPTester.py(328) : step37,  gap:0.284220 %, Elapsed[24.777297m], stu_l:23.329853 , opt_l:23.263733, Memory:142.115234MB
+[2026-11-28 06:34:41] TSPTester.py(328) : step38,  gap:0.284220 %, Elapsed[24.940226m], stu_l:23.329853 , opt_l:23.263733, Memory:142.115234MB
+[2026-11-28 06:34:47] TSPTester.py(328) : step39,  gap:0.278268 %, Elapsed[25.027356m], stu_l:23.328468 , opt_l:23.263733, Memory:142.115234MB
+[2026-11-28 06:34:47] TSPTester.py(328) : step40,  gap:0.275103 %, Elapsed[25.037955m], stu_l:23.327732 , opt_l:23.263733, Memory:142.115234MB
+[2026-11-28 06:34:54] TSPTester.py(328) : step41,  gap:0.275095 %, Elapsed[25.154784m], stu_l:23.327730 , opt_l:23.263733, Memory:142.115234MB
+[2026-11-28 06:35:00] TSPTester.py(328) : step42,  gap:0.275103 %, Elapsed[25.256481m], stu_l:23.327732 , opt_l:23.263733, Memory:142.115234MB
+[2026-11-28 06:35:05] TSPTester.py(328) : step43,  gap:0.274742 %, Elapsed[25.339168m], stu_l:23.327648 , opt_l:23.263733, Memory:142.115234MB
+[2026-11-28 06:35:08] TSPTester.py(328) : step44,  gap:0.260156 %, Elapsed[25.382182m], stu_l:23.324255 , opt_l:23.263733, Memory:142.115234MB
+[2026-11-28 06:35:18] TSPTester.py(328) : step45,  gap:0.260165 %, Elapsed[25.544797m], stu_l:23.324257 , opt_l:23.263733, Memory:142.115234MB
+[2026-11-28 06:35:29] TSPTester.py(328) : step46,  gap:0.260165 %, Elapsed[25.728020m], stu_l:23.324257 , opt_l:23.263733, Memory:142.115234MB
+[2026-11-28 06:35:39] TSPTester.py(328) : step47,  gap:0.260165 %, Elapsed[25.902156m], stu_l:23.324257 , opt_l:23.263733, Memory:142.115234MB
+[2026-11-28 06:35:45] TSPTester.py(328) : step48,  gap:0.255606 %, Elapsed[25.999417m], stu_l:23.323196 , opt_l:23.263733, Memory:142.115234MB
+[2026-11-28 06:35:56] TSPTester.py(328) : step49,  gap:0.255606 %, Elapsed[26.185519m], stu_l:23.323196 , opt_l:23.263733, Memory:142.115234MB
+[2026-11-28 06:36:00] TSPTester.py(328) : step50,  gap:0.245423 %, Elapsed[26.251403m], stu_l:23.320827 , opt_l:23.263733, Memory:142.115234MB
+[2026-11-28 06:36:03] TSPTester.py(328) : step51,  gap:0.235322 %, Elapsed[26.296644m], stu_l:23.318478 , opt_l:23.263733, Memory:142.115234MB
+[2026-11-28 06:36:06] TSPTester.py(328) : step52,  gap:0.226795 %, Elapsed[26.352565m], stu_l:23.316494 , opt_l:23.263733, Memory:142.115234MB
+[2026-11-28 06:36:19] TSPTester.py(328) : step53,  gap:0.226795 %, Elapsed[26.563283m], stu_l:23.316494 , opt_l:23.263733, Memory:142.115234MB
+[2026-11-28 06:36:23] TSPTester.py(328) : step54,  gap:0.202429 %, Elapsed[26.639767m], stu_l:23.310825 , opt_l:23.263733, Memory:142.115234MB
+[2026-11-28 06:36:35] TSPTester.py(328) : step55,  gap:0.202429 %, Elapsed[26.835037m], stu_l:23.310825 , opt_l:23.263733, Memory:142.115234MB
+[2026-11-28 06:36:40] TSPTester.py(328) : step56,  gap:0.198485 %, Elapsed[26.925410m], stu_l:23.309908 , opt_l:23.263733, Memory:142.115234MB
+[2026-11-28 06:36:44] TSPTester.py(328) : step57,  gap:0.189884 %, Elapsed[26.987356m], stu_l:23.307907 , opt_l:23.263733, Memory:142.115234MB
+[2026-11-28 06:36:52] TSPTester.py(328) : step58,  gap:0.189884 %, Elapsed[27.117910m], stu_l:23.307907 , opt_l:23.263733, Memory:142.115234MB
+[2026-11-28 06:36:54] TSPTester.py(328) : step59,  gap:0.187154 %, Elapsed[27.158179m], stu_l:23.307272 , opt_l:23.263733, Memory:142.115234MB
+[2026-11-28 06:37:02] TSPTester.py(328) : step60,  gap:0.187154 %, Elapsed[27.283823m], stu_l:23.307272 , opt_l:23.263733, Memory:142.115234MB
+[2026-11-28 06:37:11] TSPTester.py(328) : step61,  gap:0.187154 %, Elapsed[27.432478m], stu_l:23.307272 , opt_l:23.263733, Memory:142.115234MB
+[2026-11-28 06:37:22] TSPTester.py(328) : step62,  gap:0.187154 %, Elapsed[27.618523m], stu_l:23.307272 , opt_l:23.263733, Memory:142.115234MB
+[2026-11-28 06:37:25] TSPTester.py(328) : step63,  gap:0.187154 %, Elapsed[27.671185m], stu_l:23.307272 , opt_l:23.263733, Memory:142.115234MB
+[2026-11-28 06:37:32] TSPTester.py(328) : step64,  gap:0.187154 %, Elapsed[27.788880m], stu_l:23.307272 , opt_l:23.263733, Memory:142.115234MB
+[2026-11-28 06:37:38] TSPTester.py(328) : step65,  gap:0.187154 %, Elapsed[27.884631m], stu_l:23.307272 , opt_l:23.263733, Memory:142.115234MB
+[2026-11-28 06:37:39] TSPTester.py(328) : step66,  gap:0.170716 %, Elapsed[27.904398m], stu_l:23.303448 , opt_l:23.263733, Memory:142.115234MB
+[2026-11-28 06:37:44] TSPTester.py(328) : step67,  gap:0.163656 %, Elapsed[27.984943m], stu_l:23.301805 , opt_l:23.263733, Memory:142.115234MB
+[2026-11-28 06:37:53] TSPTester.py(328) : step68,  gap:0.163656 %, Elapsed[28.129818m], stu_l:23.301805 , opt_l:23.263733, Memory:142.115234MB
+[2026-11-28 06:37:58] TSPTester.py(328) : step69,  gap:0.163656 %, Elapsed[28.220599m], stu_l:23.301805 , opt_l:23.263733, Memory:142.115234MB
+[2026-11-28 06:38:09] TSPTester.py(328) : step70,  gap:0.163656 %, Elapsed[28.393759m], stu_l:23.301805 , opt_l:23.263733, Memory:142.115234MB
+[2026-11-28 06:38:17] TSPTester.py(328) : step71,  gap:0.163656 %, Elapsed[28.541279m], stu_l:23.301805 , opt_l:23.263733, Memory:142.115234MB
+[2026-11-28 06:38:25] TSPTester.py(328) : step72,  gap:0.163665 %, Elapsed[28.667571m], stu_l:23.301807 , opt_l:23.263733, Memory:142.115234MB
+[2026-11-28 06:38:34] TSPTester.py(328) : step73,  gap:0.163656 %, Elapsed[28.818382m], stu_l:23.301805 , opt_l:23.263733, Memory:142.115234MB
+[2026-11-28 06:38:38] TSPTester.py(328) : step74,  gap:0.163656 %, Elapsed[28.888965m], stu_l:23.301805 , opt_l:23.263733, Memory:142.115234MB
+[2026-11-28 06:38:49] TSPTester.py(328) : step75,  gap:0.163656 %, Elapsed[29.076091m], stu_l:23.301805 , opt_l:23.263733, Memory:142.115234MB
+[2026-11-28 06:38:55] TSPTester.py(328) : step76,  gap:0.163665 %, Elapsed[29.174699m], stu_l:23.301807 , opt_l:23.263733, Memory:142.115234MB
+[2026-11-28 06:38:57] TSPTester.py(328) : step77,  gap:0.155679 %, Elapsed[29.199577m], stu_l:23.299950 , opt_l:23.263733, Memory:142.115234MB
+[2026-11-28 06:39:01] TSPTester.py(328) : step78,  gap:0.155679 %, Elapsed[29.265204m], stu_l:23.299950 , opt_l:23.263733, Memory:142.115234MB
+[2026-11-28 06:39:11] TSPTester.py(328) : step79,  gap:0.155679 %, Elapsed[29.429572m], stu_l:23.299950 , opt_l:23.263733, Memory:142.115234MB
+[2026-11-28 06:39:14] TSPTester.py(328) : step80,  gap:0.153449 %, Elapsed[29.483351m], stu_l:23.299431 , opt_l:23.263733, Memory:142.115234MB
+[2026-11-28 06:39:25] TSPTester.py(328) : step81,  gap:0.153449 %, Elapsed[29.669912m], stu_l:23.299431 , opt_l:23.263733, Memory:142.115234MB
+[2026-11-28 06:39:33] TSPTester.py(328) : step82,  gap:0.153441 %, Elapsed[29.793549m], stu_l:23.299429 , opt_l:23.263733, Memory:142.115234MB
+[2026-11-28 06:39:37] TSPTester.py(328) : step83,  gap:0.153449 %, Elapsed[29.867196m], stu_l:23.299431 , opt_l:23.263733, Memory:142.115234MB
+[2026-11-28 06:39:39] TSPTester.py(328) : step84,  gap:0.150268 %, Elapsed[29.909265m], stu_l:23.298691 , opt_l:23.263733, Memory:142.115234MB
+[2026-11-28 06:39:41] TSPTester.py(328) : step85,  gap:0.134920 %, Elapsed[29.939177m], stu_l:23.295120 , opt_l:23.263733, Memory:142.115234MB
+[2026-11-28 06:39:42] TSPTester.py(328) : step86,  gap:0.128033 %, Elapsed[29.954748m], stu_l:23.293518 , opt_l:23.263733, Memory:142.115234MB
+[2026-11-28 06:39:50] TSPTester.py(328) : step87,  gap:0.128033 %, Elapsed[30.079179m], stu_l:23.293518 , opt_l:23.263733, Memory:142.115234MB
+[2026-11-28 06:40:01] TSPTester.py(328) : step88,  gap:0.128033 %, Elapsed[30.268282m], stu_l:23.293518 , opt_l:23.263733, Memory:142.115234MB
+[2026-11-28 06:40:05] TSPTester.py(328) : step89,  gap:0.128033 %, Elapsed[30.326680m], stu_l:23.293518 , opt_l:23.263733, Memory:142.115234MB
+[2026-11-28 06:40:15] TSPTester.py(328) : step90,  gap:0.128033 %, Elapsed[30.505805m], stu_l:23.293518 , opt_l:23.263733, Memory:142.115234MB
+[2026-11-28 06:40:16] TSPTester.py(328) : step91,  gap:0.125548 %, Elapsed[30.516867m], stu_l:23.292940 , opt_l:23.263733, Memory:142.115234MB
+[2026-11-28 06:40:24] TSPTester.py(328) : step92,  gap:0.125548 %, Elapsed[30.655248m], stu_l:23.292940 , opt_l:23.263733, Memory:142.115234MB
+[2026-11-28 06:40:27] TSPTester.py(328) : step93,  gap:0.125540 %, Elapsed[30.702164m], stu_l:23.292938 , opt_l:23.263733, Memory:142.115234MB
+[2026-11-28 06:40:34] TSPTester.py(328) : step94,  gap:0.125540 %, Elapsed[30.823403m], stu_l:23.292938 , opt_l:23.263733, Memory:142.115234MB
+[2026-11-28 06:40:42] TSPTester.py(328) : step95,  gap:0.125540 %, Elapsed[30.944280m], stu_l:23.292938 , opt_l:23.263733, Memory:142.115234MB
+[2026-11-28 06:40:48] TSPTester.py(328) : step96,  gap:0.125540 %, Elapsed[31.046857m], stu_l:23.292938 , opt_l:23.263733, Memory:142.115234MB
+[2026-11-28 06:40:49] TSPTester.py(328) : step97,  gap:0.125352 %, Elapsed[31.064863m], stu_l:23.292894 , opt_l:23.263733, Memory:142.115234MB
+[2026-11-28 06:40:57] TSPTester.py(328) : step98,  gap:0.125352 %, Elapsed[31.200224m], stu_l:23.292894 , opt_l:23.263733, Memory:142.115234MB
+[2026-11-28 06:41:05] TSPTester.py(328) : step99,  gap:0.125352 %, Elapsed[31.340450m], stu_l:23.292894 , opt_l:23.263733, Memory:142.115234MB
+max_memory_allocated 142.115234375 MB
+[2026-11-28 06:41:05] TSPTester.py(103) : episode  24/128, Elapsed[31.340471m], Remain[2.263478h], score:23.264,Score_studetnt: 23.2929, aug_score:23.293
+max_memory_allocated before 142.115234375 MB
+random insertion begin!
+[2026-11-28 06:41:05] TSPTester.py(233) : curr00,  gap:12.238134 %, Elapsed[31.340912m], stu_l:26.205250 , opt_l:23.347902, Memory:20.437500MB
+[2026-11-28 06:41:15] TSPTester.py(328) : step0,  gap:3.646377 %, Elapsed[31.501832m], stu_l:24.199255 , opt_l:23.347902, Memory:76.186523MB
+[2026-11-28 06:41:18] TSPTester.py(328) : step1,  gap:1.749943 %, Elapsed[31.552686m], stu_l:23.756477 , opt_l:23.347902, Memory:92.664062MB
+[2026-11-28 06:41:19] TSPTester.py(328) : step2,  gap:1.604661 %, Elapsed[31.562667m], stu_l:23.722557 , opt_l:23.347902, Memory:136.263184MB
+[2026-11-28 06:41:21] TSPTester.py(328) : step3,  gap:1.374599 %, Elapsed[31.595363m], stu_l:23.668842 , opt_l:23.347902, Memory:136.263184MB
+[2026-11-28 06:41:22] TSPTester.py(328) : step4,  gap:1.318893 %, Elapsed[31.612187m], stu_l:23.655836 , opt_l:23.347902, Memory:136.263184MB
+[2026-11-28 06:41:27] TSPTester.py(328) : step5,  gap:1.278087 %, Elapsed[31.704997m], stu_l:23.646309 , opt_l:23.347902, Memory:136.263184MB
+[2026-11-28 06:41:32] TSPTester.py(328) : step6,  gap:1.210038 %, Elapsed[31.785791m], stu_l:23.630421 , opt_l:23.347902, Memory:136.263184MB
+[2026-11-28 06:41:47] TSPTester.py(328) : step7,  gap:1.025649 %, Elapsed[32.027312m], stu_l:23.587370 , opt_l:23.347902, Memory:136.263184MB
+[2026-11-28 06:41:49] TSPTester.py(328) : step8,  gap:0.977198 %, Elapsed[32.065540m], stu_l:23.576057 , opt_l:23.347902, Memory:136.263184MB
+[2026-11-28 06:41:49] TSPTester.py(328) : step9,  gap:0.961586 %, Elapsed[32.073889m], stu_l:23.572412 , opt_l:23.347902, Memory:164.489258MB
+[2026-11-28 06:41:53] TSPTester.py(328) : step10,  gap:0.857248 %, Elapsed[32.141453m], stu_l:23.548052 , opt_l:23.347902, Memory:164.489258MB
+[2026-11-28 06:42:01] TSPTester.py(328) : step11,  gap:0.854373 %, Elapsed[32.272981m], stu_l:23.547380 , opt_l:23.347902, Memory:164.489258MB
+[2026-11-28 06:42:07] TSPTester.py(328) : step12,  gap:0.831001 %, Elapsed[32.374868m], stu_l:23.541924 , opt_l:23.347902, Memory:164.489258MB
+[2026-11-28 06:42:14] TSPTester.py(328) : step13,  gap:0.706771 %, Elapsed[32.477681m], stu_l:23.512918 , opt_l:23.347902, Memory:164.489258MB
+[2026-11-28 06:42:22] TSPTester.py(328) : step14,  gap:0.706771 %, Elapsed[32.616870m], stu_l:23.512918 , opt_l:23.347902, Memory:164.489258MB
+[2026-11-28 06:42:29] TSPTester.py(328) : step15,  gap:0.706763 %, Elapsed[32.742552m], stu_l:23.512917 , opt_l:23.347902, Memory:164.489258MB
+[2026-11-28 06:42:31] TSPTester.py(328) : step16,  gap:0.660745 %, Elapsed[32.772547m], stu_l:23.502172 , opt_l:23.347902, Memory:164.489258MB
+[2026-11-28 06:42:36] TSPTester.py(328) : step17,  gap:0.614287 %, Elapsed[32.846973m], stu_l:23.491325 , opt_l:23.347902, Memory:164.489258MB
+[2026-11-28 06:42:47] TSPTester.py(328) : step18,  gap:0.609083 %, Elapsed[33.031876m], stu_l:23.490110 , opt_l:23.347902, Memory:164.489258MB
+[2026-11-28 06:42:48] TSPTester.py(328) : step19,  gap:0.551792 %, Elapsed[33.046899m], stu_l:23.476734 , opt_l:23.347902, Memory:164.489258MB
+[2026-11-28 06:42:52] TSPTester.py(328) : step20,  gap:0.514115 %, Elapsed[33.114625m], stu_l:23.467937 , opt_l:23.347902, Memory:164.489258MB
+[2026-11-28 06:42:53] TSPTester.py(328) : step21,  gap:0.506273 %, Elapsed[33.129853m], stu_l:23.466106 , opt_l:23.347902, Memory:164.489258MB
+[2026-11-28 06:42:59] TSPTester.py(328) : step22,  gap:0.461669 %, Elapsed[33.237970m], stu_l:23.455692 , opt_l:23.347902, Memory:164.489258MB
+[2026-11-28 06:43:06] TSPTester.py(328) : step23,  gap:0.461669 %, Elapsed[33.358990m], stu_l:23.455692 , opt_l:23.347902, Memory:164.489258MB
+[2026-11-28 06:43:17] TSPTester.py(328) : step24,  gap:0.426615 %, Elapsed[33.538803m], stu_l:23.447508 , opt_l:23.347902, Memory:164.489258MB
+[2026-11-28 06:43:23] TSPTester.py(328) : step25,  gap:0.404059 %, Elapsed[33.629007m], stu_l:23.442242 , opt_l:23.347902, Memory:164.489258MB
+[2026-11-28 06:43:33] TSPTester.py(328) : step26,  gap:0.378032 %, Elapsed[33.792985m], stu_l:23.436165 , opt_l:23.347902, Memory:164.489258MB
+[2026-11-28 06:43:42] TSPTester.py(328) : step27,  gap:0.378032 %, Elapsed[33.949855m], stu_l:23.436165 , opt_l:23.347902, Memory:164.489258MB
+[2026-11-28 06:43:43] TSPTester.py(328) : step28,  gap:0.333248 %, Elapsed[33.967404m], stu_l:23.425709 , opt_l:23.347902, Memory:164.489258MB
+[2026-11-28 06:43:51] TSPTester.py(328) : step29,  gap:0.333248 %, Elapsed[34.097153m], stu_l:23.425709 , opt_l:23.347902, Memory:164.489258MB
+[2026-11-28 06:43:55] TSPTester.py(328) : step30,  gap:0.333248 %, Elapsed[34.167420m], stu_l:23.425709 , opt_l:23.347902, Memory:164.489258MB
+[2026-11-28 06:44:05] TSPTester.py(328) : step31,  gap:0.333248 %, Elapsed[34.338579m], stu_l:23.425709 , opt_l:23.347902, Memory:164.489258MB
+[2026-11-28 06:44:12] TSPTester.py(328) : step32,  gap:0.333248 %, Elapsed[34.457921m], stu_l:23.425709 , opt_l:23.347902, Memory:164.489258MB
+[2026-11-28 06:44:15] TSPTester.py(328) : step33,  gap:0.318552 %, Elapsed[34.502493m], stu_l:23.422277 , opt_l:23.347902, Memory:164.489258MB
+[2026-11-28 06:44:22] TSPTester.py(328) : step34,  gap:0.311191 %, Elapsed[34.619912m], stu_l:23.420559 , opt_l:23.347902, Memory:164.489258MB
+[2026-11-28 06:44:30] TSPTester.py(328) : step35,  gap:0.311191 %, Elapsed[34.753788m], stu_l:23.420559 , opt_l:23.347902, Memory:164.489258MB
+[2026-11-28 06:44:33] TSPTester.py(328) : step36,  gap:0.289968 %, Elapsed[34.796519m], stu_l:23.415604 , opt_l:23.347902, Memory:164.489258MB
+[2026-11-28 06:44:44] TSPTester.py(328) : step37,  gap:0.289968 %, Elapsed[34.985106m], stu_l:23.415604 , opt_l:23.347902, Memory:164.489258MB
+[2026-11-28 06:44:51] TSPTester.py(328) : step38,  gap:0.289968 %, Elapsed[35.094492m], stu_l:23.415604 , opt_l:23.347902, Memory:164.489258MB
+[2026-11-28 06:44:57] TSPTester.py(328) : step39,  gap:0.279642 %, Elapsed[35.194571m], stu_l:23.413193 , opt_l:23.347902, Memory:164.489258MB
+[2026-11-28 06:45:00] TSPTester.py(328) : step40,  gap:0.262421 %, Elapsed[35.246098m], stu_l:23.409172 , opt_l:23.347902, Memory:164.489258MB
+[2026-11-28 06:45:11] TSPTester.py(328) : step41,  gap:0.262421 %, Elapsed[35.427169m], stu_l:23.409172 , opt_l:23.347902, Memory:164.489258MB
+[2026-11-28 06:45:16] TSPTester.py(328) : step42,  gap:0.262421 %, Elapsed[35.513282m], stu_l:23.409172 , opt_l:23.347902, Memory:164.489258MB
+[2026-11-28 06:45:24] TSPTester.py(328) : step43,  gap:0.262421 %, Elapsed[35.651104m], stu_l:23.409172 , opt_l:23.347902, Memory:164.489258MB
+[2026-11-28 06:45:27] TSPTester.py(328) : step44,  gap:0.242341 %, Elapsed[35.703221m], stu_l:23.404484 , opt_l:23.347902, Memory:164.489258MB
+[2026-11-28 06:45:38] TSPTester.py(328) : step45,  gap:0.242333 %, Elapsed[35.884733m], stu_l:23.404482 , opt_l:23.347902, Memory:164.489258MB
+[2026-11-28 06:45:46] TSPTester.py(328) : step46,  gap:0.242333 %, Elapsed[36.010420m], stu_l:23.404482 , opt_l:23.347902, Memory:164.489258MB
+[2026-11-28 06:45:46] TSPTester.py(328) : step47,  gap:0.242006 %, Elapsed[36.014518m], stu_l:23.404406 , opt_l:23.347902, Memory:404.712402MB
+[2026-11-28 06:45:50] TSPTester.py(328) : step48,  gap:0.240086 %, Elapsed[36.090704m], stu_l:23.403957 , opt_l:23.347902, Memory:404.712402MB
+[2026-11-28 06:45:51] TSPTester.py(328) : step49,  gap:0.237897 %, Elapsed[36.097347m], stu_l:23.403446 , opt_l:23.347902, Memory:404.712402MB
+[2026-11-28 06:45:55] TSPTester.py(328) : step50,  gap:0.233126 %, Elapsed[36.169185m], stu_l:23.402332 , opt_l:23.347902, Memory:404.712402MB
+[2026-11-28 06:45:56] TSPTester.py(328) : step51,  gap:0.219009 %, Elapsed[36.185699m], stu_l:23.399036 , opt_l:23.347902, Memory:404.712402MB
+[2026-11-28 06:45:58] TSPTester.py(328) : step52,  gap:0.194567 %, Elapsed[36.220441m], stu_l:23.393330 , opt_l:23.347902, Memory:404.712402MB
+[2026-11-28 06:46:00] TSPTester.py(328) : step53,  gap:0.182656 %, Elapsed[36.256122m], stu_l:23.390549 , opt_l:23.347902, Memory:404.712402MB
+[2026-11-28 06:46:05] TSPTester.py(328) : step54,  gap:0.182656 %, Elapsed[36.326414m], stu_l:23.390549 , opt_l:23.347902, Memory:404.712402MB
+[2026-11-28 06:46:17] TSPTester.py(328) : step55,  gap:0.182656 %, Elapsed[36.540757m], stu_l:23.390549 , opt_l:23.347902, Memory:404.712402MB
+[2026-11-28 06:46:23] TSPTester.py(328) : step56,  gap:0.182656 %, Elapsed[36.633197m], stu_l:23.390549 , opt_l:23.347902, Memory:404.712402MB
+[2026-11-28 06:46:28] TSPTester.py(328) : step57,  gap:0.167118 %, Elapsed[36.718006m], stu_l:23.386921 , opt_l:23.347902, Memory:404.712402MB
+[2026-11-28 06:46:37] TSPTester.py(328) : step58,  gap:0.167118 %, Elapsed[36.874379m], stu_l:23.386921 , opt_l:23.347902, Memory:404.712402MB
+[2026-11-28 06:46:38] TSPTester.py(328) : step59,  gap:0.163916 %, Elapsed[36.887084m], stu_l:23.386173 , opt_l:23.347902, Memory:404.712402MB
+[2026-11-28 06:46:49] TSPTester.py(328) : step60,  gap:0.163916 %, Elapsed[37.059688m], stu_l:23.386173 , opt_l:23.347902, Memory:404.712402MB
+[2026-11-28 06:46:53] TSPTester.py(328) : step61,  gap:0.148476 %, Elapsed[37.127733m], stu_l:23.382568 , opt_l:23.347902, Memory:404.712402MB
+[2026-11-28 06:46:59] TSPTester.py(328) : step62,  gap:0.148476 %, Elapsed[37.239550m], stu_l:23.382568 , opt_l:23.347902, Memory:404.712402MB
+[2026-11-28 06:47:03] TSPTester.py(328) : step63,  gap:0.148476 %, Elapsed[37.307972m], stu_l:23.382568 , opt_l:23.347902, Memory:404.712402MB
+[2026-11-28 06:47:15] TSPTester.py(328) : step64,  gap:0.148476 %, Elapsed[37.501400m], stu_l:23.382568 , opt_l:23.347902, Memory:404.712402MB
+[2026-11-28 06:47:21] TSPTester.py(328) : step65,  gap:0.148476 %, Elapsed[37.603717m], stu_l:23.382568 , opt_l:23.347902, Memory:404.712402MB
+[2026-11-28 06:47:26] TSPTester.py(328) : step66,  gap:0.148476 %, Elapsed[37.683464m], stu_l:23.382568 , opt_l:23.347902, Memory:404.712402MB
+[2026-11-28 06:47:27] TSPTester.py(328) : step67,  gap:0.145780 %, Elapsed[37.695380m], stu_l:23.381939 , opt_l:23.347902, Memory:404.712402MB
+[2026-11-28 06:47:30] TSPTester.py(328) : step68,  gap:0.119802 %, Elapsed[37.751737m], stu_l:23.375874 , opt_l:23.347902, Memory:404.712402MB
+[2026-11-28 06:47:34] TSPTester.py(328) : step69,  gap:0.119802 %, Elapsed[37.815980m], stu_l:23.375874 , opt_l:23.347902, Memory:404.712402MB
+[2026-11-28 06:47:45] TSPTester.py(328) : step70,  gap:0.119802 %, Elapsed[38.006748m], stu_l:23.375874 , opt_l:23.347902, Memory:404.712402MB
+[2026-11-28 06:47:46] TSPTester.py(328) : step71,  gap:0.118495 %, Elapsed[38.016368m], stu_l:23.375568 , opt_l:23.347902, Memory:404.712402MB
+[2026-11-28 06:47:55] TSPTester.py(328) : step72,  gap:0.118495 %, Elapsed[38.173414m], stu_l:23.375568 , opt_l:23.347902, Memory:404.712402MB
+[2026-11-28 06:47:59] TSPTester.py(328) : step73,  gap:0.113152 %, Elapsed[38.227975m], stu_l:23.374321 , opt_l:23.347902, Memory:404.712402MB
+[2026-11-28 06:48:11] TSPTester.py(328) : step74,  gap:0.113152 %, Elapsed[38.430101m], stu_l:23.374321 , opt_l:23.347902, Memory:404.712402MB
+[2026-11-28 06:48:13] TSPTester.py(328) : step75,  gap:0.104918 %, Elapsed[38.476036m], stu_l:23.372398 , opt_l:23.347902, Memory:404.712402MB
+[2026-11-28 06:48:14] TSPTester.py(328) : step76,  gap:0.098170 %, Elapsed[38.489596m], stu_l:23.370823 , opt_l:23.347902, Memory:404.712402MB
+[2026-11-28 06:48:25] TSPTester.py(328) : step77,  gap:0.098162 %, Elapsed[38.675656m], stu_l:23.370821 , opt_l:23.347902, Memory:404.712402MB
+[2026-11-28 06:48:31] TSPTester.py(328) : step78,  gap:0.098162 %, Elapsed[38.771953m], stu_l:23.370821 , opt_l:23.347902, Memory:404.712402MB
+[2026-11-28 06:48:37] TSPTester.py(328) : step79,  gap:0.098162 %, Elapsed[38.874719m], stu_l:23.370821 , opt_l:23.347902, Memory:404.712402MB
+[2026-11-28 06:48:45] TSPTester.py(328) : step80,  gap:0.098162 %, Elapsed[39.008147m], stu_l:23.370821 , opt_l:23.347902, Memory:404.712402MB
+[2026-11-28 06:48:55] TSPTester.py(328) : step81,  gap:0.098162 %, Elapsed[39.172895m], stu_l:23.370821 , opt_l:23.347902, Memory:404.712402MB
+[2026-11-28 06:49:03] TSPTester.py(328) : step82,  gap:0.098162 %, Elapsed[39.302248m], stu_l:23.370821 , opt_l:23.347902, Memory:404.712402MB
+[2026-11-28 06:49:08] TSPTester.py(328) : step83,  gap:0.098162 %, Elapsed[39.383539m], stu_l:23.370821 , opt_l:23.347902, Memory:404.712402MB
+[2026-11-28 06:49:15] TSPTester.py(328) : step84,  gap:0.098162 %, Elapsed[39.507067m], stu_l:23.370821 , opt_l:23.347902, Memory:404.712402MB
+[2026-11-28 06:49:21] TSPTester.py(328) : step85,  gap:0.098162 %, Elapsed[39.608214m], stu_l:23.370821 , opt_l:23.347902, Memory:404.712402MB
+[2026-11-28 06:49:30] TSPTester.py(328) : step86,  gap:0.098170 %, Elapsed[39.752972m], stu_l:23.370823 , opt_l:23.347902, Memory:404.712402MB
+[2026-11-28 06:49:42] TSPTester.py(328) : step87,  gap:0.098162 %, Elapsed[39.947313m], stu_l:23.370821 , opt_l:23.347902, Memory:404.712402MB
+[2026-11-28 06:49:53] TSPTester.py(328) : step88,  gap:0.098162 %, Elapsed[40.141498m], stu_l:23.370821 , opt_l:23.347902, Memory:404.712402MB
+[2026-11-28 06:49:57] TSPTester.py(328) : step89,  gap:0.098162 %, Elapsed[40.209222m], stu_l:23.370821 , opt_l:23.347902, Memory:404.712402MB
+[2026-11-28 06:50:11] TSPTester.py(328) : step90,  gap:0.098170 %, Elapsed[40.428648m], stu_l:23.370823 , opt_l:23.347902, Memory:404.712402MB
+[2026-11-28 06:50:15] TSPTester.py(328) : step91,  gap:0.098162 %, Elapsed[40.498941m], stu_l:23.370821 , opt_l:23.347902, Memory:404.712402MB
+[2026-11-28 06:50:21] TSPTester.py(328) : step92,  gap:0.098162 %, Elapsed[40.600921m], stu_l:23.370821 , opt_l:23.347902, Memory:404.712402MB
+[2026-11-28 06:50:30] TSPTester.py(328) : step93,  gap:0.098162 %, Elapsed[40.750238m], stu_l:23.370821 , opt_l:23.347902, Memory:404.712402MB
+[2026-11-28 06:50:32] TSPTester.py(328) : step94,  gap:0.090572 %, Elapsed[40.783192m], stu_l:23.369049 , opt_l:23.347902, Memory:404.712402MB
+[2026-11-28 06:50:40] TSPTester.py(328) : step95,  gap:0.090564 %, Elapsed[40.910686m], stu_l:23.369047 , opt_l:23.347902, Memory:404.712402MB
+[2026-11-28 06:50:48] TSPTester.py(328) : step96,  gap:0.090564 %, Elapsed[41.056145m], stu_l:23.369047 , opt_l:23.347902, Memory:404.712402MB
+[2026-11-28 06:50:54] TSPTester.py(328) : step97,  gap:0.090564 %, Elapsed[41.155148m], stu_l:23.369047 , opt_l:23.347902, Memory:404.712402MB
+[2026-11-28 06:50:59] TSPTester.py(328) : step98,  gap:0.090564 %, Elapsed[41.230879m], stu_l:23.369047 , opt_l:23.347902, Memory:404.712402MB
+[2026-11-28 06:51:03] TSPTester.py(328) : step99,  gap:0.090572 %, Elapsed[41.305390m], stu_l:23.369049 , opt_l:23.347902, Memory:404.712402MB
+max_memory_allocated 404.71240234375 MB
+[2026-11-28 06:51:03] TSPTester.py(103) : episode  32/128, Elapsed[41.305411m], Remain[2.065271h], score:23.348,Score_studetnt: 23.3690, aug_score:23.369
+max_memory_allocated before 404.71240234375 MB
+random insertion begin!
+[2026-11-28 06:51:03] TSPTester.py(233) : curr00,  gap:12.373481 %, Elapsed[41.305842m], stu_l:26.080746 , opt_l:23.208986, Memory:20.498535MB
+[2026-11-28 06:51:09] TSPTester.py(328) : step0,  gap:7.504623 %, Elapsed[41.405881m], stu_l:24.950733 , opt_l:23.208986, Memory:57.703613MB
+[2026-11-28 06:51:21] TSPTester.py(328) : step1,  gap:1.749570 %, Elapsed[41.604869m], stu_l:23.615044 , opt_l:23.208986, Memory:86.323730MB
+[2026-11-28 06:51:29] TSPTester.py(328) : step2,  gap:1.328496 %, Elapsed[41.733320m], stu_l:23.517317 , opt_l:23.208986, Memory:86.323730MB
+[2026-11-28 06:51:40] TSPTester.py(328) : step3,  gap:1.097180 %, Elapsed[41.923760m], stu_l:23.463631 , opt_l:23.208986, Memory:86.323730MB
+[2026-11-28 06:51:42] TSPTester.py(328) : step4,  gap:0.921180 %, Elapsed[41.951898m], stu_l:23.422783 , opt_l:23.208986, Memory:98.975098MB
+[2026-11-28 06:51:53] TSPTester.py(328) : step5,  gap:0.783617 %, Elapsed[42.126334m], stu_l:23.390856 , opt_l:23.208986, Memory:98.975098MB
+[2026-11-28 06:51:58] TSPTester.py(328) : step6,  gap:0.739000 %, Elapsed[42.213462m], stu_l:23.380501 , opt_l:23.208986, Memory:98.975098MB
+[2026-11-28 06:52:09] TSPTester.py(328) : step7,  gap:0.681605 %, Elapsed[42.404514m], stu_l:23.367180 , opt_l:23.208986, Memory:98.975098MB
+[2026-11-28 06:52:18] TSPTester.py(328) : step8,  gap:0.681605 %, Elapsed[42.556571m], stu_l:23.367180 , opt_l:23.208986, Memory:98.975098MB
+[2026-11-28 06:52:20] TSPTester.py(328) : step9,  gap:0.587474 %, Elapsed[42.589008m], stu_l:23.345333 , opt_l:23.208986, Memory:98.975098MB
+[2026-11-28 06:52:27] TSPTester.py(328) : step10,  gap:0.557823 %, Elapsed[42.699252m], stu_l:23.338451 , opt_l:23.208986, Memory:98.975098MB
+[2026-11-28 06:52:38] TSPTester.py(328) : step11,  gap:0.499614 %, Elapsed[42.888148m], stu_l:23.324942 , opt_l:23.208986, Memory:98.975098MB
+[2026-11-28 06:52:48] TSPTester.py(328) : step12,  gap:0.478066 %, Elapsed[43.056402m], stu_l:23.319941 , opt_l:23.208986, Memory:98.975098MB
+[2026-11-28 06:52:54] TSPTester.py(328) : step13,  gap:0.466207 %, Elapsed[43.156024m], stu_l:23.317188 , opt_l:23.208986, Memory:98.975098MB
+[2026-11-28 06:53:05] TSPTester.py(328) : step14,  gap:0.466207 %, Elapsed[43.329001m], stu_l:23.317188 , opt_l:23.208986, Memory:98.975098MB
+[2026-11-28 06:53:16] TSPTester.py(328) : step15,  gap:0.466207 %, Elapsed[43.513992m], stu_l:23.317188 , opt_l:23.208986, Memory:98.975098MB
+[2026-11-28 06:53:19] TSPTester.py(328) : step16,  gap:0.448883 %, Elapsed[43.571477m], stu_l:23.313168 , opt_l:23.208986, Memory:98.975098MB
+[2026-11-28 06:53:30] TSPTester.py(328) : step17,  gap:0.448883 %, Elapsed[43.744340m], stu_l:23.313168 , opt_l:23.208986, Memory:98.975098MB
+[2026-11-28 06:53:42] TSPTester.py(328) : step18,  gap:0.448883 %, Elapsed[43.944502m], stu_l:23.313168 , opt_l:23.208986, Memory:98.975098MB
+[2026-11-28 06:53:53] TSPTester.py(328) : step19,  gap:0.448883 %, Elapsed[44.135145m], stu_l:23.313168 , opt_l:23.208986, Memory:98.975098MB
+[2026-11-28 06:54:03] TSPTester.py(328) : step20,  gap:0.448883 %, Elapsed[44.304467m], stu_l:23.313168 , opt_l:23.208986, Memory:98.975098MB
+[2026-11-28 06:54:11] TSPTester.py(328) : step21,  gap:0.448883 %, Elapsed[44.436449m], stu_l:23.313168 , opt_l:23.208986, Memory:98.975098MB
+[2026-11-28 06:54:19] TSPTester.py(328) : step22,  gap:0.448152 %, Elapsed[44.565253m], stu_l:23.312998 , opt_l:23.208986, Memory:98.975098MB
+[2026-11-28 06:54:19] TSPTester.py(328) : step23,  gap:0.423407 %, Elapsed[44.571976m], stu_l:23.307255 , opt_l:23.208986, Memory:217.003906MB
+[2026-11-28 06:54:26] TSPTester.py(328) : step24,  gap:0.396928 %, Elapsed[44.689056m], stu_l:23.301109 , opt_l:23.208986, Memory:217.003906MB
+[2026-11-28 06:54:32] TSPTester.py(328) : step25,  gap:0.396928 %, Elapsed[44.790349m], stu_l:23.301109 , opt_l:23.208986, Memory:217.003906MB
+[2026-11-28 06:54:43] TSPTester.py(328) : step26,  gap:0.396928 %, Elapsed[44.960644m], stu_l:23.301109 , opt_l:23.208986, Memory:217.003906MB
+[2026-11-28 06:54:47] TSPTester.py(328) : step27,  gap:0.376103 %, Elapsed[45.037525m], stu_l:23.296276 , opt_l:23.208986, Memory:217.003906MB
+[2026-11-28 06:54:59] TSPTester.py(328) : step28,  gap:0.376103 %, Elapsed[45.240199m], stu_l:23.296276 , opt_l:23.208986, Memory:217.003906MB
+[2026-11-28 06:55:04] TSPTester.py(328) : step29,  gap:0.372323 %, Elapsed[45.314628m], stu_l:23.295399 , opt_l:23.208986, Memory:217.003906MB
+[2026-11-28 06:55:11] TSPTester.py(328) : step30,  gap:0.364171 %, Elapsed[45.441338m], stu_l:23.293507 , opt_l:23.208986, Memory:217.003906MB
+[2026-11-28 06:55:22] TSPTester.py(328) : step31,  gap:0.364171 %, Elapsed[45.612539m], stu_l:23.293507 , opt_l:23.208986, Memory:217.003906MB
+[2026-11-28 06:55:31] TSPTester.py(328) : step32,  gap:0.364171 %, Elapsed[45.771513m], stu_l:23.293507 , opt_l:23.208986, Memory:217.003906MB
+[2026-11-28 06:55:35] TSPTester.py(328) : step33,  gap:0.346403 %, Elapsed[45.842548m], stu_l:23.289383 , opt_l:23.208986, Memory:217.003906MB
+[2026-11-28 06:55:39] TSPTester.py(328) : step34,  gap:0.344135 %, Elapsed[45.904989m], stu_l:23.288857 , opt_l:23.208986, Memory:217.003906MB
+[2026-11-28 06:55:51] TSPTester.py(328) : step35,  gap:0.344135 %, Elapsed[46.097249m], stu_l:23.288857 , opt_l:23.208986, Memory:217.003906MB
+[2026-11-28 06:56:01] TSPTester.py(328) : step36,  gap:0.344127 %, Elapsed[46.266688m], stu_l:23.288855 , opt_l:23.208986, Memory:217.003906MB
+[2026-11-28 06:56:05] TSPTester.py(328) : step37,  gap:0.331643 %, Elapsed[46.327325m], stu_l:23.285957 , opt_l:23.208986, Memory:217.003906MB
+[2026-11-28 06:56:13] TSPTester.py(328) : step38,  gap:0.331643 %, Elapsed[46.473201m], stu_l:23.285957 , opt_l:23.208986, Memory:217.003906MB
+[2026-11-28 06:56:16] TSPTester.py(328) : step39,  gap:0.280987 %, Elapsed[46.519429m], stu_l:23.274200 , opt_l:23.208986, Memory:217.003906MB
+[2026-11-28 06:56:24] TSPTester.py(328) : step40,  gap:0.280987 %, Elapsed[46.644308m], stu_l:23.274200 , opt_l:23.208986, Memory:217.003906MB
+[2026-11-28 06:56:33] TSPTester.py(328) : step41,  gap:0.271766 %, Elapsed[46.798462m], stu_l:23.272060 , opt_l:23.208986, Memory:217.003906MB
+[2026-11-28 06:56:41] TSPTester.py(328) : step42,  gap:0.271766 %, Elapsed[46.942206m], stu_l:23.272060 , opt_l:23.208986, Memory:217.003906MB
+[2026-11-28 06:56:42] TSPTester.py(328) : step43,  gap:0.251557 %, Elapsed[46.952069m], stu_l:23.267370 , opt_l:23.208986, Memory:217.003906MB
+[2026-11-28 06:56:45] TSPTester.py(328) : step44,  gap:0.235466 %, Elapsed[46.994529m], stu_l:23.263636 , opt_l:23.208986, Memory:217.003906MB
+[2026-11-28 06:56:49] TSPTester.py(328) : step45,  gap:0.218825 %, Elapsed[47.071482m], stu_l:23.259773 , opt_l:23.208986, Memory:217.003906MB
+[2026-11-28 06:56:54] TSPTester.py(328) : step46,  gap:0.217937 %, Elapsed[47.144172m], stu_l:23.259567 , opt_l:23.208986, Memory:217.003906MB
+[2026-11-28 06:56:55] TSPTester.py(328) : step47,  gap:0.199709 %, Elapsed[47.171935m], stu_l:23.255337 , opt_l:23.208986, Memory:217.003906MB
+[2026-11-28 06:57:02] TSPTester.py(328) : step48,  gap:0.199709 %, Elapsed[47.286207m], stu_l:23.255337 , opt_l:23.208986, Memory:217.003906MB
+[2026-11-28 06:57:11] TSPTester.py(328) : step49,  gap:0.199709 %, Elapsed[47.435058m], stu_l:23.255337 , opt_l:23.208986, Memory:217.003906MB
+[2026-11-28 06:57:14] TSPTester.py(328) : step50,  gap:0.197351 %, Elapsed[47.485664m], stu_l:23.254789 , opt_l:23.208986, Memory:217.003906MB
+[2026-11-28 06:57:16] TSPTester.py(328) : step51,  gap:0.175679 %, Elapsed[47.522073m], stu_l:23.249760 , opt_l:23.208986, Memory:217.003906MB
+[2026-11-28 06:57:17] TSPTester.py(328) : step52,  gap:0.153326 %, Elapsed[47.533347m], stu_l:23.244572 , opt_l:23.208986, Memory:217.003906MB
+[2026-11-28 06:57:21] TSPTester.py(328) : step53,  gap:0.153342 %, Elapsed[47.596236m], stu_l:23.244576 , opt_l:23.208986, Memory:217.003906MB
+[2026-11-28 06:57:23] TSPTester.py(328) : step54,  gap:0.145634 %, Elapsed[47.630848m], stu_l:23.242786 , opt_l:23.208986, Memory:217.003906MB
+[2026-11-28 06:57:30] TSPTester.py(328) : step55,  gap:0.145626 %, Elapsed[47.751757m], stu_l:23.242785 , opt_l:23.208986, Memory:217.003906MB
+[2026-11-28 06:57:36] TSPTester.py(328) : step56,  gap:0.145634 %, Elapsed[47.844807m], stu_l:23.242786 , opt_l:23.208986, Memory:217.003906MB
+[2026-11-28 06:57:37] TSPTester.py(328) : step57,  gap:0.139709 %, Elapsed[47.860247m], stu_l:23.241411 , opt_l:23.208986, Memory:217.003906MB
+[2026-11-28 06:57:38] TSPTester.py(328) : step58,  gap:0.139240 %, Elapsed[47.881502m], stu_l:23.241302 , opt_l:23.208986, Memory:217.003906MB
+[2026-11-28 06:57:44] TSPTester.py(328) : step59,  gap:0.139240 %, Elapsed[47.977907m], stu_l:23.241302 , opt_l:23.208986, Memory:217.003906MB
+[2026-11-28 06:57:45] TSPTester.py(328) : step60,  gap:0.139240 %, Elapsed[48.007303m], stu_l:23.241302 , opt_l:23.208986, Memory:217.003906MB
+[2026-11-28 06:57:51] TSPTester.py(328) : step61,  gap:0.139240 %, Elapsed[48.105368m], stu_l:23.241302 , opt_l:23.208986, Memory:217.003906MB
+[2026-11-28 06:57:57] TSPTester.py(328) : step62,  gap:0.139150 %, Elapsed[48.206320m], stu_l:23.241282 , opt_l:23.208986, Memory:217.003906MB
+[2026-11-28 06:58:04] TSPTester.py(328) : step63,  gap:0.139150 %, Elapsed[48.321886m], stu_l:23.241282 , opt_l:23.208986, Memory:217.003906MB
+[2026-11-28 06:58:14] TSPTester.py(328) : step64,  gap:0.139158 %, Elapsed[48.485279m], stu_l:23.241283 , opt_l:23.208986, Memory:217.003906MB
+[2026-11-28 06:58:24] TSPTester.py(328) : step65,  gap:0.139158 %, Elapsed[48.651836m], stu_l:23.241283 , opt_l:23.208986, Memory:217.003906MB
+[2026-11-28 06:58:34] TSPTester.py(328) : step66,  gap:0.139150 %, Elapsed[48.822899m], stu_l:23.241282 , opt_l:23.208986, Memory:217.003906MB
+[2026-11-28 06:58:38] TSPTester.py(328) : step67,  gap:0.139150 %, Elapsed[48.891324m], stu_l:23.241282 , opt_l:23.208986, Memory:217.003906MB
+[2026-11-28 06:58:41] TSPTester.py(328) : step68,  gap:0.134128 %, Elapsed[48.932835m], stu_l:23.240116 , opt_l:23.208986, Memory:217.003906MB
+[2026-11-28 06:58:43] TSPTester.py(328) : step69,  gap:0.127710 %, Elapsed[48.964364m], stu_l:23.238626 , opt_l:23.208986, Memory:217.003906MB
+[2026-11-28 06:58:49] TSPTester.py(328) : step70,  gap:0.127710 %, Elapsed[49.074396m], stu_l:23.238626 , opt_l:23.208986, Memory:217.003906MB
+[2026-11-28 06:58:52] TSPTester.py(328) : step71,  gap:0.123963 %, Elapsed[49.118841m], stu_l:23.237757 , opt_l:23.208986, Memory:217.003906MB
+[2026-11-28 06:58:59] TSPTester.py(328) : step72,  gap:0.123954 %, Elapsed[49.242812m], stu_l:23.237755 , opt_l:23.208986, Memory:217.003906MB
+[2026-11-28 06:59:09] TSPTester.py(328) : step73,  gap:0.123963 %, Elapsed[49.399484m], stu_l:23.237757 , opt_l:23.208986, Memory:217.003906MB
+[2026-11-28 06:59:10] TSPTester.py(328) : step74,  gap:0.112482 %, Elapsed[49.417769m], stu_l:23.235092 , opt_l:23.208986, Memory:217.003906MB
+[2026-11-28 06:59:16] TSPTester.py(328) : step75,  gap:0.111660 %, Elapsed[49.516166m], stu_l:23.234901 , opt_l:23.208986, Memory:217.003906MB
+[2026-11-28 06:59:16] TSPTester.py(328) : step76,  gap:0.096917 %, Elapsed[49.525361m], stu_l:23.231480 , opt_l:23.208986, Memory:217.003906MB
+[2026-11-28 06:59:25] TSPTester.py(328) : step77,  gap:0.096917 %, Elapsed[49.673840m], stu_l:23.231480 , opt_l:23.208986, Memory:217.003906MB
+[2026-11-28 06:59:26] TSPTester.py(328) : step78,  gap:0.088099 %, Elapsed[49.683548m], stu_l:23.229433 , opt_l:23.208986, Memory:217.003906MB
+[2026-11-28 06:59:29] TSPTester.py(328) : step79,  gap:0.086997 %, Elapsed[49.732355m], stu_l:23.229177 , opt_l:23.208986, Memory:217.003906MB
+[2026-11-28 06:59:33] TSPTester.py(328) : step80,  gap:0.087006 %, Elapsed[49.804190m], stu_l:23.229179 , opt_l:23.208986, Memory:217.003906MB
+[2026-11-28 06:59:38] TSPTester.py(328) : step81,  gap:0.086997 %, Elapsed[49.881658m], stu_l:23.229177 , opt_l:23.208986, Memory:217.003906MB
+[2026-11-28 06:59:44] TSPTester.py(328) : step82,  gap:0.086997 %, Elapsed[49.984278m], stu_l:23.229177 , opt_l:23.208986, Memory:217.003906MB
+[2026-11-28 06:59:53] TSPTester.py(328) : step83,  gap:0.086997 %, Elapsed[50.136114m], stu_l:23.229177 , opt_l:23.208986, Memory:217.003906MB
+[2026-11-28 07:00:00] TSPTester.py(328) : step84,  gap:0.087006 %, Elapsed[50.257058m], stu_l:23.229179 , opt_l:23.208986, Memory:217.003906MB
+[2026-11-28 07:00:11] TSPTester.py(328) : step85,  gap:0.087006 %, Elapsed[50.427335m], stu_l:23.229179 , opt_l:23.208986, Memory:217.003906MB
+[2026-11-28 07:00:20] TSPTester.py(328) : step86,  gap:0.087006 %, Elapsed[50.580503m], stu_l:23.229179 , opt_l:23.208986, Memory:217.003906MB
+[2026-11-28 07:00:22] TSPTester.py(328) : step87,  gap:0.086923 %, Elapsed[50.616263m], stu_l:23.229160 , opt_l:23.208986, Memory:217.003906MB
+[2026-11-28 07:00:22] TSPTester.py(328) : step88,  gap:0.086397 %, Elapsed[50.625903m], stu_l:23.229038 , opt_l:23.208986, Memory:217.003906MB
+[2026-11-28 07:00:28] TSPTester.py(328) : step89,  gap:0.086397 %, Elapsed[50.713944m], stu_l:23.229038 , opt_l:23.208986, Memory:217.003906MB
+[2026-11-28 07:00:37] TSPTester.py(328) : step90,  gap:0.086397 %, Elapsed[50.874385m], stu_l:23.229038 , opt_l:23.208986, Memory:217.003906MB
+[2026-11-28 07:00:41] TSPTester.py(328) : step91,  gap:0.081713 %, Elapsed[50.929292m], stu_l:23.227951 , opt_l:23.208986, Memory:217.003906MB
+[2026-11-28 07:00:46] TSPTester.py(328) : step92,  gap:0.081713 %, Elapsed[51.025635m], stu_l:23.227951 , opt_l:23.208986, Memory:217.003906MB
+[2026-11-28 07:00:49] TSPTester.py(328) : step93,  gap:0.081713 %, Elapsed[51.075855m], stu_l:23.227951 , opt_l:23.208986, Memory:217.003906MB
+[2026-11-28 07:00:54] TSPTester.py(328) : step94,  gap:0.081713 %, Elapsed[51.143752m], stu_l:23.227951 , opt_l:23.208986, Memory:217.003906MB
+[2026-11-28 07:00:59] TSPTester.py(328) : step95,  gap:0.077588 %, Elapsed[51.227833m], stu_l:23.226994 , opt_l:23.208986, Memory:217.003906MB
+[2026-11-28 07:01:10] TSPTester.py(328) : step96,  gap:0.077588 %, Elapsed[51.414652m], stu_l:23.226994 , opt_l:23.208986, Memory:217.003906MB
+[2026-11-28 07:01:16] TSPTester.py(328) : step97,  gap:0.077579 %, Elapsed[51.512800m], stu_l:23.226992 , opt_l:23.208986, Memory:217.003906MB
+[2026-11-28 07:01:22] TSPTester.py(328) : step98,  gap:0.077579 %, Elapsed[51.614124m], stu_l:23.226992 , opt_l:23.208986, Memory:217.003906MB
+[2026-11-28 07:01:29] TSPTester.py(328) : step99,  gap:0.077579 %, Elapsed[51.741489m], stu_l:23.226992 , opt_l:23.208986, Memory:217.003906MB
+max_memory_allocated 217.00390625 MB
+[2026-11-28 07:01:29] TSPTester.py(103) : episode  40/128, Elapsed[51.741512m], Remain[1.897189h], score:23.209,Score_studetnt: 23.2270, aug_score:23.227
+max_memory_allocated before 217.00390625 MB
+random insertion begin!
+[2026-11-28 07:01:29] TSPTester.py(233) : curr00,  gap:11.918070 %, Elapsed[51.741961m], stu_l:25.905594 , opt_l:23.146927, Memory:20.437500MB
+[2026-11-28 07:01:35] TSPTester.py(328) : step0,  gap:6.916412 %, Elapsed[51.841799m], stu_l:24.747864 , opt_l:23.146927, Memory:58.503418MB
+[2026-11-28 07:01:41] TSPTester.py(328) : step1,  gap:2.253854 %, Elapsed[51.936394m], stu_l:23.668625 , opt_l:23.146927, Memory:80.561035MB
+[2026-11-28 07:01:45] TSPTester.py(328) : step2,  gap:1.740260 %, Elapsed[52.005338m], stu_l:23.549744 , opt_l:23.146927, Memory:88.834961MB
+[2026-11-28 07:01:47] TSPTester.py(328) : step3,  gap:1.598216 %, Elapsed[52.033332m], stu_l:23.516865 , opt_l:23.146927, Memory:98.536621MB
+[2026-11-28 07:01:49] TSPTester.py(328) : step4,  gap:1.502894 %, Elapsed[52.059823m], stu_l:23.494801 , opt_l:23.146927, Memory:99.038574MB
+[2026-11-28 07:01:50] TSPTester.py(328) : step5,  gap:1.456370 %, Elapsed[52.090666m], stu_l:23.484032 , opt_l:23.146927, Memory:99.038574MB
+[2026-11-28 07:01:55] TSPTester.py(328) : step6,  gap:1.375929 %, Elapsed[52.174169m], stu_l:23.465412 , opt_l:23.146927, Memory:99.038574MB
+[2026-11-28 07:02:06] TSPTester.py(328) : step7,  gap:1.174110 %, Elapsed[52.357998m], stu_l:23.418697 , opt_l:23.146927, Memory:99.038574MB
+[2026-11-28 07:02:16] TSPTester.py(328) : step8,  gap:1.038947 %, Elapsed[52.518634m], stu_l:23.387411 , opt_l:23.146927, Memory:99.038574MB
+[2026-11-28 07:02:25] TSPTester.py(328) : step9,  gap:0.966433 %, Elapsed[52.667536m], stu_l:23.370626 , opt_l:23.146927, Memory:99.038574MB
+[2026-11-28 07:02:30] TSPTester.py(328) : step10,  gap:0.782784 %, Elapsed[52.753650m], stu_l:23.328117 , opt_l:23.146927, Memory:99.038574MB
+[2026-11-28 07:02:38] TSPTester.py(328) : step11,  gap:0.714926 %, Elapsed[52.887289m], stu_l:23.312410 , opt_l:23.146927, Memory:99.038574MB
+[2026-11-28 07:02:45] TSPTester.py(328) : step12,  gap:0.684940 %, Elapsed[52.996171m], stu_l:23.305470 , opt_l:23.146927, Memory:99.038574MB
+[2026-11-28 07:02:57] TSPTester.py(328) : step13,  gap:0.654757 %, Elapsed[53.201345m], stu_l:23.298483 , opt_l:23.146927, Memory:99.038574MB
+[2026-11-28 07:03:02] TSPTester.py(328) : step14,  gap:0.544223 %, Elapsed[53.277760m], stu_l:23.272898 , opt_l:23.146927, Memory:99.038574MB
+[2026-11-28 07:03:10] TSPTester.py(328) : step15,  gap:0.544223 %, Elapsed[53.411681m], stu_l:23.272898 , opt_l:23.146927, Memory:99.038574MB
+[2026-11-28 07:03:18] TSPTester.py(328) : step16,  gap:0.544214 %, Elapsed[53.547918m], stu_l:23.272896 , opt_l:23.146927, Memory:99.038574MB
+[2026-11-28 07:03:29] TSPTester.py(328) : step17,  gap:0.544231 %, Elapsed[53.730305m], stu_l:23.272900 , opt_l:23.146927, Memory:99.038574MB
+1795849417.880220316
+

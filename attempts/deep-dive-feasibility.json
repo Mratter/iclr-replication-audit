@@ -1,0 +1,22 @@
+{
+ "o1IiiNIoaA": {
+  "complete": false,
+  "seeds_in_run": 10,
+  "basis": "Adjudicated run ended at its time limit (exit 124); L-BFGS unmeasured."
+ },
+ "OIvg3MqWX2": {
+  "complete": false,
+  "seeds_in_run": 10,
+  "basis": "Adjudicated run ended at its time limit (exit 124); ComENet cells unmeasured."
+ },
+ "GBWkRRJrdu": {
+  "complete": true,
+  "seeds_in_run": 5,
+  "basis": "Registration: five documented seeds, ten rounds; one run completed all five (exit 0)."
+ },
+ "qetBM8nLkf": {
+  "complete": false,
+  "seeds_in_run": 1,
+  "basis": "Attempt reanalysed released F1 scores only. Probe waived, recorded before any deep-dive run: paper section 5 allots each model up to about 20,000 minutes per dataset on 32 cores and 512 GB plus a GPU, and the recovery note records cells that failed under those limits. A 12-classifier, 34-dataset replicate cannot fit $1.75."
+ }
+}

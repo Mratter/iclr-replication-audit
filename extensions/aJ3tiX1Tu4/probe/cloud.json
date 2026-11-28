@@ -1,0 +1,1 @@
+{"kind": "extension", "seconds": 600, "cores": 1, "gib": 6, "gpu": "T4", "image": "pytorch/pytorch:2.2.2-cuda11.8-cudnn8-runtime"}

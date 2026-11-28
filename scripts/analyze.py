@@ -13,6 +13,16 @@ def read(path):
     return json.loads(path.read_text(encoding="utf-8-sig"))
 
 
+def wilson(k, n, z=1.959963984540054):
+    """Two-sided 95% Wilson score interval for k successes in n trials."""
+    if not n:
+        return None, None
+    p = k / n
+    centre = (p + z*z/(2*n)) / (1 + z*z/n)
+    half = z * ((p*(1-p)/n + z*z/(4*n*n)) ** .5) / (1 + z*z/n)
+    return max(0.0, centre-half), min(1.0, centre+half)
+
+
 def write_csv(path, fields, rows):
     with path.open("w", newline="", encoding="utf-8") as stream:
         writer = csv.DictWriter(stream, fieldnames=fields, lineterminator="\n")
@@ -80,11 +90,39 @@ def analyze(root=ROOT):
         counts = Counter(r["outcome"] for r in attempts if group == "all" or r["area"] == group)
         attempted = sum(counts.values()) - counts["unstarted"]
         for category in OUTCOMES:
+            low, high = wilson(counts[category], attempted)
             rates.append(dict(area=group, outcome=category, count=counts[category], attempted=attempted,
                               fraction_of_attempts=counts[category]/attempted if attempted else None,
+                              wilson95_low=low, wilson95_high=high,
                               started_unfinished=counts["started, unfinished"], unstarted=counts["unstarted"]))
     write_csv(out/"rates.csv",list(rates[0]),rates)
+    predictors(root, attempts)
     return attempts, comparisons, rates
+
+
+def predictors(root, attempts):
+    """Cross-tabulate outcomes against the committed per-paper coding in attempts/codes.json."""
+    path = root / "attempts/codes.json"
+    if not path.exists():
+        return
+    codes = read(path)
+    by_paper = {r["paper"]: r for r in attempts}
+    assert set(codes) == set(by_paper), "every attempted paper needs exactly one coding"
+    rows = []
+    for dimension in ("workload", "inputs", "release_complete"):
+        for value in sorted({c[dimension] for c in codes.values()}):
+            group = [by_paper[k]["outcome"] for k, c in codes.items() if c[dimension] == value]
+            rows.append(dict(dimension=dimension, value=value, papers=len(group),
+                             **{o: group.count(o) for o in OUTCOMES}))
+    submissions = lambda k: by_paper[k]["submissions"]
+    for value, test in (("1", lambda n: n == 1), ("2", lambda n: n == 2), ("3 or more", lambda n: n >= 3)):
+        group = [by_paper[k]["outcome"] for k in codes if test(submissions(k))]
+        rows.append(dict(dimension="modal_submissions", value=value, papers=len(group),
+                         **{o: group.count(o) for o in OUTCOMES}))
+    causes = Counter(c for code in codes.values() for c in code["causes"])
+    for cause, n in sorted(causes.items(), key=lambda kv: (-kv[1], kv[0])):
+        rows.append(dict(dimension="cause", value=cause, papers=n, **dict.fromkeys(OUTCOMES, "")))
+    write_csv(root/"results/meta/predictors.csv", ["dimension", "value", "papers", *OUTCOMES], rows)
 
 
 def plot(attempts):

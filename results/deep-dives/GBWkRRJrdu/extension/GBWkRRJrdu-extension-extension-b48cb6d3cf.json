@@ -8,5 +8,9 @@
   "gib": 6,
   "bound_usd": "0.24",
   "unit_rate_usd_s": "0.00011886",
-  "sandbox_id": "sb-01M8GBN944RE6K630XMNF2HDKV"
+  "sandbox_id": "sb-01M8GBN944RE6K630XMNF2HDKV",
+  "exit_code": 0,
+  "client_elapsed_s": 536.2029999999941,
+  "finished_utc": "2026-11-28T06:06:08.298513+00:00",
+  "gross_cost_estimate_usd": "0.063848"
 }

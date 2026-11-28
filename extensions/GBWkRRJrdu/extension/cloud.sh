@@ -17,7 +17,7 @@ for seed in 42 666 121 11 391 0 1 2; do
  python try_aloha.py --solver randmut --seed "$seed" --max-iter 5 --logdir "audit-results/randmut/$seed"
  python try_aloha.py --solver vsd --seed "$seed" --max-iter 5 --logdir "audit-results/vsd/$seed"
  python try_aloha.py --solver cbas --percentile-min 0.80 --percentile-max 0.99 --seed "$seed" --max-iter 5 --logdir "audit-results/cbas/$seed"
- for s in genbo randmut vsd cbas; do python - "$s" "$seed" <<'PY'
+ for s in genbo randmut vsd cbas; do python - "$s" "$seed" <<'PY' | tee /dev/fd/3
 import sys,numpy as np
 from pathlib import Path
 s,seed=sys.argv[1:]

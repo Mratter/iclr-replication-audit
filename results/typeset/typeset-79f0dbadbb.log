@@ -1,0 +1,14 @@
+[meta] This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian) (preloaded format=pdflatex 2026.11.28)  28 NOV 2026 07:11
+[meta] LaTeX Warning: `h' float specifier changed to `ht'.
+[meta] LaTeX Warning: `h' float specifier changed to `ht'.
+[meta] Overfull \hbox (78.7125pt too wide) in paragraph at lines 17--17
+[meta] LaTeX Warning: `h' float specifier changed to `ht'.
+[meta] LaTeX Warning: `h' float specifier changed to `ht'.
+[meta] Output written on main.pdf (4 pages, 167159 bytes).
+[genbo] This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian) (preloaded format=pdflatex 2026.11.28)  28 NOV 2026 07:11
+[genbo] Underfull \hbox (badness 10000) in paragraph at lines 40--41
+[genbo] Output written on main.pdf (3 pages, 271172 bytes).
+[graphshap] This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian) (preloaded format=pdflatex 2026.11.28)  28 NOV 2026 07:11
+[graphshap] LaTeX Warning: `h' float specifier changed to `ht'.
+[graphshap] Underfull \hbox (badness 10000) in paragraph at lines 36--37
+[graphshap] Output written on main.pdf (2 pages, 296612 bytes).

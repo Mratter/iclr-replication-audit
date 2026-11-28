@@ -6,7 +6,7 @@ git checkout --detach FETCH_HEAD
 git rev-parse HEAD
 python -m venv /job/env
 export PATH=/job/env/bin:$PATH
-python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+python -m pip install torch --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple
 python -m pip install pandas numpy matplotlib networkx scikit-learn torch_geometric tqdm scipy colour
 python -m pip freeze | grep -iE "^(torch|torch.geometric|numpy|pandas|scipy)=="
 export PYTHONPATH=$PWD

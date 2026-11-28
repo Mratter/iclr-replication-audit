@@ -1,0 +1,363 @@
+1795842008.895226774
+raw_log_bytes=33510
++ set -eu
++ mkdir -p /job/home /job/tmp
++ cd /job
++ export HOME=/job/home TMPDIR=/job/tmp HF_HOME=/job/home/hf MPLCONFIGDIR=/job/home/mpl MPLBACKEND=Agg
++ HOME=/job/home
++ TMPDIR=/job/tmp
++ HF_HOME=/job/home/hf
++ MPLCONFIGDIR=/job/home/mpl
++ MPLBACKEND=Agg
++ export WANDB_MODE=disabled GIT_TERMINAL_PROMPT=0 GIT_LFS_SKIP_SMUDGE=1
++ WANDB_MODE=disabled
++ GIT_TERMINAL_PROMPT=0
++ GIT_LFS_SKIP_SMUDGE=1
++ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PIP_DISABLE_PIP_VERSION_CHECK=1
++ OMP_NUM_THREADS=1
++ OPENBLAS_NUM_THREADS=1
++ MKL_NUM_THREADS=1
++ PIP_DISABLE_PIP_VERSION_CHECK=1
++ date -u
+Sat Nov 28 05:00:08 UTC 2026
++ uname -a
+Linux modal 4.19.0-gvisor #1 SMP Sun Jan 10 15:06:54 PST 2016 x86_64 GNU/Linux
++ python --version
+Python 3.9.23
++ git init release
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: is subject to change. To configure the initial branch name to use in all
+hint: of your new repositories, which will suppress this warning, call:
+hint: 
+hint: 	git config --global init.defaultBranch <name>
+hint: 
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint: 
+hint: 	git branch -m <name>
+Initialized empty Git repository in /job/release/.git/
++ cd release
++ git remote add origin https://github.com/Utah-Math-Data-Science/UnitSphere
++ git fetch --depth=1 --filter=blob:none origin c54be6c4c377d1383225ed73de1d59e62aa58a54
+From https://github.com/Utah-Math-Data-Science/UnitSphere
+ * branch            c54be6c4c377d1383225ed73de1d59e62aa58a54 -> FETCH_HEAD
++ git checkout --detach FETCH_HEAD
+HEAD is now at c54be6c Add files via upload
++ git rev-parse HEAD
+c54be6c4c377d1383225ed73de1d59e62aa58a54
++ python -m venv /job/env
++ export PATH=/job/env/bin:/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++ PATH=/job/env/bin:/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++ git clone https://github.com/chaitjo/geometric-gnn-dojo /job/geometric-gnn-dojo
+Cloning into '/job/geometric-gnn-dojo'...
++ git -C /job/geometric-gnn-dojo checkout e1c710ec8016cabe547f696bfc9cfdc259a46b91
+Note: switching to 'e1c710ec8016cabe547f696bfc9cfdc259a46b91'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD is now at e1c710e Merge pull request #16 from SunZichen-2004/fix-incompleteness
++ cp ext/train_mse_utils.py /job/geometric-gnn-dojo/experiments/utils/train_utils.py
+cp: cannot stat 'ext/train_mse_utils.py': No such file or directory
++ git fetch --depth=1 origin 0c4083f4d6d2a901b595cbb070ad6e72c473fa1f
+From https://github.com/Utah-Math-Data-Science/UnitSphere
+ * branch            0c4083f4d6d2a901b595cbb070ad6e72c473fa1f -> FETCH_HEAD
++ git show FETCH_HEAD:ext/train_mse_utils.py
++ git show FETCH_HEAD:ext/comenet.py
++ sed -i '2s/^m torch_cluster import radius_graph$/from torch_cluster import radius_graph/' /job/geometric-gnn-dojo/models/comenet.py
++ python -m py_compile /job/geometric-gnn-dojo/models/comenet.py
++ echo 'from models.comenet import ComENetModel'
++ timeout 80 python -m pip install -r requirements.txt
+Looking in indexes: https://pypi.org/simple, https://download.pytorch.org/whl/cu116, https://download.pytorch.org/whl/cu116
+Looking in links: https://data.pyg.org/whl/torch-1.13.0+cu116.html, https://data.dgl.ai/wheels/repo.html
+WARNING: Retrying (Retry(total=4, connect=None, read=None, redirect=None, status=None)) after connection broken by 'SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1147)'))': /wheels/repo.html
+WARNING: Retrying (Retry(total=3, connect=None, read=None, redirect=None, status=None)) after connection broken by 'SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1147)'))': /wheels/repo.html
+WARNING: Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1147)'))': /wheels/repo.html
+WARNING: Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1147)'))': /wheels/repo.html
+WARNING: Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1147)'))': /wheels/repo.html
+Could not fetch URL https://data.dgl.ai/wheels/repo.html: There was a problem confirming the ssl certificate: HTTPSConnectionPool(host='data.dgl.ai', port=443): Max retries exceeded with url: /wheels/repo.html (Caused by SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1147)'))) - skipping
+Collecting pre-commit
+  Downloading pre_commit-4.3.0-py2.py3-none-any.whl (220 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 221.0/221.0 kB 5.4 MB/s eta 0:00:00
+WARNING: Retrying (Retry(total=4, connect=None, read=None, redirect=None, status=None)) after connection broken by 'SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1147)'))': /wheels/repo.html
+WARNING: Retrying (Retry(total=3, connect=None, read=None, redirect=None, status=None)) after connection broken by 'SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1147)'))': /wheels/repo.html
+WARNING: Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1147)'))': /wheels/repo.html
+WARNING: Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1147)'))': /wheels/repo.html
+WARNING: Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1147)'))': /wheels/repo.html
+Could not fetch URL https://data.dgl.ai/wheels/repo.html: There was a problem confirming the ssl certificate: HTTPSConnectionPool(host='data.dgl.ai', port=443): Max retries exceeded with url: /wheels/repo.html (Caused by SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1147)'))) - skipping
+Collecting psutil
+  Downloading psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl (155 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 155.6/155.6 kB 73.3 MB/s eta 0:00:00
+WARNING: Retrying (Retry(total=4, connect=None, read=None, redirect=None, status=None)) after connection broken by 'SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1147)'))': /wheels/repo.html
+WARNING: Retrying (Retry(total=3, connect=None, read=None, redirect=None, status=None)) after connection broken by 'SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1147)'))': /wheels/repo.html
+WARNING: Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1147)'))': /wheels/repo.html
+WARNING: Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1147)'))': /wheels/repo.html
+WARNING: Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1147)'))': /wheels/repo.html
+Could not fetch URL https://data.dgl.ai/wheels/repo.html: There was a problem confirming the ssl certificate: HTTPSConnectionPool(host='data.dgl.ai', port=443): Max retries exceeded with url: /wheels/repo.html (Caused by SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1147)'))) - skipping
+Collecting pytest
+  Downloading pytest-8.4.2-py3-none-any.whl (365 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 365.8/365.8 kB 61.8 MB/s eta 0:00:00
+WARNING: Retrying (Retry(total=4, connect=None, read=None, redirect=None, status=None)) after connection broken by 'SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1147)'))': /wheels/repo.html
+WARNING: Retrying (Retry(total=3, connect=None, read=None, redirect=None, status=None)) after connection broken by 'SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1147)'))': /wheels/repo.html
+WARNING: Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1147)'))': /wheels/repo.html
+WARNING: Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1147)'))': /wheels/repo.html
+WARNING: Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1147)'))': /wheels/repo.html
+Could not fetch URL https://data.dgl.ai/wheels/repo.html: There was a problem confirming the ssl certificate: HTTPSConnectionPool(host='data.dgl.ai', port=443): Max retries exceeded with url: /wheels/repo.html (Caused by SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1147)'))) - skipping
+Collecting pytest-mpi
+  Downloading pytest_mpi-0.6-py2.py3-none-any.whl (5.9 kB)
+WARNING: Retrying (Retry(total=4, connect=None, read=None, redirect=None, status=None)) after connection broken by 'SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1147)'))': /wheels/repo.html
+WARNING: Retrying (Retry(total=3, connect=None, read=None, redirect=None, status=None)) after connection broken by 'SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1147)'))': /wheels/repo.html
+WARNING: Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1147)'))': /wheels/repo.html
+WARNING: Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1147)'))': /wheels/repo.html
+WARNING: Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1147)'))': /wheels/repo.html
+Could not fetch URL https://data.dgl.ai/wheels/repo.html: There was a problem confirming the ssl certificate: HTTPSConnectionPool(host='data.dgl.ai', port=443): Max retries exceeded with url: /wheels/repo.html (Caused by SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1147)'))) - skipping
+Collecting tqdm
+  Downloading tqdm-4.70.1-py3-none-any.whl (80 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 80.2/80.2 kB 141.1 MB/s eta 0:00:00
+WARNING: Retrying (Retry(total=4, connect=None, read=None, redirect=None, status=None)) after connection broken by 'SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1147)'))': /wheels/repo.html
+WARNING: Retrying (Retry(total=3, connect=None, read=None, redirect=None, status=None)) after connection broken by 'SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1147)'))': /wheels/repo.html
+WARNING: Retrying (Retry(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1147)'))': /wheels/repo.html
+WARNING: Retrying (Retry(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1147)'))': /wheels/repo.html
+WARNING: Retrying (Retry(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1147)'))': /wheels/repo.html
+Could not fetch URL https://data.dgl.ai/wheels/repo.html: There was a problem confirming the ssl certificate: HTTPSConnectionPool(host='data.dgl.ai', port=443): Max retries exceeded with url: /wheels/repo.html (Caused by SSLError(SSLEOFError(8, 'EOF occurred in violation of protocol (_ssl.c:1147)'))) - skipping
+Collecting torch==1.13.1
+  Downloading https://download-r2.pytorch.org/whl/cu116/torch-1.13.1%2Bcu116-cp39-cp39-linux_x86_64.whl (1977.9 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 GB 85.0 MB/s eta 0:00:00
++ python -m pip install 'numpy<2' 'setuptools<81' wheel
+Collecting numpy<2
+  Downloading numpy-1.26.4-cp39-cp39-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (18.2 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 18.2/18.2 MB 111.9 MB/s eta 0:00:00
+Requirement already satisfied: setuptools<81 in /job/env/lib/python3.9/site-packages (58.1.0)
+Collecting wheel
+  Downloading wheel-0.48.0-py3-none-any.whl (33 kB)
+Collecting packaging>=24.0
+  Downloading packaging-26.3-py3-none-any.whl (129 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 130.0/130.0 kB 131.8 MB/s eta 0:00:00
+Installing collected packages: packaging, numpy, wheel
+Successfully installed numpy-1.26.4 packaging-26.3 wheel-0.48.0
++ python -m pip install torch==1.13.1+cu116 --extra-index-url https://download.pytorch.org/whl/cu116
+Looking in indexes: https://pypi.org/simple, https://download.pytorch.org/whl/cu116
+Collecting torch==1.13.1+cu116
+  Downloading https://download-r2.pytorch.org/whl/cu116/torch-1.13.1%2Bcu116-cp39-cp39-linux_x86_64.whl (1977.9 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 GB 114.6 MB/s eta 0:00:00
+Collecting typing-extensions
+  Obtaining dependency information for typing-extensions from https://files.pythonhosted.org/packages/49/d3/b8441a820a491ddfc024b0b0cf0393375b75ea13866d9c66727e54c2fc80/typing_extensions-4.16.0-py3-none-any.whl.metadata
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Discarding https://files.pythonhosted.org/packages/49/d3/b8441a820a491ddfc024b0b0cf0393375b75ea13866d9c66727e54c2fc80/typing_extensions-4.16.0-py3-none-any.whl#sha256=481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8 (from https://download.pytorch.org/whl/cu116/typing-extensions/) (requires-python:>=3.9): Requested typing-extensions from https://files.pythonhosted.org/packages/49/d3/b8441a820a491ddfc024b0b0cf0393375b75ea13866d9c66727e54c2fc80/typing_extensions-4.16.0-py3-none-any.whl#sha256=481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8 (from torch==1.13.1+cu116) has inconsistent Name: expected 'typing-extensions', but metadata has 'typing_extensions'
+  Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.6/45.6 kB 2.7 MB/s eta 0:00:00
+Installing collected packages: typing-extensions, torch
+Successfully installed torch-1.13.1+cu116 typing-extensions-4.16.0
++ python -m pip install torch_scatter torch_sparse torch_cluster torch_spline_conv --only-binary=:all: -f https://data.pyg.org/whl/torch-1.13.0+cu116.html
+Looking in links: https://data.pyg.org/whl/torch-1.13.0+cu116.html
+Collecting torch_scatter
+  Downloading https://data.pyg.org/whl/torch-1.13.0%2Bcu116/torch_scatter-2.1.1%2Bpt113cu116-cp39-cp39-linux_x86_64.whl (9.4 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.4/9.4 MB 131.2 MB/s eta 0:00:00
+Collecting torch_sparse
+  Downloading https://data.pyg.org/whl/torch-1.13.0%2Bcu116/torch_sparse-0.6.17%2Bpt113cu116-cp39-cp39-linux_x86_64.whl (4.5 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.5/4.5 MB 18.6 MB/s eta 0:00:00
+Collecting torch_cluster
+  Downloading https://data.pyg.org/whl/torch-1.13.0%2Bcu116/torch_cluster-1.6.1%2Bpt113cu116-cp39-cp39-linux_x86_64.whl (3.2 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.2/3.2 MB 7.5 MB/s eta 0:00:00
+Collecting torch_spline_conv
+  Downloading https://data.pyg.org/whl/torch-1.13.0%2Bcu116/torch_spline_conv-1.2.2%2Bpt113cu116-cp39-cp39-linux_x86_64.whl (868 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 868.4/868.4 kB 3.8 MB/s eta 0:00:00
+Collecting scipy
+  Downloading scipy-1.13.1-cp39-cp39-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (38.6 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 38.6/38.6 MB 94.5 MB/s eta 0:00:00
+Requirement already satisfied: numpy<2.3,>=1.22.4 in /job/env/lib/python3.9/site-packages (from scipy->torch_sparse) (1.26.4)
+Installing collected packages: torch_spline_conv, torch_scatter, scipy, torch_sparse, torch_cluster
+Successfully installed scipy-1.13.1 torch_cluster-1.6.1+pt113cu116 torch_scatter-2.1.1+pt113cu116 torch_sparse-0.6.17+pt113cu116 torch_spline_conv-1.2.2+pt113cu116
++ python -m pip install torch_geometric==2.2.0 e3nn==0.5.1 ogb ase sympy networkx matplotlib scipy pandas tqdm scikit-learn hydra-core tensorboard plotly
+Collecting torch_geometric==2.2.0
+  Downloading torch_geometric-2.2.0.tar.gz (564 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 565.0/565.0 kB 11.9 MB/s eta 0:00:00
+  Preparing metadata (setup.py): started
+  Preparing metadata (setup.py): finished with status 'done'
+Collecting e3nn==0.5.1
+  Downloading e3nn-0.5.1-py3-none-any.whl (118 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 118.9/118.9 kB 130.8 MB/s eta 0:00:00
+Collecting ogb
+  Downloading ogb-1.3.6-py3-none-any.whl (78 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 78.8/78.8 kB 80.4 MB/s eta 0:00:00
+Collecting ase
+  Downloading ase-3.26.0-py3-none-any.whl (2.9 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.9/2.9 MB 88.5 MB/s eta 0:00:00
+Collecting sympy
+  Downloading sympy-1.14.0-py3-none-any.whl (6.3 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.3/6.3 MB 103.3 MB/s eta 0:00:00
+Collecting networkx
+  Downloading networkx-3.2.1-py3-none-any.whl (1.6 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.6/1.6 MB 152.4 MB/s eta 0:00:00
+Collecting matplotlib
+  Downloading matplotlib-3.9.4-cp39-cp39-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (8.3 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.3/8.3 MB 91.9 MB/s eta 0:00:00
+Requirement already satisfied: scipy in /job/env/lib/python3.9/site-packages (1.13.1)
+Collecting pandas
+  Downloading pandas-2.3.3-cp39-cp39-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (12.8 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.8/12.8 MB 111.8 MB/s eta 0:00:00
+Collecting tqdm
+  Downloading tqdm-4.70.1-py3-none-any.whl (80 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 80.2/80.2 kB 153.0 MB/s eta 0:00:00
+Collecting scikit-learn
+  Downloading scikit_learn-1.6.1-cp39-cp39-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (13.5 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 13.5/13.5 MB 110.3 MB/s eta 0:00:00
+Collecting hydra-core
+  Downloading hydra_core-1.3.8-py3-none-any.whl (168 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 168.9/168.9 kB 128.3 MB/s eta 0:00:00
+Collecting tensorboard
+  Downloading tensorboard-2.21.0-py3-none-any.whl (5.5 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.5/5.5 MB 109.8 MB/s eta 0:00:00
+Collecting plotly
+  Downloading plotly-7.1.0-py3-none-any.whl (9.7 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.7/9.7 MB 109.0 MB/s eta 0:00:00
+Requirement already satisfied: numpy in /job/env/lib/python3.9/site-packages (from torch_geometric==2.2.0) (1.26.4)
+Collecting jinja2
+  Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.9/134.9 kB 130.0 MB/s eta 0:00:00
+Collecting requests
+  Downloading requests-2.32.5-py3-none-any.whl (64 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 64.7/64.7 kB 138.8 MB/s eta 0:00:00
+Collecting pyparsing
+  Downloading pyparsing-3.3.3-py3-none-any.whl (126 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 126.4/126.4 kB 129.9 MB/s eta 0:00:00
+Collecting psutil>=5.8.0
+  Downloading psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl (155 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 155.6/155.6 kB 128.9 MB/s eta 0:00:00
+Requirement already satisfied: torch>=1.8.0 in /job/env/lib/python3.9/site-packages (from e3nn==0.5.1) (1.13.1+cu116)
+Collecting opt-einsum-fx>=0.1.4
+  Downloading opt_einsum_fx-0.1.4-py3-none-any.whl (13 kB)
+Collecting six>=1.12.0
+  Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+Collecting outdated>=0.2.0
+  Downloading outdated-0.2.2-py2.py3-none-any.whl (7.5 kB)
+Collecting urllib3>=1.24.0
+  Downloading urllib3-2.6.3-py3-none-any.whl (131 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 131.6/131.6 kB 111.4 MB/s eta 0:00:00
+Collecting mpmath<1.4,>=1.1.0
+  Downloading mpmath-1.3.0-py3-none-any.whl (536 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 536.2/536.2 kB 151.8 MB/s eta 0:00:00
+Collecting importlib-resources>=3.2.0
+  Downloading importlib_resources-6.5.2-py3-none-any.whl (37 kB)
+Requirement already satisfied: packaging>=20.0 in /job/env/lib/python3.9/site-packages (from matplotlib) (26.3)
+Collecting cycler>=0.10
+  Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
+Collecting kiwisolver>=1.3.1
+  Downloading kiwisolver-1.4.7-cp39-cp39-manylinux_2_12_x86_64.manylinux2010_x86_64.whl (1.6 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.6/1.6 MB 130.7 MB/s eta 0:00:00
+Collecting contourpy>=1.0.1
+  Downloading contourpy-1.3.0-cp39-cp39-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (321 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 321.9/321.9 kB 144.7 MB/s eta 0:00:00
+Collecting pillow>=8
+  Downloading pillow-11.3.0-cp39-cp39-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (6.6 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.6/6.6 MB 90.1 MB/s eta 0:00:00
+Collecting fonttools>=4.22.0
+  Downloading fonttools-4.60.2-cp39-cp39-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.8 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.8/4.8 MB 85.5 MB/s eta 0:00:00
+Collecting python-dateutil>=2.7
+  Downloading python_dateutil-3.0.0-py2.py3-none-any.whl (94 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 94.7/94.7 kB 130.6 MB/s eta 0:00:00
+Collecting tzdata>=2022.7
+  Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 348.2/348.2 kB 142.1 MB/s eta 0:00:00
+Collecting pytz>=2020.1
+  Downloading pytz-2026.6-py2.py3-none-any.whl (506 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 506.3/506.3 kB 148.3 MB/s eta 0:00:00
+Collecting threadpoolctl>=3.1.0
+  Downloading threadpoolctl-3.7.0-py3-none-any.whl (26 kB)
+Collecting joblib>=1.2.0
+  Downloading joblib-1.5.3-py3-none-any.whl (309 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 309.1/309.1 kB 148.1 MB/s eta 0:00:00
+Collecting omegaconf<2.4,>=2.2
+  Downloading omegaconf-2.3.1-py3-none-any.whl (79 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 79.5/79.5 kB 120.6 MB/s eta 0:00:00
+Collecting antlr4-python3-runtime==4.9.*
+  Downloading antlr4-python3-runtime-4.9.3.tar.gz (117 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 117.0/117.0 kB 133.8 MB/s eta 0:00:00
+  Preparing metadata (setup.py): started
+  Preparing metadata (setup.py): finished with status 'done'
+Collecting absl-py>=0.4
+  Downloading absl_py-2.3.1-py3-none-any.whl (135 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 135.8/135.8 kB 137.2 MB/s eta 0:00:00
+Collecting werkzeug>=1.0.1
+  Downloading werkzeug-3.1.9-py3-none-any.whl (228 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 228.7/228.7 kB 151.3 MB/s eta 0:00:00
+Collecting protobuf<8.0.0,>=6.31.1
+  Downloading protobuf-6.33.6-cp39-abi3-manylinux2014_x86_64.whl (323 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 323.4/323.4 kB 144.7 MB/s eta 0:00:00
+Collecting tensorboard-data-server<0.8.0,>=0.7.0
+  Downloading tensorboard_data_server-0.7.2-py3-none-manylinux_2_31_x86_64.whl (6.6 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.6/6.6 MB 92.2 MB/s eta 0:00:00
+Collecting markdown>=2.6.8
+  Downloading markdown-3.9-py3-none-any.whl (107 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 107.4/107.4 kB 115.1 MB/s eta 0:00:00
+Requirement already satisfied: setuptools>=41.0.0 in /job/env/lib/python3.9/site-packages (from tensorboard) (58.1.0)
+Collecting grpcio<2.0,>=1.74.0
+  Downloading grpcio-1.80.1-cp39-cp39-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (6.9 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.9/6.9 MB 97.4 MB/s eta 0:00:00
+Collecting narwhals>=1.15.1
+  Downloading narwhals-2.21.0-py3-none-any.whl (451 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 451.9/451.9 kB 127.0 MB/s eta 0:00:00
+Requirement already satisfied: typing-extensions~=4.12 in /job/env/lib/python3.9/site-packages (from grpcio<2.0,>=1.74.0->tensorboard) (4.16.0)
+Collecting zipp>=3.1.0
+  Downloading zipp-3.23.1-py3-none-any.whl (10 kB)
+Collecting importlib-metadata>=4.4
+  Downloading importlib_metadata-8.7.1-py3-none-any.whl (27 kB)
+Collecting PyYAML>=5.1.0
+  Downloading pyyaml-6.0.3-cp39-cp39-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (750 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 750.8/750.8 kB 140.0 MB/s eta 0:00:00
+Collecting opt-einsum
+  Downloading opt_einsum-3.4.0-py3-none-any.whl (71 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 71.9/71.9 kB 115.0 MB/s eta 0:00:00
+Collecting littleutils
+  Downloading littleutils-0.2.4-py3-none-any.whl (8.1 kB)
+Collecting markupsafe>=2.1.1
+  Downloading markupsafe-3.0.4-cp39-cp39-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (20 kB)
+Collecting charset_normalizer<4,>=2
+  Downloading charset_normalizer-3.5.3-cp39-cp39-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (264 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 264.5/264.5 kB 149.0 MB/s eta 0:00:00
+Collecting certifi>=2017.4.17
+  Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 127.9/127.9 kB 137.8 MB/s eta 0:00:00
+Collecting idna<4,>=2.5
+  Downloading idna-3.20-py3-none-any.whl (69 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 69.6/69.6 kB 124.3 MB/s eta 0:00:00
+Building wheels for collected packages: torch_geometric, antlr4-python3-runtime
+  Building wheel for torch_geometric (setup.py): started
+  Building wheel for torch_geometric (setup.py): finished with status 'done'
+  Created wheel for torch_geometric: filename=torch_geometric-2.2.0-py3-none-any.whl size=773294 sha256=4b1cd6a94d1c071706739bb4c61c083ad1162664ef3e7e443ad0a9dc217d4ed3
+  Stored in directory: /job/tmp/pip-ephem-wheel-cache-f1wa7x0f/wheels/31/b2/8c/9b4bb72a4384eabd1ffeab2b7ead692c9165e35711f8a9dc72
+  Building wheel for antlr4-python3-runtime (setup.py): started
+  Building wheel for antlr4-python3-runtime (setup.py): finished with status 'done'
+  Created wheel for antlr4-python3-runtime: filename=antlr4_python3_runtime-4.9.3-py3-none-any.whl size=144573 sha256=a8637c930b82f0157d8dbe8702d800aa4cbda4519b1884f1e4ebaeb84f96ff67
+  Stored in directory: /job/tmp/pip-ephem-wheel-cache-f1wa7x0f/wheels/23/cf/80/f3efa822e6ab23277902ee9165fe772eeb1dfb8014f359020a
+Successfully built torch_geometric antlr4-python3-runtime
+Installing collected packages: pytz, mpmath, antlr4-python3-runtime, zipp, urllib3, tzdata, tqdm, threadpoolctl, tensorboard-data-server, sympy, six, PyYAML, pyparsing, psutil, protobuf, pillow, opt-einsum, networkx, narwhals, markupsafe, littleutils, kiwisolver, joblib, idna, grpcio, fonttools, cycler, contourpy, charset_normalizer, certifi, absl-py, werkzeug, scikit-learn, requests, python-dateutil, plotly, opt-einsum-fx, omegaconf, jinja2, importlib-resources, importlib-metadata, torch_geometric, pandas, outdated, matplotlib, markdown, hydra-core, e3nn, tensorboard, ogb, ase
+Successfully installed PyYAML-6.0.3 absl-py-2.3.1 antlr4-python3-runtime-4.9.3 ase-3.26.0 certifi-2026.11.20 charset_normalizer-3.5.3 contourpy-1.3.0 cycler-0.12.1 e3nn-0.5.1 fonttools-4.60.2 grpcio-1.80.1 hydra-core-1.3.8 idna-3.20 importlib-metadata-8.7.1 importlib-resources-6.5.2 jinja2-3.1.6 joblib-1.5.3 kiwisolver-1.4.7 littleutils-0.2.4 markdown-3.9 markupsafe-3.0.4 matplotlib-3.9.4 mpmath-1.3.0 narwhals-2.21.0 networkx-3.2.1 ogb-1.3.6 omegaconf-2.3.1 opt-einsum-3.4.0 opt-einsum-fx-0.1.4 outdated-0.2.2 pandas-2.3.3 pillow-11.3.0 plotly-7.1.0 protobuf-6.33.6 psutil-7.2.2 pyparsing-3.3.3 python-dateutil-3.0.0 pytz-2026.6 requests-2.32.5 scikit-learn-1.6.1 six-1.17.0 sympy-1.14.0 tensorboard-2.21.0 tensorboard-data-server-0.7.2 threadpoolctl-3.7.0 torch_geometric-2.2.0 tqdm-4.70.1 tzdata-2026.6 urllib3-2.6.3 werkzeug-3.1.9 zipp-3.23.1
++ ln -s /job/release /job/UnitSphere
++ python -u -
+********************
+Connectivity: unitsphere
+********************
+
+Cutoff: 5
+Chain Length: 6
+Traceback (most recent call last):
+  File "<stdin>", line 15, in <module>
+  File "<string>", line 29, in run
+  File "<string>", line 115, in __init__
+NameError: name 'torsion_emb' is not defined
+1795842224.732019708
+

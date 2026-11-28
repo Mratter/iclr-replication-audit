@@ -31,7 +31,7 @@ sys.path.insert(0,'/job/geometric-gnn-dojo')
 cells=json.loads(Path('docs/UnitSphere_3DMeasure.ipynb').read_text())['cells']
 def cell(i):
  return ''.join(cells[i]['source']).replace('/root/workspace','/job')
-for i in (5,7,8,9,11):exec(cell(i))
+for i in (5,6,7,8,9,11):exec(cell(i))
 exec(cell(13).split('# Create dataset')[0])
 src=cell(16).replace('range(5,11)','[5]')
 src+='\n      return test_acc\n'

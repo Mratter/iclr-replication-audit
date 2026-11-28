@@ -1,0 +1,12 @@
+{
+  "id": "o1IiiNIoaA",
+  "area": "statistical",
+  "stage": "lbfgs",
+  "repo": "IloneM/ANaGRAM",
+  "revision": "ab2a717f5f92b4688b93dcf821388c29ee4f5b9e",
+  "label": "Outcome with an extended allowance (PROTOCOL.md amendment of 2026-11-28). The registered outcome at the $1 allowance (partially reproduced) stays in results/o1IiiNIoaA/outcome.json.",
+  "command": "The registered attempt recipe restricted to the L-BFGS arm: anagram_laplace_2d_expes.py --nsteps 2001 --optimizer lbfgs, the release's ten seeds, float64, one CPU core, 4 GiB. Each seed's terminal error and time is streamed straight to stdout so it survives a kill.",
+  "ceiling": "12,000 seconds, reserved at about $0.81. The attempt's first L-BFGS seed spent about 15 minutes in two XLA compilations, and the ceiling allows for recompiling on every seed at the published 195 s per seed. One run, no rerun.",
+  "adjudication": "Combine these ten L-BFGS seeds with the four completed arms from run o1IiiNIoaA-e84bb75b28. Take medians as registered. Apply PROTOCOL.md's outcome text with complete measurements: if ANaGRAM's median is not lower than every comparator's, the outcome is not reproduced. Report it beside the registered outcome. If the ceiling is reached first, L-BFGS stays unmeasured and the registered outcome stands.",
+  "history": "scripts/adjudicate.py was changed on 27-28 November, after the ANaGRAM log had been read, so that a reversal gives not reproduced only with complete measurements (commit 583d56c)."
+}

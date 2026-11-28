@@ -9,5 +9,6 @@
   "assumption": "The paper studies receptive-field depths of 1 to 4 layers. The extension uses depths 5 and 6 on BZR, the same procedure with only the depth changed.",
   "hypothesis": "H1: the sub-exponential behaviour shown in Figure 3 persists at depths 5 and 6. The authors' log trend still fits the median log10 budget per graph size with R squared at least 0.722 (the smallest published R squared, 0.76, minus its tolerance), and the median GraphSHAP-IQ budget stays below the naive 2^n reference in every graph-size group.",
   "metric": "R squared of plot_trend_curve(type='log') at depths 5 and 6. Share of graph-size groups whose median log10 budget is below n log10 2.",
-  "decision": "H1 holds if both depths meet both conditions. It fails if either depth has R squared below 0.722, or a share of groups below naive smaller than 1. One run with a 1,500-second ceiling; if a depth does not finish, it is reported as unmeasured, with no rerun."
+  "decision": "H1 holds if both depths meet both conditions. It fails if either depth has R squared below 0.722, or a share of groups below naive smaller than 1. One run with a 2,400-second ceiling; if a depth does not finish, it is reported as unmeasured, with no rerun.",
+  "amendment": "28 November, before the extension ran: the ceiling was raised from 1,500 to 2,400 seconds because regeneration timed depth 3 at 522 s. Seen at that point, from the regeneration: at depth 4, 15% of graph-size groups already have a median budget at or above 2^n. The hypothesis and decision rule are unchanged."
 }

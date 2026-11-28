@@ -1,1 +1,1 @@
-{"kind": "extension", "seconds": 1500, "cores": 2, "gib": 4, "image": "python:3.10-bookworm"}
+{"kind": "extension", "seconds": 2400, "cores": 2, "gib": 4, "image": "python:3.10-bookworm"}

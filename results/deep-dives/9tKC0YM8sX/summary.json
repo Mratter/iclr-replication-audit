@@ -1,0 +1,64 @@
+{
+  "paper": "9tKC0YM8sX",
+  "regenerate": {
+    "exact_match": {
+      "1": {
+        "rows": 405,
+        "equal": 405,
+        "released": 405
+      },
+      "2": {
+        "rows": 405,
+        "equal": 405,
+        "released": 405
+      },
+      "3": {
+        "rows": 405,
+        "equal": 405,
+        "released": 405
+      },
+      "4": {
+        "rows": 405,
+        "equal": 405,
+        "released": 405
+      }
+    },
+    "fits": {
+      "1": {
+        "seconds": 11.74,
+        "graphs": 405,
+        "groups": 41,
+        "r2": 0.9901062607192156,
+        "share_below_naive": 1.0
+      },
+      "2": {
+        "seconds": 15.27,
+        "graphs": 405,
+        "groups": 41,
+        "r2": 0.852872801014466,
+        "share_below_naive": 1.0
+      },
+      "3": {
+        "seconds": 522.06,
+        "graphs": 405,
+        "groups": 41,
+        "r2": 0.7591979120030314,
+        "share_below_naive": 1.0
+      },
+      "4": {
+        "seconds": 273.71,
+        "graphs": 405,
+        "groups": 41,
+        "r2": 0.7728851037291078,
+        "share_below_naive": 0.8536585365853658
+      }
+    },
+    "billed_estimate_usd": "0.094777",
+    "within_tolerance": {
+      "1": true,
+      "2": true,
+      "3": true,
+      "4": true
+    }
+  }
+}

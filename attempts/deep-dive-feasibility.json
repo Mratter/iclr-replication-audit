@@ -18,5 +18,24 @@
   "complete": false,
   "seeds_in_run": 1,
   "basis": "Attempt reanalysed released F1 scores only. Probe waived, recorded before any deep-dive run: paper section 5 allots each model up to about 20,000 minutes per dataset on 32 cores and 512 GB plus a GPU, and the recovery note records cells that failed under those limits. A 12-classifier, 34-dataset replicate cannot fit $1.75."
+ },
+ "aJ3tiX1Tu4": {
+  "complete": true,
+  "seeds_in_run": 1,
+  "seeds_in_claim": 1,
+  "probe_cost_per_seed": 6.0629,
+  "basis": "Probe aJ3tiX1Tu4-extension-probe-afd84397c0 ran WRCP_main.py on airfoil v1 (all 13 penalty weights) in 279 s, with an estimated gross cost of $0.101 including setup. Scaled to 60 dataset versions, a replicate is about $6.06. An earlier probe failed on the audit's wrong script path ($0.06)."
+ },
+ "Y1r9yCMzeA": {
+  "complete": false,
+  "seeds_in_run": 1,
+  "basis": "Verified claim rescored archived answers from ten LLMs, including proprietary APIs. Regenerating those answers would mean querying external services, which is outside the audit's operating boundaries. Infeasible without a probe."
+ },
+ "9tKC0YM8sX": {
+  "complete": true,
+  "seeds_in_run": 1,
+  "seeds_in_claim": 1,
+  "probe_cost_per_seed": 0.094777,
+  "basis": "The regeneration run 9tKC0YM8sX-extension-regenerate-711e65eaad recomputed all 405 BZR graphs at depths 1-4 (exit 0, 897 s, about $0.095 gross). It is the probe and a full replicate, because the claim has one dataset and no seed."
  }
 }

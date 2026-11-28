@@ -1,0 +1,172 @@
+{
+  "paper": "GBWkRRJrdu",
+  "seeds": [
+    42,
+    666,
+    121,
+    11,
+    391,
+    0,
+    1,
+    2
+  ],
+  "per_seed_regret": {
+    "genbo": {
+      "42": 0.0,
+      "666": 0.0,
+      "121": 0.0,
+      "11": 0.0,
+      "391": 0.0,
+      "0": 0.0,
+      "1": 0.0,
+      "2": 1.0
+    },
+    "randmut": {
+      "42": 4.0,
+      "666": 4.0,
+      "121": 3.0,
+      "11": 4.0,
+      "391": 3.0,
+      "0": 4.0,
+      "1": 3.0,
+      "2": 4.0
+    },
+    "cbas": {
+      "42": 1.0,
+      "666": 1.0,
+      "121": 2.0,
+      "11": 0.0,
+      "391": 2.0,
+      "0": 3.0,
+      "1": 1.0,
+      "2": 2.0
+    },
+    "vsd": {
+      "42": 1.0,
+      "666": 0.0,
+      "121": 1.0,
+      "11": 0.0,
+      "391": 0.0,
+      "0": 2.0,
+      "1": 0.0,
+      "2": 0.0
+    }
+  },
+  "complete": true,
+  "seed2_first_run": {
+    "genbo": 1.0,
+    "randmut": 4.0,
+    "cbas": 3.0,
+    "vsd": 0.0
+  },
+  "seed2_rerun": {
+    "genbo": 1.0,
+    "randmut": 4.0,
+    "cbas": 2.0,
+    "vsd": 0.0
+  },
+  "mean_paper_seeds": {
+    "genbo": 0.0,
+    "randmut": 3.6,
+    "cbas": 1.2,
+    "vsd": 0.4
+  },
+  "mean_fresh_seeds": {
+    "genbo": 0.3333333333333333,
+    "randmut": 3.6666666666666665,
+    "cbas": 2.0,
+    "vsd": 0.6666666666666666
+  },
+  "mean_eight_seeds": {
+    "genbo": 0.125,
+    "randmut": 3.625,
+    "cbas": 1.5,
+    "vsd": 0.5
+  },
+  "within_tolerance_eight": {
+    "genbo": false,
+    "randmut": true,
+    "cbas": false,
+    "vsd": false
+  },
+  "relations_eight": {
+    "genbo<randmut": true,
+    "genbo<cbas": true,
+    "genbo>=vsd (paper's 'not VSD')": false
+  },
+  "sd_eight": {
+    "genbo": 0.3535533905932738,
+    "randmut": 0.5175491695067657,
+    "cbas": 0.9258200997725514,
+    "vsd": 0.7559289460184545
+  },
+  "extension_T5": {
+    "per_seed_regret": {
+      "genbo": {
+        "42": 0.0,
+        "666": 0.0,
+        "121": 1.0,
+        "11": 0.0,
+        "391": 0.0,
+        "0": 0.0,
+        "1": 0.0,
+        "2": 1.0
+      },
+      "randmut": {
+        "42": 4.0,
+        "666": 4.0,
+        "121": 4.0,
+        "11": 4.0,
+        "391": 4.0,
+        "0": 4.0,
+        "1": 4.0,
+        "2": 4.0
+      },
+      "cbas": {
+        "42": 3.0,
+        "666": 1.0,
+        "121": 2.0,
+        "11": 1.0,
+        "391": 2.0,
+        "0": 2.0,
+        "1": 2.0,
+        "2": 2.0
+      },
+      "vsd": {
+        "42": 1.0,
+        "666": 1.0,
+        "121": 1.0,
+        "11": 0.0,
+        "391": 2.0,
+        "0": 2.0,
+        "1": 1.0,
+        "2": 2.0
+      }
+    },
+    "mean_eight_seeds": {
+      "genbo": 0.25,
+      "randmut": 4.0,
+      "cbas": 1.875,
+      "vsd": 1.25
+    },
+    "paired_vs_randmut": {
+      "genbo_strictly_lower": 8,
+      "genbo_not_worse": 8
+    },
+    "paired_vs_cbas": {
+      "genbo_strictly_lower": 8,
+      "genbo_not_worse": 8
+    },
+    "genbo_vs_vsd_descriptive": {
+      "genbo_strictly_lower": 6,
+      "genbo_not_worse": 8
+    },
+    "decision": "H1 holds",
+    "seed2_first_run_seen": {
+      "genbo": 1.0,
+      "randmut": 4.0,
+      "vsd": 2.0,
+      "cbas": 2.0
+    }
+  }
+}

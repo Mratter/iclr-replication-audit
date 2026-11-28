@@ -1,8 +1,179 @@
 {
   "rule": "PROTOCOL.md amendment of 2026-11-28",
-  "status": "interim: WR-CP probe infeasible; GraphSHAP-IQ regeneration is the deciding probe",
   "selected": [
-    "GBWkRRJrdu"
+    "GBWkRRJrdu",
+    "9tKC0YM8sX"
+  ],
+  "deep_dive_one": [
+    {
+      "paper": "o1IiiNIoaA",
+      "D": 64433.31844309191,
+      "metric": "anagram",
+      "outcome": "partially reproduced",
+      "feasibility": {
+        "billed_run_usd": "0.85394705",
+        "exit_code": 124,
+        "per_seed_usd": "0.0854",
+        "estimate_usd": "1.3877",
+        "feasible": false,
+        "basis": "Adjudicated run ended at its time limit (exit 124); L-BFGS unmeasured."
+      }
+    },
+    {
+      "paper": "OIvg3MqWX2",
+      "D": 3315.1225201288858,
+      "metric": "spherenet/knn",
+      "outcome": "partially reproduced",
+      "feasibility": {
+        "billed_run_usd": "0.36469859",
+        "exit_code": 124,
+        "per_seed_usd": "0.0365",
+        "estimate_usd": "0.5926",
+        "feasible": false,
+        "basis": "Adjudicated run ended at its time limit (exit 124); ComENet cells unmeasured."
+      }
+    },
+    {
+      "paper": "GBWkRRJrdu",
+      "D": 80.0,
+      "metric": "vsd",
+      "outcome": "not reproduced",
+      "feasibility": {
+        "billed_run_usd": "0.15443963",
+        "exit_code": 0,
+        "per_seed_usd": "0.0309",
+        "estimate_usd": "0.3089",
+        "feasible": true,
+        "basis": "Registration: five documented seeds, ten rounds; one run completed all five (exit 0)."
+      }
+    },
+    {
+      "paper": "z2z9suDRjw",
+      "D": 62.62800000000001,
+      "metric": "single/op",
+      "outcome": "partially reproduced",
+      "feasibility": null
+    },
+    {
+      "paper": "L14sqcrUC3",
+      "D": 10.590697515562994,
+      "metric": "temporal/tabr",
+      "outcome": "partially reproduced",
+      "feasibility": null
+    },
+    {
+      "paper": "nFcgay1Yo9",
+      "D": 6.072788494502495,
+      "metric": "alpha",
+      "outcome": "partially reproduced",
+      "feasibility": null
+    },
+    {
+      "paper": "TbTJJNjumY",
+      "D": 4.584386536190166,
+      "metric": "greedy/gap",
+      "outcome": "partially reproduced",
+      "feasibility": null
+    },
+    {
+      "paper": "Uv3efQiPBZ",
+      "D": 2.504099932583896,
+      "metric": "size",
+      "outcome": "partially reproduced",
+      "feasibility": null
+    },
+    {
+      "paper": "E7D6uybODJ",
+      "D": 2.322461146709587,
+      "metric": "ARI",
+      "outcome": "partially reproduced",
+      "feasibility": null
+    },
+    {
+      "paper": "QUj0KuCumD",
+      "D": 2.1590909090909087,
+      "metric": "MixLinear/params",
+      "outcome": "partially reproduced",
+      "feasibility": null
+    },
+    {
+      "paper": "iOMnn1hSBO",
+      "D": 1.1795237768475952,
+      "metric": "base",
+      "outcome": "partially reproduced",
+      "feasibility": null
+    },
+    {
+      "paper": "WGqibe5H3W",
+      "D": 0.9109076305220885,
+      "metric": "ResCP/pi_width",
+      "outcome": "partially reproduced",
+      "feasibility": null
+    },
+    {
+      "paper": "sKvo9ZZfpe",
+      "D": 0.0034312848616899327,
+      "metric": "rcvrptw/out_of_distribution/cost",
+      "outcome": "partially reproduced",
+      "feasibility": null
+    },
+    {
+      "paper": "a9vey6B54y",
+      "D": 0.00039315249453683793,
+      "metric": "pn/ordinary",
+      "outcome": "partially reproduced",
+      "feasibility": null
+    }
+  ],
+  "deep_dive_two": [
+    {
+      "paper": "qetBM8nLkf",
+      "datasets": 34,
+      "feasibility": {
+        "billed_run_usd": "0.00159618",
+        "exit_code": 0,
+        "per_seed_usd": "0.0016",
+        "estimate_usd": "0.0080",
+        "feasible": false,
+        "basis": "Attempt reanalysed released F1 scores only. Probe waived, recorded before any deep-dive run: paper section 5 allots each model up to about 20,000 minutes per dataset on 32 cores and 512 GB plus a GPU, and the recovery note records cells that failed under those limits. A 12-classifier, 34-dataset replicate cannot fit $1.75."
+      }
+    },
+    {
+      "paper": "aJ3tiX1Tu4",
+      "datasets": 6,
+      "feasibility": {
+        "billed_run_usd": "0.00077601",
+        "exit_code": 0,
+        "per_seed_usd": "6.0629",
+        "estimate_usd": "30.3145",
+        "feasible": false,
+        "basis": "Probe aJ3tiX1Tu4-extension-probe-afd84397c0 ran WRCP_main.py on airfoil v1 (all 13 penalty weights) in 279 s, with an estimated gross cost of $0.101 including setup. Scaled to 60 dataset versions, a replicate is about $6.06. An earlier probe failed on the audit's wrong script path ($0.06)."
+      }
+    },
+    {
+      "paper": "Y1r9yCMzeA",
+      "datasets": 1,
+      "feasibility": {
+        "billed_run_usd": "0.03296779",
+        "exit_code": 0,
+        "per_seed_usd": "0.0330",
+        "estimate_usd": "0.1648",
+        "feasible": false,
+        "basis": "Verified claim rescored archived answers from ten LLMs, including proprietary APIs. Regenerating those answers would mean querying external services, which is outside the audit's operating boundaries. Infeasible without a probe."
+      }
+    },
+    {
+      "paper": "9tKC0YM8sX",
+      "datasets": 1,
+      "feasibility": {
+        "billed_run_usd": "0.00172053",
+        "exit_code": 0,
+        "per_seed_usd": "0.0948",
+        "estimate_usd": "0.4739",
+        "feasible": true,
+        "basis": "The regeneration run 9tKC0YM8sX-extension-regenerate-711e65eaad recomputed all 405 BZR graphs at depths 1-4 (exit 0, 897 s, about $0.095 gross). It is the probe and a full replicate, because the claim has one dataset and no seed."
+      }
+    }
   ],
   "probes": [
     "aJ3tiX1Tu4",
@@ -12,5 +183,6 @@
     "9tKC0YM8sX": [
       "regenerate"
     ]
-  }
+  },
+  "note": "GenBO was selected and its runs began before deep dive two's probes finished; the rule orders the two dives independently."
 }

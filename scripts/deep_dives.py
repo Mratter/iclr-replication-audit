@@ -172,6 +172,11 @@ def extended():
                 assert abs(float(oracle) - m["oracle"]) < 1e-6
                 m[name + "/cost"], m[name + "/gap"] = float(cost), float(gap)
             got.append(rr["purpose"])
+    tried = [x for b in ("prc50", "prc100") for x in runs(ROOT / "results/extended" / ident / b)]
+    if tried and not got:
+        res[ident] = dict(id=ident, registered_outcome=base["outcome"], extended_outcome=base["outcome"] + " (no new measurement)",
+                          measured=m, runs=[x["purpose"] for x in tried],
+                          reason="Neither pass finished. PRC-50 hit Modal's 2,400 s sandbox limit and returned no output. PRC-100 reached its 3,300 s limit (exit 124) while starting batch 6 of 16 after 54 minutes, so a full pass needs about 2.5 to 3 T4-hours, and PRC-50 roughly half that. Together that is far above the $1.50 extended per-paper ceiling. Not rerun.")
     if got:
         order = [m[k + "/cost"] for k in ("greedy", "prc10", "prc50", "prc100") if k + "/cost" in m]
         dirs = [all(a > b for a, b in zip(order, order[1:]))] if len(order) == 4 else ([False] if any(a <= b for a, b in zip(order, order[1:])) else [])

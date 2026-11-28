@@ -1,0 +1,17 @@
+{
+  "id": "TbTJJNjumY",
+  "registered_outcome": "partially reproduced",
+  "extended_outcome": "partially reproduced (no new measurement)",
+  "measured": {
+    "oracle": 23.22676146030426,
+    "greedy/cost": 23.56937062740326,
+    "greedy/gap": 1.47506319217141,
+    "prc10/cost": 23.40270435810089,
+    "prc10/gap": 0.7575007738264605
+  },
+  "runs": [
+    "TbTJJNjumY-extended-prc50-11122f23a0",
+    "TbTJJNjumY-extended-prc100-fc452c29aa"
+  ],
+  "reason": "Neither pass finished. PRC-50 hit Modal's 2,400 s sandbox limit and returned no output. PRC-100 reached its 3,300 s limit (exit 124) while starting batch 6 of 16 after 54 minutes, so a full pass needs about 2.5 to 3 T4-hours, and PRC-50 roughly half that. Together that is far above the $1.50 extended per-paper ceiling. Not rerun."
+}

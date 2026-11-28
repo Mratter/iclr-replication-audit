@@ -111,7 +111,17 @@ On 28 November the Modal cap was raised to $10. Before computing the selection, 
 
 *Limits.* One dataset. Counts only, saying nothing about runtime or explanation quality. The extension's ceiling was raised from 1,500 to 2,400 s before it ran, after the regeneration timed depth 3 at 522 s.
 
-## 6. Questions a reviewer would ask
+## 6. Extended allowances (`results/extended/`)
+
+The 24 registered outcomes were all obtained under the $1-per-paper allowance, and they stay as recorded. After the cap was raised, papers stopped by that allowance were rerun under a labelled amendment: each rerun registered before it ran with its own ceiling, at most $1.50 per paper and $1 per job. Each is reported as "outcome with an extended allowance" next to the registered one. `scripts/deep_dives.py` writes `results/extended/<id>/outcome.json`, and the meta-report's Table "extended" lists them.
+
+- **LinearRAG: could not run → reproduced.** The first extended run tried spaCy on the GPU with CuPy; loading the transformer model then found no CUDA device in torch, and it stopped before NER (about $0.10). The second run dropped CuPy and gave the job four cores with four BLAS and torch threads; our sandbox setup had pinned one. NER took 461 s, indexing 546 s, and all 1,000 retrievals finished with zero intercepted LLM calls. So zero prompt and completion tokens, as claimed. The original stop was our configuration.
+- **UnitSphere: partially reproduced → partially reproduced.** The three ComENet cells finished (means 0.95, 0.63 and 0.98). With all 13 cells measured, SCHull/EMPNN has the lowest test MSE, so the paper's ordering holds. Most magnitudes still miss.
+- **SIL: partially reproduced → unchanged, no new measurement.** Neither larger search budget finished. PRC-50 hit Modal's own 2,400 s sandbox limit before our inner timeout, so nothing came back; `modal_job.py` now journals that case and leaves a 90 s margin. PRC-100 had started batch 6 of 16 after 54 minutes, so a full pass needs about 2.5–3 T4-hours. The registered estimate (based on the attempt's PRC-50 being "near its last step" at 23 minutes) misread the per-batch progress counter. The two jobs cost about $1.4 and bought no measurement.
+- **ANaGRAM:** ANAGRAM_PLACEHOLDER
+- **BTTA-DG: not attempted.** Pretraining projects to at least 2,250 and about 4,500 T4-seconds before adaptation. One $1 job buys about 3,900 s, and splitting the release's single training loop across jobs would change its procedure.
+
+## 7. Questions a reviewer would ask
 
 1. *Is 24 papers enough to say anything?* Enough to describe this sample, with wide intervals: the overall Wilson interval for "reproduced" spans roughly 7% to 36%. It is not enough to compare areas.
 2. *Why only papers with a GitHub link in the program?* To keep the artifact search bounded and reproducible. This biases the sample towards authors who advertised code, which probably raises the success rate.
@@ -135,6 +145,6 @@ On 28 November the Modal cap was raised to $10. Before computing the selection, 
 20. *Are the intervals valid for a stratified sample?* They treat the 24 papers as a simple random sample, which ignores the equal allocation across areas. Treat them as rough.
 21. *What predicted failure?* Needing to train or optimise rather than reanalyse, inputs on personal file shares, and incomplete releases. These are descriptive associations in 24 papers.
 22. *Can someone rerun this?* Yes. `python -B scripts/reproduce.py <id>` prints the saved outcome, or launches the committed recipe. The recipes fetch pinned commits.
-23. *Where are the deep dives?* Not run. See section 5.
+23. *Why GenBO and GraphSHAP-IQ for the deep dives?* A rule written into the protocol before the selection was computed picked them, after it ruled out papers whose runs had not finished, or whose replicate would cost more than $1.75. All outcomes were already known when the rule was written; the amendment says so. Section 5 lists who was passed over and why.
 24. *Was anything sent to authors or posted?* No. The `outreach/` notes are unsent drafts.
-25. *What would most change the results?* A larger budget or the local GPU for the compute-limited papers (BTTA-DG, LinearRAG, the ANaGRAM L-BFGS arm, SIL's PRC-50/100, UnitSphere's ComENet), a working DTD source for MisD-CLIP, and author answers on GenBO, SFGL and UnitSphere's DimeNet and SphereNet cells.
+25. *What would most change the results?* For the registered outcomes, a budget per paper above $1: the extended reruns turned LinearRAG from could-not-run into reproduced. BTTA-DG still needs a budget that fits in one job, or the local GPU. MisD-CLIP needs a working DTD source. GenBO needs an author answer on the VSD variant.

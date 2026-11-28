@@ -10,5 +10,6 @@
   "seeds": "Paper seeds 42, 666, 121, 11, 391 come from the completed attempt run GBWkRRJrdu-c942ed0748. This stage adds the three fresh seeds 0, 1, 2. Eight seeds in total, fixed before running.",
   "command": "Registered attempt commands unchanged (T=10, B=8, |D0|=64), seeds 0 1 2.",
   "metric": "Final simple regret 5 - max y per solver and seed. Report each seed, the mean over the three fresh seeds, and the mean over all eight.",
-  "decision": "Apply the registered tolerances to the eight-seed means (GenBO 0.01, random mutation 0.19, CbAS 0.11, VSD 0.005). Separately report whether the three registered relations hold in the eight-seed means: GenBO < random mutation, GenBO < CbAS, GenBO >= VSD. Does not change the registered outcome."
+  "decision": "Apply the registered tolerances to the eight-seed means (GenBO 0.01, random mutation 0.19, CbAS 0.11, VSD 0.005). Separately report whether the three registered relations hold in the eight-seed means: GenBO < random mutation, GenBO < CbAS, GenBO >= VSD. Does not change the registered outcome.",
+  "correction": "28 November: run GBWkRRJrdu-extension-seeds-ffbdcfbe92 completed (exit 0), but its 2.0 MB log was exported with the middle omitted, losing the regret lines for seeds 0 and 1. Only seed 2 survives (GenBO 1, random mutation 4, VSD 0, CbAS 3). This is the audit's error: the regret lines should have been written straight to the returned stdout. The rerun is unchanged except that each regret line is also teed to that stream. Seed 2's first-run values are kept and compared with the rerun."
 }

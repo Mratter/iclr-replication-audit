@@ -77,7 +77,7 @@ def main(ident: str, extension: bool = False, extended: bool = False, stage: str
             files.append(choice)
             chosen = json.loads(choice.read_text())
             assert spec["kind"] == "extension"
-            assert ident in chosen["selected"] or (stage == "probe" and ident in chosen.get("probes", []))
+            assert ident in chosen["selected"] or (ident in chosen.get("probes", []) and stage in chosen.get("probe_stages", {}).get(ident, ["probe"]))
         if (ROOT/"pool/draw.csv").exists():
             from scripts.selection import active_draw
             assert any(r["id"] == ident for r in active_draw(ROOT))

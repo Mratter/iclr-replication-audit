@@ -7,5 +7,10 @@
   "probes": [
     "aJ3tiX1Tu4",
     "9tKC0YM8sX"
-  ]
+  ],
+  "probe_stages": {
+    "9tKC0YM8sX": [
+      "regenerate"
+    ]
+  }
 }

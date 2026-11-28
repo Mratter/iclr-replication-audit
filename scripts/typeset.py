@@ -8,7 +8,6 @@ import csv
 import datetime as dt
 import hashlib
 import json
-import msvcrt
 import time
 import uuid
 from decimal import Decimal as D
@@ -55,6 +54,7 @@ def stamp():
 
 @app.local_entrypoint()
 def main():
+    import msvcrt  # Windows-only; never imported inside the container
     bundles = {}
     for name in DRAFTS:
         folder = ROOT / "paper" / name
@@ -76,11 +76,15 @@ def main():
     out.mkdir(parents=True, exist_ok=True)
     record = dict(app_id=app.app_id, id="typeset", purpose=purpose, requested_utc=stamp(), seconds_limit=SECONDS, bound_usd=str(bound))
     start = time.monotonic()
+    result = {}
     try:
         result = compile_all.remote(bundles)
         record["exit_code"] = 0
-    except Exception as exc:  # keep the journal so billing can reconcile
-        result, record["exit_code"], record["error"] = {}, 1, repr(exc)[:2000]
+    except BaseException as exc:  # keep the journal so billing can reconcile
+        record["exit_code"], record["error"] = 1, repr(exc)[:2000]
+    finally:
+        record.setdefault("exit_code", 1)
+        (out / (purpose + ".json")).write_text(json.dumps(record, indent=2) + chr(10))
     record.update(client_elapsed_s=time.monotonic() - start, finished_utc=stamp(),
                   gross_cost_estimate_usd=str(min(bound, (D(int(time.monotonic() - start) + 1) * rate).quantize(D(".000001")))))
     summary = {}

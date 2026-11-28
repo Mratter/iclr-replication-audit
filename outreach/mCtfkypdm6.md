@@ -21,6 +21,10 @@ We are running an independent replication audit of a random sample of ICLR 2025 
 - The fifth submission installed every dependency, loaded 1,000 questions and 658 passages, and entered LinearRAG indexing with en_core_web_trf NER and all-mpnet-base-v2 on a T4 container with one CPU core. No index_done line appeared before the registered 2,400-second limit (exit 124), so neither the zero-call outcome nor any retrieval was observed. No counted LLM call was reached.
 - The earlier four submissions failed on dependencies missing from requirements.txt (spaCy CLI's click, httpx, a parquet engine). After this run the paper had used about $0.68 of its $1 limit, less than one more run of the same length, so no further attempt was made. The likely cause is our configuration: spaCy's transformer pipeline probably ran on the single CPU core, because the recipe did not call spacy.prefer_gpu. Treat this as a budget and environment stop, not evidence about the method.
 
+## Rerun with an extended allowance
+
+The registered outcome above was obtained under a $1-per-paper cloud allowance. A later rerun with a larger allowance gave: **could not run**. The registered outcome stands as recorded; the rerun is reported beside it.
+
 ## Questions
 
 1. Do the commit, data source and settings above match those behind the reported numbers?

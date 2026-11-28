@@ -57,6 +57,19 @@ def main():
             lines.append("")
         lines += ["## Changes and limits on our side", ""]
         lines += [f"- {d}" for d in res.get("deviations", [])] or ["- None recorded."]
+        ext_path = ROOT / "results/extended" / ident / "outcome.json"
+        if ext_path.exists():
+            ext = json.loads(ext_path.read_text(encoding="utf-8"))
+            lines += ["", "## Rerun with an extended allowance", "",
+                      f"The registered outcome above was obtained under a $1-per-paper cloud allowance. A later rerun with a larger allowance gave: **{ext['extended_outcome']}**. The registered outcome stands as recorded; the rerun is reported beside it."]
+            if ext.get("reason"):
+                lines.append(f"- {ext['reason']}")
+        dd = ROOT / "results/deep-dives" / ident / "summary.json"
+        if ident == "GBWkRRJrdu" and dd.exists():
+            s = json.loads(dd.read_text(encoding="utf-8"))
+            m = s["mean_eight_seeds"]
+            lines += ["", "## Follow-up across eight seeds", "",
+                      f"With your five seeds plus seeds 0, 1 and 2, the mean final regrets were GenBO {m['genbo']:.3f}, VSD {m['vsd']:.3f}, CbAS {m['cbas']:.3f} and random mutation {m['randmut']:.3f}. GenBO's advantage over random mutation and CbAS held. VSD stayed above GenBO. With five rounds instead of ten, GenBO beat random mutation and CbAS on every seed. We used the release's VSD defaults: were the Table 4 VSD numbers produced with a different variant or settings?"]
         lines += ["", "## Questions", "",
                   "1. Do the commit, data source and settings above match those behind the reported numbers?",
                   "2. Are there seeds, preprocessing steps or files that the release does not include?",

@@ -81,9 +81,35 @@ What the table shows, read with n = 24 in mind:
 - Dependency drift was common: unpinned or missing packages broke five papers. Each case was fixable, but it used up submissions and budget. For LinearRAG, four failed setup runs used about a fifth of the paper's allowance before the main run.
 - Eight papers hit a compute or time limit at some point. Three ended as could-not-run (hierarchical shPLRNN, BTTA-DG, LinearRAG). Four lost parts of the claim (ANaGRAM's L-BFGS, SIL's PRC-50/100, UnitSphere's ComENet, the full LOO-StabCP simulator). MCbiF finished only after its label regeneration was moved to three cores.
 
-## 5. Deep dives (M4): not done
+## 5. Deep dives (M4)
 
-The protocol selects deep dive one as the largest discrepancy-to-tolerance ratio among partial and not-reproduced papers, and deep dive two as the reproduced paper with the most public datasets. Neither was run. After the attempts, about $0.28 of the $5 Modal cap remained, too little for multi-seed reruns plus an extension, and attempts came first. `results/meta/comparisons.csv` already holds the ratios needed to apply the rule later.
+On 28 November the Modal cap was raised to $10. Before computing the selection, the rule was written into `PROTOCOL.md` (amendment of 28 November). It restates the 27 November rule mechanically: a paper's discrepancy is its largest |measured − published| / tolerance, leaving out wall-clock timings because hardware explains those. It adds a feasibility clause: each deep dive must fit $1.75, judged from the measured cost of a completed run, or a probe of at most $0.20 when the attempt only reanalysed released outputs. All outcomes were known when the rule was written, and the amendment says so. `scripts/select_deep_dives.py` applies it, `attempts/deep-dive-feasibility.json` holds the per-candidate evidence, and the result is in `results/meta/deep-dive-selection.json`.
+
+**Who was picked, and who was passed over.** For deep dive one, ANaGRAM (D ≈ 64,000) and UnitSphere (D ≈ 3,300) rank first and second, but their runs had been stopped by time limits, so they fail the "completed run" condition. GenBO (D = 80, VSD 0.4 against 0.0) is next, estimated at $0.31. For deep dive two, Pyrregular (34 datasets) is out on documented evidence: the paper allots each model up to about two weeks per dataset on 32 cores. WR-CP (6 datasets) is out after a probe: about $0.10 for one of 60 splits, so about $6 per replicate. GraphArena would require querying proprietary LLM APIs. GraphSHAP-IQ (1 dataset) is feasible at $0.47.
+
+### Deep dive one: GenBO on ALOHA (`paper/genbo/`, `results/deep-dives/GBWkRRJrdu/summary.json`)
+
+*Original claim.* Table 4 gives five-seed mean final regrets: random mutation 3.80, CbAS 2.20, VSD 0.00, GenBO 0.20. So GenBO beats random mutation and CbAS but not VSD. We confirmed the values with a layout-preserving PDF extraction before any deep-dive run, because the plain-text extraction is garbled.
+
+*Method.* The released `try_aloha.py` with the registered commands: |D0| = 64, B = 8, T = 10, two CPU cores. The paper's seeds (42, 666, 121, 11, 391) plus fresh seeds 0, 1 and 2, eight in total, fixed beforehand.
+
+*Result.* Eight-seed means: GenBO 0.125, VSD 0.5, CbAS 1.5, random mutation 3.625. Only random mutation is within tolerance. GenBO < random mutation and GenBO < CbAS hold. GenBO ≥ VSD does not: GenBO is better than VSD in our runs, on the paper's seeds and on the fresh ones. Regret is an integer, so the published 0.20 is one seed with regret 1 out of five. The disagreement is one or two seeds per method. CbAS gave different regrets for seed 2 in two identical runs (3, then 2), so it is not deterministic under a fixed seed. An open explanation: Table 4 reports each method's best variant, and our VSD settings may not be that variant.
+
+*Extension.* The round budget was halved, T = 10 to T = 5, an assumption the paper fixes to make ALOHA hard. H1 (registered): GenBO's mean stays strictly below random mutation's and CbAS's, and GenBO is not worse on at least 6 of 8 seeds in each pairing. Result: GenBO 0.25, random mutation 4.0, CbAS 1.875, VSD 1.25. GenBO was strictly lower than both weaker baselines on all 8 seeds. **H1 holds.** The claimed advantage is robust to half the budget. VSD's relative position is the part that does not reproduce.
+
+*Limits.* An integer metric with eight seeds: one seed moves a mean by 0.125. Both stages were rerun once because the audit's log export dropped the middle of long logs, losing most regret lines. The reruns were unchanged apart from writing those lines to the returned stream. Seed 2 of the extension had been seen before its rerun, and it matched exactly. The registered outcome (not reproduced) is unchanged.
+
+### Deep dive two: GraphSHAP-IQ complexity on BZR (`paper/graphshap/`, `results/deep-dives/9tKC0YM8sX/summary.json`)
+
+*Original claim.* Figure 3: on BZR, layer-specific log trends fit the median log10 number of model calls per graph size for 1 to 4 layers (R² 0.99, 0.85, 0.76, 0.77). The naive cost is 2^n.
+
+*Method.* The attempt had refitted the released per-graph records. Here we regenerated those records with the release's `complexity_analysis.evaluate_complexity` (dummy model, feature removal) for all 405 graphs at each depth. The computation has no random element, so instead of seeds we compared every regenerated row with the released file. That deviates from "several seeds", for that stated reason.
+
+*Result.* 1,620 of 1,620 per-graph budgets are identical to the released records. R² is 0.990, 0.853, 0.759 and 0.773, all within tolerance. The regeneration cost about $0.09.
+
+*Extension.* Depths 5 and 6, which the paper does not study. H1 (registered): R² ≥ 0.722 at both depths, and the median budget below 2^n in every size group. Result: R² rose to 0.882 and 0.929. But only 63% and 39% of the 41 size groups were below 2^n; in the rest, the median budget equals 2^n exactly (16 and 26 groups). Even at depth 4, 6 groups already equal 2^n, which we saw before the extension ran and recorded. **H1 fails.** The fit statistic improves while the saving over naive enumeration disappears for a growing share of graph sizes. The paper's claim is about depths 1 to 4, and there it holds exactly.
+
+*Limits.* One dataset. Counts only, saying nothing about runtime or explanation quality. The extension's ceiling was raised from 1,500 to 2,400 s before it ran, after the regeneration timed depth 3 at 522 s.
 
 ## 6. Questions a reviewer would ask
 

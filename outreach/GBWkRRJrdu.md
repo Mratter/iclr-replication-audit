@@ -27,6 +27,10 @@ We are running an independent replication audit of a random sample of ICLR 2025 
 
 - None recorded.
 
+## Follow-up across eight seeds
+
+With your five seeds plus seeds 0, 1 and 2, the mean final regrets were GenBO 0.125, VSD 0.500, CbAS 1.500 and random mutation 3.625. GenBO's advantage over random mutation and CbAS held. VSD stayed above GenBO. With five rounds instead of ten, GenBO beat random mutation and CbAS on every seed. We used the release's VSD defaults: were the Table 4 VSD numbers produced with a different variant or settings?
+
 ## Questions
 
 1. Do the commit, data source and settings above match those behind the reported numbers?

@@ -38,6 +38,10 @@ We are running an independent replication audit of a random sample of ICLR 2025 
 - Corrections before this run: e3nn pinned to 0.5.1, one-word import fix in the archived ComENet file, the audit's omitted notebook cell 6 restored, and memory raised to 12 GiB after a silent kill. The SphereNet kNN cell contains diverged trials (test MSE up to 331), and they are kept as the release produced them.
 - The registered 1,800-second limit ended the run during the ComENet cells. Part of that time went to requirements.txt retrying an unreachable data.dgl.ai wheel index (SSL EOF) before the fallback installs. Project spend after this run left about $0.29 under the $5 cap, which is too little for a rerun, so the three ComENet cells are unmeasured.
 
+## Rerun with an extended allowance
+
+The registered outcome above was obtained under a $1-per-paper cloud allowance. A later rerun with a larger allowance gave: **partially reproduced**. The registered outcome stands as recorded; the rerun is reported beside it.
+
 ## Questions
 
 1. Do the commit, data source and settings above match those behind the reported numbers?

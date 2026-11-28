@@ -1,0 +1,1 @@
+ModuleNotFoundError: No module named 'msvcrt' (function crash-looped during startup)

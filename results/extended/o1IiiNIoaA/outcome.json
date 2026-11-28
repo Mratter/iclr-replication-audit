@@ -1,0 +1,29 @@
+{
+  "id": "o1IiiNIoaA",
+  "registered_outcome": "partially reproduced",
+  "extended_outcome": "partially reproduced (no new measurement)",
+  "measured": {
+    "anagram": 7.79885153161412e-06,
+    "seconds/anagram": 70.185,
+    "engd": 1.070171469066946e-06,
+    "seconds/engd": 194.465,
+    "adam": 0.0020420886427888014,
+    "seconds/adam": 267.19500000000005,
+    "sgd": 0.04251457851842089,
+    "seconds/sgd": 479.385
+  },
+  "runs": [
+    "o1IiiNIoaA-extended-lbfgs-d46dceedef",
+    "o1IiiNIoaA-extended-lbfgs-6464d71f85"
+  ],
+  "lbfgs_seeds_finished": 0,
+  "xla_compile_seconds": [
+    131.58683223399998,
+    214.10755048800002,
+    573.41570136,
+    1223.717080139,
+    3080.991644627
+  ],
+  "reason": "No L-BFGS seed finished within the 12,000-second ceiling (exit 124). The first seed never got past XLA compilation of its scan, and each recompilation took longer than the last. A plausible cause is our own environment: the release does not pin JAX, and the audit chose jax 0.4.35.",
+  "both_ways": "Under PROTOCOL.md's text, a reversal is 'not reproduced' only with complete measurements; L-BFGS is unmeasured, so the outcome stays 'partially reproduced'. ENGD (median 1.07e-6) already beats ANaGRAM (7.80e-6) in a complete measurement, so any L-BFGS value would complete the set with a reversal and give 'not reproduced'. The adjudicator as first written (direction checked before completeness) also gives 'not reproduced'. The complete-measurement condition was added on 27-28 November after this paper's log had been read (commit 583d56c)."
+}

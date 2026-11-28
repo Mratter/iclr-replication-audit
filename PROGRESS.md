@@ -11,7 +11,7 @@
 - LinearRAG: could not run → reproduced.
 - UnitSphere: partial → partial; with all 13 cells, SCHull is lowest.
 - SIL: unchanged; PRC-50 and PRC-100 did not finish.
-- ANaGRAM: see `results/extended/o1IiiNIoaA/outcome.json`.
+- ANaGRAM: unchanged; the L-BFGS arm did not finish a seed in 12,000 s because XLA compile times kept growing up to 51 minutes. By the protocol text it stays partial. By any complete measurement, and by the adjudicator as first written, it would be not reproduced. Both readings are in `results/extended/o1IiiNIoaA/outcome.json`.
 - BTTA-DG: not attempted, because it does not fit one $1 job.
 
 **Deep dives** (selection rule in PROTOCOL.md, written before the selection was computed):
@@ -43,6 +43,7 @@
 - Long logs lose their middle on export. GenBO's first seeds and extension runs lost most regret lines and were rerun unchanged with the lines teed to the returned stream. Seed 2 of the extension was seen before its rerun, and it matched.
 - The WR-CP probe first named a non-existent script ($0.06).
 - `typeset.py` imported `msvcrt` at module level, so the container failed to start. That run's journal was reconstructed from the ledger and the Modal app list.
+- ANaGRAM's L-BFGS rerun (about $0.79) produced no measurement.
 - SIL's extended ceilings were sized from a misread progress counter. About $1.4 bought no measurement. PRC-50 also hit Modal's sandbox limit before the inner timeout, so `modal_job.py` now catches that case and leaves a 90 s margin.
 
 ## Downloads to this PC

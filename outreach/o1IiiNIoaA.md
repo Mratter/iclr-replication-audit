@@ -35,6 +35,11 @@ We are running an independent replication audit of a random sample of ICLR 2025 
 - Timing targets were measured on the authors' hardware; this run used one Modal CPU core.
 - L-BFGS did not finish a seed before the registered 12,900-second single-core limit. Two XLA compilations of its scan took 4.7 and 10.1 minutes. The run cost $0.854 of the $1 per-paper limit, and ten L-BFGS seeds cannot be bought with the remaining $0.146, so L-BFGS was not rerun.
 
+## Rerun with an extended allowance
+
+The registered outcome above was obtained under a $1-per-paper cloud allowance. A later rerun with a larger allowance gave: **partially reproduced (no new measurement)**. The registered outcome stands as recorded; the rerun is reported beside it.
+- No L-BFGS seed finished within the 12,000-second ceiling (exit 124). The first seed never got past XLA compilation of its scan, and each recompilation took longer than the last. A plausible cause is our own environment: the release does not pin JAX, and the audit chose jax 0.4.35.
+
 ## Questions
 
 1. Do the commit, data source and settings above match those behind the reported numbers?

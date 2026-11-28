@@ -23,7 +23,7 @@ We are running an independent replication audit of a random sample of ICLR 2025 
 
 ## Rerun with an extended allowance
 
-The registered outcome above was obtained under a $1-per-paper cloud allowance. A later rerun with a larger allowance gave: **could not run**. The registered outcome stands as recorded; the rerun is reported beside it.
+The registered outcome above was obtained under a $1-per-paper cloud allowance. A later rerun with a larger allowance gave: **reproduced**. The registered outcome stands as recorded; the rerun is reported beside it.
 
 ## Questions
 

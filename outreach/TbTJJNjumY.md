@@ -34,6 +34,11 @@ We are running an independent replication audit of a random sample of ICLR 2025 
 - The Concorde reference mean the release computes from the released file is 23.227, against a published 23.12. That is within tolerance, but it suggests the released instances or reference values may not be exactly those behind Table 1. Our tour costs are also higher (greedy 23.569 against 23.396), so the gap mismatch is not explained by the reference alone.
 - The PRC-50 pass was 23 minutes into its 128 instances when the registered 2,600-second limit ended the run, and PRC-100 had not started. The paper had used about $0.51 of its $1 limit, and PRC-50 plus PRC-100 would need more than the remaining $0.49 at the observed pace, so they were not rerun.
 
+## Rerun with an extended allowance
+
+The registered outcome above was obtained under a $1-per-paper cloud allowance. A later rerun with a larger allowance gave: **partially reproduced (no new measurement)**. The registered outcome stands as recorded; the rerun is reported beside it.
+- Neither pass finished. PRC-50 hit Modal's 2,400 s sandbox limit and returned no output. PRC-100 reached its 3,300 s limit (exit 124) while starting batch 6 of 16 after 54 minutes, so a full pass needs about 2.5 to 3 T4-hours, and PRC-50 roughly half that. Together that is far above the $1.50 extended per-paper ceiling. Not rerun.
+
 ## Questions
 
 1. Do the commit, data source and settings above match those behind the reported numbers?

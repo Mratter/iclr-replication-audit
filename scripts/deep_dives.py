@@ -148,7 +148,15 @@ def extended():
     ident = "o1IiiNIoaA"
     reg = read(ROOT / "attempts" / ident / "registration.json")
     base = read(ROOT / "results" / ident / "outcome.json")
-    r = [x for x in runs(ROOT / "results/extended" / ident / "lbfgs") if re.search(r"^completed_method lbfgs ", x["text"], re.M)]
+    tried = runs(ROOT / "results/extended" / ident / "lbfgs")
+    r = [x for x in tried if re.search(r"^completed_method lbfgs ", x["text"], re.M)]
+    if tried and not r:
+        compiles = [float(m) * 60 + float(s) for m, s in re.findall(r"The operation took (\d+)m([0-9.]+)s", tried[-1]["text"])]
+        res[ident] = dict(id=ident, registered_outcome=base["outcome"], extended_outcome=base["outcome"] + " (no new measurement)",
+                          measured=base["measured"], runs=[x["purpose"] for x in tried], lbfgs_seeds_finished=0,
+                          xla_compile_seconds=compiles,
+                          reason="No L-BFGS seed finished within the 12,000-second ceiling (exit 124). The first seed never got past XLA compilation of its scan, and each recompilation took longer than the last. A plausible cause is our own environment: the release does not pin JAX, and the audit chose jax 0.4.35.",
+                          both_ways="Under PROTOCOL.md's text, a reversal is 'not reproduced' only with complete measurements; L-BFGS is unmeasured, so the outcome stays 'partially reproduced'. ENGD (median 1.07e-6) already beats ANaGRAM (7.80e-6) in a complete measurement, so any L-BFGS value would complete the set with a reversal and give 'not reproduced'. The adjudicator as first written (direction checked before completeness) also gives 'not reproduced'. The complete-measurement condition was added on 27-28 November after this paper's log had been read (commit 583d56c).")
     if r:
         errs, times = json.loads(re.findall(r"^completed_method lbfgs (\[.*\])$", r[-1]["text"], re.M)[-1])
         assert len(errs) == len(times) == 10

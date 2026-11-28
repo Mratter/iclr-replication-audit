@@ -26,7 +26,7 @@ T4 = D("0.000164")
 # One project cap, read from the status checker so the two cannot drift apart.
 CAP = D(re.search(r'MODAL_CAP = Decimal\("([0-9.]+)"\)', (ROOT/"scripts/check.py").read_text()).group(1))
 # Per-paper limits by study type: registered attempt, deep dive, extended-allowance rerun.
-LIMITS = {"attempt": D("1"), "extension": D("1.75"), "extended": D("1")}
+LIMITS = {"attempt": D("1"), "extension": D("1.75"), "extended": D("1.5")}
 
 
 def stamp():

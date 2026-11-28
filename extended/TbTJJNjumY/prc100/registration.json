@@ -1,0 +1,37 @@
+{
+  "id": "TbTJJNjumY",
+  "area": "statistical",
+  "repo": "CIAM-Group/SIL",
+  "revision": "9ec783e90a1631f7b95f84eb20f8f9751cb45c10",
+  "source": "https://proceedings.iclr.cc/paper_files/paper/2025/file/264f2e10479c9370972847e96107db7f-Paper-Conference.pdf",
+  "published": {
+    "oracle": 23.12,
+    "greedy/cost": 23.396,
+    "greedy/gap": 1.2,
+    "prc10/cost": 23.279,
+    "prc10/gap": 0.69,
+    "prc50/cost": 23.254,
+    "prc50/gap": 0.58,
+    "prc100/cost": 23.217,
+    "prc100/gap": 0.43
+  },
+  "tolerance": {
+    "oracle": 1.1560000000000001,
+    "greedy/cost": 1.1698000000000002,
+    "greedy/gap": 0.06,
+    "prc10/cost": 1.16395,
+    "prc10/gap": 0.034499999999999996,
+    "prc50/cost": 1.1627,
+    "prc50/gap": 0.028999999999999998,
+    "prc100/cost": 1.16085,
+    "prc100/gap": 0.021500000000000002
+  },
+  "claim": "Table 1, Euclidean TSP 1000. Greedy and parallel reconstruction at each published budget, on 128 released Concorde-labelled instances. Lower tour costs and gaps as the search budget increases.",
+  "data": "TSP-1k checkpoint, provided ordered coordinates and Concorde reference. Author greedy parameters and PRC settings on one T4. Split published 128-case batch into 8-case batches for GPU memory; means use all 128 cases.",
+  "command": "cloud.sh in this directory",
+  "stage": "prc100",
+  "label": "Outcome with an extended allowance (PROTOCOL.md amendment of 2026-11-28). The registered outcome at the $1 allowance (partially reproduced) stays.",
+  "change": "Only the PRC-100 pass of the registered driver, the same 128 instances in 8-case batches on one T4. Its mean is printed after all 128 instances and also written straight to the returned stdout.",
+  "ceiling": "3400 seconds, one job.",
+  "adjudication": "Combine with the attempt's greedy and PRC-10 means. Apply the registered tolerances and the strict ordering greedy > PRC-10 > PRC-50 > PRC-100 on cost, by PROTOCOL.md's outcome text."
+}

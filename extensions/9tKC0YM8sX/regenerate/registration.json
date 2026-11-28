@@ -1,0 +1,13 @@
+{
+  "id": "9tKC0YM8sX",
+  "area": "graph",
+  "repo": "FFmgll/GraphSHAP-IQ",
+  "revision": "6756d9597971f3b27796017f7165224834636ec4",
+  "source": "https://proceedings.iclr.cc/paper_files/paper/2025/file/59b9582cd35f555ea8415030073e7b22-Paper-Conference.pdf",
+  "selection": "Deep dive two under the 2026-11-28 PROTOCOL.md amendment. Pyrregular (34 datasets) is infeasible: the paper documents per-model budgets of up to about 20,000 minutes per dataset on 32 cores. WR-CP (6 datasets) is infeasible: its probe took 279 s and about $0.10 for one of 60 splits, about $6 per replicate. GraphArena (1 dataset) is infeasible: regenerating its archived outputs means querying ten proprietary LLM APIs, which is outside the audit's operating boundaries. GraphSHAP-IQ (1 dataset, BZR) comes next, and the regeneration stage below is its feasibility probe.",
+  "stage": "regenerate",
+  "command": "The release's own graph_shapiq_experiments/complexity_analysis.evaluate_complexity('BZR', k) for k = 1 to 4 (dummy model, feature-removal masking), then the registered median log10 budget per graph size and authors' plot_trend_curve(type='log').",
+  "seeds": "The computation has no random element: a constant dummy model, and budgets counted from graph structure. Three fresh seeds would repeat identical numbers. This deviates from the coordinator's request for several seeds, for that reason. Reproduction across runs is replaced by an exact, row-by-row comparison with the released per-graph records.",
+  "metric": "Rows whose regenerated budget equals the released budget, per depth. R squared per depth.",
+  "decision": "Report the share of exactly equal rows. Judge the four regenerated R squared values against the registered 5% tolerances (1: 0.99, 2: 0.85, 3: 0.76, 4: 0.77). Feasibility: estimate = 1.25 x (3 x billed cost + billed cost); deep dive two proceeds if this is at most $1.75."
+}

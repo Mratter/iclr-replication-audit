@@ -1,0 +1,12 @@
+{
+  "app_id": "ap-x24NmdRi5uNZWIxDuO0hKy",
+  "id": "GBWkRRJrdu",
+  "purpose": "GBWkRRJrdu-extension-extension-b48cb6d3cf",
+  "requested_utc": "2026-11-28T05:57:09.626589+00:00",
+  "seconds_limit": 1800,
+  "cores": 2,
+  "gib": 6,
+  "bound_usd": "0.24",
+  "unit_rate_usd_s": "0.00011886",
+  "sandbox_id": "sb-01M8GBN944RE6K630XMNF2HDKV"
+}

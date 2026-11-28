@@ -1,0 +1,16 @@
+{
+  "app_id": "ap-mwUj0cHK9osN4Prlf4sQ91",
+  "id": "GBWkRRJrdu",
+  "purpose": "GBWkRRJrdu-extension-seeds-ffbdcfbe92",
+  "requested_utc": "2026-11-28T05:56:54.834624+00:00",
+  "seconds_limit": 1500,
+  "cores": 2,
+  "gib": 6,
+  "bound_usd": "0.20",
+  "unit_rate_usd_s": "0.00011886",
+  "sandbox_id": "sb-01M8GBMTK7DD378XTBWXZTTCDX",
+  "exit_code": 0,
+  "client_elapsed_s": 467.20299999999406,
+  "finished_utc": "2026-11-28T06:04:43.990372+00:00",
+  "gross_cost_estimate_usd": "0.055647"
+}

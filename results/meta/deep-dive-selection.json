@@ -1,10 +1,11 @@
 {
   "rule": "PROTOCOL.md amendment of 2026-11-28",
-  "status": "interim: deep dive two pending its feasibility probe",
+  "status": "interim: WR-CP probe infeasible; GraphSHAP-IQ regeneration is the deciding probe",
   "selected": [
     "GBWkRRJrdu"
   ],
   "probes": [
-    "aJ3tiX1Tu4"
+    "aJ3tiX1Tu4",
+    "9tKC0YM8sX"
   ]
 }

@@ -1,0 +1,13 @@
+{
+  "run": "VDg6Pv4S3v-ac6b1e2df2",
+  "exit_code": 44,
+  "evidence_patterns": [
+    "^training epoch seconds 5 ",
+    "^full cohort fastest warm projection seconds 2248",
+    "^budget stop: projection exceeds"
+  ],
+  "notes": [
+    "The registered recovery ran: the release's own evaluator received its method string, labels matched the time crop, and six training epochs were timed on a T4. Warm epochs took 0.25 to 0.75 seconds as the crop cycles from one to four seconds. Even the fastest projects 2,248 seconds for 9 subjects, 10 folds and 100 epochs, and the epoch mean (about 0.5 s) projects about 4,500 seconds, before test-time adaptation.",
+    "That is under the four-GPU-hour eligibility limit but over what this paper's remaining Modal allowance (about $0.87 of $1, roughly 3,400 T4-seconds including setup) and the 1,450-second sandbox can buy. The pre-registered budget stop (exit 44) fired. No accuracy was measured. The cause is the audit's budget, not the released code; on a local GPU or a larger budget this paper is likely runnable."
+  ]
+}

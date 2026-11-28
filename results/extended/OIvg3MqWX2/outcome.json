@@ -1,0 +1,43 @@
+{
+  "id": "OIvg3MqWX2",
+  "registered_outcome": "partially reproduced",
+  "extended_outcome": "partially reproduced",
+  "measured": {
+    "empnn/unitsphere": 0.18054366633296012,
+    "mpnn/radius": 0.6569294601678848,
+    "mpnn/knn": 0.21389129459857942,
+    "mpnn/voronoi": 0.31002741158008573,
+    "dimenet/radius": 1.0668451458215713,
+    "dimenet/knn": 1.139828723669052,
+    "dimenet/voronoi": 1.1421416372060775,
+    "spherenet/radius": 0.9811090633273125,
+    "spherenet/knn": 75.04025670289994,
+    "spherenet/voronoi": 0.6915012896060944,
+    "comenet/radius": 0.9500689014792443,
+    "comenet/knn": 0.6301683858036995,
+    "comenet/voronoi": 0.9843013286590576
+  },
+  "within_tolerance": {
+    "empnn/unitsphere": false,
+    "mpnn/radius": true,
+    "mpnn/knn": true,
+    "mpnn/voronoi": false,
+    "dimenet/radius": false,
+    "dimenet/knn": false,
+    "dimenet/voronoi": false,
+    "spherenet/radius": false,
+    "spherenet/knn": false,
+    "spherenet/voronoi": false,
+    "comenet/radius": false,
+    "comenet/knn": false,
+    "comenet/voronoi": false
+  },
+  "directions": [
+    true
+  ],
+  "unmeasured": [],
+  "runs": [
+    "OIvg3MqWX2-extended-comenet-9a15bb0b13"
+  ],
+  "exit_code": 0
+}

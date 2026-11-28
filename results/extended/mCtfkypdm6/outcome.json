@@ -1,13 +1,19 @@
 {
   "id": "mCtfkypdm6",
   "registered_outcome": "could not run",
-  "extended_outcome": "could not run",
-  "measured": null,
+  "extended_outcome": "reproduced",
+  "measured": {
+    "prompt_tokens": 0,
+    "completion_tokens": 0
+  },
   "stages": [
-    "spacy_prefer_gpu True torch_cuda True torch_threads 4"
+    "ner_seconds 460.6",
+    "index_done 658 calls 0 seconds 545.8",
+    "retrieval_done 1000 calls 0"
   ],
-  "exit_code": 1,
+  "exit_code": 0,
   "runs": [
-    "mCtfkypdm6-extended-gpu-1428dc83d2"
+    "mCtfkypdm6-extended-gpu-1428dc83d2",
+    "mCtfkypdm6-extended-gpu-117f9b2c94"
   ]
 }

@@ -1,0 +1,641 @@
+1795847026.548131457
+spacy_gpu False torch_cuda True torch_threads 4
+question_count 1000 passages 658
+ner_start
+ner_seconds 460.6
+index_done 658 calls 0 seconds 545.8
+retrieval_done 1000 calls 0
+measured {"prompt_tokens": 0, "completion_tokens": 0}
+raw_log_bytes=133943
++ set -eu
++ mkdir -p /job/home /job/tmp
++ cd /job
++ export HOME=/job/home TMPDIR=/job/tmp HF_HOME=/job/home/hf MPLCONFIGDIR=/job/home/mpl MPLBACKEND=Agg
++ HOME=/job/home
++ TMPDIR=/job/tmp
++ HF_HOME=/job/home/hf
++ MPLCONFIGDIR=/job/home/mpl
++ MPLBACKEND=Agg
++ export WANDB_MODE=disabled GIT_TERMINAL_PROMPT=0 GIT_LFS_SKIP_SMUDGE=1
++ WANDB_MODE=disabled
++ GIT_TERMINAL_PROMPT=0
++ GIT_LFS_SKIP_SMUDGE=1
++ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PIP_DISABLE_PIP_VERSION_CHECK=1
++ OMP_NUM_THREADS=1
++ OPENBLAS_NUM_THREADS=1
++ MKL_NUM_THREADS=1
++ PIP_DISABLE_PIP_VERSION_CHECK=1
++ date -u
+Sat Nov 28 06:23:46 UTC 2026
++ uname -a
+Linux modal 4.19.0-gvisor #1 SMP Sun Jan 10 15:06:54 PST 2016 x86_64 GNU/Linux
++ python --version
+Python 3.11.18
++ git init release
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: is subject to change. To configure the initial branch name to use in all
+hint: of your new repositories, which will suppress this warning, call:
+hint: 
+hint: 	git config --global init.defaultBranch <name>
+hint: 
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint: 
+hint: 	git branch -m <name>
+Initialized empty Git repository in /job/release/.git/
++ cd release
++ git remote add origin https://github.com/DEEP-PolyU/LinearRAG
++ git fetch --depth=1 --filter=blob:none origin bcc94e66c221f798801255efba09311d6fbcd8d6
+From https://github.com/DEEP-PolyU/LinearRAG
+ * branch            bcc94e66c221f798801255efba09311d6fbcd8d6 -> FETCH_HEAD
++ git checkout --detach FETCH_HEAD
+HEAD is now at bcc94e6 Update readme.md
++ git rev-parse HEAD
+bcc94e66c221f798801255efba09311d6fbcd8d6
++ python -m venv /job/env
++ export PATH=/job/env/bin:/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++ PATH=/job/env/bin:/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++ export HF_HUB_DISABLE_TELEMETRY=1
++ HF_HUB_DISABLE_TELEMETRY=1
++ timeout 65 python -m pip install -r requirements.txt
+Collecting httpx==0.25.2 (from -r requirements.txt (line 1))
+  Downloading httpx-0.25.2-py3-none-any.whl.metadata (6.9 kB)
+Collecting numpy==1.21.0 (from -r requirements.txt (line 2))
+  Downloading numpy-1.21.0.zip (10.3 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.3/10.3 MB 111.4 MB/s eta 0:00:00
+  Installing build dependencies: started
+  Installing build dependencies: finished with status 'done'
+  Getting requirements to build wheel: started
+  Getting requirements to build wheel: finished with status 'done'
+  Preparing metadata (pyproject.toml): started
+  Preparing metadata (pyproject.toml): finished with status 'done'
+Collecting openai==1.54.5 (from -r requirements.txt (line 3))
+  Downloading openai-1.54.5-py3-none-any.whl.metadata (24 kB)
+Collecting pandas==1.3.0 (from -r requirements.txt (line 4))
+  Downloading pandas-1.3.0.tar.gz (4.7 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.7/4.7 MB 159.5 MB/s eta 0:00:00
+  Installing build dependencies: started
++ python -m pip install 'numpy<2' pandas scipy scikit-learn torch==2.4.1 'transformers<4.50' sentence-transformers==3.4.1 'spacy>=3.7,<3.8' python-igraph==0.11.8 openai tqdm pyarrow huggingface-hub
+Collecting numpy<2
+  Downloading numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (61 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 61.0/61.0 kB 3.4 MB/s eta 0:00:00
+Collecting pandas
+  Downloading pandas-3.1.1-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (16 kB)
+Collecting scipy
+  Downloading scipy-1.17.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 62.1/62.1 kB 35.0 MB/s eta 0:00:00
+Collecting scikit-learn
+  Downloading scikit_learn-1.9.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.3 kB)
+Collecting torch==2.4.1
+  Downloading torch-2.4.1-cp311-cp311-manylinux1_x86_64.whl.metadata (26 kB)
+Collecting transformers<4.50
+  Downloading transformers-4.49.0-py3-none-any.whl.metadata (44 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 44.0/44.0 kB 87.6 MB/s eta 0:00:00
+Collecting sentence-transformers==3.4.1
+  Downloading sentence_transformers-3.4.1-py3-none-any.whl.metadata (10 kB)
+Collecting spacy<3.8,>=3.7
+  Downloading spacy-3.7.5-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (27 kB)
+Collecting python-igraph==0.11.8
+  Downloading python_igraph-0.11.8-py3-none-any.whl.metadata (2.8 kB)
+Collecting openai
+  Downloading openai-3.60.0-py3-none-any.whl.metadata (45 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.8/45.8 kB 166.2 MB/s eta 0:00:00
+Collecting tqdm
+  Downloading tqdm-4.70.1-py3-none-any.whl.metadata (57 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 57.4/57.4 kB 173.2 MB/s eta 0:00:00
+Collecting pyarrow
+  Downloading pyarrow-26.0.1-cp311-cp311-manylinux_2_28_x86_64.whl.metadata (3.0 kB)
+Collecting huggingface-hub
+  Downloading huggingface_hub-2.5.0-py3-none-any.whl.metadata (16 kB)
+Collecting filelock (from torch==2.4.1)
+  Downloading filelock-4.3.2-py3-none-any.whl.metadata (2.3 kB)
+Collecting typing-extensions>=4.8.0 (from torch==2.4.1)
+  Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+Collecting sympy (from torch==2.4.1)
+  Downloading sympy-1.14.0-py3-none-any.whl.metadata (12 kB)
+Collecting networkx (from torch==2.4.1)
+  Downloading networkx-3.6.1-py3-none-any.whl.metadata (6.8 kB)
+Collecting jinja2 (from torch==2.4.1)
+  Downloading jinja2-3.1.6-py3-none-any.whl.metadata (2.9 kB)
+Collecting fsspec (from torch==2.4.1)
+  Downloading fsspec-2026.9.0-py3-none-any.whl.metadata (10 kB)
+Collecting nvidia-cuda-nvrtc-cu12==12.1.105 (from torch==2.4.1)
+  Downloading nvidia_cuda_nvrtc_cu12-12.1.105-py3-none-manylinux1_x86_64.whl.metadata (1.5 kB)
+Collecting nvidia-cuda-runtime-cu12==12.1.105 (from torch==2.4.1)
+  Downloading nvidia_cuda_runtime_cu12-12.1.105-py3-none-manylinux1_x86_64.whl.metadata (1.5 kB)
+Collecting nvidia-cuda-cupti-cu12==12.1.105 (from torch==2.4.1)
+  Downloading nvidia_cuda_cupti_cu12-12.1.105-py3-none-manylinux1_x86_64.whl.metadata (1.6 kB)
+Collecting nvidia-cudnn-cu12==9.1.0.70 (from torch==2.4.1)
+  Downloading nvidia_cudnn_cu12-9.1.0.70-py3-none-manylinux2014_x86_64.whl.metadata (1.6 kB)
+Collecting nvidia-cublas-cu12==12.1.3.1 (from torch==2.4.1)
+  Downloading nvidia_cublas_cu12-12.1.3.1-py3-none-manylinux1_x86_64.whl.metadata (1.5 kB)
+Collecting nvidia-cufft-cu12==11.0.2.54 (from torch==2.4.1)
+  Downloading nvidia_cufft_cu12-11.0.2.54-py3-none-manylinux1_x86_64.whl.metadata (1.5 kB)
+Collecting nvidia-curand-cu12==10.3.2.106 (from torch==2.4.1)
+  Downloading nvidia_curand_cu12-10.3.2.106-py3-none-manylinux1_x86_64.whl.metadata (1.5 kB)
+Collecting nvidia-cusolver-cu12==11.4.5.107 (from torch==2.4.1)
+  Downloading nvidia_cusolver_cu12-11.4.5.107-py3-none-manylinux1_x86_64.whl.metadata (1.6 kB)
+Collecting nvidia-cusparse-cu12==12.1.0.106 (from torch==2.4.1)
+  Downloading nvidia_cusparse_cu12-12.1.0.106-py3-none-manylinux1_x86_64.whl.metadata (1.6 kB)
+Collecting nvidia-nccl-cu12==2.20.5 (from torch==2.4.1)
+  Downloading nvidia_nccl_cu12-2.20.5-py3-none-manylinux2014_x86_64.whl.metadata (1.8 kB)
+Collecting nvidia-nvtx-cu12==12.1.105 (from torch==2.4.1)
+  Downloading nvidia_nvtx_cu12-12.1.105-py3-none-manylinux1_x86_64.whl.metadata (1.7 kB)
+Collecting triton==3.0.0 (from torch==2.4.1)
+  Downloading triton-3.0.0-1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (1.3 kB)
+Collecting Pillow (from sentence-transformers==3.4.1)
+  Downloading pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.1 kB)
+Collecting igraph==0.11.8 (from python-igraph==0.11.8)
+  Downloading igraph-0.11.8-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (3.8 kB)
+Collecting texttable>=1.6.2 (from igraph==0.11.8->python-igraph==0.11.8)
+  Downloading texttable-1.7.4-py2.py3-none-any.whl.metadata (10 kB)
+Collecting nvidia-nvjitlink-cu12 (from nvidia-cusolver-cu12==11.4.5.107->torch==2.4.1)
+  Downloading nvidia_nvjitlink_cu12-12.9.86-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl.metadata (1.7 kB)
+INFO: pip is looking at multiple versions of pandas to determine which version is compatible with other requirements. This could take a while.
+Collecting pandas
+  Downloading pandas-3.1.0-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (18 kB)
+  Downloading pandas-3.0.6-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (79 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 79.5/79.5 kB 192.9 MB/s eta 0:00:00
+Collecting python-dateutil>=2.8.2 (from pandas)
+  Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+Collecting joblib>=1.4.0 (from scikit-learn)
+  Downloading joblib-1.6.0-py3-none-any.whl.metadata (6.5 kB)
+Collecting narwhals>=2.0.1 (from scikit-learn)
+  Downloading narwhals-2.29.0-py3-none-any.whl.metadata (15 kB)
+Collecting threadpoolctl>=3.5.0 (from scikit-learn)
+  Downloading threadpoolctl-3.8.0-py3-none-any.whl.metadata (29 kB)
+Collecting huggingface-hub
+  Downloading huggingface_hub-0.36.2-py3-none-any.whl.metadata (15 kB)
+Collecting packaging>=20.0 (from transformers<4.50)
+  Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+Collecting pyyaml>=5.1 (from transformers<4.50)
+  Downloading pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.3 kB)
+Collecting regex!=2019.12.17 (from transformers<4.50)
+  Downloading regex-2026.11.25-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (40 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 40.5/40.5 kB 167.2 MB/s eta 0:00:00
+Collecting requests (from transformers<4.50)
+  Downloading requests-2.34.2-py3-none-any.whl.metadata (4.8 kB)
+Collecting tokenizers<0.22,>=0.21 (from transformers<4.50)
+  Downloading tokenizers-0.21.4-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (6.7 kB)
+Collecting safetensors>=0.4.1 (from transformers<4.50)
+  Downloading safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (4.2 kB)
+Collecting spacy-legacy<3.1.0,>=3.0.11 (from spacy<3.8,>=3.7)
+  Downloading spacy_legacy-3.0.12-py2.py3-none-any.whl.metadata (2.8 kB)
+Collecting spacy-loggers<2.0.0,>=1.0.0 (from spacy<3.8,>=3.7)
+  Downloading spacy_loggers-1.0.5-py3-none-any.whl.metadata (23 kB)
+Collecting murmurhash<1.1.0,>=0.28.0 (from spacy<3.8,>=3.7)
+  Downloading murmurhash-1.0.16-cp311-cp311-manylinux1_x86_64.manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_5_x86_64.whl.metadata (2.3 kB)
+Collecting cymem<2.1.0,>=2.0.2 (from spacy<3.8,>=3.7)
+  Downloading cymem-2.0.16-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (9.7 kB)
+Collecting preshed<3.1.0,>=3.0.2 (from spacy<3.8,>=3.7)
+  Downloading preshed-3.0.15-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.3 kB)
+Collecting thinc<8.3.0,>=8.2.2 (from spacy<3.8,>=3.7)
+  Downloading thinc-8.2.5-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (15 kB)
+Collecting wasabi<1.2.0,>=0.9.1 (from spacy<3.8,>=3.7)
+  Downloading wasabi-1.1.3-py3-none-any.whl.metadata (28 kB)
+Collecting srsly<3.0.0,>=2.4.3 (from spacy<3.8,>=3.7)
+  Downloading srsly-2.5.6-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (20 kB)
+Collecting catalogue<2.1.0,>=2.0.6 (from spacy<3.8,>=3.7)
+  Downloading catalogue-2.0.10-py3-none-any.whl.metadata (14 kB)
+Collecting weasel<0.5.0,>=0.1.0 (from spacy<3.8,>=3.7)
+  Downloading weasel-0.4.3-py3-none-any.whl.metadata (4.6 kB)
+Collecting typer<1.0.0,>=0.3.0 (from spacy<3.8,>=3.7)
+  Downloading typer-0.29.3-py3-none-any.whl.metadata (16 kB)
+Collecting pydantic!=1.8,!=1.8.1,<3.0.0,>=1.7.4 (from spacy<3.8,>=3.7)
+  Downloading pydantic-2.14.4-py3-none-any.whl.metadata (143 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 144.0/144.0 kB 183.0 MB/s eta 0:00:00
+Requirement already satisfied: setuptools in /job/env/lib/python3.11/site-packages (from spacy<3.8,>=3.7) (79.0.1)
+Collecting langcodes<4.0.0,>=3.2.0 (from spacy<3.8,>=3.7)
+  Downloading langcodes-3.5.1-py3-none-any.whl.metadata (30 kB)
+Collecting anyio<5,>=4.10.0 (from openai)
+  Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+Collecting httpx2<3,>=2.12.0 (from openai)
+  Downloading httpx2-2.16.2-py3-none-any.whl.metadata (10.0 kB)
+Collecting jiter<1,>=0.16.0 (from openai)
+  Downloading jiter-0.19.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (5.2 kB)
+Collecting sniffio (from openai)
+  Downloading sniffio-1.3.1-py3-none-any.whl.metadata (3.9 kB)
+Collecting hf-xet<2.0.0,>=1.1.3 (from huggingface-hub)
+  Downloading hf_xet-1.8.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (4.9 kB)
+Collecting idna>=2.8 (from anyio<5,>=4.10.0->openai)
+  Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+Collecting httpcore2==2.16.2 (from httpx2<3,>=2.12.0->openai)
+  Downloading httpcore2-2.16.2-py3-none-any.whl.metadata (28 kB)
+Collecting truststore>=0.10 (from httpx2<3,>=2.12.0->openai)
+  Downloading truststore-0.10.5-py3-none-any.whl.metadata (4.5 kB)
+Collecting h11>=0.16 (from httpcore2==2.16.2->httpx2<3,>=2.12.0->openai)
+  Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+Collecting cloudpickle>=3.0 (from joblib>=1.4.0->scikit-learn)
+  Downloading cloudpickle-3.1.3-py3-none-any.whl.metadata (7.1 kB)
+Collecting annotated-types>=0.6.0 (from pydantic!=1.8,!=1.8.1,<3.0.0,>=1.7.4->spacy<3.8,>=3.7)
+  Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+Collecting pydantic-core==2.50.5 (from pydantic!=1.8,!=1.8.1,<3.0.0,>=1.7.4->spacy<3.8,>=3.7)
+  Downloading pydantic_core-2.50.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.6 kB)
+Collecting typing-inspection>=0.4.4 (from pydantic!=1.8,!=1.8.1,<3.0.0,>=1.7.4->spacy<3.8,>=3.7)
+  Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+Collecting tzdata (from python-dateutil>=2.8.2->pandas)
+  Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+Collecting charset_normalizer<4,>=2 (from requests->transformers<4.50)
+  Downloading charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (43 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 43.3/43.3 kB 174.3 MB/s eta 0:00:00
+Collecting urllib3<3,>=1.26 (from requests->transformers<4.50)
+  Downloading urllib3-2.8.0-py3-none-any.whl.metadata (7.4 kB)
+Collecting certifi>=2023.5.7 (from requests->transformers<4.50)
+  Downloading certifi-2026.11.20-py3-none-any.whl.metadata (2.5 kB)
+Collecting blis<0.8.0,>=0.7.8 (from thinc<8.3.0,>=8.2.2->spacy<3.8,>=3.7)
+  Downloading blis-0.7.11-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (7.4 kB)
+Collecting confection<1.0.0,>=0.0.1 (from thinc<8.3.0,>=8.2.2->spacy<3.8,>=3.7)
+  Downloading confection-0.1.5-py3-none-any.whl.metadata (19 kB)
+Collecting shellingham>=1.3.0 (from typer<1.0.0,>=0.3.0->spacy<3.8,>=3.7)
+  Downloading shellingham-1.5.4-py2.py3-none-any.whl.metadata (3.5 kB)
+Collecting rich>=13.8.0 (from typer<1.0.0,>=0.3.0->spacy<3.8,>=3.7)
+  Downloading rich-15.0.0-py3-none-any.whl.metadata (18 kB)
+Collecting annotated-doc>=0.0.2 (from typer<1.0.0,>=0.3.0->spacy<3.8,>=3.7)
+  Downloading annotated_doc-0.0.7-py3-none-any.whl.metadata (6.4 kB)
+Collecting typer-slim<1.0.0,>=0.3.0 (from weasel<0.5.0,>=0.1.0->spacy<3.8,>=3.7)
+  Downloading typer_slim-0.24.0-py3-none-any.whl.metadata (4.2 kB)
+Collecting cloudpathlib<1.0.0,>=0.7.0 (from weasel<0.5.0,>=0.1.0->spacy<3.8,>=3.7)
+  Downloading cloudpathlib-0.26.0-py3-none-any.whl.metadata (16 kB)
+Collecting smart-open<8.0.0,>=5.2.1 (from weasel<0.5.0,>=0.1.0->spacy<3.8,>=3.7)
+  Downloading smart_open-7.7.1-py3-none-any.whl.metadata (25 kB)
+Collecting MarkupSafe>=2.0 (from jinja2->torch==2.4.1)
+  Downloading markupsafe-3.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl.metadata (2.7 kB)
+Collecting mpmath<1.4,>=1.1.0 (from sympy->torch==2.4.1)
+  Downloading mpmath-1.3.0-py3-none-any.whl.metadata (8.6 kB)
+Collecting markdown-it-py>=2.2.0 (from rich>=13.8.0->typer<1.0.0,>=0.3.0->spacy<3.8,>=3.7)
+  Downloading markdown_it_py-4.3.0-py3-none-any.whl.metadata (7.9 kB)
+Collecting pygments<3.0.0,>=2.13.0 (from rich>=13.8.0->typer<1.0.0,>=0.3.0->spacy<3.8,>=3.7)
+  Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+Collecting wrapt (from smart-open<8.0.0,>=5.2.1->weasel<0.5.0,>=0.1.0->spacy<3.8,>=3.7)
+  Downloading wrapt-2.5.2-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl.metadata (7.6 kB)
+Collecting mdurl~=0.1 (from markdown-it-py>=2.2.0->rich>=13.8.0->typer<1.0.0,>=0.3.0->spacy<3.8,>=3.7)
+  Downloading mdurl-0.1.2-py3-none-any.whl.metadata (1.6 kB)
+Downloading torch-2.4.1-cp311-cp311-manylinux1_x86_64.whl (797.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 797.1/797.1 MB 181.7 MB/s eta 0:00:00
+Downloading sentence_transformers-3.4.1-py3-none-any.whl (275 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 275.9/275.9 kB 200.2 MB/s eta 0:00:00
+Downloading python_igraph-0.11.8-py3-none-any.whl (9.1 kB)
+Downloading igraph-0.11.8-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.1/3.1 MB 185.3 MB/s eta 0:00:00
+Downloading nvidia_cublas_cu12-12.1.3.1-py3-none-manylinux1_x86_64.whl (410.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 410.6/410.6 MB 165.3 MB/s eta 0:00:00
+Downloading nvidia_cuda_cupti_cu12-12.1.105-py3-none-manylinux1_x86_64.whl (14.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 14.1/14.1 MB 180.2 MB/s eta 0:00:00
+Downloading nvidia_cuda_nvrtc_cu12-12.1.105-py3-none-manylinux1_x86_64.whl (23.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 23.7/23.7 MB 169.9 MB/s eta 0:00:00
+Downloading nvidia_cuda_runtime_cu12-12.1.105-py3-none-manylinux1_x86_64.whl (823 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 823.6/823.6 kB 154.2 MB/s eta 0:00:00
+Downloading nvidia_cudnn_cu12-9.1.0.70-py3-none-manylinux2014_x86_64.whl (664.8 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 664.8/664.8 MB 181.3 MB/s eta 0:00:00
+Downloading nvidia_cufft_cu12-11.0.2.54-py3-none-manylinux1_x86_64.whl (121.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 121.6/121.6 MB 132.9 MB/s eta 0:00:00
+Downloading nvidia_curand_cu12-10.3.2.106-py3-none-manylinux1_x86_64.whl (56.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 56.5/56.5 MB 181.3 MB/s eta 0:00:00
+Downloading nvidia_cusolver_cu12-11.4.5.107-py3-none-manylinux1_x86_64.whl (124.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 124.2/124.2 MB 179.1 MB/s eta 0:00:00
+Downloading nvidia_cusparse_cu12-12.1.0.106-py3-none-manylinux1_x86_64.whl (196.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 196.0/196.0 MB 181.8 MB/s eta 0:00:00
+Downloading nvidia_nccl_cu12-2.20.5-py3-none-manylinux2014_x86_64.whl (176.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 176.2/176.2 MB 183.7 MB/s eta 0:00:00
+Downloading nvidia_nvtx_cu12-12.1.105-py3-none-manylinux1_x86_64.whl (99 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 99.1/99.1 kB 189.3 MB/s eta 0:00:00
+Downloading triton-3.0.0-1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (209.4 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 209.4/209.4 MB 177.2 MB/s eta 0:00:00
+Downloading numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (18.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 18.3/18.3 MB 180.1 MB/s eta 0:00:00
+Downloading pandas-3.0.6-cp311-cp311-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (11.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 11.1/11.1 MB 171.4 MB/s eta 0:00:00
+Downloading scipy-1.17.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.3/35.3 MB 183.3 MB/s eta 0:00:00
+Downloading scikit_learn-1.9.1-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (9.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.3/9.3 MB 176.8 MB/s eta 0:00:00
+Downloading transformers-4.49.0-py3-none-any.whl (10.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.0/10.0 MB 176.7 MB/s eta 0:00:00
+Downloading spacy-3.7.5-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (6.6 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.6/6.6 MB 178.2 MB/s eta 0:00:00
+Downloading openai-3.60.0-py3-none-any.whl (2.5 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.5/2.5 MB 172.2 MB/s eta 0:00:00
+Downloading tqdm-4.70.1-py3-none-any.whl (80 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 80.2/80.2 kB 79.0 MB/s eta 0:00:00
+Downloading pyarrow-26.0.1-cp311-cp311-manylinux_2_28_x86_64.whl (55.0 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 55.0/55.0 MB 176.0 MB/s eta 0:00:00
+Downloading huggingface_hub-0.36.2-py3-none-any.whl (566 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 566.4/566.4 kB 182.9 MB/s eta 0:00:00
+Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.5/134.5 kB 205.3 MB/s eta 0:00:00
+Downloading catalogue-2.0.10-py3-none-any.whl (17 kB)
+Downloading cymem-2.0.16-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (253 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 253.4/253.4 kB 194.0 MB/s eta 0:00:00
+Downloading fsspec-2026.9.0-py3-none-any.whl (221 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 221.7/221.7 kB 167.7 MB/s eta 0:00:00
+Downloading hf_xet-1.8.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.3/4.3 MB 180.0 MB/s eta 0:00:00
+Downloading httpx2-2.16.2-py3-none-any.whl (97 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 97.9/97.9 kB 192.9 MB/s eta 0:00:00
+Downloading httpcore2-2.16.2-py3-none-any.whl (85 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 85.6/85.6 kB 193.1 MB/s eta 0:00:00
+Downloading jiter-0.19.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (337 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 337.1/337.1 kB 140.0 MB/s eta 0:00:00
+Downloading joblib-1.6.0-py3-none-any.whl (306 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 306.1/306.1 kB 193.2 MB/s eta 0:00:00
+Downloading langcodes-3.5.1-py3-none-any.whl (183 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 183.1/183.1 kB 116.2 MB/s eta 0:00:00
+Downloading murmurhash-1.0.16-cp311-cp311-manylinux1_x86_64.manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_5_x86_64.whl (127 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 127.3/127.3 kB 217.3 MB/s eta 0:00:00
+Downloading narwhals-2.29.0-py3-none-any.whl (501 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 501.7/501.7 kB 179.5 MB/s eta 0:00:00
+Downloading packaging-26.4-py3-none-any.whl (140 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 140.0/140.0 kB 74.7 MB/s eta 0:00:00
+Downloading preshed-3.0.15-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (883 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 883.8/883.8 kB 176.6 MB/s eta 0:00:00
+Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 494.9/494.9 kB 113.1 MB/s eta 0:00:00
+Downloading pydantic_core-2.50.5-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 175.2 MB/s eta 0:00:00
+Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 92.9/92.9 kB 199.0 MB/s eta 0:00:00
+Downloading pyyaml-6.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (828 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 828.0/828.0 kB 186.3 MB/s eta 0:00:00
+Downloading regex-2026.11.25-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (812 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 813.0/813.0 kB 114.0 MB/s eta 0:00:00
+Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 73.1/73.1 kB 195.7 MB/s eta 0:00:00
+Downloading safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (516 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 516.0/516.0 kB 55.6 MB/s eta 0:00:00
+Downloading spacy_legacy-3.0.12-py2.py3-none-any.whl (29 kB)
+Downloading spacy_loggers-1.0.5-py3-none-any.whl (22 kB)
+Downloading srsly-2.5.6-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 113.1 MB/s eta 0:00:00
+Downloading thinc-8.2.5-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (920 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 920.2/920.2 kB 190.0 MB/s eta 0:00:00
+Downloading threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+Downloading tokenizers-0.21.4-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.1/3.1 MB 143.9 MB/s eta 0:00:00
+Downloading typer-0.29.3-py3-none-any.whl (121 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 121.1/121.1 kB 191.8 MB/s eta 0:00:00
+Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.6/45.6 kB 167.3 MB/s eta 0:00:00
+Downloading wasabi-1.1.3-py3-none-any.whl (27 kB)
+Downloading weasel-0.4.3-py3-none-any.whl (50 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 50.8/50.8 kB 192.6 MB/s eta 0:00:00
+Downloading filelock-4.3.2-py3-none-any.whl (244 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 244.9/244.9 kB 192.0 MB/s eta 0:00:00
+Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.9/134.9 kB 71.2 MB/s eta 0:00:00
+Downloading networkx-3.6.1-py3-none-any.whl (2.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.1/2.1 MB 168.3 MB/s eta 0:00:00
+Downloading pillow-13.0.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (7.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 7.1/7.1 MB 126.4 MB/s eta 0:00:00
+Downloading sniffio-1.3.1-py3-none-any.whl (10 kB)
+Downloading sympy-1.14.0-py3-none-any.whl (6.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.3/6.3 MB 134.4 MB/s eta 0:00:00
+Downloading annotated_doc-0.0.7-py3-none-any.whl (5.3 kB)
+Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+Downloading blis-0.7.11-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (10.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.2/10.2 MB 152.1 MB/s eta 0:00:00
+Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 127.9/127.9 kB 203.8 MB/s eta 0:00:00
+Downloading charset_normalizer-3.5.3-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (263 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 263.4/263.4 kB 195.7 MB/s eta 0:00:00
+Downloading cloudpathlib-0.26.0-py3-none-any.whl (66 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 66.4/66.4 kB 187.9 MB/s eta 0:00:00
+Downloading cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+Downloading confection-0.1.5-py3-none-any.whl (35 kB)
+Downloading idna-3.20-py3-none-any.whl (69 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 69.6/69.6 kB 185.7 MB/s eta 0:00:00
+Downloading markupsafe-3.0.4-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+Downloading mpmath-1.3.0-py3-none-any.whl (536 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 536.2/536.2 kB 160.1 MB/s eta 0:00:00
+Downloading rich-15.0.0-py3-none-any.whl (310 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 310.7/310.7 kB 182.8 MB/s eta 0:00:00
+Downloading shellingham-1.5.4-py2.py3-none-any.whl (9.8 kB)
+Downloading smart_open-7.7.1-py3-none-any.whl (65 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 65.1/65.1 kB 200.1 MB/s eta 0:00:00
+Downloading texttable-1.7.4-py2.py3-none-any.whl (10 kB)
+Downloading truststore-0.10.5-py3-none-any.whl (19 kB)
+Downloading typer_slim-0.24.0-py3-none-any.whl (3.4 kB)
+Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 135.7/135.7 kB 201.2 MB/s eta 0:00:00
+Downloading nvidia_nvjitlink_cu12-12.9.86-py3-none-manylinux2010_x86_64.manylinux_2_12_x86_64.whl (39.7 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 39.7/39.7 MB 168.9 MB/s eta 0:00:00
+Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 348.2/348.2 kB 194.1 MB/s eta 0:00:00
+Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+Downloading markdown_it_py-4.3.0-py3-none-any.whl (96 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 97.0/97.0 kB 198.6 MB/s eta 0:00:00
+Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 166.4 MB/s eta 0:00:00
+Downloading wrapt-2.5.2-cp311-cp311-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (240 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 240.3/240.3 kB 191.4 MB/s eta 0:00:00
+Downloading mdurl-0.1.2-py3-none-any.whl (10.0 kB)
+Installing collected packages: texttable, mpmath, wrapt, wasabi, urllib3, tzdata, typing-extensions, truststore, tqdm, threadpoolctl, sympy, spacy-loggers, spacy-legacy, sniffio, shellingham, safetensors, regex, pyyaml, pygments, pyarrow, Pillow, packaging, nvidia-nvtx-cu12, nvidia-nvjitlink-cu12, nvidia-nccl-cu12, nvidia-curand-cu12, nvidia-cufft-cu12, nvidia-cuda-runtime-cu12, nvidia-cuda-nvrtc-cu12, nvidia-cuda-cupti-cu12, nvidia-cublas-cu12, numpy, networkx, narwhals, murmurhash, mdurl, MarkupSafe, langcodes, jiter, igraph, idna, hf-xet, h11, fsspec, filelock, cymem, cloudpickle, cloudpathlib, charset_normalizer, certifi, catalogue, annotated-types, annotated-doc, typing-inspection, triton, srsly, smart-open, scipy, requests, python-igraph, python-dateutil, pydantic-core, preshed, nvidia-cusparse-cu12, nvidia-cudnn-cu12, markdown-it-py, joblib, jinja2, httpcore2, blis, anyio, scikit-learn, rich, pydantic, pandas, nvidia-cusolver-cu12, huggingface-hub, httpx2, typer, torch, tokenizers, openai, confection, typer-slim, transformers, thinc, weasel, sentence-transformers, spacy
+Successfully installed MarkupSafe-3.0.4 Pillow-13.0.0 annotated-doc-0.0.7 annotated-types-0.8.0 anyio-4.16.0 blis-0.7.11 catalogue-2.0.10 certifi-2026.11.20 charset_normalizer-3.5.3 cloudpathlib-0.26.0 cloudpickle-3.1.3 confection-0.1.5 cymem-2.0.16 filelock-4.3.2 fsspec-2026.9.0 h11-0.16.0 hf-xet-1.8.0 httpcore2-2.16.2 httpx2-2.16.2 huggingface-hub-0.36.2 idna-3.20 igraph-0.11.8 jinja2-3.1.6 jiter-0.19.0 joblib-1.6.0 langcodes-3.5.1 markdown-it-py-4.3.0 mdurl-0.1.2 mpmath-1.3.0 murmurhash-1.0.16 narwhals-2.29.0 networkx-3.6.1 numpy-1.26.4 nvidia-cublas-cu12-12.1.3.1 nvidia-cuda-cupti-cu12-12.1.105 nvidia-cuda-nvrtc-cu12-12.1.105 nvidia-cuda-runtime-cu12-12.1.105 nvidia-cudnn-cu12-9.1.0.70 nvidia-cufft-cu12-11.0.2.54 nvidia-curand-cu12-10.3.2.106 nvidia-cusolver-cu12-11.4.5.107 nvidia-cusparse-cu12-12.1.0.106 nvidia-nccl-cu12-2.20.5 nvidia-nvjitlink-cu12-12.9.86 nvidia-nvtx-cu12-12.1.105 openai-3.60.0 packaging-26.4 pandas-3.0.6 preshed-3.0.15 pyarrow-26.0.1 pydantic-2.14.4 pydantic-core-2.50.5 pygments-2.21.0 python-dateutil-4.0.0 python-igraph-0.11.8 pyyaml-6.0.4 regex-2026.11.25 requests-2.34.2 rich-15.0.0 safetensors-0.8.0 scikit-learn-1.9.1 scipy-1.17.1 sentence-transformers-3.4.1 shellingham-1.5.4 smart-open-7.7.1 sniffio-1.3.1 spacy-3.7.5 spacy-legacy-3.0.12 spacy-loggers-1.0.5 srsly-2.5.6 sympy-1.14.0 texttable-1.7.4 thinc-8.2.5 threadpoolctl-3.8.0 tokenizers-0.21.4 torch-2.4.1 tqdm-4.70.1 transformers-4.49.0 triton-3.0.0 truststore-0.10.5 typer-0.29.3 typer-slim-0.24.0 typing-extensions-4.16.0 typing-inspection-0.4.5 tzdata-2026.6 urllib3-2.8.0 wasabi-1.1.3 weasel-0.4.3 wrapt-2.5.2
++ python -m pip install pandas==2.2.3 pyarrow==17.0.0 numpy==1.26.4 httpx==0.27.2 openai==1.54.5 click==8.1.8 typer==0.9.4 spacy==3.7.5 'weasel<0.5'
+Collecting pandas==2.2.3
+  Downloading pandas-2.2.3-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (89 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 89.9/89.9 kB 4.2 MB/s eta 0:00:00
+Collecting pyarrow==17.0.0
+  Downloading pyarrow-17.0.0-cp311-cp311-manylinux_2_28_x86_64.whl.metadata (3.3 kB)
+Requirement already satisfied: numpy==1.26.4 in /job/env/lib/python3.11/site-packages (1.26.4)
+Collecting httpx==0.27.2
+  Downloading httpx-0.27.2-py3-none-any.whl.metadata (7.1 kB)
+Collecting openai==1.54.5
+  Downloading openai-1.54.5-py3-none-any.whl.metadata (24 kB)
+Collecting click==8.1.8
+  Downloading click-8.1.8-py3-none-any.whl.metadata (2.3 kB)
+Collecting typer==0.9.4
+  Downloading typer-0.9.4-py3-none-any.whl.metadata (14 kB)
+Requirement already satisfied: spacy==3.7.5 in /job/env/lib/python3.11/site-packages (3.7.5)
+Requirement already satisfied: weasel<0.5 in /job/env/lib/python3.11/site-packages (0.4.3)
+Requirement already satisfied: python-dateutil>=2.8.2 in /job/env/lib/python3.11/site-packages (from pandas==2.2.3) (4.0.0)
+Collecting pytz>=2020.1 (from pandas==2.2.3)
+  Downloading pytz-2026.6-py2.py3-none-any.whl.metadata (22 kB)
+Requirement already satisfied: tzdata>=2022.7 in /job/env/lib/python3.11/site-packages (from pandas==2.2.3) (2026.6)
+Requirement already satisfied: anyio in /job/env/lib/python3.11/site-packages (from httpx==0.27.2) (4.16.0)
+Requirement already satisfied: certifi in /job/env/lib/python3.11/site-packages (from httpx==0.27.2) (2026.11.20)
+Collecting httpcore==1.* (from httpx==0.27.2)
+  Downloading httpcore-1.0.9-py3-none-any.whl.metadata (21 kB)
+Requirement already satisfied: idna in /job/env/lib/python3.11/site-packages (from httpx==0.27.2) (3.20)
+Requirement already satisfied: sniffio in /job/env/lib/python3.11/site-packages (from httpx==0.27.2) (1.3.1)
+Collecting distro<2,>=1.7.0 (from openai==1.54.5)
+  Downloading distro-1.9.0-py3-none-any.whl.metadata (6.8 kB)
+Requirement already satisfied: jiter<1,>=0.4.0 in /job/env/lib/python3.11/site-packages (from openai==1.54.5) (0.19.0)
+Requirement already satisfied: pydantic<3,>=1.9.0 in /job/env/lib/python3.11/site-packages (from openai==1.54.5) (2.14.4)
+Requirement already satisfied: tqdm>4 in /job/env/lib/python3.11/site-packages (from openai==1.54.5) (4.70.1)
+Requirement already satisfied: typing-extensions<5,>=4.11 in /job/env/lib/python3.11/site-packages (from openai==1.54.5) (4.16.0)
+Requirement already satisfied: spacy-legacy<3.1.0,>=3.0.11 in /job/env/lib/python3.11/site-packages (from spacy==3.7.5) (3.0.12)
+Requirement already satisfied: spacy-loggers<2.0.0,>=1.0.0 in /job/env/lib/python3.11/site-packages (from spacy==3.7.5) (1.0.5)
+Requirement already satisfied: murmurhash<1.1.0,>=0.28.0 in /job/env/lib/python3.11/site-packages (from spacy==3.7.5) (1.0.16)
+Requirement already satisfied: cymem<2.1.0,>=2.0.2 in /job/env/lib/python3.11/site-packages (from spacy==3.7.5) (2.0.16)
+Requirement already satisfied: preshed<3.1.0,>=3.0.2 in /job/env/lib/python3.11/site-packages (from spacy==3.7.5) (3.0.15)
+Requirement already satisfied: thinc<8.3.0,>=8.2.2 in /job/env/lib/python3.11/site-packages (from spacy==3.7.5) (8.2.5)
+Requirement already satisfied: wasabi<1.2.0,>=0.9.1 in /job/env/lib/python3.11/site-packages (from spacy==3.7.5) (1.1.3)
+Requirement already satisfied: srsly<3.0.0,>=2.4.3 in /job/env/lib/python3.11/site-packages (from spacy==3.7.5) (2.5.6)
+Requirement already satisfied: catalogue<2.1.0,>=2.0.6 in /job/env/lib/python3.11/site-packages (from spacy==3.7.5) (2.0.10)
+Requirement already satisfied: requests<3.0.0,>=2.13.0 in /job/env/lib/python3.11/site-packages (from spacy==3.7.5) (2.34.2)
+Requirement already satisfied: jinja2 in /job/env/lib/python3.11/site-packages (from spacy==3.7.5) (3.1.6)
+Requirement already satisfied: setuptools in /job/env/lib/python3.11/site-packages (from spacy==3.7.5) (79.0.1)
+Requirement already satisfied: packaging>=20.0 in /job/env/lib/python3.11/site-packages (from spacy==3.7.5) (26.4)
+Requirement already satisfied: langcodes<4.0.0,>=3.2.0 in /job/env/lib/python3.11/site-packages (from spacy==3.7.5) (3.5.1)
+Requirement already satisfied: h11>=0.16 in /job/env/lib/python3.11/site-packages (from httpcore==1.*->httpx==0.27.2) (0.16.0)
+Requirement already satisfied: confection<0.2.0,>=0.0.4 in /job/env/lib/python3.11/site-packages (from weasel<0.5) (0.1.5)
+Requirement already satisfied: typer-slim<1.0.0,>=0.3.0 in /job/env/lib/python3.11/site-packages (from weasel<0.5) (0.24.0)
+Requirement already satisfied: cloudpathlib<1.0.0,>=0.7.0 in /job/env/lib/python3.11/site-packages (from weasel<0.5) (0.26.0)
+Requirement already satisfied: smart-open<8.0.0,>=5.2.1 in /job/env/lib/python3.11/site-packages (from weasel<0.5) (7.7.1)
+Requirement already satisfied: annotated-types>=0.6.0 in /job/env/lib/python3.11/site-packages (from pydantic<3,>=1.9.0->openai==1.54.5) (0.8.0)
+Requirement already satisfied: pydantic-core==2.50.5 in /job/env/lib/python3.11/site-packages (from pydantic<3,>=1.9.0->openai==1.54.5) (2.50.5)
+Requirement already satisfied: typing-inspection>=0.4.4 in /job/env/lib/python3.11/site-packages (from pydantic<3,>=1.9.0->openai==1.54.5) (0.4.5)
+Requirement already satisfied: charset_normalizer<4,>=2 in /job/env/lib/python3.11/site-packages (from requests<3.0.0,>=2.13.0->spacy==3.7.5) (3.5.3)
+Requirement already satisfied: urllib3<3,>=1.26 in /job/env/lib/python3.11/site-packages (from requests<3.0.0,>=2.13.0->spacy==3.7.5) (2.8.0)
+Requirement already satisfied: wrapt in /job/env/lib/python3.11/site-packages (from smart-open<8.0.0,>=5.2.1->weasel<0.5) (2.5.2)
+Requirement already satisfied: blis<0.8.0,>=0.7.8 in /job/env/lib/python3.11/site-packages (from thinc<8.3.0,>=8.2.2->spacy==3.7.5) (0.7.11)
+INFO: pip is looking at multiple versions of typer-slim to determine which version is compatible with other requirements. This could take a while.
+Collecting typer-slim<1.0.0,>=0.3.0 (from weasel<0.5)
+  Downloading typer_slim-0.23.2-py3-none-any.whl.metadata (4.2 kB)
+  Downloading typer_slim-0.23.1-py3-none-any.whl.metadata (4.2 kB)
+  Downloading typer_slim-0.23.0-py3-none-any.whl.metadata (4.2 kB)
+  Downloading typer_slim-0.22.0-py3-none-any.whl.metadata (4.1 kB)
+  Downloading typer_slim-0.21.2-py3-none-any.whl.metadata (16 kB)
+Requirement already satisfied: annotated-doc>=0.0.2 in /job/env/lib/python3.11/site-packages (from typer-slim<1.0.0,>=0.3.0->weasel<0.5) (0.0.7)
+Requirement already satisfied: MarkupSafe>=2.0 in /job/env/lib/python3.11/site-packages (from jinja2->spacy==3.7.5) (3.0.4)
+Downloading pandas-2.2.3-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (13.1 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 13.1/13.1 MB 128.1 MB/s eta 0:00:00
+Downloading pyarrow-17.0.0-cp311-cp311-manylinux_2_28_x86_64.whl (39.9 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 39.9/39.9 MB 141.5 MB/s eta 0:00:00
+Downloading httpx-0.27.2-py3-none-any.whl (76 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 76.4/76.4 kB 131.2 MB/s eta 0:00:00
+Downloading openai-1.54.5-py3-none-any.whl (389 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 389.5/389.5 kB 159.0 MB/s eta 0:00:00
+Downloading click-8.1.8-py3-none-any.whl (98 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 98.2/98.2 kB 166.4 MB/s eta 0:00:00
+Downloading typer-0.9.4-py3-none-any.whl (45 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 46.0/46.0 kB 142.9 MB/s eta 0:00:00
+Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 78.8/78.8 kB 173.2 MB/s eta 0:00:00
+Downloading distro-1.9.0-py3-none-any.whl (20 kB)
+Downloading pytz-2026.6-py2.py3-none-any.whl (506 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 506.3/506.3 kB 181.4 MB/s eta 0:00:00
+Downloading typer_slim-0.21.2-py3-none-any.whl (56 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 56.8/56.8 kB 174.7 MB/s eta 0:00:00
+Installing collected packages: pytz, pyarrow, httpcore, distro, click, typer-slim, typer, pandas, httpx, openai
+  Attempting uninstall: pyarrow
+    Found existing installation: pyarrow 26.0.1
+    Uninstalling pyarrow-26.0.1:
+      Successfully uninstalled pyarrow-26.0.1
+  Attempting uninstall: typer-slim
+    Found existing installation: typer-slim 0.24.0
+    Uninstalling typer-slim-0.24.0:
+      Successfully uninstalled typer-slim-0.24.0
+  Attempting uninstall: typer
+    Found existing installation: typer 0.29.3
+    Uninstalling typer-0.29.3:
+      Successfully uninstalled typer-0.29.3
+  Attempting uninstall: pandas
+    Found existing installation: pandas 3.0.6
+    Uninstalling pandas-3.0.6:
+      Successfully uninstalled pandas-3.0.6
+  Attempting uninstall: openai
+    Found existing installation: openai 3.60.0
+    Uninstalling openai-3.60.0:
+      Successfully uninstalled openai-3.60.0
+Successfully installed click-8.1.8 distro-1.9.0 httpcore-1.0.9 httpx-0.27.2 openai-1.54.5 pandas-2.2.3 pyarrow-17.0.0 pytz-2026.6 typer-0.9.4 typer-slim-0.21.2
++ python -m pip install https://github.com/explosion/spacy-models/releases/download/en_core_web_trf-3.7.3/en_core_web_trf-3.7.3-py3-none-any.whl
+Collecting en-core-web-trf==3.7.3
+  Downloading https://github.com/explosion/spacy-models/releases/download/en_core_web_trf-3.7.3/en_core_web_trf-3.7.3-py3-none-any.whl (457.4 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 457.4/457.4 MB 73.9 MB/s eta 0:00:00
+Requirement already satisfied: spacy<3.8.0,>=3.7.2 in /job/env/lib/python3.11/site-packages (from en-core-web-trf==3.7.3) (3.7.5)
+Collecting spacy-curated-transformers<0.3.0,>=0.2.0 (from en-core-web-trf==3.7.3)
+  Downloading spacy_curated_transformers-0.2.2-py2.py3-none-any.whl.metadata (2.7 kB)
+Requirement already satisfied: spacy-legacy<3.1.0,>=3.0.11 in /job/env/lib/python3.11/site-packages (from spacy<3.8.0,>=3.7.2->en-core-web-trf==3.7.3) (3.0.12)
+Requirement already satisfied: spacy-loggers<2.0.0,>=1.0.0 in /job/env/lib/python3.11/site-packages (from spacy<3.8.0,>=3.7.2->en-core-web-trf==3.7.3) (1.0.5)
+Requirement already satisfied: murmurhash<1.1.0,>=0.28.0 in /job/env/lib/python3.11/site-packages (from spacy<3.8.0,>=3.7.2->en-core-web-trf==3.7.3) (1.0.16)
+Requirement already satisfied: cymem<2.1.0,>=2.0.2 in /job/env/lib/python3.11/site-packages (from spacy<3.8.0,>=3.7.2->en-core-web-trf==3.7.3) (2.0.16)
+Requirement already satisfied: preshed<3.1.0,>=3.0.2 in /job/env/lib/python3.11/site-packages (from spacy<3.8.0,>=3.7.2->en-core-web-trf==3.7.3) (3.0.15)
+Requirement already satisfied: thinc<8.3.0,>=8.2.2 in /job/env/lib/python3.11/site-packages (from spacy<3.8.0,>=3.7.2->en-core-web-trf==3.7.3) (8.2.5)
+Requirement already satisfied: wasabi<1.2.0,>=0.9.1 in /job/env/lib/python3.11/site-packages (from spacy<3.8.0,>=3.7.2->en-core-web-trf==3.7.3) (1.1.3)
+Requirement already satisfied: srsly<3.0.0,>=2.4.3 in /job/env/lib/python3.11/site-packages (from spacy<3.8.0,>=3.7.2->en-core-web-trf==3.7.3) (2.5.6)
+Requirement already satisfied: catalogue<2.1.0,>=2.0.6 in /job/env/lib/python3.11/site-packages (from spacy<3.8.0,>=3.7.2->en-core-web-trf==3.7.3) (2.0.10)
+Requirement already satisfied: weasel<0.5.0,>=0.1.0 in /job/env/lib/python3.11/site-packages (from spacy<3.8.0,>=3.7.2->en-core-web-trf==3.7.3) (0.4.3)
+Requirement already satisfied: typer<1.0.0,>=0.3.0 in /job/env/lib/python3.11/site-packages (from spacy<3.8.0,>=3.7.2->en-core-web-trf==3.7.3) (0.9.4)
+Requirement already satisfied: tqdm<5.0.0,>=4.38.0 in /job/env/lib/python3.11/site-packages (from spacy<3.8.0,>=3.7.2->en-core-web-trf==3.7.3) (4.70.1)
+Requirement already satisfied: requests<3.0.0,>=2.13.0 in /job/env/lib/python3.11/site-packages (from spacy<3.8.0,>=3.7.2->en-core-web-trf==3.7.3) (2.34.2)
+Requirement already satisfied: pydantic!=1.8,!=1.8.1,<3.0.0,>=1.7.4 in /job/env/lib/python3.11/site-packages (from spacy<3.8.0,>=3.7.2->en-core-web-trf==3.7.3) (2.14.4)
+Requirement already satisfied: jinja2 in /job/env/lib/python3.11/site-packages (from spacy<3.8.0,>=3.7.2->en-core-web-trf==3.7.3) (3.1.6)
+Requirement already satisfied: setuptools in /job/env/lib/python3.11/site-packages (from spacy<3.8.0,>=3.7.2->en-core-web-trf==3.7.3) (79.0.1)
+Requirement already satisfied: packaging>=20.0 in /job/env/lib/python3.11/site-packages (from spacy<3.8.0,>=3.7.2->en-core-web-trf==3.7.3) (26.4)
+Requirement already satisfied: langcodes<4.0.0,>=3.2.0 in /job/env/lib/python3.11/site-packages (from spacy<3.8.0,>=3.7.2->en-core-web-trf==3.7.3) (3.5.1)
+Requirement already satisfied: numpy>=1.19.0 in /job/env/lib/python3.11/site-packages (from spacy<3.8.0,>=3.7.2->en-core-web-trf==3.7.3) (1.26.4)
+Collecting curated-transformers<0.2.0,>=0.1.0 (from spacy-curated-transformers<0.3.0,>=0.2.0->en-core-web-trf==3.7.3)
+  Downloading curated_transformers-0.1.1-py2.py3-none-any.whl.metadata (965 bytes)
+Collecting curated-tokenizers<0.1.0,>=0.0.9 (from spacy-curated-transformers<0.3.0,>=0.2.0->en-core-web-trf==3.7.3)
+  Downloading curated_tokenizers-0.0.10-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (2.0 kB)
+Requirement already satisfied: torch>=1.12.0 in /job/env/lib/python3.11/site-packages (from spacy-curated-transformers<0.3.0,>=0.2.0->en-core-web-trf==3.7.3) (2.4.1)
+Requirement already satisfied: regex>=2022 in /job/env/lib/python3.11/site-packages (from curated-tokenizers<0.1.0,>=0.0.9->spacy-curated-transformers<0.3.0,>=0.2.0->en-core-web-trf==3.7.3) (2026.11.25)
+Requirement already satisfied: annotated-types>=0.6.0 in /job/env/lib/python3.11/site-packages (from pydantic!=1.8,!=1.8.1,<3.0.0,>=1.7.4->spacy<3.8.0,>=3.7.2->en-core-web-trf==3.7.3) (0.8.0)
+Requirement already satisfied: pydantic-core==2.50.5 in /job/env/lib/python3.11/site-packages (from pydantic!=1.8,!=1.8.1,<3.0.0,>=1.7.4->spacy<3.8.0,>=3.7.2->en-core-web-trf==3.7.3) (2.50.5)
+Requirement already satisfied: typing-extensions>=4.16.0 in /job/env/lib/python3.11/site-packages (from pydantic!=1.8,!=1.8.1,<3.0.0,>=1.7.4->spacy<3.8.0,>=3.7.2->en-core-web-trf==3.7.3) (4.16.0)
+Requirement already satisfied: typing-inspection>=0.4.4 in /job/env/lib/python3.11/site-packages (from pydantic!=1.8,!=1.8.1,<3.0.0,>=1.7.4->spacy<3.8.0,>=3.7.2->en-core-web-trf==3.7.3) (0.4.5)
+Requirement already satisfied: charset_normalizer<4,>=2 in /job/env/lib/python3.11/site-packages (from requests<3.0.0,>=2.13.0->spacy<3.8.0,>=3.7.2->en-core-web-trf==3.7.3) (3.5.3)
+Requirement already satisfied: idna<4,>=2.5 in /job/env/lib/python3.11/site-packages (from requests<3.0.0,>=2.13.0->spacy<3.8.0,>=3.7.2->en-core-web-trf==3.7.3) (3.20)
+Requirement already satisfied: urllib3<3,>=1.26 in /job/env/lib/python3.11/site-packages (from requests<3.0.0,>=2.13.0->spacy<3.8.0,>=3.7.2->en-core-web-trf==3.7.3) (2.8.0)
+Requirement already satisfied: certifi>=2023.5.7 in /job/env/lib/python3.11/site-packages (from requests<3.0.0,>=2.13.0->spacy<3.8.0,>=3.7.2->en-core-web-trf==3.7.3) (2026.11.20)
+Requirement already satisfied: blis<0.8.0,>=0.7.8 in /job/env/lib/python3.11/site-packages (from thinc<8.3.0,>=8.2.2->spacy<3.8.0,>=3.7.2->en-core-web-trf==3.7.3) (0.7.11)
+Requirement already satisfied: confection<1.0.0,>=0.0.1 in /job/env/lib/python3.11/site-packages (from thinc<8.3.0,>=8.2.2->spacy<3.8.0,>=3.7.2->en-core-web-trf==3.7.3) (0.1.5)
+Requirement already satisfied: filelock in /job/env/lib/python3.11/site-packages (from torch>=1.12.0->spacy-curated-transformers<0.3.0,>=0.2.0->en-core-web-trf==3.7.3) (4.3.2)
+Requirement already satisfied: sympy in /job/env/lib/python3.11/site-packages (from torch>=1.12.0->spacy-curated-transformers<0.3.0,>=0.2.0->en-core-web-trf==3.7.3) (1.14.0)
+Requirement already satisfied: networkx in /job/env/lib/python3.11/site-packages (from torch>=1.12.0->spacy-curated-transformers<0.3.0,>=0.2.0->en-core-web-trf==3.7.3) (3.6.1)
+Requirement already satisfied: fsspec in /job/env/lib/python3.11/site-packages (from torch>=1.12.0->spacy-curated-transformers<0.3.0,>=0.2.0->en-core-web-trf==3.7.3) (2026.9.0)
+Requirement already satisfied: nvidia-cuda-nvrtc-cu12==12.1.105 in /job/env/lib/python3.11/site-packages (from torch>=1.12.0->spacy-curated-transformers<0.3.0,>=0.2.0->en-core-web-trf==3.7.3) (12.1.105)
+Requirement already satisfied: nvidia-cuda-runtime-cu12==12.1.105 in /job/env/lib/python3.11/site-packages (from torch>=1.12.0->spacy-curated-transformers<0.3.0,>=0.2.0->en-core-web-trf==3.7.3) (12.1.105)
+Requirement already satisfied: nvidia-cuda-cupti-cu12==12.1.105 in /job/env/lib/python3.11/site-packages (from torch>=1.12.0->spacy-curated-transformers<0.3.0,>=0.2.0->en-core-web-trf==3.7.3) (12.1.105)
+Requirement already satisfied: nvidia-cudnn-cu12==9.1.0.70 in /job/env/lib/python3.11/site-packages (from torch>=1.12.0->spacy-curated-transformers<0.3.0,>=0.2.0->en-core-web-trf==3.7.3) (9.1.0.70)
+Requirement already satisfied: nvidia-cublas-cu12==12.1.3.1 in /job/env/lib/python3.11/site-packages (from torch>=1.12.0->spacy-curated-transformers<0.3.0,>=0.2.0->en-core-web-trf==3.7.3) (12.1.3.1)
+Requirement already satisfied: nvidia-cufft-cu12==11.0.2.54 in /job/env/lib/python3.11/site-packages (from torch>=1.12.0->spacy-curated-transformers<0.3.0,>=0.2.0->en-core-web-trf==3.7.3) (11.0.2.54)
+Requirement already satisfied: nvidia-curand-cu12==10.3.2.106 in /job/env/lib/python3.11/site-packages (from torch>=1.12.0->spacy-curated-transformers<0.3.0,>=0.2.0->en-core-web-trf==3.7.3) (10.3.2.106)
+Requirement already satisfied: nvidia-cusolver-cu12==11.4.5.107 in /job/env/lib/python3.11/site-packages (from torch>=1.12.0->spacy-curated-transformers<0.3.0,>=0.2.0->en-core-web-trf==3.7.3) (11.4.5.107)
+Requirement already satisfied: nvidia-cusparse-cu12==12.1.0.106 in /job/env/lib/python3.11/site-packages (from torch>=1.12.0->spacy-curated-transformers<0.3.0,>=0.2.0->en-core-web-trf==3.7.3) (12.1.0.106)
+Requirement already satisfied: nvidia-nccl-cu12==2.20.5 in /job/env/lib/python3.11/site-packages (from torch>=1.12.0->spacy-curated-transformers<0.3.0,>=0.2.0->en-core-web-trf==3.7.3) (2.20.5)
+Requirement already satisfied: nvidia-nvtx-cu12==12.1.105 in /job/env/lib/python3.11/site-packages (from torch>=1.12.0->spacy-curated-transformers<0.3.0,>=0.2.0->en-core-web-trf==3.7.3) (12.1.105)
+Requirement already satisfied: triton==3.0.0 in /job/env/lib/python3.11/site-packages (from torch>=1.12.0->spacy-curated-transformers<0.3.0,>=0.2.0->en-core-web-trf==3.7.3) (3.0.0)
+Requirement already satisfied: nvidia-nvjitlink-cu12 in /job/env/lib/python3.11/site-packages (from nvidia-cusolver-cu12==11.4.5.107->torch>=1.12.0->spacy-curated-transformers<0.3.0,>=0.2.0->en-core-web-trf==3.7.3) (12.9.86)
+Requirement already satisfied: click<9.0.0,>=7.1.1 in /job/env/lib/python3.11/site-packages (from typer<1.0.0,>=0.3.0->spacy<3.8.0,>=3.7.2->en-core-web-trf==3.7.3) (8.1.8)
+Requirement already satisfied: typer-slim<1.0.0,>=0.3.0 in /job/env/lib/python3.11/site-packages (from weasel<0.5.0,>=0.1.0->spacy<3.8.0,>=3.7.2->en-core-web-trf==3.7.3) (0.21.2)
+Requirement already satisfied: cloudpathlib<1.0.0,>=0.7.0 in /job/env/lib/python3.11/site-packages (from weasel<0.5.0,>=0.1.0->spacy<3.8.0,>=3.7.2->en-core-web-trf==3.7.3) (0.26.0)
+Requirement already satisfied: smart-open<8.0.0,>=5.2.1 in /job/env/lib/python3.11/site-packages (from weasel<0.5.0,>=0.1.0->spacy<3.8.0,>=3.7.2->en-core-web-trf==3.7.3) (7.7.1)
+Requirement already satisfied: MarkupSafe>=2.0 in /job/env/lib/python3.11/site-packages (from jinja2->spacy<3.8.0,>=3.7.2->en-core-web-trf==3.7.3) (3.0.4)
+Requirement already satisfied: wrapt in /job/env/lib/python3.11/site-packages (from smart-open<8.0.0,>=5.2.1->weasel<0.5.0,>=0.1.0->spacy<3.8.0,>=3.7.2->en-core-web-trf==3.7.3) (2.5.2)
+Requirement already satisfied: annotated-doc>=0.0.2 in /job/env/lib/python3.11/site-packages (from typer-slim<1.0.0,>=0.3.0->weasel<0.5.0,>=0.1.0->spacy<3.8.0,>=3.7.2->en-core-web-trf==3.7.3) (0.0.7)
+Requirement already satisfied: mpmath<1.4,>=1.1.0 in /job/env/lib/python3.11/site-packages (from sympy->torch>=1.12.0->spacy-curated-transformers<0.3.0,>=0.2.0->en-core-web-trf==3.7.3) (1.3.0)
+Downloading spacy_curated_transformers-0.2.2-py2.py3-none-any.whl (236 kB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 236.3/236.3 kB 9.9 MB/s eta 0:00:00
+Downloading curated_tokenizers-0.0.10-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (6.3 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.3/6.3 MB 175.8 MB/s eta 0:00:00
+Downloading curated_transformers-0.1.1-py2.py3-none-any.whl (25 kB)
+Installing collected packages: curated-tokenizers, curated-transformers, spacy-curated-transformers, en-core-web-trf
+Successfully installed curated-tokenizers-0.0.10 curated-transformers-0.1.1 en-core-web-trf-3.7.3 spacy-curated-transformers-0.2.2
++ export OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4
++ OMP_NUM_THREADS=4
++ MKL_NUM_THREADS=4
++ OPENBLAS_NUM_THREADS=4
++ nvidia-smi --query-gpu=name,memory.total --format=csv
+name, memory.total [MiB]
+Tesla T4, 15360 MiB
++ python -
+parquet versions 2.2.3 17.0.0
++ python -
+hf revision Zly0523/linear-rag f7971bb84fe205d0c080df5f48b1393d9f580c68
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files:  50%|█████     | 1/2 [00:00<00:00,  2.60it/s]Fetching 2 files: 100%|██████████| 2/2 [00:01<00:00,  1.51it/s]Fetching 2 files: 100%|██████████| 2/2 [00:01<00:00,  1.51it/s]
+hf revision sentence-transformers/all-mpnet-base-v2 e8c3b32edf5434bc2275fc9bab85f82640a19130
+Fetching 11 files:   0%|          | 0/11 [00:00<?, ?it/s]Fetching 11 files:  73%|███████▎  | 8/11 [00:00<00:00, 23.44it/s]Fetching 11 files: 100%|██████████| 11/11 [00:02<00:00,  4.25it/s]
++ python -
+spacy_gpu False torch_cuda True torch_threads 4
+question_count 1000 passages 658
+ner_start
+ner_seconds 460.6
+index_done 658 calls 0 seconds 545.8
+Retrieving:   0%|          | 0/1000 [00:00<?, ?it/s]Retrieving:   0%|          | 1/1000 [00:00<03:22,  4.93it/s]Retrieving:   0%|          | 2/1000 [00:00<03:26,  4.82it/s]Retrieving:   0%|          | 3/1000 [00:00<03:19,  4.99it/s]Retrieving:   0%|          | 4/1000 [00:00<03:21,  4.95it/s]Retrieving:   0%|          | 5/1000 [00:01<03:23,  4.90it/s]Retrieving:   1%|          | 6/1000 [00:01<03:22,  4.91it/s]Retrieving:   1%|          | 7/1000 [00:01<03:20,  4.95it/s]Retrieving:   1%|          | 8/1000 [00:01<03:18,  5.00it/s]Retrieving:   1%|          | 9/1000 [00:01<03:18,  4.99it/s]Retrieving:   1%|          | 10/1000 [00:01<03:11,  5.16it/s]Retrieving:   1%|          | 11/1000 [00:02<03:14,  5.09it/s]Retrieving:   1%|          | 12/1000 [00:02<03:16,  5.04it/s]Retrieving:   1%|▏         | 13/1000 [00:02<03:10,  5.17it/s]Retrieving:   1%|▏         | 14/1000 [00:02<03:10,  5.18it/s]Retrieving:   2%|▏         | 15/1000 [00:02<03:12,  5.13it/s]Retrieving:   2%|▏         | 16/1000 [00:03<03:08,  5.23it/s]Retrieving:   2%|▏         | 18/1000 [00:03<02:50,  5.78it/s]Retrieving:   2%|▏         | 19/1000 [00:03<02:56,  5.54it/s]Retrieving:   2%|▏         | 20/1000 [00:03<02:57,  5.53it/s]Retrieving:   2%|▏         | 21/1000 [00:04<02:56,  5.54it/s]Retrieving:   2%|▏         | 22/1000 [00:04<02:58,  5.48it/s]Retrieving:   2%|▏         | 23/1000 [00:04<02:59,  5.46it/s]Retrieving:   2%|▏         | 24/1000 [00:04<03:03,  5.33it/s]Retrieving:   2%|▎         | 25/1000 [00:04<03:06,  5.22it/s]Retrieving:   3%|▎         | 26/1000 [00:05<03:11,  5.09it/s]Retrieving:   3%|▎         | 27/1000 [00:05<02:57,  5.48it/s]Retrieving:   3%|▎         | 28/1000 [00:05<03:06,  5.20it/s]Retrieving:   3%|▎         | 29/1000 [00:05<03:10,  5.10it/s]Retrieving:   3%|▎         | 30/1000 [00:05<03:11,  5.07it/s]Retrieving:   3%|▎         | 31/1000 [00:05<03:12,  5.04it/s]Retrieving:   3%|▎         | 32/1000 [00:06<03:13,  5.01it/s]Retrieving:   3%|▎         | 33/1000 [00:06<03:18,  4.87it/s]Retrieving:   3%|▎         | 34/1000 [00:06<03:17,  4.89it/s]Retrieving:   4%|▎         | 35/1000 [00:06<03:15,  4.94it/s]Retrieving:   4%|▎         | 36/1000 [00:06<03:06,  5.16it/s]Retrieving:   4%|▎         | 37/1000 [00:07<03:03,  5.23it/s]Retrieving:   4%|▍         | 38/1000 [00:07<03:16,  4.90it/s]Retrieving:   4%|▍         | 39/1000 [00:07<03:12,  4.99it/s]Retrieving:   4%|▍         | 40/1000 [00:07<03:16,  4.89it/s]Retrieving:   4%|▍         | 41/1000 [00:08<03:18,  4.82it/s]Retrieving:   4%|▍         | 42/1000 [00:08<03:25,  4.66it/s]Retrieving:   4%|▍         | 43/1000 [00:08<03:14,  4.93it/s]Retrieving:   4%|▍         | 44/1000 [00:08<03:24,  4.68it/s]Retrieving:   4%|▍         | 45/1000 [00:08<03:18,  4.81it/s]Retrieving:   5%|▍         | 46/1000 [00:09<03:22,  4.72it/s]Retrieving:   5%|▍         | 47/1000 [00:09<03:23,  4.68it/s]Retrieving:   5%|▍         | 48/1000 [00:09<03:25,  4.64it/s]Retrieving:   5%|▍         | 49/1000 [00:09<03:17,  4.82it/s]Retrieving:   5%|▌         | 50/1000 [00:09<03:14,  4.88it/s]Retrieving:   5%|▌         | 51/1000 [00:10<03:17,  4.81it/s]Retrieving:   5%|▌         | 52/1000 [00:10<03:16,  4.82it/s]Retrieving:   5%|▌         | 53/1000 [00:10<03:17,  4.79it/s]Retrieving:   5%|▌         | 54/1000 [00:10<03:15,  4.85it/s]Retrieving:   6%|▌         | 55/1000 [00:10<03:15,  4.83it/s]Retrieving:   6%|▌         | 56/1000 [00:11<03:12,  4.89it/s]Retrieving:   6%|▌         | 57/1000 [00:11<03:08,  5.00it/s]Retrieving:   6%|▌         | 58/1000 [00:11<03:11,  4.92it/s]Retrieving:   6%|▌         | 59/1000 [00:11<03:09,  4.98it/s]Retrieving:   6%|▌         | 60/1000 [00:11<03:05,  5.07it/s]Retrieving:   6%|▌         | 61/1000 [00:12<03:03,  5.12it/s]Retrieving:   6%|▌         | 62/1000 [00:12<03:01,  5.16it/s]Retrieving:   6%|▋         | 63/1000 [00:12<03:06,  5.02it/s]Retrieving:   6%|▋         | 64/1000 [00:12<03:07,  4.98it/s]Retrieving:   6%|▋         | 65/1000 [00:12<03:08,  4.95it/s]Retrieving:   7%|▋         | 66/1000 [00:13<03:09,  4.93it/s]Retrieving:   7%|▋         | 67/1000 [00:13<03:14,  4.80it/s]Retrieving:   7%|▋         | 68/1000 [00:13<03:10,  4.89it/s]Retrieving:   7%|▋         | 69/1000 [00:13<03:13,  4.80it/s]Retrieving:   7%|▋         | 70/1000 [00:13<03:15,  4.75it/s]Retrieving:   7%|▋         | 71/1000 [00:14<03:16,  4.72it/s]Retrieving:   7%|▋         | 72/1000 [00:14<03:13,  4.79it/s]Retrieving:   7%|▋         | 73/1000 [00:14<03:08,  4.91it/s]Retrieving:   7%|▋         | 74/1000 [00:14<03:11,  4.84it/s]Retrieving:   8%|▊         | 75/1000 [00:15<03:14,  4.76it/s]Retrieving:   8%|▊         | 76/1000 [00:15<03:15,  4.72it/s]Retrieving:   8%|▊         | 77/1000 [00:15<03:14,  4.73it/s]Retrieving:   8%|▊         | 78/1000 [00:15<03:12,  4.78it/s]Retrieving:   8%|▊         | 79/1000 [00:15<03:08,  4.88it/s]Retrieving:   8%|▊         | 80/1000 [00:16<03:07,  4.92it/s]Retrieving:   8%|▊         | 81/1000 [00:16<03:04,  4.99it/s]Retrieving:   8%|▊         | 82/1000 [00:16<03:00,  5.09it/s]Retrieving:   8%|▊         | 83/1000 [00:16<03:00,  5.09it/s]Retrieving:   8%|▊         | 84/1000 [00:16<03:00,  5.06it/s]Retrieving:   8%|▊         | 85/1000 [00:17<03:04,  4.95it/s]Retrieving:   9%|▊         | 87/1000 [00:17<02:40,  5.68it/s]Retrieving:   9%|▉         | 88/1000 [00:17<02:46,  5.47it/s]Retrieving:   9%|▉         | 89/1000 [00:17<02:51,  5.31it/s]Retrieving:   9%|▉         | 90/1000 [00:17<02:55,  5.20it/s]Retrieving:   9%|▉         | 91/1000 [00:18<02:59,  5.07it/s]Retrieving:   9%|▉         | 92/1000 [00:18<02:57,  5.11it/s]Retrieving:   9%|▉         | 93/1000 [00:18<02:56,  5.14it/s]Retrieving:   9%|▉         | 94/1000 [00:18<03:02,  4.96it/s]Retrieving:  10%|▉         | 95/1000 [00:18<02:57,  5.10it/s]Retrieving:  10%|▉         | 96/1000 [00:19<02:55,  5.14it/s]Retrieving:  10%|▉         | 97/1000 [00:19<03:01,  4.98it/s]Retrieving:  10%|▉         | 98/1000 [00:19<03:03,  4.91it/s]Retrieving:  10%|▉         | 99/1000 [00:19<03:04,  4.89it/s]Retrieving:  10%|█         | 100/1000 [00:19<03:00,  4.98it/s]Retrieving:  10%|█         | 101/1000 [00:20<03:01,  4.96it/s]Retrieving:  10%|█         | 102/1000 [00:20<03:03,  4.90it/s]Retrieving:  10%|█         | 103/1000 [00:20<03:04,  4.86it/s]Retrieving:  10%|█         | 104/1000 [00:20<03:06,  4.81it/s]Retrieving:  10%|█         | 105/1000 [00:20<03:07,  4.77it/s]Retrieving:  11%|█         | 106/1000 [00:21<02:53,  5.14it/s]Retrieving:  11%|█         | 107/1000 [00:21<02:55,  5.08it/s]Retrieving:  11%|█         | 108/1000 [00:21<02:51,  5.20it/s]Retrieving:  11%|█         | 109/1000 [00:21<02:52,  5.16it/s]Retrieving:  11%|█         | 110/1000 [00:21<02:54,  5.09it/s]Retrieving:  11%|█         | 111/1000 [00:22<02:43,  5.42it/s]Retrieving:  11%|█         | 112/1000 [00:22<02:54,  5.08it/s]Retrieving:  11%|█▏        | 113/1000 [00:22<02:57,  4.99it/s]Retrieving:  11%|█▏        | 114/1000 [00:22<02:57,  5.00it/s]Retrieving:  12%|█▏        | 115/1000 [00:22<02:56,  5.00it/s]Retrieving:  12%|█▏        | 116/1000 [00:23<02:57,  4.98it/s]Retrieving:  12%|█▏        | 117/1000 [00:23<02:55,  5.04it/s]Retrieving:  12%|█▏        | 118/1000 [00:23<02:55,  5.02it/s]Retrieving:  12%|█▏        | 119/1000 [00:23<02:57,  4.97it/s]Retrieving:  12%|█▏        | 120/1000 [00:23<02:57,  4.95it/s]Retrieving:  12%|█▏        | 121/1000 [00:24<02:55,  5.01it/s]Retrieving:  12%|█▏        | 122/1000 [00:24<02:57,  4.96it/s]Retrieving:  12%|█▏        | 123/1000 [00:24<02:55,  5.01it/s]Retrieving:  12%|█▏        | 124/1000 [00:24<02:53,  5.06it/s]Retrieving:  12%|█▎        | 125/1000 [00:24<02:55,  4.97it/s]Retrieving:  13%|█▎        | 126/1000 [00:25<03:01,  4.81it/s]Retrieving:  13%|█▎        | 127/1000 [00:25<02:56,  4.94it/s]Retrieving:  13%|█▎        | 128/1000 [00:25<02:57,  4.90it/s]Retrieving:  13%|█▎        | 129/1000 [00:25<03:01,  4.80it/s]Retrieving:  13%|█▎        | 130/1000 [00:25<03:03,  4.74it/s]Retrieving:  13%|█▎        | 131/1000 [00:26<03:02,  4.76it/s]Retrieving:  13%|█▎        | 132/1000 [00:26<03:03,  4.74it/s]Retrieving:  13%|█▎        | 133/1000 [00:26<03:03,  4.73it/s]Retrieving:  13%|█▎        | 134/1000 [00:26<03:04,  4.68it/s]Retrieving:  14%|█▎        | 135/1000 [00:27<03:04,  4.68it/s]Retrieving:  14%|█▎        | 136/1000 [00:27<03:02,  4.73it/s]Retrieving:  14%|█▎        | 137/1000 [00:27<03:02,  4.73it/s]Retrieving:  14%|█▍        | 138/1000 [00:27<03:02,  4.73it/s]Retrieving:  14%|█▍        | 139/1000 [00:27<02:58,  4.84it/s]Retrieving:  14%|█▍        | 140/1000 [00:28<02:59,  4.79it/s]Retrieving:  14%|█▍        | 141/1000 [00:28<02:58,  4.81it/s]Retrieving:  14%|█▍        | 142/1000 [00:28<02:56,  4.85it/s]Retrieving:  14%|█▍        | 143/1000 [00:28<02:51,  5.00it/s]Retrieving:  14%|█▍        | 144/1000 [00:28<02:53,  4.93it/s]Retrieving:  14%|█▍        | 145/1000 [00:29<02:51,  4.98it/s]Retrieving:  15%|█▍        | 146/1000 [00:29<02:45,  5.15it/s]Retrieving:  15%|█▍        | 147/1000 [00:29<02:46,  5.11it/s]Retrieving:  15%|█▍        | 148/1000 [00:29<02:42,  5.24it/s]Retrieving:  15%|█▍        | 149/1000 [00:29<02:43,  5.19it/s]Retrieving:  15%|█▌        | 150/1000 [00:30<02:42,  5.24it/s]Retrieving:  15%|█▌        | 151/1000 [00:30<02:41,  5.25it/s]Retrieving:  15%|█▌        | 152/1000 [00:30<02:44,  5.17it/s]Retrieving:  15%|█▌        | 153/1000 [00:30<02:39,  5.33it/s]Retrieving:  15%|█▌        | 154/1000 [00:30<02:42,  5.21it/s]Retrieving:  16%|█▌        | 155/1000 [00:30<02:42,  5.20it/s]Retrieving:  16%|█▌        | 156/1000 [00:31<02:36,  5.41it/s]Retrieving:  16%|█▌        | 157/1000 [00:31<02:43,  5.16it/s]Retrieving:  16%|█▌        | 158/1000 [00:31<02:43,  5.16it/s]Retrieving:  16%|█▌        | 159/1000 [00:31<02:39,  5.29it/s]Retrieving:  16%|█▌        | 160/1000 [00:31<02:36,  5.35it/s]Retrieving:  16%|█▌        | 161/1000 [00:32<02:39,  5.25it/s]Retrieving:  16%|█▌        | 162/1000 [00:32<02:41,  5.19it/s]Retrieving:  16%|█▋        | 163/1000 [00:32<02:41,  5.17it/s]Retrieving:  16%|█▋        | 164/1000 [00:32<02:40,  5.22it/s]Retrieving:  16%|█▋        | 165/1000 [00:32<02:39,  5.22it/s]Retrieving:  17%|█▋        | 166/1000 [00:33<02:41,  5.17it/s]Retrieving:  17%|█▋        | 167/1000 [00:33<02:37,  5.29it/s]Retrieving:  17%|█▋        | 168/1000 [00:33<02:38,  5.25it/s]Retrieving:  17%|█▋        | 169/1000 [00:33<02:37,  5.28it/s]Retrieving:  17%|█▋        | 170/1000 [00:33<02:39,  5.21it/s]Retrieving:  17%|█▋        | 171/1000 [00:34<02:41,  5.14it/s]Retrieving:  17%|█▋        | 172/1000 [00:34<02:41,  5.13it/s]Retrieving:  17%|█▋        | 173/1000 [00:34<02:39,  5.17it/s]Retrieving:  17%|█▋        | 174/1000 [00:34<02:39,  5.17it/s]Retrieving:  18%|█▊        | 175/1000 [00:34<02:40,  5.13it/s]Retrieving:  18%|█▊        | 176/1000 [00:35<02:37,  5.24it/s]Retrieving:  18%|█▊        | 177/1000 [00:35<02:25,  5.64it/s]Retrieving:  18%|█▊        | 178/1000 [00:35<02:34,  5.31it/s]Retrieving:  18%|█▊        | 179/1000 [00:35<02:36,  5.24it/s]Retrieving:  18%|█▊        | 180/1000 [00:35<02:38,  5.16it/s]Retrieving:  18%|█▊        | 181/1000 [00:35<02:39,  5.12it/s]Retrieving:  18%|█▊        | 182/1000 [00:36<02:41,  5.07it/s]Retrieving:  18%|█▊        | 183/1000 [00:36<02:36,  5.20it/s]Retrieving:  18%|█▊        | 184/1000 [00:36<02:36,  5.21it/s]Retrieving:  18%|█▊        | 185/1000 [00:36<02:38,  5.15it/s]Retrieving:  19%|█▊        | 186/1000 [00:36<02:36,  5.20it/s]Retrieving:  19%|█▊        | 187/1000 [00:37<02:33,  5.29it/s]Retrieving:  19%|█▉        | 188/1000 [00:37<02:36,  5.18it/s]Retrieving:  19%|█▉        | 189/1000 [00:37<02:38,  5.13it/s]Retrieving:  19%|█▉        | 190/1000 [00:37<02:33,  5.26it/s]Retrieving:  19%|█▉        | 191/1000 [00:37<02:35,  5.20it/s]Retrieving:  19%|█▉        | 192/1000 [00:38<02:35,  5.18it/s]Retrieving:  19%|█▉        | 193/1000 [00:38<02:34,  5.21it/s]Retrieving:  19%|█▉        | 194/1000 [00:38<02:32,  5.28it/s]Retrieving:  20%|█▉        | 195/1000 [00:38<02:32,  5.27it/s]Retrieving:  20%|█▉        | 196/1000 [00:38<02:35,  5.17it/s]Retrieving:  20%|█▉        | 197/1000 [00:39<02:37,  5.09it/s]Retrieving:  20%|█▉        | 198/1000 [00:39<02:37,  5.08it/s]Retrieving:  20%|█▉        | 199/1000 [00:39<02:38,  5.06it/s]Retrieving:  20%|██        | 200/1000 [00:39<02:38,  5.05it/s]Retrieving:  20%|██        | 201/1000 [00:39<02:34,  5.17it/s]Retrieving:  20%|██        | 202/1000 [00:40<02:35,  5.13it/s]Retrieving:  20%|██        | 203/1000 [00:40<02:37,  5.08it/s]Retrieving:  20%|██        | 204/1000 [00:40<02:36,  5.10it/s]Retrieving:  20%|██        | 205/1000 [00:40<02:31,  5.24it/s]Retrieving:  21%|██        | 206/1000 [00:40<02:33,  5.17it/s]Retrieving:  21%|██        | 207/1000 [00:40<02:29,  5.31it/s]Retrieving:  21%|██        | 208/1000 [00:41<02:26,  5.39it/s]Retrieving:  21%|██        | 209/1000 [00:41<02:28,  5.32it/s]Retrieving:  21%|██        | 210/1000 [00:41<02:29,  5.28it/s]Retrieving:  21%|██        | 211/1000 [00:41<02:31,  5.21it/s]Retrieving:  21%|██        | 212/1000 [00:41<02:32,  5.16it/s]Retrieving:  21%|██▏       | 213/1000 [00:42<02:32,  5.17it/s]Retrieving:  21%|██▏       | 214/1000 [00:42<02:31,  5.17it/s]Retrieving:  22%|██▏       | 215/1000 [00:42<02:32,  5.13it/s]Retrieving:  22%|██▏       | 216/1000 [00:42<02:32,  5.13it/s]Retrieving:  22%|██▏       | 217/1000 [00:42<02:33,  5.10it/s]Retrieving:  22%|██▏       | 218/1000 [00:43<02:32,  5.13it/s]Retrieving:  22%|██▏       | 219/1000 [00:43<02:33,  5.08it/s]Retrieving:  22%|██▏       | 220/1000 [00:43<02:31,  5.16it/s]Retrieving:  22%|██▏       | 221/1000 [00:43<02:30,  5.16it/s]Retrieving:  22%|██▏       | 222/1000 [00:43<02:29,  5.21it/s]Retrieving:  22%|██▏       | 223/1000 [00:44<02:34,  5.04it/s]Retrieving:  22%|██▏       | 224/1000 [00:44<02:36,  4.97it/s]Retrieving:  22%|██▎       | 225/1000 [00:44<02:37,  4.94it/s]Retrieving:  23%|██▎       | 226/1000 [00:44<02:35,  4.98it/s]Retrieving:  23%|██▎       | 227/1000 [00:44<02:29,  5.18it/s]Retrieving:  23%|██▎       | 228/1000 [00:45<02:28,  5.18it/s]Retrieving:  23%|██▎       | 229/1000 [00:45<02:32,  5.07it/s]Retrieving:  23%|██▎       | 230/1000 [00:45<02:29,  5.17it/s]Retrieving:  23%|██▎       | 231/1000 [00:45<02:30,  5.13it/s]Retrieving:  23%|██▎       | 232/1000 [00:45<02:30,  5.11it/s]Retrieving:  23%|██▎       | 233/1000 [00:46<02:32,  5.04it/s]Retrieving:  23%|██▎       | 234/1000 [00:46<02:32,  5.03it/s]Retrieving:  24%|██▎       | 235/1000 [00:46<02:30,  5.08it/s]Retrieving:  24%|██▎       | 236/1000 [00:46<02:28,  5.14it/s]Retrieving:  24%|██▎       | 237/1000 [00:46<02:27,  5.16it/s]Retrieving:  24%|██▍       | 238/1000 [00:47<02:29,  5.10it/s]Retrieving:  24%|██▍       | 239/1000 [00:47<02:28,  5.11it/s]Retrieving:  24%|██▍       | 240/1000 [00:47<02:27,  5.14it/s]Retrieving:  24%|██▍       | 241/1000 [00:47<02:28,  5.12it/s]Retrieving:  24%|██▍       | 242/1000 [00:47<02:25,  5.20it/s]Retrieving:  24%|██▍       | 243/1000 [00:48<02:27,  5.13it/s]Retrieving:  24%|██▍       | 244/1000 [00:48<02:26,  5.16it/s]Retrieving:  24%|██▍       | 245/1000 [00:48<02:29,  5.06it/s]Retrieving:  25%|██▍       | 246/1000 [00:48<02:29,  5.04it/s]Retrieving:  25%|██▍       | 247/1000 [00:48<02:29,  5.02it/s]Retrieving:  25%|██▍       | 248/1000 [00:49<02:28,  5.05it/s]Retrieving:  25%|██▍       | 249/1000 [00:49<02:18,  5.41it/s]Retrieving:  25%|██▌       | 250/1000 [00:49<02:22,  5.27it/s]Retrieving:  25%|██▌       | 251/1000 [00:49<02:24,  5.17it/s]Retrieving:  25%|██▌       | 252/1000 [00:49<02:25,  5.14it/s]Retrieving:  25%|██▌       | 253/1000 [00:49<02:21,  5.29it/s]Retrieving:  25%|██▌       | 254/1000 [00:50<02:23,  5.19it/s]Retrieving:  26%|██▌       | 255/1000 [00:50<02:26,  5.07it/s]Retrieving:  26%|██▌       | 256/1000 [00:50<02:28,  5.03it/s]Retrieving:  26%|██▌       | 257/1000 [00:50<02:26,  5.06it/s]Retrieving:  26%|██▌       | 258/1000 [00:50<02:23,  5.16it/s]Retrieving:  26%|██▌       | 259/1000 [00:51<02:25,  5.08it/s]Retrieving:  26%|██▌       | 260/1000 [00:51<02:25,  5.10it/s]Retrieving:  26%|██▌       | 261/1000 [00:51<02:26,  5.06it/s]Retrieving:  26%|██▌       | 262/1000 [00:51<02:26,  5.05it/s]Retrieving:  26%|██▋       | 263/1000 [00:51<02:26,  5.03it/s]Retrieving:  26%|██▋       | 264/1000 [00:52<02:24,  5.08it/s]Retrieving:  26%|██▋       | 265/1000 [00:52<02:26,  5.03it/s]Retrieving:  27%|██▋       | 267/1000 [00:52<02:19,  5.27it/s]Retrieving:  27%|██▋       | 268/1000 [00:52<02:21,  5.17it/s]Retrieving:  27%|██▋       | 269/1000 [00:53<02:18,  5.26it/s]Retrieving:  27%|██▋       | 270/1000 [00:53<02:20,  5.21it/s]Retrieving:  27%|██▋       | 271/1000 [00:53<02:21,  5.14it/s]Retrieving:  27%|██▋       | 272/1000 [00:53<02:21,  5.15it/s]Retrieving:  27%|██▋       | 273/1000 [00:53<02:22,  5.10it/s]Retrieving:  27%|██▋       | 274/1000 [00:54<02:23,  5.06it/s]Retrieving:  28%|██▊       | 275/1000 [00:54<02:24,  5.01it/s]Retrieving:  28%|██▊       | 276/1000 [00:54<02:24,  5.01it/s]Retrieving:  28%|██▊       | 277/1000 [00:54<02:21,  5.11it/s]Retrieving:  28%|██▊       | 278/1000 [00:54<02:17,  5.25it/s]Retrieving:  28%|██▊       | 279/1000 [00:55<02:18,  5.22it/s]Retrieving:  28%|██▊       | 280/1000 [00:55<02:18,  5.18it/s]Retrieving:  28%|██▊       | 281/1000 [00:55<02:17,  5.23it/s]Retrieving:  28%|██▊       | 282/1000 [00:55<02:18,  5.17it/s]Retrieving:  28%|██▊       | 283/1000 [00:55<02:19,  5.14it/s]Retrieving:  28%|██▊       | 284/1000 [00:55<02:15,  5.27it/s]Retrieving:  28%|██▊       | 285/1000 [00:56<02:16,  5.23it/s]Retrieving:  29%|██▊       | 286/1000 [00:56<02:17,  5.18it/s]Retrieving:  29%|██▊       | 287/1000 [00:56<02:16,  5.22it/s]Retrieving:  29%|██▉       | 288/1000 [00:56<02:22,  5.01it/s]Retrieving:  29%|██▉       | 289/1000 [00:56<02:20,  5.06it/s]Retrieving:  29%|██▉       | 291/1000 [00:57<02:01,  5.85it/s]Retrieving:  29%|██▉       | 292/1000 [00:57<02:05,  5.63it/s]Retrieving:  29%|██▉       | 293/1000 [00:57<02:09,  5.45it/s]Retrieving:  29%|██▉       | 294/1000 [00:57<02:12,  5.35it/s]Retrieving:  30%|██▉       | 295/1000 [00:58<02:13,  5.27it/s]Retrieving:  30%|██▉       | 296/1000 [00:58<02:15,  5.19it/s]Retrieving:  30%|██▉       | 297/1000 [00:58<02:16,  5.14it/s]Retrieving:  30%|██▉       | 298/1000 [00:58<02:17,  5.11it/s]Retrieving:  30%|██▉       | 299/1000 [00:58<02:19,  5.04it/s]Retrieving:  30%|███       | 300/1000 [00:59<02:19,  5.03it/s]Retrieving:  30%|███       | 301/1000 [00:59<02:01,  5.73it/s]Retrieving:  30%|███       | 302/1000 [00:59<02:14,  5.18it/s]Retrieving:  30%|███       | 303/1000 [00:59<02:17,  5.07it/s]Retrieving:  30%|███       | 304/1000 [00:59<02:15,  5.14it/s]Retrieving:  30%|███       | 305/1000 [00:59<02:12,  5.24it/s]Retrieving:  31%|███       | 306/1000 [01:00<02:12,  5.24it/s]Retrieving:  31%|███       | 307/1000 [01:00<02:09,  5.35it/s]Retrieving:  31%|███       | 308/1000 [01:00<02:10,  5.29it/s]Retrieving:  31%|███       | 309/1000 [01:00<02:10,  5.28it/s]Retrieving:  31%|███       | 310/1000 [01:00<02:11,  5.23it/s]Retrieving:  31%|███       | 311/1000 [01:01<02:13,  5.18it/s]Retrieving:  31%|███       | 312/1000 [01:01<02:13,  5.14it/s]Retrieving:  31%|███▏      | 313/1000 [01:01<02:14,  5.12it/s]Retrieving:  31%|███▏      | 314/1000 [01:01<02:14,  5.09it/s]Retrieving:  32%|███▏      | 315/1000 [01:01<02:13,  5.11it/s]Retrieving:  32%|███▏      | 316/1000 [01:02<02:12,  5.15it/s]Retrieving:  32%|███▏      | 317/1000 [01:02<02:13,  5.10it/s]Retrieving:  32%|███▏      | 318/1000 [01:02<02:14,  5.08it/s]Retrieving:  32%|███▏      | 319/1000 [01:02<02:11,  5.16it/s]Retrieving:  32%|███▏      | 320/1000 [01:02<02:08,  5.28it/s]Retrieving:  32%|███▏      | 321/1000 [01:03<02:10,  5.19it/s]Retrieving:  32%|███▏      | 322/1000 [01:03<02:11,  5.14it/s]Retrieving:  32%|███▏      | 323/1000 [01:03<02:13,  5.07it/s]Retrieving:  32%|███▏      | 324/1000 [01:03<02:13,  5.08it/s]Retrieving:  32%|███▎      | 325/1000 [01:03<02:12,  5.10it/s]Retrieving:  33%|███▎      | 326/1000 [01:04<02:12,  5.10it/s]Retrieving:  33%|███▎      | 327/1000 [01:04<02:12,  5.08it/s]Retrieving:  33%|███▎      | 328/1000 [01:04<02:13,  5.05it/s]Retrieving:  33%|███▎      | 329/1000 [01:04<02:11,  5.12it/s]Retrieving:  33%|███▎      | 330/1000 [01:04<02:11,  5.10it/s]Retrieving:  33%|███▎      | 331/1000 [01:05<02:11,  5.09it/s]Retrieving:  33%|███▎      | 332/1000 [01:05<01:56,  5.75it/s]Retrieving:  33%|███▎      | 333/1000 [01:05<02:11,  5.07it/s]Retrieving:  33%|███▎      | 334/1000 [01:05<02:10,  5.10it/s]Retrieving:  34%|███▎      | 335/1000 [01:05<02:06,  5.24it/s]Retrieving:  34%|███▎      | 336/1000 [01:05<02:04,  5.33it/s]Retrieving:  34%|███▎      | 337/1000 [01:06<02:06,  5.25it/s]Retrieving:  34%|███▍      | 338/1000 [01:06<02:08,  5.15it/s]Retrieving:  34%|███▍      | 339/1000 [01:06<02:09,  5.10it/s]Retrieving:  34%|███▍      | 340/1000 [01:06<02:05,  5.27it/s]Retrieving:  34%|███▍      | 341/1000 [01:06<02:06,  5.21it/s]Retrieving:  34%|███▍      | 342/1000 [01:07<02:07,  5.17it/s]Retrieving:  34%|███▍      | 343/1000 [01:07<02:04,  5.29it/s]Retrieving:  34%|███▍      | 344/1000 [01:07<02:01,  5.41it/s]Retrieving:  34%|███▍      | 345/1000 [01:07<02:03,  5.30it/s]Retrieving:  35%|███▍      | 346/1000 [01:07<02:04,  5.25it/s]Retrieving:  35%|███▍      | 347/1000 [01:08<02:05,  5.18it/s]Retrieving:  35%|███▍      | 348/1000 [01:08<02:06,  5.14it/s]Retrieving:  35%|███▍      | 349/1000 [01:08<02:05,  5.18it/s]Retrieving:  35%|███▌      | 350/1000 [01:08<02:02,  5.30it/s]Retrieving:  35%|███▌      | 351/1000 [01:08<02:04,  5.21it/s]Retrieving:  35%|███▌      | 352/1000 [01:09<02:06,  5.14it/s]Retrieving:  35%|███▌      | 353/1000 [01:09<02:08,  5.04it/s]Retrieving:  35%|███▌      | 354/1000 [01:09<02:05,  5.14it/s]Retrieving:  36%|███▌      | 355/1000 [01:09<02:06,  5.12it/s]Retrieving:  36%|███▌      | 356/1000 [01:09<02:04,  5.16it/s]Retrieving:  36%|███▌      | 357/1000 [01:10<02:10,  4.92it/s]Retrieving:  36%|███▌      | 358/1000 [01:10<02:13,  4.83it/s]Retrieving:  36%|███▌      | 359/1000 [01:10<02:13,  4.79it/s]Retrieving:  36%|███▌      | 360/1000 [01:10<02:13,  4.78it/s]Retrieving:  36%|███▌      | 361/1000 [01:10<02:13,  4.78it/s]Retrieving:  36%|███▌      | 362/1000 [01:11<02:15,  4.72it/s]Retrieving:  36%|███▋      | 363/1000 [01:11<02:14,  4.74it/s]Retrieving:  36%|███▋      | 364/1000 [01:11<02:14,  4.74it/s]Retrieving:  36%|███▋      | 365/1000 [01:11<02:10,  4.85it/s]Retrieving:  37%|███▋      | 366/1000 [01:11<02:09,  4.90it/s]Retrieving:  37%|███▋      | 367/1000 [01:12<02:06,  5.02it/s]Retrieving:  37%|███▋      | 368/1000 [01:12<02:04,  5.08it/s]Retrieving:  37%|███▋      | 369/1000 [01:12<02:07,  4.94it/s]Retrieving:  37%|███▋      | 370/1000 [01:12<02:08,  4.91it/s]Retrieving:  37%|███▋      | 371/1000 [01:12<02:09,  4.86it/s]Retrieving:  37%|███▋      | 372/1000 [01:13<02:07,  4.94it/s]Retrieving:  37%|███▋      | 373/1000 [01:13<02:04,  5.05it/s]Retrieving:  37%|███▋      | 374/1000 [01:13<02:06,  4.93it/s]Retrieving:  38%|███▊      | 375/1000 [01:13<02:06,  4.94it/s]Retrieving:  38%|███▊      | 376/1000 [01:13<02:06,  4.92it/s]Retrieving:  38%|███▊      | 377/1000 [01:14<02:03,  5.05it/s]Retrieving:  38%|███▊      | 378/1000 [01:14<01:59,  5.22it/s]Retrieving:  38%|███▊      | 379/1000 [01:14<01:59,  5.19it/s]Retrieving:  38%|███▊      | 380/1000 [01:14<02:00,  5.16it/s]Retrieving:  38%|███▊      | 381/1000 [01:14<02:00,  5.15it/s]Retrieving:  38%|███▊      | 382/1000 [01:15<01:59,  5.15it/s]Retrieving:  38%|███▊      | 383/1000 [01:15<02:00,  5.11it/s]Retrieving:  38%|███▊      | 384/1000 [01:15<02:01,  5.09it/s]Retrieving:  38%|███▊      | 385/1000 [01:15<01:57,  5.22it/s]Retrieving:  39%|███▊      | 386/1000 [01:15<01:57,  5.22it/s]Retrieving:  39%|███▊      | 387/1000 [01:16<01:55,  5.32it/s]Retrieving:  39%|███▉      | 388/1000 [01:16<01:56,  5.27it/s]Retrieving:  39%|███▉      | 389/1000 [01:16<01:54,  5.36it/s]Retrieving:  39%|███▉      | 390/1000 [01:16<01:56,  5.22it/s]Retrieving:  39%|███▉      | 391/1000 [01:16<01:54,  5.32it/s]Retrieving:  39%|███▉      | 392/1000 [01:16<01:55,  5.27it/s]Retrieving:  39%|███▉      | 393/1000 [01:17<01:51,  5.43it/s]Retrieving:  39%|███▉      | 394/1000 [01:17<01:57,  5.18it/s]Retrieving:  40%|███▉      | 395/1000 [01:17<01:58,  5.12it/s]Retrieving:  40%|███▉      | 396/1000 [01:17<01:59,  5.06it/s]Retrieving:  40%|███▉      | 397/1000 [01:17<01:58,  5.07it/s]Retrieving:  40%|███▉      | 398/1000 [01:18<01:57,  5.13it/s]Retrieving:  40%|███▉      | 399/1000 [01:18<01:57,  5.12it/s]Retrieving:  40%|████      | 400/1000 [01:18<01:57,  5.09it/s]Retrieving:  40%|████      | 402/1000 [01:18<01:52,  5.30it/s]Retrieving:  40%|████      | 403/1000 [01:19<01:54,  5.20it/s]Retrieving:  40%|████      | 404/1000 [01:19<01:55,  5.17it/s]Retrieving:  40%|████      | 405/1000 [01:19<01:52,  5.28it/s]Retrieving:  41%|████      | 407/1000 [01:19<01:48,  5.45it/s]Retrieving:  41%|████      | 408/1000 [01:20<01:47,  5.49it/s]Retrieving:  41%|████      | 409/1000 [01:20<01:49,  5.39it/s]Retrieving:  41%|████      | 410/1000 [01:20<01:50,  5.33it/s]Retrieving:  41%|████      | 411/1000 [01:20<01:52,  5.21it/s]Retrieving:  41%|████      | 412/1000 [01:20<01:54,  5.15it/s]Retrieving:  41%|████▏     | 413/1000 [01:21<01:55,  5.09it/s]Retrieving:  41%|████▏     | 414/1000 [01:21<01:45,  5.58it/s]Retrieving:  42%|████▏     | 415/1000 [01:21<01:49,  5.36it/s]Retrieving:  42%|████▏     | 416/1000 [01:21<01:47,  5.42it/s]Retrieving:  42%|████▏     | 417/1000 [01:21<01:50,  5.30it/s]Retrieving:  42%|████▏     | 418/1000 [01:21<01:51,  5.23it/s]Retrieving:  42%|████▏     | 419/1000 [01:22<01:52,  5.14it/s]Retrieving:  42%|████▏     | 420/1000 [01:22<01:54,  5.08it/s]Retrieving:  42%|████▏     | 421/1000 [01:22<01:54,  5.04it/s]Retrieving:  42%|████▏     | 422/1000 [01:22<01:51,  5.20it/s]Retrieving:  42%|████▏     | 423/1000 [01:22<01:51,  5.15it/s]Retrieving:  42%|████▏     | 424/1000 [01:23<01:53,  5.10it/s]Retrieving:  42%|████▎     | 425/1000 [01:23<01:53,  5.06it/s]Retrieving:  43%|████▎     | 426/1000 [01:23<01:52,  5.11it/s]Retrieving:  43%|████▎     | 427/1000 [01:23<01:52,  5.11it/s]Retrieving:  43%|████▎     | 428/1000 [01:23<01:52,  5.09it/s]Retrieving:  43%|████▎     | 429/1000 [01:24<01:48,  5.25it/s]Retrieving:  43%|████▎     | 430/1000 [01:24<01:50,  5.18it/s]Retrieving:  43%|████▎     | 431/1000 [01:24<01:49,  5.19it/s]Retrieving:  43%|████▎     | 432/1000 [01:24<01:48,  5.23it/s]Retrieving:  43%|████▎     | 433/1000 [01:24<01:49,  5.16it/s]Retrieving:  43%|████▎     | 434/1000 [01:25<01:46,  5.29it/s]Retrieving:  44%|████▎     | 435/1000 [01:25<01:48,  5.20it/s]Retrieving:  44%|████▎     | 436/1000 [01:25<01:50,  5.10it/s]Retrieving:  44%|████▎     | 437/1000 [01:25<01:51,  5.06it/s]Retrieving:  44%|████▍     | 438/1000 [01:25<01:51,  5.06it/s]Retrieving:  44%|████▍     | 439/1000 [01:26<01:49,  5.11it/s]Retrieving:  44%|████▍     | 440/1000 [01:26<01:50,  5.09it/s]Retrieving:  44%|████▍     | 441/1000 [01:26<01:50,  5.06it/s]Retrieving:  44%|████▍     | 442/1000 [01:26<01:49,  5.08it/s]Retrieving:  44%|████▍     | 443/1000 [01:26<01:49,  5.08it/s]Retrieving:  44%|████▍     | 444/1000 [01:27<01:50,  5.03it/s]Retrieving:  44%|████▍     | 445/1000 [01:27<01:49,  5.06it/s]Retrieving:  45%|████▍     | 446/1000 [01:27<01:46,  5.21it/s]Retrieving:  45%|████▍     | 447/1000 [01:27<01:47,  5.16it/s]Retrieving:  45%|████▍     | 448/1000 [01:27<01:47,  5.12it/s]Retrieving:  45%|████▍     | 449/1000 [01:27<01:46,  5.16it/s]Retrieving:  45%|████▌     | 450/1000 [01:28<01:47,  5.10it/s]Retrieving:  45%|████▌     | 451/1000 [01:28<01:47,  5.10it/s]Retrieving:  45%|████▌     | 452/1000 [01:28<01:48,  5.07it/s]Retrieving:  45%|████▌     | 453/1000 [01:28<01:45,  5.18it/s]Retrieving:  45%|████▌     | 454/1000 [01:28<01:47,  5.10it/s]Retrieving:  46%|████▌     | 455/1000 [01:29<01:45,  5.18it/s]Retrieving:  46%|████▌     | 456/1000 [01:29<01:46,  5.13it/s]Retrieving:  46%|████▌     | 457/1000 [01:29<01:44,  5.22it/s]Retrieving:  46%|████▌     | 458/1000 [01:29<01:41,  5.32it/s]Retrieving:  46%|████▌     | 459/1000 [01:29<01:43,  5.21it/s]Retrieving:  46%|████▌     | 460/1000 [01:30<01:43,  5.22it/s]Retrieving:  46%|████▌     | 461/1000 [01:30<01:44,  5.17it/s]Retrieving:  46%|████▌     | 462/1000 [01:30<01:45,  5.10it/s]Retrieving:  46%|████▋     | 463/1000 [01:30<01:45,  5.08it/s]Retrieving:  46%|████▋     | 464/1000 [01:30<01:43,  5.16it/s]Retrieving:  46%|████▋     | 465/1000 [01:31<01:45,  5.08it/s]Retrieving:  47%|████▋     | 466/1000 [01:31<01:46,  5.03it/s]Retrieving:  47%|████▋     | 467/1000 [01:31<01:43,  5.17it/s]Retrieving:  47%|████▋     | 468/1000 [01:31<01:43,  5.13it/s]Retrieving:  47%|████▋     | 469/1000 [01:31<01:44,  5.09it/s]Retrieving:  47%|████▋     | 470/1000 [01:32<01:45,  5.03it/s]Retrieving:  47%|████▋     | 471/1000 [01:32<01:44,  5.07it/s]Retrieving:  47%|████▋     | 472/1000 [01:32<01:44,  5.08it/s]Retrieving:  47%|████▋     | 473/1000 [01:32<01:43,  5.08it/s]Retrieving:  47%|████▋     | 474/1000 [01:32<01:44,  5.06it/s]Retrieving:  48%|████▊     | 475/1000 [01:33<01:44,  5.01it/s]Retrieving:  48%|████▊     | 476/1000 [01:33<01:43,  5.05it/s]Retrieving:  48%|████▊     | 477/1000 [01:33<01:43,  5.03it/s]Retrieving:  48%|████▊     | 478/1000 [01:33<01:40,  5.17it/s]Retrieving:  48%|████▊     | 479/1000 [01:33<01:41,  5.12it/s]Retrieving:  48%|████▊     | 480/1000 [01:34<01:42,  5.05it/s]Retrieving:  48%|████▊     | 481/1000 [01:34<01:42,  5.07it/s]Retrieving:  48%|████▊     | 482/1000 [01:34<01:40,  5.15it/s]Retrieving:  48%|████▊     | 483/1000 [01:34<01:40,  5.12it/s]Retrieving:  48%|████▊     | 484/1000 [01:34<01:40,  5.15it/s]Retrieving:  48%|████▊     | 485/1000 [01:35<01:41,  5.08it/s]Retrieving:  49%|████▊     | 486/1000 [01:35<01:41,  5.05it/s]Retrieving:  49%|████▊     | 487/1000 [01:35<01:39,  5.16it/s]Retrieving:  49%|████▉     | 488/1000 [01:35<01:39,  5.12it/s]Retrieving:  49%|████▉     | 489/1000 [01:35<01:40,  5.08it/s]Retrieving:  49%|████▉     | 490/1000 [01:36<01:40,  5.06it/s]Retrieving:  49%|████▉     | 491/1000 [01:36<01:40,  5.08it/s]Retrieving:  49%|████▉     | 492/1000 [01:36<01:38,  5.16it/s]Retrieving:  49%|████▉     | 493/1000 [01:36<01:38,  5.13it/s]Retrieving:  49%|████▉     | 494/1000 [01:36<01:38,  5.12it/s]Retrieving:  50%|████▉     | 495/1000 [01:36<01:37,  5.16it/s]Retrieving:  50%|████▉     | 496/1000 [01:37<01:35,  5.26it/s]Retrieving:  50%|████▉     | 497/1000 [01:37<01:37,  5.17it/s]Retrieving:  50%|████▉     | 498/1000 [01:37<01:37,  5.16it/s]Retrieving:  50%|████▉     | 499/1000 [01:37<01:35,  5.27it/s]Retrieving:  50%|█████     | 500/1000 [01:37<01:36,  5.18it/s]Retrieving:  50%|█████     | 501/1000 [01:38<01:35,  5.20it/s]Retrieving:  50%|█████     | 502/1000 [01:38<01:36,  5.17it/s]Retrieving:  50%|█████     | 503/1000 [01:38<01:37,  5.12it/s]Retrieving:  50%|█████     | 504/1000 [01:38<01:35,  5.17it/s]Retrieving:  50%|█████     | 505/1000 [01:38<01:35,  5.17it/s]Retrieving:  51%|█████     | 506/1000 [01:39<01:36,  5.12it/s]Retrieving:  51%|█████     | 507/1000 [01:39<01:37,  5.08it/s]Retrieving:  51%|█████     | 508/1000 [01:39<01:37,  5.04it/s]Retrieving:  51%|█████     | 509/1000 [01:39<01:37,  5.01it/s]Retrieving:  51%|█████     | 510/1000 [01:39<01:37,  5.02it/s]Retrieving:  51%|█████     | 511/1000 [01:40<01:37,  5.04it/s]Retrieving:  51%|█████     | 512/1000 [01:40<01:37,  5.02it/s]Retrieving:  51%|█████▏    | 513/1000 [01:40<01:37,  5.01it/s]Retrieving:  51%|█████▏    | 514/1000 [01:40<01:37,  4.99it/s]Retrieving:  52%|█████▏    | 515/1000 [01:40<01:37,  4.97it/s]Retrieving:  52%|█████▏    | 516/1000 [01:41<01:39,  4.84it/s]Retrieving:  52%|█████▏    | 517/1000 [01:41<01:38,  4.91it/s]Retrieving:  52%|█████▏    | 518/1000 [01:41<01:37,  4.93it/s]Retrieving:  52%|█████▏    | 519/1000 [01:41<01:35,  5.06it/s]Retrieving:  52%|█████▏    | 520/1000 [01:41<01:32,  5.20it/s]Retrieving:  52%|█████▏    | 521/1000 [01:42<01:33,  5.15it/s]Retrieving:  52%|█████▏    | 522/1000 [01:42<01:33,  5.10it/s]Retrieving:  52%|█████▏    | 523/1000 [01:42<01:33,  5.12it/s]Retrieving:  52%|█████▏    | 524/1000 [01:42<01:32,  5.15it/s]Retrieving:  52%|█████▎    | 525/1000 [01:42<01:32,  5.11it/s]Retrieving:  53%|█████▎    | 526/1000 [01:43<01:32,  5.15it/s]Retrieving:  53%|█████▎    | 527/1000 [01:43<01:33,  5.06it/s]Retrieving:  53%|█████▎    | 528/1000 [01:43<01:34,  5.01it/s]Retrieving:  53%|█████▎    | 529/1000 [01:43<01:33,  5.06it/s]Retrieving:  53%|█████▎    | 530/1000 [01:43<01:33,  5.03it/s]Retrieving:  53%|█████▎    | 531/1000 [01:44<01:33,  5.02it/s]Retrieving:  53%|█████▎    | 532/1000 [01:44<01:33,  5.01it/s]Retrieving:  53%|█████▎    | 533/1000 [01:44<01:32,  5.07it/s]Retrieving:  53%|█████▎    | 534/1000 [01:44<01:31,  5.11it/s]Retrieving:  54%|█████▎    | 535/1000 [01:44<01:31,  5.07it/s]Retrieving:  54%|█████▎    | 536/1000 [01:45<01:29,  5.18it/s]Retrieving:  54%|█████▎    | 537/1000 [01:45<01:30,  5.14it/s]Retrieving:  54%|█████▍    | 538/1000 [01:45<01:30,  5.11it/s]Retrieving:  54%|█████▍    | 539/1000 [01:45<01:30,  5.08it/s]Retrieving:  54%|█████▍    | 540/1000 [01:45<01:28,  5.18it/s]Retrieving:  54%|█████▍    | 541/1000 [01:46<01:29,  5.15it/s]Retrieving:  54%|█████▍    | 542/1000 [01:46<01:30,  5.03it/s]Retrieving:  54%|█████▍    | 543/1000 [01:46<01:31,  5.00it/s]Retrieving:  54%|█████▍    | 544/1000 [01:46<01:30,  5.05it/s]Retrieving:  55%|█████▍    | 545/1000 [01:46<01:30,  5.00it/s]Retrieving:  55%|█████▍    | 546/1000 [01:47<01:31,  4.96it/s]Retrieving:  55%|█████▍    | 547/1000 [01:47<01:30,  5.03it/s]Retrieving:  55%|█████▍    | 548/1000 [01:47<01:30,  5.01it/s]Retrieving:  55%|█████▍    | 549/1000 [01:47<01:29,  5.03it/s]Retrieving:  55%|█████▌    | 550/1000 [01:47<01:29,  5.04it/s]Retrieving:  55%|█████▌    | 551/1000 [01:47<01:26,  5.20it/s]Retrieving:  55%|█████▌    | 552/1000 [01:48<01:26,  5.18it/s]Retrieving:  55%|█████▌    | 553/1000 [01:48<01:27,  5.10it/s]Retrieving:  55%|█████▌    | 554/1000 [01:48<01:25,  5.23it/s]Retrieving:  56%|█████▌    | 555/1000 [01:48<01:23,  5.34it/s]Retrieving:  56%|█████▌    | 556/1000 [01:48<01:24,  5.23it/s]Retrieving:  56%|█████▌    | 557/1000 [01:49<01:26,  5.13it/s]Retrieving:  56%|█████▌    | 558/1000 [01:49<01:26,  5.13it/s]Retrieving:  56%|█████▌    | 559/1000 [01:49<01:26,  5.09it/s]Retrieving:  56%|█████▌    | 560/1000 [01:49<01:26,  5.10it/s]Retrieving:  56%|█████▌    | 561/1000 [01:49<01:23,  5.23it/s]Retrieving:  56%|█████▌    | 562/1000 [01:50<01:24,  5.16it/s]Retrieving:  56%|█████▋    | 563/1000 [01:50<01:24,  5.15it/s]Retrieving:  56%|█████▋    | 564/1000 [01:50<01:24,  5.13it/s]Retrieving:  56%|█████▋    | 565/1000 [01:50<01:25,  5.08it/s]Retrieving:  57%|█████▋    | 566/1000 [01:50<01:25,  5.10it/s]Retrieving:  57%|█████▋    | 567/1000 [01:51<01:25,  5.05it/s]Retrieving:  57%|█████▋    | 568/1000 [01:51<01:23,  5.15it/s]Retrieving:  57%|█████▋    | 569/1000 [01:51<01:23,  5.14it/s]Retrieving:  57%|█████▋    | 570/1000 [01:51<01:24,  5.09it/s]Retrieving:  57%|█████▋    | 571/1000 [01:51<01:24,  5.09it/s]Retrieving:  57%|█████▋    | 572/1000 [01:52<01:24,  5.05it/s]Retrieving:  57%|█████▋    | 573/1000 [01:52<01:22,  5.20it/s]Retrieving:  57%|█████▋    | 574/1000 [01:52<01:23,  5.13it/s]Retrieving:  57%|█████▊    | 575/1000 [01:52<01:22,  5.18it/s]Retrieving:  58%|█████▊    | 576/1000 [01:52<01:21,  5.19it/s]Retrieving:  58%|█████▊    | 577/1000 [01:53<01:20,  5.28it/s]Retrieving:  58%|█████▊    | 578/1000 [01:53<01:21,  5.17it/s]Retrieving:  58%|█████▊    | 579/1000 [01:53<01:22,  5.12it/s]Retrieving:  58%|█████▊    | 580/1000 [01:53<01:23,  5.02it/s]Retrieving:  58%|█████▊    | 581/1000 [01:53<01:22,  5.08it/s]Retrieving:  58%|█████▊    | 582/1000 [01:54<01:23,  5.00it/s]Retrieving:  58%|█████▊    | 583/1000 [01:54<01:24,  4.96it/s]Retrieving:  58%|█████▊    | 584/1000 [01:54<01:24,  4.91it/s]Retrieving:  58%|█████▊    | 585/1000 [01:54<01:24,  4.91it/s]Retrieving:  59%|█████▊    | 586/1000 [01:54<01:25,  4.84it/s]Retrieving:  59%|█████▊    | 587/1000 [01:55<01:24,  4.86it/s]Retrieving:  59%|█████▉    | 588/1000 [01:55<01:23,  4.92it/s]Retrieving:  59%|█████▉    | 589/1000 [01:55<01:23,  4.94it/s]Retrieving:  59%|█████▉    | 590/1000 [01:55<01:23,  4.91it/s]Retrieving:  59%|█████▉    | 591/1000 [01:55<01:23,  4.91it/s]Retrieving:  59%|█████▉    | 592/1000 [01:56<01:22,  4.92it/s]Retrieving:  59%|█████▉    | 593/1000 [01:56<01:22,  4.93it/s]Retrieving:  59%|█████▉    | 594/1000 [01:56<01:22,  4.92it/s]Retrieving:  60%|█████▉    | 595/1000 [01:56<01:20,  5.03it/s]Retrieving:  60%|█████▉    | 596/1000 [01:56<01:19,  5.06it/s]Retrieving:  60%|█████▉    | 597/1000 [01:57<01:19,  5.08it/s]Retrieving:  60%|█████▉    | 598/1000 [01:57<01:19,  5.05it/s]Retrieving:  60%|█████▉    | 599/1000 [01:57<01:19,  5.04it/s]Retrieving:  60%|██████    | 600/1000 [01:57<01:19,  5.05it/s]Retrieving:  60%|██████    | 601/1000 [01:57<01:19,  5.03it/s]Retrieving:  60%|██████    | 602/1000 [01:58<01:19,  5.02it/s]Retrieving:  60%|██████    | 603/1000 [01:58<01:18,  5.08it/s]Retrieving:  60%|██████    | 604/1000 [01:58<01:18,  5.05it/s]Retrieving:  60%|██████    | 605/1000 [01:58<01:18,  5.01it/s]Retrieving:  61%|██████    | 606/1000 [01:58<01:18,  5.05it/s]Retrieving:  61%|██████    | 607/1000 [01:59<01:18,  4.98it/s]Retrieving:  61%|██████    | 608/1000 [01:59<01:18,  5.00it/s]Retrieving:  61%|██████    | 609/1000 [01:59<01:17,  5.05it/s]Retrieving:  61%|██████    | 610/1000 [01:59<01:16,  5.10it/s]Retrieving:  61%|██████    | 611/1000 [01:59<01:15,  5.12it/s]Retrieving:  61%|██████    | 612/1000 [02:00<01:15,  5.12it/s]Retrieving:  61%|██████▏   | 613/1000 [02:00<01:14,  5.22it/s]Retrieving:  61%|██████▏   | 614/1000 [02:00<01:15,  5.14it/s]Retrieving:  62%|██████▏   | 615/1000 [02:00<01:14,  5.14it/s]Retrieving:  62%|██████▏   | 616/1000 [02:00<01:14,  5.15it/s]Retrieving:  62%|██████▏   | 617/1000 [02:01<01:15,  5.08it/s]Retrieving:  62%|██████▏   | 618/1000 [02:01<01:08,  5.58it/s]Retrieving:  62%|██████▏   | 619/1000 [02:01<01:13,  5.19it/s]Retrieving:  62%|██████▏   | 620/1000 [02:01<01:14,  5.12it/s]Retrieving:  62%|██████▏   | 621/1000 [02:01<01:14,  5.11it/s]Retrieving:  62%|██████▏   | 622/1000 [02:01<01:14,  5.11it/s]Retrieving:  62%|██████▏   | 623/1000 [02:02<01:14,  5.05it/s]Retrieving:  62%|██████▏   | 624/1000 [02:02<01:14,  5.04it/s]Retrieving:  62%|██████▎   | 625/1000 [02:02<01:14,  5.01it/s]Retrieving:  63%|██████▎   | 626/1000 [02:02<01:14,  5.00it/s]Retrieving:  63%|██████▎   | 627/1000 [02:02<01:13,  5.10it/s]Retrieving:  63%|██████▎   | 628/1000 [02:03<01:11,  5.23it/s]Retrieving:  63%|██████▎   | 629/1000 [02:03<01:11,  5.21it/s]Retrieving:  63%|██████▎   | 630/1000 [02:03<01:11,  5.20it/s]Retrieving:  63%|██████▎   | 631/1000 [02:03<01:11,  5.14it/s]Retrieving:  63%|██████▎   | 632/1000 [02:03<01:11,  5.16it/s]Retrieving:  63%|██████▎   | 633/1000 [02:04<01:12,  5.05it/s]Retrieving:  63%|██████▎   | 634/1000 [02:04<01:12,  5.01it/s]Retrieving:  64%|██████▎   | 635/1000 [02:04<01:13,  4.94it/s]Retrieving:  64%|██████▎   | 636/1000 [02:04<01:13,  4.98it/s]Retrieving:  64%|██████▎   | 637/1000 [02:04<01:11,  5.11it/s]Retrieving:  64%|██████▍   | 638/1000 [02:05<01:11,  5.08it/s]Retrieving:  64%|██████▍   | 639/1000 [02:05<01:09,  5.18it/s]Retrieving:  64%|██████▍   | 640/1000 [02:05<01:11,  5.02it/s]Retrieving:  64%|██████▍   | 641/1000 [02:05<01:09,  5.14it/s]Retrieving:  64%|██████▍   | 642/1000 [02:05<01:10,  5.11it/s]Retrieving:  64%|██████▍   | 643/1000 [02:06<01:11,  4.96it/s]Retrieving:  64%|██████▍   | 644/1000 [02:06<01:10,  5.05it/s]Retrieving:  65%|██████▍   | 646/1000 [02:06<01:06,  5.34it/s]Retrieving:  65%|██████▍   | 647/1000 [02:06<01:06,  5.30it/s]Retrieving:  65%|██████▍   | 648/1000 [02:07<01:07,  5.21it/s]Retrieving:  65%|██████▍   | 649/1000 [02:07<01:07,  5.23it/s]Retrieving:  65%|██████▌   | 650/1000 [02:07<01:07,  5.16it/s]Retrieving:  65%|██████▌   | 651/1000 [02:07<01:07,  5.16it/s]Retrieving:  65%|██████▌   | 652/1000 [02:07<01:06,  5.27it/s]Retrieving:  65%|██████▌   | 653/1000 [02:07<01:04,  5.39it/s]Retrieving:  65%|██████▌   | 654/1000 [02:08<01:05,  5.25it/s]Retrieving:  66%|██████▌   | 655/1000 [02:08<01:04,  5.33it/s]Retrieving:  66%|██████▌   | 656/1000 [02:08<01:05,  5.22it/s]Retrieving:  66%|██████▌   | 657/1000 [02:08<01:06,  5.12it/s]Retrieving:  66%|██████▌   | 658/1000 [02:08<01:08,  5.02it/s]Retrieving:  66%|██████▌   | 659/1000 [02:09<01:04,  5.30it/s]Retrieving:  66%|██████▌   | 660/1000 [02:09<01:07,  5.07it/s]Retrieving:  66%|██████▌   | 661/1000 [02:09<01:04,  5.24it/s]Retrieving:  66%|██████▌   | 662/1000 [02:09<01:05,  5.18it/s]Retrieving:  66%|██████▋   | 663/1000 [02:09<01:03,  5.30it/s]Retrieving:  66%|██████▋   | 664/1000 [02:10<01:03,  5.28it/s]Retrieving:  66%|██████▋   | 665/1000 [02:10<01:04,  5.17it/s]Retrieving:  67%|██████▋   | 666/1000 [02:10<01:03,  5.28it/s]Retrieving:  67%|██████▋   | 667/1000 [02:10<01:02,  5.35it/s]Retrieving:  67%|██████▋   | 668/1000 [02:10<01:03,  5.23it/s]Retrieving:  67%|██████▋   | 669/1000 [02:11<01:04,  5.15it/s]Retrieving:  67%|██████▋   | 670/1000 [02:11<01:05,  5.02it/s]Retrieving:  67%|██████▋   | 671/1000 [02:11<01:04,  5.11it/s]Retrieving:  67%|██████▋   | 672/1000 [02:11<01:03,  5.19it/s]Retrieving:  67%|██████▋   | 673/1000 [02:11<01:03,  5.15it/s]Retrieving:  67%|██████▋   | 674/1000 [02:12<01:04,  5.08it/s]Retrieving:  68%|██████▊   | 675/1000 [02:12<01:04,  5.04it/s]Retrieving:  68%|██████▊   | 676/1000 [02:12<01:04,  5.06it/s]Retrieving:  68%|██████▊   | 677/1000 [02:12<01:04,  5.00it/s]Retrieving:  68%|██████▊   | 678/1000 [02:12<01:03,  5.05it/s]Retrieving:  68%|██████▊   | 679/1000 [02:13<01:04,  4.99it/s]Retrieving:  68%|██████▊   | 680/1000 [02:13<01:04,  4.99it/s]Retrieving:  68%|██████▊   | 681/1000 [02:13<01:04,  4.98it/s]Retrieving:  68%|██████▊   | 682/1000 [02:13<01:03,  4.99it/s]Retrieving:  68%|██████▊   | 683/1000 [02:13<01:01,  5.15it/s]Retrieving:  68%|██████▊   | 684/1000 [02:14<01:01,  5.15it/s]Retrieving:  68%|██████▊   | 685/1000 [02:14<01:01,  5.11it/s]Retrieving:  69%|██████▊   | 687/1000 [02:14<00:54,  5.70it/s]Retrieving:  69%|██████▉   | 688/1000 [02:14<00:56,  5.50it/s]Retrieving:  69%|██████▉   | 689/1000 [02:14<00:58,  5.35it/s]Retrieving:  69%|██████▉   | 690/1000 [02:15<00:59,  5.24it/s]Retrieving:  69%|██████▉   | 691/1000 [02:15<00:59,  5.22it/s]Retrieving:  69%|██████▉   | 692/1000 [02:15<00:58,  5.30it/s]Retrieving:  69%|██████▉   | 693/1000 [02:15<00:59,  5.20it/s]Retrieving:  69%|██████▉   | 694/1000 [02:15<00:59,  5.15it/s]Retrieving:  70%|██████▉   | 695/1000 [02:16<00:58,  5.20it/s]Retrieving:  70%|██████▉   | 696/1000 [02:16<00:59,  5.15it/s]Retrieving:  70%|██████▉   | 698/1000 [02:16<00:55,  5.47it/s]Retrieving:  70%|██████▉   | 699/1000 [02:16<00:56,  5.33it/s]Retrieving:  70%|███████   | 700/1000 [02:17<00:56,  5.30it/s]Retrieving:  70%|███████   | 701/1000 [02:17<00:55,  5.38it/s]Retrieving:  70%|███████   | 702/1000 [02:17<00:54,  5.49it/s]Retrieving:  70%|███████   | 703/1000 [02:17<00:55,  5.34it/s]Retrieving:  70%|███████   | 704/1000 [02:17<00:57,  5.19it/s]Retrieving:  70%|███████   | 705/1000 [02:18<00:57,  5.09it/s]Retrieving:  71%|███████   | 706/1000 [02:18<00:58,  5.05it/s]Retrieving:  71%|███████   | 707/1000 [02:18<00:58,  5.01it/s]Retrieving:  71%|███████   | 708/1000 [02:18<00:59,  4.94it/s]Retrieving:  71%|███████   | 709/1000 [02:18<00:58,  4.98it/s]Retrieving:  71%|███████   | 710/1000 [02:19<00:58,  4.93it/s]Retrieving:  71%|███████   | 711/1000 [02:19<00:57,  5.01it/s]Retrieving:  71%|███████   | 712/1000 [02:19<00:57,  5.04it/s]Retrieving:  71%|███████▏  | 713/1000 [02:19<00:57,  5.02it/s]Retrieving:  71%|███████▏  | 714/1000 [02:19<00:55,  5.18it/s]Retrieving:  72%|███████▏  | 715/1000 [02:19<00:55,  5.13it/s]Retrieving:  72%|███████▏  | 716/1000 [02:20<00:55,  5.09it/s]Retrieving:  72%|███████▏  | 717/1000 [02:20<00:56,  5.05it/s]Retrieving:  72%|███████▏  | 718/1000 [02:20<00:56,  5.01it/s]Retrieving:  72%|███████▏  | 719/1000 [02:20<00:55,  5.07it/s]Retrieving:  72%|███████▏  | 720/1000 [02:20<00:55,  5.08it/s]Retrieving:  72%|███████▏  | 721/1000 [02:21<00:54,  5.08it/s]Retrieving:  72%|███████▏  | 722/1000 [02:21<00:53,  5.20it/s]Retrieving:  72%|███████▏  | 723/1000 [02:21<00:52,  5.28it/s]Retrieving:  72%|███████▏  | 724/1000 [02:21<00:51,  5.41it/s]Retrieving:  72%|███████▎  | 725/1000 [02:21<00:52,  5.24it/s]Retrieving:  73%|███████▎  | 726/1000 [02:22<00:52,  5.17it/s]Retrieving:  73%|███████▎  | 727/1000 [02:22<00:53,  5.09it/s]Retrieving:  73%|███████▎  | 728/1000 [02:22<00:51,  5.26it/s]Retrieving:  73%|███████▎  | 729/1000 [02:22<00:50,  5.36it/s]Retrieving:  73%|███████▎  | 730/1000 [02:22<00:51,  5.25it/s]Retrieving:  73%|███████▎  | 731/1000 [02:23<00:51,  5.22it/s]Retrieving:  73%|███████▎  | 732/1000 [02:23<00:52,  5.13it/s]Retrieving:  73%|███████▎  | 733/1000 [02:23<00:52,  5.05it/s]Retrieving:  73%|███████▎  | 734/1000 [02:23<00:51,  5.14it/s]Retrieving:  74%|███████▎  | 735/1000 [02:23<00:51,  5.16it/s]Retrieving:  74%|███████▎  | 736/1000 [02:24<00:51,  5.10it/s]Retrieving:  74%|███████▎  | 737/1000 [02:24<00:51,  5.09it/s]Retrieving:  74%|███████▍  | 738/1000 [02:24<00:51,  5.08it/s]Retrieving:  74%|███████▍  | 739/1000 [02:24<00:51,  5.07it/s]Retrieving:  74%|███████▍  | 740/1000 [02:24<00:50,  5.15it/s]Retrieving:  74%|███████▍  | 741/1000 [02:25<00:50,  5.12it/s]Retrieving:  74%|███████▍  | 742/1000 [02:25<00:50,  5.13it/s]Retrieving:  74%|███████▍  | 743/1000 [02:25<00:50,  5.07it/s]Retrieving:  74%|███████▍  | 744/1000 [02:25<00:51,  5.00it/s]Retrieving:  74%|███████▍  | 745/1000 [02:25<00:50,  5.00it/s]Retrieving:  75%|███████▍  | 746/1000 [02:26<00:50,  5.07it/s]Retrieving:  75%|███████▍  | 747/1000 [02:26<00:50,  5.05it/s]Retrieving:  75%|███████▍  | 748/1000 [02:26<00:49,  5.05it/s]Retrieving:  75%|███████▍  | 749/1000 [02:26<00:49,  5.03it/s]Retrieving:  75%|███████▌  | 750/1000 [02:26<00:48,  5.14it/s]Retrieving:  75%|███████▌  | 751/1000 [02:27<00:49,  5.05it/s]Retrieving:  75%|███████▌  | 752/1000 [02:27<00:49,  4.97it/s]Retrieving:  75%|███████▌  | 753/1000 [02:27<00:49,  4.97it/s]Retrieving:  75%|███████▌  | 754/1000 [02:27<00:50,  4.91it/s]Retrieving:  76%|███████▌  | 755/1000 [02:27<00:48,  5.03it/s]Retrieving:  76%|███████▌  | 756/1000 [02:28<00:49,  4.92it/s]Retrieving:  76%|███████▌  | 757/1000 [02:28<00:49,  4.90it/s]Retrieving:  76%|███████▌  | 758/1000 [02:28<00:49,  4.87it/s]Retrieving:  76%|███████▌  | 759/1000 [02:28<00:49,  4.90it/s]Retrieving:  76%|███████▌  | 760/1000 [02:28<00:48,  4.91it/s]Retrieving:  76%|███████▌  | 761/1000 [02:29<00:47,  5.04it/s]Retrieving:  76%|███████▌  | 762/1000 [02:29<00:48,  4.88it/s]Retrieving:  76%|███████▋  | 763/1000 [02:29<00:49,  4.82it/s]Retrieving:  76%|███████▋  | 764/1000 [02:29<00:48,  4.82it/s]Retrieving:  76%|███████▋  | 765/1000 [02:29<00:49,  4.77it/s]Retrieving:  77%|███████▋  | 766/1000 [02:30<00:48,  4.79it/s]Retrieving:  77%|███████▋  | 767/1000 [02:30<00:48,  4.79it/s]Retrieving:  77%|███████▋  | 768/1000 [02:30<00:48,  4.82it/s]Retrieving:  77%|███████▋  | 769/1000 [02:30<00:47,  4.84it/s]Retrieving:  77%|███████▋  | 770/1000 [02:30<00:47,  4.81it/s]Retrieving:  77%|███████▋  | 771/1000 [02:31<00:45,  5.00it/s]Retrieving:  77%|███████▋  | 772/1000 [02:31<00:45,  5.01it/s]Retrieving:  77%|███████▋  | 773/1000 [02:31<00:45,  5.00it/s]Retrieving:  77%|███████▋  | 774/1000 [02:31<00:45,  5.01it/s]Retrieving:  78%|███████▊  | 775/1000 [02:31<00:44,  5.02it/s]Retrieving:  78%|███████▊  | 776/1000 [02:32<00:44,  5.01it/s]Retrieving:  78%|███████▊  | 777/1000 [02:32<00:43,  5.12it/s]Retrieving:  78%|███████▊  | 778/1000 [02:32<00:44,  5.02it/s]Retrieving:  78%|███████▊  | 779/1000 [02:32<00:43,  5.04it/s]Retrieving:  78%|███████▊  | 780/1000 [02:32<00:42,  5.14it/s]Retrieving:  78%|███████▊  | 781/1000 [02:33<00:42,  5.15it/s]Retrieving:  78%|███████▊  | 782/1000 [02:33<00:42,  5.09it/s]Retrieving:  78%|███████▊  | 783/1000 [02:33<00:43,  5.05it/s]Retrieving:  78%|███████▊  | 784/1000 [02:33<00:42,  5.02it/s]Retrieving:  78%|███████▊  | 785/1000 [02:33<00:42,  5.07it/s]Retrieving:  79%|███████▊  | 786/1000 [02:34<00:41,  5.20it/s]Retrieving:  79%|███████▊  | 787/1000 [02:34<00:41,  5.15it/s]Retrieving:  79%|███████▉  | 788/1000 [02:34<00:41,  5.10it/s]Retrieving:  79%|███████▉  | 789/1000 [02:34<00:41,  5.08it/s]Retrieving:  79%|███████▉  | 790/1000 [02:34<00:41,  5.04it/s]Retrieving:  79%|███████▉  | 791/1000 [02:35<00:40,  5.12it/s]Retrieving:  79%|███████▉  | 792/1000 [02:35<00:40,  5.13it/s]Retrieving:  79%|███████▉  | 793/1000 [02:35<00:40,  5.06it/s]Retrieving:  79%|███████▉  | 794/1000 [02:35<00:39,  5.19it/s]Retrieving:  80%|███████▉  | 795/1000 [02:35<00:40,  5.11it/s]Retrieving:  80%|███████▉  | 796/1000 [02:36<00:40,  5.08it/s]Retrieving:  80%|███████▉  | 797/1000 [02:36<00:40,  5.05it/s]Retrieving:  80%|███████▉  | 798/1000 [02:36<00:39,  5.08it/s]Retrieving:  80%|███████▉  | 799/1000 [02:36<00:39,  5.10it/s]Retrieving:  80%|████████  | 800/1000 [02:36<00:38,  5.19it/s]Retrieving:  80%|████████  | 801/1000 [02:37<00:38,  5.12it/s]Retrieving:  80%|████████  | 802/1000 [02:37<00:39,  5.04it/s]Retrieving:  80%|████████  | 803/1000 [02:37<00:39,  4.99it/s]Retrieving:  80%|████████  | 804/1000 [02:37<00:39,  4.97it/s]Retrieving:  80%|████████  | 805/1000 [02:37<00:39,  4.97it/s]Retrieving:  81%|████████  | 806/1000 [02:38<00:37,  5.14it/s]Retrieving:  81%|████████  | 807/1000 [02:38<00:37,  5.10it/s]Retrieving:  81%|████████  | 808/1000 [02:38<00:39,  4.89it/s]Retrieving:  81%|████████  | 809/1000 [02:38<00:38,  5.00it/s]Retrieving:  81%|████████  | 810/1000 [02:38<00:38,  4.92it/s]Retrieving:  81%|████████  | 811/1000 [02:39<00:38,  4.92it/s]Retrieving:  81%|████████  | 812/1000 [02:39<00:38,  4.93it/s]Retrieving:  81%|████████▏ | 813/1000 [02:39<00:37,  4.99it/s]Retrieving:  81%|████████▏ | 814/1000 [02:39<00:37,  4.90it/s]Retrieving:  82%|████████▏ | 815/1000 [02:39<00:37,  4.92it/s]Retrieving:  82%|████████▏ | 816/1000 [02:40<00:37,  4.93it/s]Retrieving:  82%|████████▏ | 817/1000 [02:40<00:36,  4.98it/s]Retrieving:  82%|████████▏ | 818/1000 [02:40<00:37,  4.85it/s]Retrieving:  82%|████████▏ | 819/1000 [02:40<00:36,  4.95it/s]Retrieving:  82%|████████▏ | 820/1000 [02:40<00:37,  4.82it/s]Retrieving:  82%|████████▏ | 821/1000 [02:41<00:36,  4.85it/s]Retrieving:  82%|████████▏ | 822/1000 [02:41<00:36,  4.83it/s]Retrieving:  82%|████████▏ | 823/1000 [02:41<00:37,  4.74it/s]Retrieving:  82%|████████▏ | 824/1000 [02:41<00:37,  4.70it/s]Retrieving:  82%|████████▎ | 825/1000 [02:41<00:35,  4.88it/s]Retrieving:  83%|████████▎ | 826/1000 [02:42<00:36,  4.83it/s]Retrieving:  83%|████████▎ | 827/1000 [02:42<00:35,  4.81it/s]Retrieving:  83%|████████▎ | 828/1000 [02:42<00:35,  4.83it/s]Retrieving:  83%|████████▎ | 829/1000 [02:42<00:35,  4.88it/s]Retrieving:  83%|████████▎ | 830/1000 [02:42<00:35,  4.83it/s]Retrieving:  83%|████████▎ | 831/1000 [02:43<00:34,  4.86it/s]Retrieving:  83%|████████▎ | 832/1000 [02:43<00:34,  4.80it/s]Retrieving:  83%|████████▎ | 833/1000 [02:43<00:34,  4.84it/s]Retrieving:  83%|████████▎ | 834/1000 [02:43<00:34,  4.79it/s]Retrieving:  84%|████████▎ | 835/1000 [02:43<00:34,  4.78it/s]Retrieving:  84%|████████▎ | 836/1000 [02:44<00:34,  4.82it/s]Retrieving:  84%|████████▎ | 837/1000 [02:44<00:34,  4.77it/s]Retrieving:  84%|████████▍ | 838/1000 [02:44<00:32,  4.93it/s]Retrieving:  84%|████████▍ | 839/1000 [02:44<00:33,  4.83it/s]Retrieving:  84%|████████▍ | 840/1000 [02:45<00:33,  4.84it/s]Retrieving:  84%|████████▍ | 841/1000 [02:45<00:33,  4.77it/s]Retrieving:  84%|████████▍ | 842/1000 [02:45<00:33,  4.71it/s]Retrieving:  84%|████████▍ | 843/1000 [02:45<00:33,  4.71it/s]Retrieving:  84%|████████▍ | 844/1000 [02:45<00:33,  4.71it/s]Retrieving:  84%|████████▍ | 845/1000 [02:46<00:32,  4.78it/s]Retrieving:  85%|████████▍ | 846/1000 [02:46<00:31,  4.85it/s]Retrieving:  85%|████████▍ | 847/1000 [02:46<00:30,  4.97it/s]Retrieving:  85%|████████▍ | 848/1000 [02:46<00:30,  4.94it/s]Retrieving:  85%|████████▍ | 849/1000 [02:46<00:30,  4.93it/s]Retrieving:  85%|████████▌ | 850/1000 [02:47<00:30,  4.91it/s]Retrieving:  85%|████████▌ | 851/1000 [02:47<00:30,  4.94it/s]Retrieving:  85%|████████▌ | 852/1000 [02:47<00:29,  4.99it/s]Retrieving:  85%|████████▌ | 853/1000 [02:47<00:29,  4.98it/s]Retrieving:  85%|████████▌ | 854/1000 [02:47<00:29,  4.97it/s]Retrieving:  86%|████████▌ | 856/1000 [02:48<00:26,  5.40it/s]Retrieving:  86%|████████▌ | 857/1000 [02:48<00:27,  5.24it/s]Retrieving:  86%|████████▌ | 858/1000 [02:48<00:27,  5.09it/s]Retrieving:  86%|████████▌ | 859/1000 [02:48<00:28,  4.98it/s]Retrieving:  86%|████████▌ | 860/1000 [02:49<00:27,  5.05it/s]Retrieving:  86%|████████▌ | 861/1000 [02:49<00:27,  5.09it/s]Retrieving:  86%|████████▌ | 862/1000 [02:49<00:27,  4.96it/s]Retrieving:  86%|████████▋ | 863/1000 [02:49<00:27,  4.90it/s]Retrieving:  86%|████████▋ | 864/1000 [02:49<00:27,  4.92it/s]Retrieving:  86%|████████▋ | 865/1000 [02:50<00:27,  4.94it/s]Retrieving:  87%|████████▋ | 866/1000 [02:50<00:27,  4.85it/s]Retrieving:  87%|████████▋ | 867/1000 [02:50<00:27,  4.77it/s]Retrieving:  87%|████████▋ | 868/1000 [02:50<00:27,  4.74it/s]Retrieving:  87%|████████▋ | 869/1000 [02:50<00:28,  4.68it/s]Retrieving:  87%|████████▋ | 870/1000 [02:51<00:28,  4.60it/s]Retrieving:  87%|████████▋ | 871/1000 [02:51<00:25,  4.97it/s]Retrieving:  87%|████████▋ | 872/1000 [02:51<00:27,  4.69it/s]Retrieving:  87%|████████▋ | 873/1000 [02:51<00:25,  5.01it/s]Retrieving:  87%|████████▋ | 874/1000 [02:51<00:25,  4.88it/s]Retrieving:  88%|████████▊ | 875/1000 [02:52<00:25,  4.88it/s]Retrieving:  88%|████████▊ | 876/1000 [02:52<00:24,  4.98it/s]Retrieving:  88%|████████▊ | 877/1000 [02:52<00:25,  4.85it/s]Retrieving:  88%|████████▊ | 878/1000 [02:52<00:24,  4.99it/s]Retrieving:  88%|████████▊ | 879/1000 [02:52<00:24,  4.98it/s]Retrieving:  88%|████████▊ | 880/1000 [02:53<00:24,  4.96it/s]Retrieving:  88%|████████▊ | 881/1000 [02:53<00:23,  5.04it/s]Retrieving:  88%|████████▊ | 882/1000 [02:53<00:23,  4.97it/s]Retrieving:  88%|████████▊ | 883/1000 [02:53<00:22,  5.11it/s]Retrieving:  88%|████████▊ | 884/1000 [02:53<00:22,  5.08it/s]Retrieving:  88%|████████▊ | 885/1000 [02:54<00:22,  5.10it/s]Retrieving:  89%|████████▊ | 886/1000 [02:54<00:22,  5.01it/s]Retrieving:  89%|████████▊ | 887/1000 [02:54<00:23,  4.89it/s]Retrieving:  89%|████████▉ | 888/1000 [02:54<00:22,  5.07it/s]Retrieving:  89%|████████▉ | 889/1000 [02:54<00:22,  4.93it/s]Retrieving:  89%|████████▉ | 890/1000 [02:55<00:22,  4.87it/s]Retrieving:  89%|████████▉ | 891/1000 [02:55<00:22,  4.87it/s]Retrieving:  89%|████████▉ | 892/1000 [02:55<00:22,  4.79it/s]Retrieving:  89%|████████▉ | 893/1000 [02:55<00:23,  4.56it/s]Retrieving:  89%|████████▉ | 894/1000 [02:56<00:22,  4.72it/s]Retrieving:  90%|████████▉ | 895/1000 [02:56<00:21,  4.91it/s]Retrieving:  90%|████████▉ | 896/1000 [02:56<00:20,  4.97it/s]Retrieving:  90%|████████▉ | 897/1000 [02:56<00:21,  4.90it/s]Retrieving:  90%|████████▉ | 898/1000 [02:56<00:20,  4.91it/s]Retrieving:  90%|████████▉ | 899/1000 [02:57<00:20,  5.03it/s]Retrieving:  90%|█████████ | 900/1000 [02:57<00:18,  5.42it/s]Retrieving:  90%|█████████ | 901/1000 [02:57<00:18,  5.28it/s]Retrieving:  90%|█████████ | 902/1000 [02:57<00:19,  5.11it/s]Retrieving:  90%|█████████ | 903/1000 [02:57<00:19,  5.02it/s]Retrieving:  90%|█████████ | 904/1000 [02:57<00:17,  5.34it/s]Retrieving:  90%|█████████ | 905/1000 [02:58<00:18,  5.01it/s]Retrieving:  91%|█████████ | 906/1000 [02:58<00:18,  4.98it/s]Retrieving:  91%|█████████ | 907/1000 [02:58<00:18,  4.90it/s]Retrieving:  91%|█████████ | 908/1000 [02:58<00:19,  4.81it/s]Retrieving:  91%|█████████ | 909/1000 [02:58<00:17,  5.10it/s]Retrieving:  91%|█████████ | 910/1000 [02:59<00:17,  5.14it/s]Retrieving:  91%|█████████ | 911/1000 [02:59<00:18,  4.90it/s]Retrieving:  91%|█████████ | 912/1000 [02:59<00:18,  4.84it/s]Retrieving:  91%|█████████▏| 913/1000 [02:59<00:17,  4.87it/s]Retrieving:  91%|█████████▏| 914/1000 [02:59<00:17,  5.02it/s]Retrieving:  92%|█████████▏| 915/1000 [03:00<00:17,  4.98it/s]Retrieving:  92%|█████████▏| 916/1000 [03:00<00:16,  4.97it/s]Retrieving:  92%|█████████▏| 917/1000 [03:00<00:16,  4.91it/s]Retrieving:  92%|█████████▏| 918/1000 [03:00<00:16,  4.95it/s]Retrieving:  92%|█████████▏| 919/1000 [03:01<00:16,  4.85it/s]Retrieving:  92%|█████████▏| 920/1000 [03:01<00:16,  4.75it/s]Retrieving:  92%|█████████▏| 921/1000 [03:01<00:16,  4.71it/s]Retrieving:  92%|█████████▏| 922/1000 [03:01<00:16,  4.78it/s]Retrieving:  92%|█████████▏| 923/1000 [03:01<00:15,  4.94it/s]Retrieving:  92%|█████████▏| 924/1000 [03:02<00:15,  5.06it/s]Retrieving:  92%|█████████▎| 925/1000 [03:02<00:14,  5.05it/s]Retrieving:  93%|█████████▎| 926/1000 [03:02<00:14,  4.99it/s]Retrieving:  93%|█████████▎| 927/1000 [03:02<00:14,  4.90it/s]Retrieving:  93%|█████████▎| 928/1000 [03:02<00:14,  4.84it/s]Retrieving:  93%|█████████▎| 929/1000 [03:03<00:14,  4.85it/s]Retrieving:  93%|█████████▎| 930/1000 [03:03<00:14,  4.90it/s]Retrieving:  93%|█████████▎| 931/1000 [03:03<00:13,  4.93it/s]Retrieving:  93%|█████████▎| 932/1000 [03:03<00:13,  5.14it/s]Retrieving:  93%|█████████▎| 933/1000 [03:03<00:12,  5.19it/s]Retrieving:  93%|█████████▎| 934/1000 [03:04<00:12,  5.14it/s]Retrieving:  94%|█████████▎| 935/1000 [03:04<00:12,  5.06it/s]Retrieving:  94%|█████████▎| 936/1000 [03:04<00:12,  5.01it/s]Retrieving:  94%|█████████▎| 937/1000 [03:04<00:12,  5.02it/s]Retrieving:  94%|█████████▍| 938/1000 [03:04<00:12,  4.99it/s]Retrieving:  94%|█████████▍| 939/1000 [03:05<00:12,  4.98it/s]Retrieving:  94%|█████████▍| 940/1000 [03:05<00:11,  5.04it/s]Retrieving:  94%|█████████▍| 941/1000 [03:05<00:11,  5.13it/s]Retrieving:  94%|█████████▍| 942/1000 [03:05<00:11,  5.26it/s]Retrieving:  94%|█████████▍| 943/1000 [03:05<00:11,  5.14it/s]Retrieving:  94%|█████████▍| 944/1000 [03:05<00:10,  5.11it/s]Retrieving:  94%|█████████▍| 945/1000 [03:06<00:10,  5.15it/s]Retrieving:  95%|█████████▍| 946/1000 [03:06<00:10,  5.21it/s]Retrieving:  95%|█████████▍| 947/1000 [03:06<00:10,  5.15it/s]Retrieving:  95%|█████████▍| 948/1000 [03:06<00:10,  5.05it/s]Retrieving:  95%|█████████▍| 949/1000 [03:06<00:10,  5.08it/s]Retrieving:  95%|█████████▌| 950/1000 [03:07<00:09,  5.20it/s]Retrieving:  95%|█████████▌| 951/1000 [03:07<00:09,  5.26it/s]Retrieving:  95%|█████████▌| 952/1000 [03:07<00:09,  5.14it/s]Retrieving:  95%|█████████▌| 953/1000 [03:07<00:09,  5.06it/s]Retrieving:  95%|█████████▌| 954/1000 [03:07<00:09,  5.09it/s]Retrieving:  96%|█████████▌| 955/1000 [03:08<00:08,  5.02it/s]Retrieving:  96%|█████████▌| 956/1000 [03:08<00:08,  5.04it/s]Retrieving:  96%|█████████▌| 957/1000 [03:08<00:08,  4.99it/s]Retrieving:  96%|█████████▌| 958/1000 [03:08<00:08,  4.97it/s]Retrieving:  96%|█████████▌| 959/1000 [03:08<00:08,  4.95it/s]Retrieving:  96%|█████████▌| 960/1000 [03:09<00:07,  5.11it/s]Retrieving:  96%|█████████▌| 961/1000 [03:09<00:07,  5.07it/s]Retrieving:  96%|█████████▌| 962/1000 [03:09<00:07,  5.04it/s]Retrieving:  96%|█████████▋| 963/1000 [03:09<00:07,  5.03it/s]Retrieving:  96%|█████████▋| 964/1000 [03:09<00:07,  5.01it/s]Retrieving:  96%|█████████▋| 965/1000 [03:10<00:07,  4.99it/s]Retrieving:  97%|█████████▋| 966/1000 [03:10<00:06,  4.92it/s]Retrieving:  97%|█████████▋| 967/1000 [03:10<00:06,  4.94it/s]Retrieving:  97%|█████████▋| 968/1000 [03:10<00:06,  4.99it/s]Retrieving:  97%|█████████▋| 969/1000 [03:10<00:06,  4.96it/s]Retrieving:  97%|█████████▋| 970/1000 [03:11<00:06,  4.95it/s]Retrieving:  97%|█████████▋| 971/1000 [03:11<00:05,  5.00it/s]Retrieving:  97%|█████████▋| 972/1000 [03:11<00:05,  5.15it/s]Retrieving:  97%|█████████▋| 973/1000 [03:11<00:05,  5.11it/s]Retrieving:  97%|█████████▋| 974/1000 [03:11<00:04,  5.26it/s]Retrieving:  98%|█████████▊| 975/1000 [03:12<00:04,  5.24it/s]Retrieving:  98%|█████████▊| 976/1000 [03:12<00:04,  5.16it/s]Retrieving:  98%|█████████▊| 977/1000 [03:12<00:04,  5.10it/s]Retrieving:  98%|█████████▊| 978/1000 [03:12<00:04,  5.12it/s]Retrieving:  98%|█████████▊| 979/1000 [03:12<00:04,  4.90it/s]Retrieving:  98%|█████████▊| 980/1000 [03:13<00:04,  4.92it/s]Retrieving:  98%|█████████▊| 981/1000 [03:13<00:03,  5.09it/s]Retrieving:  98%|█████████▊| 982/1000 [03:13<00:03,  5.04it/s]Retrieving:  98%|█████████▊| 984/1000 [03:13<00:02,  5.37it/s]Retrieving:  98%|█████████▊| 985/1000 [03:14<00:02,  5.31it/s]Retrieving:  99%|█████████▊| 986/1000 [03:14<00:02,  5.22it/s]Retrieving:  99%|█████████▊| 987/1000 [03:14<00:02,  5.31it/s]Retrieving:  99%|█████████▉| 988/1000 [03:14<00:02,  5.23it/s]Retrieving:  99%|█████████▉| 989/1000 [03:14<00:02,  5.20it/s]Retrieving:  99%|█████████▉| 990/1000 [03:15<00:01,  5.08it/s]Retrieving:  99%|█████████▉| 991/1000 [03:15<00:01,  5.62it/s]Retrieving:  99%|█████████▉| 992/1000 [03:15<00:01,  5.17it/s]Retrieving:  99%|█████████▉| 993/1000 [03:15<00:01,  5.11it/s]Retrieving:  99%|█████████▉| 994/1000 [03:15<00:01,  5.14it/s]Retrieving: 100%|█████████▉| 995/1000 [03:15<00:00,  5.13it/s]Retrieving: 100%|█████████▉| 996/1000 [03:16<00:00,  5.19it/s]Retrieving: 100%|█████████▉| 997/1000 [03:16<00:00,  4.97it/s]Retrieving: 100%|█████████▉| 998/1000 [03:16<00:00,  4.98it/s]Retrieving: 100%|█████████▉| 999/1000 [03:16<00:00,  5.14it/s]Retrieving: 100%|██████████| 1000/1000 [03:16<00:00,  4.97it/s]Retrieving: 100%|██████████| 1000/1000 [03:16<00:00,  5.08it/s]
+retrieval_done 1000 calls 0
+measured {"prompt_tokens": 0, "completion_tokens": 0}
+1795847997.285373574
+

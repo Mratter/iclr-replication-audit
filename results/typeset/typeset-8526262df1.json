@@ -1,0 +1,71 @@
+{
+  "app_id": "ap-1bhhUXGYec3kbyD7aLRtv8",
+  "id": "typeset",
+  "purpose": "typeset-8526262df1",
+  "requested_utc": "2026-11-28T06:58:46.865325+00:00",
+  "seconds_limit": 900,
+  "bound_usd": "0.08",
+  "exit_code": 0,
+  "client_elapsed_s": 9.687999999994645,
+  "finished_utc": "2026-11-28T06:58:56.549336+00:00",
+  "gross_cost_estimate_usd": "0.000528",
+  "drafts": {
+    "meta": {
+      "ok": true,
+      "log": [
+        "This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian) (preloaded format=pdflatex 2026.11.28)  28 NOV 2026 06:58",
+        "LaTeX Warning: `h' float specifier changed to `ht'.",
+        "LaTeX Warning: `h' float specifier changed to `ht'.",
+        "Overfull \\hbox (78.7125pt too wide) in paragraph at lines 17--17",
+        "LaTeX Warning: `h' float specifier changed to `ht'.",
+        "LaTeX Warning: `h' float specifier changed to `ht'.",
+        "Output written on main.pdf (4 pages, 167060 bytes)."
+      ],
+      "tail": null,
+      "pdf_sha256": "1cdfc96622db711e22f39d7fbea9aca1ec8e52f48406ea6b3db88046dda4ef28",
+      "source_sha256": {
+        "attempts.tex": "98d4a6a4d9b9ec37a4711906aa8576b3c8a801019b8ad6c0968020a21566ad4d",
+        "extended.tex": "e23711e7d4d184d3acf33194b4d654bd44e52ecec73d467f50699d6a897cb3ad",
+        "main.tex": "16299a3f3045717843e0618a578669f4799c62f4ae1f1c67dbeec13366b724cd",
+        "numbers.tex": "5802e4dc7175b7b6864eae962de4faf64c62b0c16b066e3cfa4f230556c08c2f",
+        "outcomes.pdf": "05f7e2d117446848e5b6d6febf04d060cfe596a09d69a1f8ef59a292bbb68cc9",
+        "predictors.tex": "9d06e45f6f2e3e5f8c385167875e2c2d1c0fa5e7eeebd8a01160248a6161997c",
+        "rates.tex": "7f7f0b675f5e6ae47d7298d45f53c6da26268d2834744a0206b0f19237a74e11"
+      }
+    },
+    "genbo": {
+      "ok": true,
+      "log": [
+        "This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian) (preloaded format=pdflatex 2026.11.28)  28 NOV 2026 06:58",
+        "Overfull \\hbox (6.10197pt too wide) in paragraph at lines 38--39",
+        "Overfull \\hbox (106.11833pt too wide) in paragraph at lines 38--39",
+        "Output written on main.pdf (3 pages, 271148 bytes)."
+      ],
+      "tail": null,
+      "pdf_sha256": "13db993724fd436bb93385c1c163e1c040729f5713055b30def8598f9076cf6e",
+      "source_sha256": {
+        "extension.tex": "8e7cc4a9657cb864f7cc52fd581ab4183e99f63d2e2f1e13bdb16811b010adab",
+        "main.tex": "38a2df39602079a788a808fb3a7a6fbf764e737654817149e32bd431456df6f1",
+        "numbers.tex": "99c299a1c6f881e148a96beded48463898b907df97d38e035d25e99782d352fc",
+        "seeds.tex": "bbf392cd84c7d45da5d808520b13a52b6a6e86db183ffbfb3d2f4299a1e8c665"
+      }
+    },
+    "graphshap": {
+      "ok": true,
+      "log": [
+        "This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian) (preloaded format=pdflatex 2026.11.28)  28 NOV 2026 06:58",
+        "LaTeX Warning: `h' float specifier changed to `ht'.",
+        "Overfull \\hbox (6.10197pt too wide) in paragraph at lines 34--35",
+        "Overfull \\hbox (106.11833pt too wide) in paragraph at lines 34--35",
+        "Output written on main.pdf (2 pages, 296610 bytes)."
+      ],
+      "tail": null,
+      "pdf_sha256": "f1cada534a4081b07a12c0d63ff994f5f48f216fdc840a39de3584feb8cb39fa",
+      "source_sha256": {
+        "fits.tex": "4cab31025875673000b98e27dc0482c52484412de573f83a204b2822e430b9ae",
+        "main.tex": "d5508d63915d4e7e2f6f3e3a16684aadd62554bab833ebe9122bc10c7767e191",
+        "numbers.tex": "d482f7038cdfb413ffa4f044d13f4c3c694aa02b6dd0bf72ff7fdc488a9cb5cc"
+      }
+    }
+  }
+}

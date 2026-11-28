@@ -8,5 +8,9 @@
   "gib": 12,
   "bound_usd": "0.54",
   "unit_rate_usd_s": "0.00028346",
-  "sandbox_id": "sb-bbx3MfZvc8ID2XHGhbvdGi"
+  "sandbox_id": "sb-bbx3MfZvc8ID2XHGhbvdGi",
+  "exit_code": 0,
+  "client_elapsed_s": 1600.4070000000065,
+  "finished_utc": "2026-11-28T06:35:41.385250+00:00",
+  "gross_cost_estimate_usd": "0.453840"
 }

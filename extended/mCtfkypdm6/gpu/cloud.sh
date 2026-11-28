@@ -12,9 +12,7 @@ if ! timeout 65 python -m pip install -r requirements.txt; then
 fi
 python -m pip install 'pandas==2.2.3' 'pyarrow==17.0.0' 'numpy==1.26.4' 'httpx==0.27.2' 'openai==1.54.5' 'click==8.1.8' 'typer==0.9.4' 'spacy==3.7.5' 'weasel<0.5'
 python -m pip install 'https://github.com/explosion/spacy-models/releases/download/en_core_web_trf-3.7.3/en_core_web_trf-3.7.3-py3-none-any.whl'
-python -m pip install 'cupy-cuda12x<14'
 export OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 OPENBLAS_NUM_THREADS=4
-export LD_LIBRARY_PATH=$(python -c "import glob,os,sys;print(':'.join(sorted({os.path.dirname(p) for p in glob.glob(sys.prefix+'/lib/python3*/site-packages/nvidia/*/lib/*.so*')})))"):${LD_LIBRARY_PATH:-}
 nvidia-smi --query-gpu=name,memory.total --format=csv || true
 python - <<'PY'
 import pandas as pd,pyarrow
@@ -33,7 +31,7 @@ import json,os,time,spacy,torch
 torch.set_num_threads(4)
 def say(*a):
  line=' '.join(map(str,a));print(line,flush=True);os.write(3,(line+chr(10)).encode())
-say('spacy_prefer_gpu',spacy.prefer_gpu(),'torch_cuda',torch.cuda.is_available(),'torch_threads',torch.get_num_threads())
+say('spacy_gpu',False,'torch_cuda',torch.cuda.is_available(),'torch_threads',torch.get_num_threads())
 from run import load_dataset,load_embedding_model
 import src.ner as ner_mod
 _batch=ner_mod.SpacyNER.batch_ner

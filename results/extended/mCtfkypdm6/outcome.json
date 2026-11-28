@@ -1,0 +1,13 @@
+{
+  "id": "mCtfkypdm6",
+  "registered_outcome": "could not run",
+  "extended_outcome": "could not run",
+  "measured": null,
+  "stages": [
+    "spacy_prefer_gpu True torch_cuda True torch_threads 4"
+  ],
+  "exit_code": 1,
+  "runs": [
+    "mCtfkypdm6-extended-gpu-1428dc83d2"
+  ]
+}

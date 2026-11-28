@@ -11,7 +11,7 @@ from selection import active_draw
 
 OUTCOMES = ("reproduced", "partially reproduced", "not reproduced", "could not run")
 LEDGER = Path("E:/Flagships/_orchestrator/modal-ledger.csv")
-MODAL_CAP = Decimal("5")
+MODAL_CAP = Decimal("10")  # raised from 5 on 28 November 2026; see AGENTS.md
 
 
 def costs(ledger):

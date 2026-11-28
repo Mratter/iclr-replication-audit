@@ -13,6 +13,7 @@ from decimal import Decimal
 from pathlib import Path
 
 import modal
+import re
 
 ROOT = Path(__file__).resolve().parents[1]
 LEDGER = Path("E:/Flagships/_orchestrator/modal-ledger.csv")
@@ -22,36 +23,53 @@ D = Decimal
 CPU = D("0.00003942")
 MEM = D("0.00000667")
 T4 = D("0.000164")
+# One project cap, read from the status checker so the two cannot drift apart.
+CAP = D(re.search(r'MODAL_CAP = Decimal\("([0-9.]+)"\)', (ROOT/"scripts/check.py").read_text()).group(1))
+# Per-paper limits by study type: registered attempt, deep dive, extended-allowance rerun.
+LIMITS = {"attempt": D("1"), "extension": D("1.75"), "extended": D("1")}
 
 
 def stamp():
     return dt.datetime.now(dt.timezone.utc).isoformat()
 
 
-def ledger_entry(purpose, ident, seconds, amount, state, gpu):
+def study(purpose, ident):
+    rest = purpose[len(ident)+1:]
+    if re.fullmatch(r"[0-9a-f]{10}", rest):
+        return "attempt"
+    return rest.split("-", 1)[0]
+
+
+def ledger_entry(purpose, ident, seconds, amount, state, gpu, kind="attempt"):
     with LEDGER.open("r", encoding="utf-8-sig", newline="") as f:
         rows = [r for r in csv.DictReader(f) if r["project"].strip().lower() == "audit"]
     active = {}
     for r in rows:
         active[r["purpose"]] = D(r["usd_estimate"])
     if state == "reserved":
-        if sum(active.values()) + amount > 5:
+        if sum(active.values()) + amount > CAP:
             raise RuntimeError("Project budget exhausted")
-        if sum(v for k,v in active.items() if k.startswith(ident+"-")) + amount > 1:
-            raise RuntimeError("Paper budget exhausted")
+        mine = sum(v for k,v in active.items() if k.startswith(ident+"-") and study(k, ident) == kind)
+        if mine + amount > LIMITS[kind]:
+            raise RuntimeError("Paper budget exhausted for "+kind)
     with LEDGER.open("a", encoding="utf-8", newline="") as f:
         csv.writer(f).writerow([stamp(), "audit", purpose, gpu or "CPU", seconds, str(amount), state])
 
 
 @app.local_entrypoint()
-def main(ident: str, extension: bool = False):
-    root = ROOT / ("extensions" if extension else "attempts")
-    recipe = root / ident
-    if recipe.parent != root:
+def main(ident: str, extension: bool = False, extended: bool = False, stage: str = ""):
+    assert not (extension and extended)
+    kind = "extension" if extension else "extended" if extended else "attempt"
+    root = ROOT / {"extension": "extensions", "extended": "extended", "attempt": "attempts"}[kind]
+    if not re.fullmatch(r"[A-Za-z0-9_]*", stage) or (stage and kind == "attempt"):
+        raise ValueError(stage)
+    recipe = root / ident / stage if stage else root / ident
+    if recipe.parent != (root / ident if stage else root):
         raise ValueError(ident)
     files = [recipe / "cloud.json", recipe / "cloud.sh"]
     spec = json.loads(files[0].read_text())
-    if spec["kind"] in ("attempt", "extension"):
+    assert spec["kind"] in (kind, "smoke"), (spec["kind"], kind)
+    if spec["kind"] in ("attempt", "extension", "extended"):
         files.append(recipe / "registration.json")
         reg = json.loads(files[-1].read_text(encoding="utf-8-sig"))
         if extension:
@@ -76,13 +94,16 @@ def main(ident: str, extension: bool = False):
     rate = D(str(cores))*CPU + D(str(gib))*MEM + (T4 if gpu else 0)
     # Allow 60s for startup and a cent for log and request egress.
     bound = ((sec+60)*rate + D(".01")).quantize(D(".01"), rounding="ROUND_UP")
-    purpose = ident+("-extension-" if extension else "-")+uuid.uuid4().hex[:10]
+    label = "" if kind == "attempt" else kind+"-"+(stage+"-" if stage else "")
+    purpose = ident+"-"+label+uuid.uuid4().hex[:10]
     out = ROOT / "results"
     if spec["kind"] == "smoke":
         out = out / "screening" / "smoke"
-    elif extension:
+    elif kind == "extension":
         out = out / "deep-dives"
-    out = out / ident
+    elif kind == "extended":
+        out = out / "extended"
+    out = out / ident / stage if stage else out / ident
     out.mkdir(parents=True, exist_ok=True)
     if (out/"outcome.json").exists():
         raise RuntimeError("Attempt already adjudicated")
@@ -122,7 +143,7 @@ with open('/tmp/audit.log','rb') as stream:
     with (ROOT/".work"/"audit-ledger.lock").open("a+b") as lock:
         lock.seek(0)
         msvcrt.locking(lock.fileno(),msvcrt.LK_LOCK,1)
-        ledger_entry(purpose,ident,sec,bound,"reserved",gpu)
+        ledger_entry(purpose,ident,sec,bound,"reserved",gpu,kind if spec["kind"]!="smoke" else "attempt")
     save()
     start = time.monotonic()
     box = modal.Sandbox.create("bash","-c",command, app=app,

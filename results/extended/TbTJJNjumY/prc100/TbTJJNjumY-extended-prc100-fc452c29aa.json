@@ -1,0 +1,12 @@
+{
+  "app_id": "ap-1Bod0gmmcfh1n7y2k9WM3w",
+  "id": "TbTJJNjumY",
+  "purpose": "TbTJJNjumY-extended-prc100-fc452c29aa",
+  "requested_utc": "2026-11-28T06:08:37.524409+00:00",
+  "seconds_limit": 3300,
+  "cores": 1,
+  "gib": 7,
+  "bound_usd": "0.86",
+  "unit_rate_usd_s": "0.00025011",
+  "sandbox_id": "sb-9HWLAFyYhUbcXQfz4pPkK7"
+}

@@ -1,0 +1,35 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs,hyperref}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\input{numbers}
+\title{GraphSHAP-IQ's complexity curves, regenerated: an exact match at depths 1--4, and what happens at depths 5 and 6\\\large Reproduction study, local draft, not for circulation}
+\author{[Owner to decide authorship]\thanks{AI assistance: the protocol implementation, environment recipes, execution on Modal, analysis and drafting were carried out by AI coding agents (Codex, then Claude Code) under the owner's brief. The owner set the brief and budget and must review all results. TMLR asks for this disclosure; see \texttt{paper/VENUE.md}.}}
+\date{Draft of 28 November 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+GraphSHAP-IQ (ICLR 2025) computes exact Shapley interactions for graph neural networks with a number of model calls that depends on each node's receptive field, rather than $2^n$ for $n$ nodes. Figure~3 of the paper fits a logarithmic trend to the median log-budget per graph size on BZR for networks with one to four layers. Our audit had reproduced those fits from the released per-graph records. Here we regenerated the records themselves with the released code. All \equalRows{} of \totalRows{} per-graph budgets equal the released ones, and the four $R^2$ values are \rsqOne, \rsqTwo, \rsqThree{} and \rsqFour. We then tested whether the behaviour extends to five and six layers, which the paper does not study. Registered decision: \emph{\extDecision}.
+\end{abstract}
+
+\section{Claim and why this paper}
+The audit's headline for this paper: Figure~3, layer-specific log fits to the median $\log_{10}$ number of model calls at each BZR graph size, compared analytically with the naive $2^n$ reference. The first attempt reanalysed the released records and was classified ``reproduced''. The deep-dive rule, registered before selection, takes the reproduced paper with the most public datasets in its claim that fits \$1.75. Three papers ranked above this one were infeasible. Pyrregular documents per-model budgets of up to two weeks per dataset. WR-CP's probe projected about \$6 per replicate. GraphArena would require querying proprietary LLM APIs. GraphSHAP-IQ, with one dataset, was next.
+
+\section{Regeneration}
+We ran the release's \texttt{complexity\_analysis.evaluate\_complexity} (commit \texttt{6756d95}, constant dummy model, feature-removal masking) on all 405 BZR graphs at depths 1--4, on two CPU cores in a Modal container. We then applied the registered aggregation: the median $\log_{10}$ budget per graph size, and the authors' \texttt{plot\_trend\_curve} with a logarithmic trend. The computation has no random element, so there are no seeds to vary. Instead of repeated runs, we compared every regenerated row with the released records. The whole regeneration cost about \$\regenCost{}.
+
+\begin{table}[h]\centering\small\input{fits}\caption{Regenerated and extended complexity fits on BZR. ``Equal rows'': per-graph budgets identical to the released records. ``Groups below $2^n$'': share of graph-size groups whose median budget is below the naive reference.}\end{table}
+
+Every regenerated budget equals the released value, and every $R^2$ is within its frozen tolerance. One observation outside the registered claim: at depth 4, only \belowFour\% of graph-size groups have a median budget below $2^n$. In the other 6 of 41 groups the median equals $2^n$ exactly; no group exceeds it. The count reaches the naive enumeration, presumably because the receptive field covers the whole graph. The paper's comparison with the naive reference is analytic, so this does not contradict it. It does show that the saving depends on graph size relative to depth.
+
+\section{Extension: deeper networks}
+Registered before running: the same procedure at depths 5 and 6. H1: the log trend still fits with $R^2 \ge 0.722$ (the smallest published value minus its tolerance), and the median budget stays below $2^n$ in every graph-size group. Before the run we had already seen the depth-4 share above, and we recorded that in the registration. At depth 5, $R^2$ was \rsqFive{} with \belowFive\% of groups below $2^n$. At depth 6, $R^2$ was \rsqSix{} with \belowSix\% below. In every other group the median budget equals $2^n$ exactly: 16 of 41 groups at depth 5 and 26 at depth 6. Decision: \emph{\extDecision}. The log trend fits better at greater depth, but for a growing share of graph sizes GraphSHAP-IQ saves nothing over naive enumeration. The fit statistic alone would hide that.
+
+\section{Limits}
+A single dataset, as in the claim. The extension uses the authors' counting routine; it says nothing about the accuracy or the runtime of explanations. Budgets are exact counts, so CPU type is irrelevant except for timing. The registered outcome of the first attempt (``reproduced'') is unchanged.
+
+\section*{Artifacts}
+Registrations: \texttt{extensions/9tKC0YM8sX/}. Logs and summary: \texttt{results/deep-dives/9tKC0YM8sX/}. Tables are generated by \texttt{scripts/deep\_dives.py} and \texttt{scripts/report\_deep.py}. Paper: \url{https://proceedings.iclr.cc/paper_files/paper/2025/file/59b9582cd35f555ea8415030073e7b22-Paper-Conference.pdf}.
+\end{document}

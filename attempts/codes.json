@@ -6,14 +6,16 @@
   "causes": [
    "comparator not runnable from release"
   ],
-  "note": "No matched SCP entry point in the release; ResCP within tolerance."
+  "note": "No matched SCP entry point in the release; ResCP within tolerance.",
+  "allowance_stopped": false
  },
  "qetBM8nLkf": {
   "workload": "reanalysis of released outputs",
   "inputs": "generated or bundled with the release",
   "release_complete": "yes",
   "causes": [],
-  "note": "Ranks recomputed from released per-dataset F1."
+  "note": "Ranks recomputed from released per-dataset F1.",
+  "allowance_stopped": false
  },
  "Y1r9yCMzeA": {
   "workload": "reanalysis of released outputs",
@@ -23,7 +25,8 @@
    "memory exhaustion during scoring",
    "dependency drift"
   ],
-  "note": "Seven submissions: pybind11 and gdown failures, a notebook timeout, two out-of-memory kills, then task-by-task scoring; all 40 aggregates matched."
+  "note": "Seven submissions: pybind11 and gdown failures, a notebook timeout, two out-of-memory kills, then task-by-task scoring; all 40 aggregates matched.",
+  "allowance_stopped": false
  },
  "GBWkRRJrdu": {
   "workload": "full computation from inputs (training, optimisation or indexing)",
@@ -32,7 +35,8 @@
   "causes": [
    "magnitude or ordering mismatch on a complete run"
   ],
-  "note": "Five seeds completed; GenBO beat VSD and the published pairwise ordering reversed."
+  "note": "Five seeds completed; GenBO beat VSD and the published pairwise ordering reversed.",
+  "allowance_stopped": false
  },
  "d8WMoi571f": {
   "workload": "full computation from inputs (training, optimisation or indexing)",
@@ -41,7 +45,8 @@
   "causes": [
    "input data unavailable"
   ],
-  "note": "FRAMED Drive bundle behind sign-in; ELEVATER blob host gone."
+  "note": "FRAMED Drive bundle behind sign-in; ELEVATER blob host gone.",
+  "allowance_stopped": false
  },
  "QUj0KuCumD": {
   "workload": "full computation from inputs (training, optimisation or indexing)",
@@ -51,14 +56,16 @@
    "dependency drift",
    "magnitude or ordering mismatch on a complete run"
   ],
-  "note": "pandas 2 broke the loader; pinned 1.5.3. One parameter-count component missed."
+  "note": "pandas 2 broke the loader; pinned 1.5.3. One parameter-count component missed.",
+  "allowance_stopped": false
  },
  "9tKC0YM8sX": {
   "workload": "reanalysis of released outputs",
   "inputs": "generated or bundled with the release",
   "release_complete": "yes",
   "causes": [],
-  "note": "Fits recomputed from released per-graph counts."
+  "note": "Fits recomputed from released per-graph counts.",
+  "allowance_stopped": false
  },
  "TbTJJNjumY": {
   "workload": "inference from released checkpoints",
@@ -69,7 +76,8 @@
    "compute beyond the audit limit",
    "magnitude or ordering mismatch on a complete run"
   ],
-  "note": "Image tag removed and source archiver needed a named driver; PRC-50/100 unfinished at the time limit; greedy and PRC-10 gaps above tolerance."
+  "note": "Image tag removed and source archiver needed a named driver; PRC-50/100 unfinished at the time limit; greedy and PRC-10 gaps above tolerance.",
+  "allowance_stopped": true
  },
  "iOMnn1hSBO": {
   "workload": "reanalysis of released outputs",
@@ -78,7 +86,8 @@
   "causes": [
    "magnitude or ordering mismatch on a complete run"
   ],
-  "note": "Base penalty 27.43 vs 29.15; the two method values match."
+  "note": "Base penalty 27.43 vs 29.15; the two method values match.",
+  "allowance_stopped": false
  },
  "L14sqcrUC3": {
   "workload": "reanalysis of released outputs",
@@ -87,7 +96,8 @@
   "causes": [
    "comparator not runnable from release"
   ],
-  "note": "Top-20 and augmented-recipe reports absent; random-split mapping unknown."
+  "note": "Top-20 and augmented-recipe reports absent; random-split mapping unknown.",
+  "allowance_stopped": false
  },
  "mCtfkypdm6": {
   "workload": "full computation from inputs (training, optimisation or indexing)",
@@ -97,7 +107,8 @@
    "dependency drift",
    "compute beyond the audit limit"
   ],
-  "note": "Four dependency failures, then indexing outlasted 2,400 s, probably with spaCy on one CPU core."
+  "note": "Four dependency failures, then indexing outlasted 2,400 s, probably with spaCy on one CPU core.",
+  "allowance_stopped": true
  },
  "z2z9suDRjw": {
   "workload": "inference from released checkpoints",
@@ -107,7 +118,8 @@
    "magnitude or ordering mismatch on a complete run",
    "comparator not runnable from release"
   ],
-  "note": "Four of eight single-task gaps within tolerance."
+  "note": "Four of eight single-task gaps within tolerance.",
+  "allowance_stopped": false
  },
  "Uv3efQiPBZ": {
   "workload": "full computation from inputs (training, optimisation or indexing)",
@@ -117,7 +129,8 @@
    "comparator not runnable from release",
    "magnitude or ordering mismatch on a complete run"
   ],
-  "note": "No MultiDimSPCI run in release; FCP size 0.99 vs 0.88."
+  "note": "No MultiDimSPCI run in release; FCP size 0.99 vs 0.88.",
+  "allowance_stopped": false
  },
  "alt9mSWULk": {
   "workload": "full computation from inputs (training, optimisation or indexing)",
@@ -126,7 +139,8 @@
   "causes": [
    "input data unavailable"
   ],
-  "note": "Dataverse API returned 403 for the TimeX splits."
+  "note": "Dataverse API returned 403 for the TimeX splits.",
+  "allowance_stopped": false
  },
  "nFcgay1Yo9": {
   "workload": "reanalysis of released outputs",
@@ -135,7 +149,8 @@
   "causes": [
    "magnitude or ordering mismatch on a complete run"
   ],
-  "note": "Power law preferred as claimed; exponent 2.30 vs 3.3."
+  "note": "Power law preferred as claimed; exponent 2.30 vs 3.3.",
+  "allowance_stopped": false
  },
  "VDg6Pv4S3v": {
   "workload": "full computation from inputs (training, optimisation or indexing)",
@@ -146,14 +161,16 @@
    "compute beyond the audit limit",
    "comparator not runnable from release"
   ],
-  "note": "Two release defects fixed; pretraining projected over the per-paper budget; OTTA has no released pipeline."
+  "note": "Two release defects fixed; pretraining projected over the per-paper budget; OTTA has no released pipeline.",
+  "allowance_stopped": true
  },
  "aJ3tiX1Tu4": {
   "workload": "reanalysis of released outputs",
   "inputs": "generated or bundled with the release",
   "release_complete": "yes",
   "causes": [],
-  "note": "Both aggregates recomputed from 60 released split records."
+  "note": "Both aggregates recomputed from 60 released split records.",
+  "allowance_stopped": false
  },
  "a9vey6B54y": {
   "workload": "full computation from inputs (training, optimisation or indexing)",
@@ -162,7 +179,8 @@
   "causes": [
    "comparator not runnable from release"
   ],
-  "note": "STAEformer weights absent; PN-Train values match."
+  "note": "STAEformer weights absent; PN-Train values match.",
+  "allowance_stopped": false
  },
  "OIvg3MqWX2": {
   "workload": "full computation from inputs (training, optimisation or indexing)",
@@ -174,7 +192,8 @@
    "compute beyond the audit limit",
    "magnitude or ordering mismatch on a complete run"
   ],
-  "note": "e3nn pin, one-word fix in archived ComENet, audit-omitted cell 6 restored, 12 GiB retry; ComENet cells unfinished at 1,800 s; SCHull lowest but 0.181 vs 0.068."
+  "note": "e3nn pin, one-word fix in archived ComENet, audit-omitted cell 6 restored, 12 GiB retry; ComENet cells unfinished at 1,800 s; SCHull lowest but 0.181 vs 0.068.",
+  "allowance_stopped": true
  },
  "sKvo9ZZfpe": {
   "workload": "inference from released checkpoints",
@@ -183,7 +202,8 @@
   "causes": [
    "comparator not runnable from release"
   ],
-  "note": "Costs match; matched oracle objectives for the gaps not released."
+  "note": "Costs match; matched oracle objectives for the gaps not released.",
+  "allowance_stopped": false
  },
  "Bt1vnCnAVS": {
   "workload": "full computation from inputs (training, optimisation or indexing)",
@@ -193,7 +213,8 @@
    "compute beyond the audit limit",
    "magnitude or ordering mismatch on a complete run"
   ],
-  "note": "Full simulator over the 60 s limit; paired driver; timings differ by hardware, ordering holds."
+  "note": "Full simulator over the 60 s limit; paired driver; timings differ by hardware, ordering holds.",
+  "allowance_stopped": false
  },
  "Vp2OAxMs2s": {
   "workload": "full computation from inputs (training, optimisation or indexing)",
@@ -202,7 +223,8 @@
   "causes": [
    "compute beyond the audit limit"
   ],
-  "note": "Projected 32.6 T4-hours for the first arm."
+  "note": "Projected 32.6 T4-hours for the first arm.",
+  "allowance_stopped": true
  },
  "E7D6uybODJ": {
   "workload": "reanalysis of released outputs",
@@ -212,7 +234,8 @@
    "compute beyond the audit limit",
    "magnitude or ordering mismatch on a complete run"
   ],
-  "note": "Label regeneration needed three cores; ARI 0.185 vs 0.166."
+  "note": "Label regeneration needed three cores; ARI 0.185 vs 0.166.",
+  "allowance_stopped": false
  },
  "o1IiiNIoaA": {
   "workload": "full computation from inputs (training, optimisation or indexing)",
@@ -222,6 +245,7 @@
    "compute beyond the audit limit",
    "magnitude or ordering mismatch on a complete run"
   ],
-  "note": "L-BFGS unfinished at 3.6 h; ANaGRAM median 7.8e-6 vs 2.42e-9, ENGD lower."
+  "note": "L-BFGS unfinished at 3.6 h; ANaGRAM median 7.8e-6 vs 2.42e-9, ENGD lower.",
+  "allowance_stopped": true
  }
 }

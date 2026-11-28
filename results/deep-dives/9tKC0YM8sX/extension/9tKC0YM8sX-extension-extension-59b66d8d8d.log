@@ -1,0 +1,223 @@
+1795846986.500164263
+raw_log_bytes=18613
++ set -eu
++ mkdir -p /job/home /job/tmp
++ cd /job
++ export HOME=/job/home TMPDIR=/job/tmp HF_HOME=/job/home/hf MPLCONFIGDIR=/job/home/mpl MPLBACKEND=Agg
++ HOME=/job/home
++ TMPDIR=/job/tmp
++ HF_HOME=/job/home/hf
++ MPLCONFIGDIR=/job/home/mpl
++ MPLBACKEND=Agg
++ export WANDB_MODE=disabled GIT_TERMINAL_PROMPT=0 GIT_LFS_SKIP_SMUDGE=1
++ WANDB_MODE=disabled
++ GIT_TERMINAL_PROMPT=0
++ GIT_LFS_SKIP_SMUDGE=1
++ export OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 PIP_DISABLE_PIP_VERSION_CHECK=1
++ OMP_NUM_THREADS=1
++ OPENBLAS_NUM_THREADS=1
++ MKL_NUM_THREADS=1
++ PIP_DISABLE_PIP_VERSION_CHECK=1
++ date -u
+Sat Nov 28 06:23:06 UTC 2026
++ uname -a
+Linux modal 4.19.0-gvisor #1 SMP Sun Jan 10 15:06:54 PST 2016 x86_64 GNU/Linux
++ python --version
+Python 3.10.22
++ git init release
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: is subject to change. To configure the initial branch name to use in all
+hint: of your new repositories, which will suppress this warning, call:
+hint: 
+hint: 	git config --global init.defaultBranch <name>
+hint: 
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint: 
+hint: 	git branch -m <name>
+Initialized empty Git repository in /job/release/.git/
++ cd release
++ git remote add origin https://github.com/FFmgll/GraphSHAP-IQ
++ git fetch --depth=1 --filter=blob:none origin 6756d9597971f3b27796017f7165224834636ec4
+From https://github.com/FFmgll/GraphSHAP-IQ
+ * branch            6756d9597971f3b27796017f7165224834636ec4 -> FETCH_HEAD
++ git checkout --detach FETCH_HEAD
+HEAD is now at 6756d95 adjusted plot
++ git rev-parse HEAD
+6756d9597971f3b27796017f7165224834636ec4
++ python -m venv /job/env
++ export PATH=/job/env/bin:/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++ PATH=/job/env/bin:/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++ python -m pip install torch --index-url https://download.pytorch.org/whl/cpu --extra-index-url https://pypi.org/simple
+Looking in indexes: https://download.pytorch.org/whl/cpu, https://pypi.org/simple
+Collecting torch
+  Obtaining dependency information for torch from https://download-r2.pytorch.org/whl/cpu/torch-2.14.1%2Bcpu-cp310-cp310-manylinux_2_28_x86_64.whl.metadata
+  Downloading https://download-r2.pytorch.org/whl/cpu/torch-2.14.1%2Bcpu-cp310-cp310-manylinux_2_28_x86_64.whl.metadata (37 kB)
+Collecting fsspec>=0.8.5
+  Downloading fsspec-2026.9.0-py3-none-any.whl (221 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 221.7/221.7 kB 6.3 MB/s eta 0:00:00
+Collecting typing-extensions>=4.10.0
+  Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.6/45.6 kB 21.3 MB/s eta 0:00:00
+Collecting jinja2
+  Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.9/134.9 kB 11.3 MB/s eta 0:00:00
+Collecting networkx>=2.5.1
+  Downloading networkx-3.4.2-py3-none-any.whl (1.7 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.7/1.7 MB 13.5 MB/s eta 0:00:00
+Requirement already satisfied: setuptools>=77.0.3 in /job/env/lib/python3.10/site-packages (from torch) (79.0.1)
+Collecting sympy>=1.13.3
+  Downloading sympy-1.14.0-py3-none-any.whl (6.3 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.3/6.3 MB 30.6 MB/s eta 0:00:00
+Collecting filelock
+  Downloading filelock-4.1.0-py3-none-any.whl (133 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 133.0/133.0 kB 232.4 MB/s eta 0:00:00
+Collecting mpmath<1.4,>=1.1.0
+  Downloading mpmath-1.3.0-py3-none-any.whl (536 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 536.2/536.2 kB 62.9 MB/s eta 0:00:00
+Collecting MarkupSafe>=2.0
+  Downloading markupsafe-3.0.4-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (20 kB)
+Downloading https://download-r2.pytorch.org/whl/cpu/torch-2.14.1%2Bcpu-cp310-cp310-manylinux_2_28_x86_64.whl (196.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 196.2/196.2 MB 164.1 MB/s eta 0:00:00
+Downloading https://download-r2.pytorch.org/whl/cpu/torch-2.14.1%2Bcpu-cp310-cp310-manylinux_2_28_x86_64.whl (196.2 MB)
+   ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 196.2/196.2 MB 164.6 MB/s eta 0:00:00
+Installing collected packages: mpmath, typing-extensions, sympy, networkx, MarkupSafe, fsspec, filelock, jinja2, torch
+Successfully installed MarkupSafe-3.0.4 filelock-4.1.0 fsspec-2026.9.0 jinja2-3.1.6 mpmath-1.3.0 networkx-3.4.2 sympy-1.14.0 torch-2.14.1+cpu typing-extensions-4.16.0
++ python -m pip install pandas numpy matplotlib networkx scikit-learn torch_geometric tqdm scipy colour
+Collecting pandas
+  Downloading pandas-2.3.3-cp310-cp310-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (12.8 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.8/12.8 MB 37.6 MB/s eta 0:00:00
+Collecting numpy
+  Downloading numpy-2.2.6-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (16.8 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.8/16.8 MB 120.1 MB/s eta 0:00:00
+Collecting matplotlib
+  Downloading matplotlib-3.10.9-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (8.8 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 8.8/8.8 MB 159.9 MB/s eta 0:00:00
+Requirement already satisfied: networkx in /job/env/lib/python3.10/site-packages (3.4.2)
+Collecting scikit-learn
+  Downloading scikit_learn-1.7.2-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (9.7 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.7/9.7 MB 186.5 MB/s eta 0:00:00
+Collecting torch_geometric
+  Downloading torch_geometric-2.8.1-py3-none-any.whl (1.3 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 342.6 MB/s eta 0:00:00
+Collecting tqdm
+  Downloading tqdm-4.70.1-py3-none-any.whl (80 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 80.2/80.2 kB 207.3 MB/s eta 0:00:00
+Collecting scipy
+  Downloading scipy-1.15.3-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (37.7 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 37.7/37.7 MB 191.2 MB/s eta 0:00:00
+Collecting colour
+  Downloading colour-0.1.5-py2.py3-none-any.whl (23 kB)
+Collecting pytz>=2020.1
+  Downloading pytz-2026.6-py2.py3-none-any.whl (506 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 506.3/506.3 kB 353.5 MB/s eta 0:00:00
+Collecting tzdata>=2022.7
+  Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 348.2/348.2 kB 257.4 MB/s eta 0:00:00
+Collecting python-dateutil>=2.8.2
+  Downloading python_dateutil-3.0.0-py2.py3-none-any.whl (94 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 94.7/94.7 kB 333.8 MB/s eta 0:00:00
+Collecting cycler>=0.10
+  Downloading cycler-0.12.1-py3-none-any.whl (8.3 kB)
+Collecting pillow>=8
+  Downloading pillow-12.3.0-cp310-cp310-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (6.9 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.9/6.9 MB 190.3 MB/s eta 0:00:00
+Collecting kiwisolver>=1.3.1
+  Downloading kiwisolver-1.5.1-cp310-cp310-manylinux_2_12_x86_64.manylinux2010_x86_64.whl (1.6 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.6/1.6 MB 283.4 MB/s eta 0:00:00
+Collecting packaging>=20.0
+  Downloading packaging-26.4-py3-none-any.whl (140 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 140.0/140.0 kB 392.1 MB/s eta 0:00:00
+Collecting pyparsing>=3
+  Downloading pyparsing-3.3.3-py3-none-any.whl (126 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 126.4/126.4 kB 395.3 MB/s eta 0:00:00
+Collecting contourpy>=1.0.1
+  Downloading contourpy-1.3.2-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (325 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 325.0/325.0 kB 319.9 MB/s eta 0:00:00
+Collecting fonttools>=4.22.0
+  Downloading fonttools-4.65.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (5.3 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 5.3/5.3 MB 190.8 MB/s eta 0:00:00
+Collecting threadpoolctl>=3.1.0
+  Downloading threadpoolctl-3.8.0-py3-none-any.whl (32 kB)
+Collecting joblib>=1.2.0
+  Downloading joblib-1.6.0-py3-none-any.whl (306 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 306.1/306.1 kB 361.2 MB/s eta 0:00:00
+Collecting xxhash
+  Downloading xxhash-4.1.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (459 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 459.3/459.3 kB 418.4 MB/s eta 0:00:00
+Collecting requests
+  Downloading requests-2.34.2-py3-none-any.whl (73 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 73.1/73.1 kB 333.2 MB/s eta 0:00:00
+Collecting psutil>=5.8.0
+  Downloading psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl (155 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 155.6/155.6 kB 298.7 MB/s eta 0:00:00
+Collecting aiohttp
+  Downloading aiohttp-3.14.5-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (1.9 MB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.9/1.9 MB 318.3 MB/s eta 0:00:00
+Requirement already satisfied: fsspec in /job/env/lib/python3.10/site-packages (from torch_geometric) (2026.9.0)
+Requirement already satisfied: jinja2 in /job/env/lib/python3.10/site-packages (from torch_geometric) (3.1.6)
+Collecting cloudpickle>=3.0
+  Downloading cloudpickle-3.1.3-py3-none-any.whl (22 kB)
+Collecting six>=1.6
+  Downloading six-1.17.0-py2.py3-none-any.whl (11 kB)
+Requirement already satisfied: typing_extensions>=4.4 in /job/env/lib/python3.10/site-packages (from aiohttp->torch_geometric) (4.16.0)
+Collecting aiosignal>=1.4.0
+  Downloading aiosignal-1.4.0-py3-none-any.whl (7.5 kB)
+Collecting aiohappyeyeballs>=2.5.0
+  Downloading aiohappyeyeballs-2.7.1-py3-none-any.whl (15 kB)
+Collecting yarl<2.0,>=1.25.1
+  Downloading yarl-1.25.1-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (118 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 118.1/118.1 kB 335.8 MB/s eta 0:00:00
+Collecting frozenlist>=1.1.1
+  Downloading frozenlist-1.8.0-cp310-cp310-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (219 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 219.5/219.5 kB 393.5 MB/s eta 0:00:00
+Collecting attrs>=17.3.0
+  Downloading attrs-26.1.0-py3-none-any.whl (67 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 67.5/67.5 kB 316.0 MB/s eta 0:00:00
+Collecting propcache>=0.2.0
+  Downloading propcache-0.5.4-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (224 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 224.3/224.3 kB 319.4 MB/s eta 0:00:00
+Collecting async-timeout<6.0,>=4.0
+  Downloading async_timeout-5.0.1-py3-none-any.whl (6.2 kB)
+Collecting multidict<8.0,>=4.5
+  Downloading multidict-7.1.0-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (464 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 464.4/464.4 kB 284.6 MB/s eta 0:00:00
+Requirement already satisfied: MarkupSafe>=2.0 in /job/env/lib/python3.10/site-packages (from jinja2->torch_geometric) (3.0.4)
+Collecting urllib3<3,>=1.26
+  Downloading urllib3-2.8.0-py3-none-any.whl (135 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 135.7/135.7 kB 339.4 MB/s eta 0:00:00
+Collecting certifi>=2023.5.7
+  Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 127.9/127.9 kB 259.9 MB/s eta 0:00:00
+Collecting charset_normalizer<4,>=2
+  Downloading charset_normalizer-3.5.3-cp310-cp310-manylinux1_x86_64.manylinux_2_28_x86_64.manylinux_2_5_x86_64.whl (263 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 263.9/263.9 kB 329.1 MB/s eta 0:00:00
+Collecting idna<4,>=2.5
+  Downloading idna-3.20-py3-none-any.whl (69 kB)
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 69.6/69.6 kB 296.1 MB/s eta 0:00:00
+Installing collected packages: pytz, colour, xxhash, urllib3, tzdata, tqdm, threadpoolctl, six, pyparsing, psutil, propcache, pillow, packaging, numpy, multidict, kiwisolver, idna, frozenlist, fonttools, cycler, cloudpickle, charset_normalizer, certifi, attrs, async-timeout, aiohappyeyeballs, yarl, scipy, requests, python-dateutil, joblib, contourpy, aiosignal, scikit-learn, pandas, matplotlib, aiohttp, torch_geometric
+Successfully installed aiohappyeyeballs-2.7.1 aiohttp-3.14.5 aiosignal-1.4.0 async-timeout-5.0.1 attrs-26.1.0 certifi-2026.11.20 charset_normalizer-3.5.3 cloudpickle-3.1.3 colour-0.1.5 contourpy-1.3.2 cycler-0.12.1 fonttools-4.65.0 frozenlist-1.8.0 idna-3.20 joblib-1.6.0 kiwisolver-1.5.1 matplotlib-3.10.9 multidict-7.1.0 numpy-2.2.6 packaging-26.4 pandas-2.3.3 pillow-12.3.0 propcache-0.5.4 psutil-7.2.2 pyparsing-3.3.3 python-dateutil-3.0.0 pytz-2026.6 requests-2.34.2 scikit-learn-1.7.2 scipy-1.15.3 six-1.17.0 threadpoolctl-3.8.0 torch_geometric-2.8.1 tqdm-4.70.1 tzdata-2026.6 urllib3-2.8.0 xxhash-4.1.0 yarl-1.25.1
++ python -m pip freeze
++ grep -iE '^(torch|torch.geometric|numpy|pandas|scipy)=='
+numpy==2.2.6
+pandas==2.3.3
+scipy==1.15.3
+torch==2.14.1+cpu
+torch-geometric==2.8.1
++ export PYTHONPATH=/job/release
++ PYTHONPATH=/job/release
++ cd graph_shapiq_experiments
++ mkdir -p ../results/complexity_analysis/regenerated
++ python -u -
+/job/env/lib/python3.10/site-packages/torch/jit/_script.py:1491: FutureWarning: `torch.jit.script` is deprecated. Please switch to `torch.compile` or `torch.export`.
+  warnings.warn(
+Downloading https://www.chrsmrrs.com/graphkerneldatasets/BZR.zip
+Processing...
+Done!
+BZR graphs 405
+depth 5 seconds 68.96 graphs 405 size_groups 41 r2 0.8816798313900975 share_groups_below_naive 0.6341463414634146
+medians 5 {"13": 3.9133899436317554, "16": 4.816479930623699, "17": 5.11750992628768, "19": 5.719569917615643, "20": 6.020599913279624, "21": 6.321629908943605, "22": 6.622659904607587, "23": 6.923689900271567, "24": 7.224719895935548, "25": 7.52574989159953, "26": 7.826779887263511, "27": 8.127809882927492, "28": 8.35418492973285, "29": 8.729869874255455, "30": 9.030899869919436, "31": 9.31067628171942, "32": 9.632959861247398, "33": 9.93398985691138, "34": 10.165915978219845, "35": 10.422140120503656, "36": 10.407573548741862, "37": 10.439914661360158, "38": 11.034610584916635, "39": 11.03897885059944, "40": 11.233772549427862, "41": 11.108197550317128, "42": 10.559686308400988, "43": 11.423259449357147, "44": 10.818316959921734, "45": 9.424870983408866, "46": 11.256918067847495, "47": 9.43700961435471, "48": 11.71452131510041, "49": 9.564354726132974, "50": 12.262711213336864, "51": 11.163428807330124, "52": 11.972437769581864, "53": 11.907184273105143, "54": 10.800808756416455, "56": 11.919043167784913, "57": 10.298060941568203}
+depth 6 seconds 103.57 graphs 405 size_groups 41 r2 0.929031004895602 share_groups_below_naive 0.3902439024390244
+medians 6 {"13": 3.9133899436317554, "16": 4.816479930623699, "17": 5.11750992628768, "19": 5.719569917615643, "20": 6.020599913279624, "21": 6.321629908943605, "22": 6.622659904607587, "23": 6.923689900271567, "24": 7.224719895935548, "25": 7.52574989159953, "26": 7.826779887263511, "27": 8.127809882927492, "28": 8.428839878591473, "29": 8.729869874255455, "30": 9.030899869919436, "31": 9.331929865583417, "32": 9.632959861247398, "33": 9.93398985691138, "34": 10.23501985257536, "35": 10.536049848239342, "36": 10.837079843903323, "37": 11.138109839567305, "38": 11.439139835231286, "39": 11.740169830895267, "40": 12.041199826559248, "41": 12.34222982222323, "42": 12.074289056144966, "43": 12.901731981798545, "44": 12.831568036040286, "45": 10.764963256646958, "46": 13.330034422629973, "47": 11.106653772294043, "48": 13.869816477204289, "49": 11.107130469109789, "50": 14.340912722252423, "51": 13.223433946340492, "52": 13.929541540181505, "53": 14.934730528979816, "54": 12.742389597435121, "56": 15.158042095594562, "57": 12.018363663218764}
+1795847223.838498596
+

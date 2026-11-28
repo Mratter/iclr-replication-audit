@@ -119,6 +119,9 @@ def predictors(root, attempts):
         group = [by_paper[k]["outcome"] for k in codes if test(submissions(k))]
         rows.append(dict(dimension="modal_submissions", value=value, papers=len(group),
                          **{o: group.count(o) for o in OUTCOMES}))
+    stopped = [by_paper[k]["outcome"] for k, c in codes.items() if c.get("allowance_stopped")]
+    rows.append(dict(dimension="allowance_or_time_limit_stopped_part_of_claim", value="yes", papers=len(stopped),
+                     **{o: stopped.count(o) for o in OUTCOMES}))
     causes = Counter(c for code in codes.values() for c in code["causes"])
     for cause, n in sorted(causes.items(), key=lambda kv: (-kv[1], kv[0])):
         rows.append(dict(dimension="cause", value=cause, papers=n, **dict.fromkeys(OUTCOMES, "")))

@@ -1,0 +1,6 @@
+{
+  "id": "VDg6Pv4S3v",
+  "registered_outcome": "could not run",
+  "extended_outcome": "not attempted",
+  "reason": "Pretraining projects to at least 2,248 and about 4,500 T4-seconds before adaptation. One $1 job buys about 3,900 seconds, and splitting the release's single training loop across jobs would change its procedure (PROTOCOL.md amendment of 2026-11-28)."
+}

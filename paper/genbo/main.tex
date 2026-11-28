@@ -1,0 +1,39 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs,hyperref}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\input{numbers}
+\title{GenBO on ALOHA, rerun: the ordering against random mutation and CbAS holds, the tie with VSD does not\\\large Reproduction study, local draft, not for circulation}
+\author{[Owner to decide authorship]\thanks{AI assistance: the protocol implementation, environment recipes, execution on Modal, analysis and drafting were carried out by AI coding agents (Codex, then Claude Code) under the owner's brief. The owner set the brief and budget and must review all results. TMLR asks for this disclosure; see \texttt{paper/VENUE.md}.}}
+\date{Draft of 28 November 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We reran the released code for GenBO (ICLR 2026) on its ALOHA text-optimisation task. The paper reports, in Table~4, five-seed mean final regrets of \genboPublished{} for GenBO, \vsdPublished{} for VSD, \cbasPublished{} for CbAS and \randmutPublished{} for random mutation. That makes GenBO better than random mutation and CbAS, but not better than VSD. Over the paper's five seeds plus three fresh ones, we measured \genboEight{}, \vsdEight{}, \cbasEight{} and \randmutEight{}. GenBO's advantage over random mutation and CbAS holds. VSD was worse than GenBO in our runs, not equal or better. When we halved the evaluation budget from ten rounds to five, an assumption the paper holds fixed, GenBO's advantage over both weaker baselines held on every seed (registered decision: \emph{\extDecision}).
+\end{abstract}
+
+\section{Claim and why this paper}
+The audit fixed one headline comparison per paper before running anything: Table~4, ALOHA, five-seed mean final simple regret, with three pairwise relations (GenBO below random mutation, GenBO below CbAS, GenBO not below VSD). Our first attempt, with the released commands and the paper's seeds, was classified ``not reproduced'': GenBO's regret was lower than VSD's, which reverses the third relation. Under a selection rule registered before this study (\texttt{PROTOCOL.md}, 28 November), this paper had the largest discrepancy relative to tolerance among comparable, fully completed non-matches. We confirmed the published values with a layout-preserving extraction of the PDF page before any further run.
+
+\section{Method}
+Code: \texttt{csiro-funml/generativebo} at commit \texttt{f28a6f2}, \texttt{try\_aloha.py}, the commands in our registration (GenBO with the PI utility and robust preference loss; the release defaults for VSD; CbAS percentiles 0.80--0.99). Settings as in the paper: $|D_0|=64$, batch $B=8$, $T=10$ rounds. Each run used two CPU cores in a Modal container. Regret is $5-\max y$ over all evaluated sequences, as in the release's saved results. Seeds 42, 666, 121, 11 and 391 are the paper's; 0, 1 and 2 are fresh. The seed count (eight) was fixed before running. Tolerances are the audit's frozen ones (5\% of the published value, or half a unit of its last digit, whichever is larger).
+
+\section{Results across seeds}
+\begin{table}[h]\centering\small\input{seeds}\caption{Final simple regret per seed ($T=10$). ``Within'' applies the frozen tolerance to the eight-seed mean.}\end{table}
+Across the paper's five seeds, GenBO's mean was \genboPaper{} and VSD's \vsdPaper{}. Across the three fresh seeds, they were \genboFresh{} and \vsdFresh{}. Regret takes integer values, so the published GenBO mean of 0.20 corresponds to exactly one seed with regret 1. The gap between the paper and our runs is therefore one or two seeds per method. CbAS was not deterministic under a fixed seed: seed 2 gave regret \cbasSeedTwoFirst{} in one run and \cbasSeedTwoRerun{} in an identical rerun. With eight seeds, the two relations GenBO $<$ random mutation and GenBO $<$ CbAS hold. VSD's mean is above GenBO's, so ``GenBO does not beat VSD'' does not hold in our runs.
+
+A possible explanation we could not settle: Table~4 reports the \emph{best-performing variant} of each method. We used the release's VSD defaults, which may not be the variant behind the published 0.00.
+
+\section{Extension: half the evaluation budget}
+The paper makes ALOHA hard by fixing $|D_0|=64$, $B=8$ and $T=10$. We registered one change before running: $T=5$, with everything else equal, on all eight seeds. Hypothesis H1: GenBO's mean regret stays strictly below random mutation's and CbAS's, and GenBO is not worse than each comparator on at least six of eight seeds. H1 fails if either mean is reversed or tied.
+\begin{table}[h]\centering\small\input{extension}\caption{Final simple regret per seed with $T=5$.}\end{table}
+At $T=5$, the mean regrets were \genboTFive{} (GenBO), \randmutTFive{} (random mutation), \cbasTFive{} (CbAS) and \vsdTFive{} (VSD). GenBO was strictly lower than random mutation on \extLowerRand{} of 8 seeds and lower than CbAS on \extLowerCbas{} of 8. Decision: \emph{\extDecision}. Against VSD, reported descriptively, GenBO was strictly lower on \extLowerVsd{} seeds and not worse on \extNotWorseVsd{}.
+
+\section{Limits}
+Eight seeds of an integer-valued metric give little resolution: one seed moves a mean by 0.125. All runs used CPU containers rather than the authors' hardware. A deviation: both stages lost most of their log lines in an audit-side log export, and both were rerun unchanged with the regret lines written to the returned stream (registered in \texttt{extensions/GBWkRRJrdu/*/registration.json}). Seed 2 of the extension had been seen before its rerun, and it matched exactly. The first-attempt outcome (``not reproduced'') is unchanged by this study.
+
+\section*{Artifacts}
+Registrations: \texttt{extensions/GBWkRRJrdu/}. Logs and summary: \texttt{results/deep-dives/GBWkRRJrdu/}. Tables are generated by \texttt{scripts/deep\_dives.py} and \texttt{scripts/report\_deep.py}. Paper: \url{https://proceedings.iclr.cc/paper_files/paper/2026/file/cd5dbc3c149723c417c2dc2d0f575cd7-Paper-Conference.pdf}.
+\end{document}

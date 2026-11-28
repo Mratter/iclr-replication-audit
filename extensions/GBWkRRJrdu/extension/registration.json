@@ -1,0 +1,15 @@
+{
+  "id": "GBWkRRJrdu",
+  "area": "statistical",
+  "repo": "csiro-funml/generativebo",
+  "revision": "f28a6f216ba531ecd31c141f1f9a3a310a917bf5",
+  "source": "https://proceedings.iclr.cc/paper_files/paper/2026/file/cd5dbc3c149723c417c2dc2d0f575cd7-Paper-Conference.pdf",
+  "selection": "Deep dive one under the 2026-11-28 PROTOCOL.md amendment: largest non-timing discrepancy (VSD 0.4 against 0.0) among partial or not-reproduced papers whose run completed. Estimated $0.31 against $1.75.",
+  "target_check": "28 November, before any deep-dive run: layout-preserving extraction (pypdf 5.1.0) of page 26, Table 4, confirms ALOHA Random mut. 3.80, CbAS 2.20, VSD 0.00, GenBO 0.20. The registered targets are correctly transcribed. Table 4 reports the best-performing variant of each method; the attempt used the GenBO variant from the README and the release's VSD default and CbAS percentiles, and whether these are the paper's best variants is not established.",
+  "stage": "extension",
+  "assumption": "The paper fixes T = 10 rounds to make ALOHA hard (section 6.1: only |D0| = 64, B = 8, T = 10). The extension halves the round budget to T = 5 (--max-iter 5) and changes nothing else.",
+  "seeds": "All eight seeds: 42, 666, 121, 11, 391, 0, 1, 2.",
+  "hypothesis": "H1: GenBO's advantage over random mutation and CbAS survives half the evaluation budget, i.e. the eight-seed mean final regret at T = 5 is lower for GenBO than for each of random mutation and CbAS.",
+  "metric": "Eight-seed mean final simple regret at T = 5, plus a paired per-seed count of seeds where GenBO's regret is strictly lower.",
+  "decision": "H1 holds if both mean inequalities are strict and GenBO is not worse than the comparator on any seed for at least 6 of 8 seeds in each pairing. It fails if either mean inequality is reversed or tied. It is inconclusive otherwise. GenBO versus VSD at T = 5 is reported descriptively with no decision. Stopping: one run with a 1,800-second ceiling, and no rerun except for an infrastructure failure before any solver output."
+}

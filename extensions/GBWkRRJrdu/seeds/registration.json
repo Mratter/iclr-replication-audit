@@ -1,0 +1,14 @@
+{
+  "id": "GBWkRRJrdu",
+  "area": "statistical",
+  "repo": "csiro-funml/generativebo",
+  "revision": "f28a6f216ba531ecd31c141f1f9a3a310a917bf5",
+  "source": "https://proceedings.iclr.cc/paper_files/paper/2026/file/cd5dbc3c149723c417c2dc2d0f575cd7-Paper-Conference.pdf",
+  "selection": "Deep dive one under the 2026-11-28 PROTOCOL.md amendment: largest non-timing discrepancy (VSD 0.4 against 0.0) among partial or not-reproduced papers whose run completed. Estimated $0.31 against $1.75.",
+  "target_check": "28 November, before any deep-dive run: layout-preserving extraction (pypdf 5.1.0) of page 26, Table 4, confirms ALOHA Random mut. 3.80, CbAS 2.20, VSD 0.00, GenBO 0.20. The registered targets are correctly transcribed. Table 4 reports the best-performing variant of each method; the attempt used the GenBO variant from the README and the release's VSD default and CbAS percentiles, and whether these are the paper's best variants is not established.",
+  "stage": "seeds",
+  "seeds": "Paper seeds 42, 666, 121, 11, 391 come from the completed attempt run GBWkRRJrdu-c942ed0748. This stage adds the three fresh seeds 0, 1, 2. Eight seeds in total, fixed before running.",
+  "command": "Registered attempt commands unchanged (T=10, B=8, |D0|=64), seeds 0 1 2.",
+  "metric": "Final simple regret 5 - max y per solver and seed. Report each seed, the mean over the three fresh seeds, and the mean over all eight.",
+  "decision": "Apply the registered tolerances to the eight-seed means (GenBO 0.01, random mutation 0.19, CbAS 0.11, VSD 0.005). Separately report whether the three registered relations hold in the eight-seed means: GenBO < random mutation, GenBO < CbAS, GenBO >= VSD. Does not change the registered outcome."
+}

@@ -1,6 +1,6 @@
 {
  "WGqibe5H3W": {
-  "workload": "training or optimization run",
+  "workload": "full computation from inputs (training, optimisation or indexing)",
   "inputs": "generated or bundled with the release",
   "release_complete": "no",
   "causes": [
@@ -23,10 +23,10 @@
    "memory exhaustion during scoring",
    "dependency drift"
   ],
-  "note": "Scoring notebook exited 137 at 12 and 16 GiB; pybind11 and gdown argument failures before that."
+  "note": "Seven submissions: pybind11 and gdown failures, a notebook timeout, two out-of-memory kills, then task-by-task scoring; all 40 aggregates matched."
  },
  "GBWkRRJrdu": {
-  "workload": "training or optimization run",
+  "workload": "full computation from inputs (training, optimisation or indexing)",
   "inputs": "generated or bundled with the release",
   "release_complete": "yes",
   "causes": [
@@ -35,7 +35,7 @@
   "note": "Five seeds completed; GenBO beat VSD and the published pairwise ordering reversed."
  },
  "d8WMoi571f": {
-  "workload": "training or optimization run",
+  "workload": "full computation from inputs (training, optimisation or indexing)",
   "inputs": "personal file share (Google Drive, Dataverse, blob store)",
   "release_complete": "no",
   "causes": [
@@ -44,7 +44,7 @@
   "note": "FRAMED Drive bundle behind sign-in; ELEVATER blob host gone."
  },
  "QUj0KuCumD": {
-  "workload": "training or optimization run",
+  "workload": "full computation from inputs (training, optimisation or indexing)",
   "inputs": "standard host (git, package index, HF Hub, MOABB)",
   "release_complete": "yes",
   "causes": [
@@ -65,9 +65,11 @@
   "inputs": "personal file share (Google Drive, Dataverse, blob store)",
   "release_complete": "yes",
   "causes": [
-   "dependency drift"
+   "dependency drift",
+   "compute beyond the audit limit",
+   "magnitude or ordering mismatch on a complete run"
   ],
-  "note": "Missing image tag; release archiver needs a named driver file."
+  "note": "Image tag removed and source archiver needed a named driver; PRC-50/100 unfinished at the time limit; greedy and PRC-10 gaps above tolerance."
  },
  "iOMnn1hSBO": {
   "workload": "reanalysis of released outputs",
@@ -88,13 +90,14 @@
   "note": "Top-20 and augmented-recipe reports absent; random-split mapping unknown."
  },
  "mCtfkypdm6": {
-  "workload": "training or optimization run",
+  "workload": "full computation from inputs (training, optimisation or indexing)",
   "inputs": "standard host (git, package index, HF Hub, MOABB)",
   "release_complete": "yes",
   "causes": [
-   "dependency drift"
+   "dependency drift",
+   "compute beyond the audit limit"
   ],
-  "note": "spaCy CLI, httpx and parquet engine missing from requirements."
+  "note": "Four dependency failures, then indexing outlasted 2,400 s, probably with spaCy on one CPU core."
  },
  "z2z9suDRjw": {
   "workload": "inference from released checkpoints",
@@ -107,7 +110,7 @@
   "note": "Four of eight single-task gaps within tolerance."
  },
  "Uv3efQiPBZ": {
-  "workload": "training or optimization run",
+  "workload": "full computation from inputs (training, optimisation or indexing)",
   "inputs": "generated or bundled with the release",
   "release_complete": "no",
   "causes": [
@@ -117,7 +120,7 @@
   "note": "No MultiDimSPCI run in release; FCP size 0.99 vs 0.88."
  },
  "alt9mSWULk": {
-  "workload": "training or optimization run",
+  "workload": "full computation from inputs (training, optimisation or indexing)",
   "inputs": "personal file share (Google Drive, Dataverse, blob store)",
   "release_complete": "no",
   "causes": [
@@ -135,14 +138,15 @@
   "note": "Power law preferred as claimed; exponent 2.30 vs 3.3."
  },
  "VDg6Pv4S3v": {
-  "workload": "training or optimization run",
+  "workload": "full computation from inputs (training, optimisation or indexing)",
   "inputs": "standard host (git, package index, HF Hub, MOABB)",
   "release_complete": "no",
   "causes": [
    "release defect needed a fix",
+   "compute beyond the audit limit",
    "comparator not runnable from release"
   ],
-  "note": "Evaluator needs a method attribute; label length mismatched the time crop."
+  "note": "Two release defects fixed; pretraining projected over the per-paper budget; OTTA has no released pipeline."
  },
  "aJ3tiX1Tu4": {
   "workload": "reanalysis of released outputs",
@@ -152,7 +156,7 @@
   "note": "Both aggregates recomputed from 60 released split records."
  },
  "a9vey6B54y": {
-  "workload": "training or optimization run",
+  "workload": "full computation from inputs (training, optimisation or indexing)",
   "inputs": "personal file share (Google Drive, Dataverse, blob store)",
   "release_complete": "no",
   "causes": [
@@ -161,7 +165,7 @@
   "note": "STAEformer weights absent; PN-Train values match."
  },
  "OIvg3MqWX2": {
-  "workload": "training or optimization run",
+  "workload": "full computation from inputs (training, optimisation or indexing)",
   "inputs": "standard host (git, package index, HF Hub, MOABB)",
   "release_complete": "yes",
   "causes": [
@@ -179,7 +183,7 @@
   "note": "Costs match; matched oracle objectives for the gaps not released."
  },
  "Bt1vnCnAVS": {
-  "workload": "training or optimization run",
+  "workload": "full computation from inputs (training, optimisation or indexing)",
   "inputs": "generated or bundled with the release",
   "release_complete": "yes",
   "causes": [
@@ -189,7 +193,7 @@
   "note": "Full simulator over the 60 s limit; paired driver; timings differ by hardware, ordering holds."
  },
  "Vp2OAxMs2s": {
-  "workload": "training or optimization run",
+  "workload": "full computation from inputs (training, optimisation or indexing)",
   "inputs": "standard host (git, package index, HF Hub, MOABB)",
   "release_complete": "yes",
   "causes": [
@@ -208,7 +212,7 @@
   "note": "Label regeneration needed three cores; ARI 0.185 vs 0.166."
  },
  "o1IiiNIoaA": {
-  "workload": "training or optimization run",
+  "workload": "full computation from inputs (training, optimisation or indexing)",
   "inputs": "generated or bundled with the release",
   "release_complete": "yes",
   "causes": [

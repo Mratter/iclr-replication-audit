@@ -29,16 +29,13 @@ for method,steps in [('lbfgs',2000)]:
   if 'NGD Iteration:' in line:
    match=re.search(r'NGD Iteration: (\d+).*?error L2: ([-+0-9.eE]+)',line)
    terminal=bool(match and int(match[1])==steps)
-   if terminal:errs.append(float(match[2]));print('terminal error',method,len(errs),errs[-1],flush=True);os.write(3,('terminal error %s %d %r
-'%(method,len(errs),errs[-1])).encode())
+   if terminal:errs.append(float(match[2]));print('terminal error',method,len(errs),errs[-1],flush=True);os.write(3,('terminal error %s %d %r'%(method,len(errs),errs[-1])+chr(10)).encode())
   elif terminal:
-   times.append(float(re.search(r'Total time elapsed: ([0-9.]+)s',line)[1]));terminal=False;os.write(3,('seed time %s %d %r
-'%(method,len(times),times[-1])).encode())
+   times.append(float(re.search(r'Total time elapsed: ([0-9.]+)s',line)[1]));terminal=False;os.write(3,('seed time %s %d %r'%(method,len(times),times[-1])+chr(10)).encode())
  if proc.wait()!=0:raise RuntimeError('release failed: '+method)
  assert len(errs)==len(times)==10,(len(errs),len(times))
  measured[method]=statistics.median(errs);measured['seconds/'+method]=statistics.median(times)
  print('completed_method',method,json.dumps([errs,times]),flush=True)
- os.write(3,('completed_method %s %s
-'%(method,json.dumps([errs,times]))).encode())
+ os.write(3,('completed_method %s %s'%(method,json.dumps([errs,times]))+chr(10)).encode())
 print('lbfgs arm complete',flush=True)
 PY

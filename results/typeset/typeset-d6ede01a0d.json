@@ -1,0 +1,68 @@
+{
+  "app_id": "ap-NmzvUIAYFuougz5gp7CTXN",
+  "id": "typeset",
+  "purpose": "typeset-d6ede01a0d",
+  "requested_utc": "2026-11-28T09:23:01.317906+00:00",
+  "seconds_limit": 900,
+  "bound_usd": "0.08",
+  "exit_code": 0,
+  "client_elapsed_s": 9.812000000005355,
+  "finished_utc": "2026-11-28T09:23:11.123570+00:00",
+  "gross_cost_estimate_usd": "0.000528",
+  "drafts": {
+    "meta": {
+      "ok": true,
+      "log": [
+        "This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian) (preloaded format=pdflatex 2026.11.28)  28 NOV 2026 09:23",
+        "LaTeX Warning: `h' float specifier changed to `ht'.",
+        "LaTeX Warning: `h' float specifier changed to `ht'.",
+        "LaTeX Warning: `h' float specifier changed to `ht'.",
+        "LaTeX Warning: `h' float specifier changed to `ht'.",
+        "Output written on main.pdf (4 pages, 167137 bytes)."
+      ],
+      "tail": null,
+      "pdf_sha256": "3204e5494204f5e2dcb6772accb83f177da87bec5f76d66a6afe415d31e84523",
+      "source_sha256": {
+        "attempts.tex": "98d4a6a4d9b9ec37a4711906aa8576b3c8a801019b8ad6c0968020a21566ad4d",
+        "extended.tex": "48d937c6ada55be26afa93b18ffa68f348df992fbea176a901ded704af1bcfce",
+        "main.tex": "c0f5c6729edfb741669419dafa45a76bce1d521fb8fcaa482d413d3ad9e2acf3",
+        "numbers.tex": "695b533cf1439c20d29559a3b1cc36232197224c5e9b80abe43cfaa7b6cce314",
+        "outcomes.pdf": "05f7e2d117446848e5b6d6febf04d060cfe596a09d69a1f8ef59a292bbb68cc9",
+        "predictors.tex": "1402adadbb01f920be4f7586685f4b0b4bbd98ed1282ed82191d3f670e75742c",
+        "rates.tex": "7f7f0b675f5e6ae47d7298d45f53c6da26268d2834744a0206b0f19237a74e11"
+      }
+    },
+    "genbo": {
+      "ok": true,
+      "log": [
+        "This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian) (preloaded format=pdflatex 2026.11.28)  28 NOV 2026 09:23",
+        "Underfull \\hbox (badness 10000) in paragraph at lines 40--41",
+        "Output written on main.pdf (3 pages, 271172 bytes)."
+      ],
+      "tail": null,
+      "pdf_sha256": "796a1e0df9b04180db14fbe7ac7b7190f88989dac2df83fddd32b519ce3a30a5",
+      "source_sha256": {
+        "extension.tex": "8e7cc4a9657cb864f7cc52fd581ab4183e99f63d2e2f1e13bdb16811b010adab",
+        "main.tex": "d4b5c58c65973b1fe38b6720272cb4ad46e671880bcdf13ed188350640860e09",
+        "numbers.tex": "99c299a1c6f881e148a96beded48463898b907df97d38e035d25e99782d352fc",
+        "seeds.tex": "bbf392cd84c7d45da5d808520b13a52b6a6e86db183ffbfb3d2f4299a1e8c665"
+      }
+    },
+    "graphshap": {
+      "ok": true,
+      "log": [
+        "This is pdfTeX, Version 3.141592653-2.6-1.40.26 (TeX Live 2025/dev/Debian) (preloaded format=pdflatex 2026.11.28)  28 NOV 2026 09:23",
+        "LaTeX Warning: `h' float specifier changed to `ht'.",
+        "Underfull \\hbox (badness 10000) in paragraph at lines 36--37",
+        "Output written on main.pdf (2 pages, 296612 bytes)."
+      ],
+      "tail": null,
+      "pdf_sha256": "ab1e49d90d63c895a0a4d1310e551b741039e3633efa93255a42493ae619f73e",
+      "source_sha256": {
+        "fits.tex": "4cab31025875673000b98e27dc0482c52484412de573f83a204b2822e430b9ae",
+        "main.tex": "f4e9e2854efc063af7b1a3268f4dbd0c766659f70a4ac57b0b0ad308d3765e08",
+        "numbers.tex": "d482f7038cdfb413ffa4f044d13f4c3c694aa02b6dd0bf72ff7fdc488a9cb5cc"
+      }
+    }
+  }
+}
